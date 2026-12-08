@@ -82,6 +82,7 @@ Production domain is `https://screenbolt.com` — written verbatim in every cano
 | Global metadata | `app/layout.tsx` → `metadata` | Title template `%s — Screenbolt`, default title/description, keywords, OG, Twitter, `metadataBase` |
 | Per-page metadata | Each page's `export const metadata` or `generateMetadata` | Always set `alternates.canonical` to the absolute URL |
 | OG / Twitter image | `public/opengraph-image.png` (static, 1536×1024) | Referenced as `/opengraph-image.png`. Do **not** re-add a code-generated `app/opengraph-image.tsx` — it emits duplicate `og:image` tags |
+| Share-link preview (`/watch/[id]`) | `lib/shared/video-metadata.ts` → `buildVideoShareMetadata` | Video title + cover frame in both `openGraph` and `twitter` (page must set its own `twitter`, or the layout's generic one wins). PIN-protected videos get a generic card. Missing covers are backfilled by `components/shell/thumbnail-backfill.tsx` when the owner opens the video |
 | Sitemap | `app/sitemap.ts` | `revalidate = 3600`; merges static pages + blog (`listBlogPosts`) + public videos (`VideoService.listPublicVideos`) |
 | Robots | `app/robots.ts` | Allows AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, …) on public paths; disallows `/d*` and `/api*` |
 | PWA manifest | `app/manifest.ts` | Served at `/manifest.webmanifest` |

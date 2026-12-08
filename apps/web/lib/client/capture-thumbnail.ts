@@ -2,12 +2,23 @@
 // grid's thumbnail. Used by both the editor's save-destination adapter
 // (recorded/edited videos) and the plain file-upload button. Best-effort:
 // any failure just means no thumbnail, never a failed upload.
+//
+// Also used on the watch page to backfill a cover for an already-uploaded
+// recording, which means a remote CDN URL: `crossOrigin = "anonymous"` keeps
+// the canvas untainted (the Bunny pull zone serves CORS headers). It's a
+// no-op for the blob: URLs the upload paths pass.
+//
+// The frame is downscaled to MAX_WIDTH: the same image is the share link's
+// og:image, and some scrapers (WhatsApp notably) silently drop large images.
+const MAX_WIDTH = 1280;
+
 export function captureThumbnail(videoUrl: string): Promise<Blob | null> {
   return new Promise((resolve) => {
     const video = document.createElement("video");
     video.muted = true;
     video.playsInline = true;
     video.preload = "auto";
+    video.crossOrigin = "anonymous";
 
     let settled = false;
     const finish = (result: Blob | null) => {
@@ -35,8 +46,9 @@ export function captureThumbnail(videoUrl: string): Promise<Blob | null> {
       () => {
         try {
           const canvas = document.createElement("canvas");
-          canvas.width = video.videoWidth;
-          canvas.height = video.videoHeight;
+          const scale = Math.min(1, MAX_WIDTH / (video.videoWidth || 1));
+          canvas.width = Math.round(video.videoWidth * scale);
+          canvas.height = Math.round(video.videoHeight * scale);
           if (canvas.width === 0 || canvas.height === 0) return finish(null);
           const ctx = canvas.getContext("2d");
           if (!ctx) return finish(null);
