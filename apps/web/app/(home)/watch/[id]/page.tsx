@@ -4,12 +4,14 @@ import { VideoService } from "@/lib/services/video.service";
 import { getCurrentUser } from "@/lib/auth/server-auth";
 import { formatDate, formatDuration, getUserInitials } from "@/lib/client/format";
 import { countExternalViewers } from "@/lib/shared/video";
+import { buildVideoShareMetadata } from "@/lib/shared/video-metadata";
 import { VideoPlayer } from "@/components/shell/video-player";
 import { ViewTracker } from "@/components/shell/view-tracker";
 import { CommentSection, type SerializedComment } from "@/components/shell/comment-section";
 import { CopyLinkButton } from "@/components/shell/copy-link-button";
 import { ShareDialog } from "@/components/shell/share-dialog";
 import { VideoTitle } from "@/components/shell/video-title";
+import { ThumbnailBackfill } from "@/components/shell/thumbnail-backfill";
 import { WatchPageClient } from "./_components/watch-page-client";
 
 export async function generateMetadata({
@@ -18,41 +20,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const video = await VideoService.getVideo(id);
-
-  if (!video) {
-    return {
-      title: "Recording Not Found - Screenbolt",
-    };
-  }
-
-  if (video.isPublic) {
-    return {
-      title: `${video.title} - Screenbolt`,
-      description: "Watch this screen recording on Screenbolt.",
-      alternates: {
-        canonical: `https://screenbolt.com/watch/${video.id}`,
-      },
-      openGraph: {
-        title: video.title,
-        description: "Watch this screen recording on Screenbolt.",
-        type: "video.other",
-        images: video.thumbnailUrl ? [video.thumbnailUrl] : undefined,
-      },
-      robots: {
-        index: true,
-        follow: true,
-      },
-    };
-  }
-
-  return {
-    title: "Shared Recording - Screenbolt",
-    robots: {
-      index: false,
-      follow: false,
-    },
-  };
+  return buildVideoShareMetadata(await VideoService.getVideo(id));
 }
 
 type CommentUser = {
@@ -109,6 +77,12 @@ export default async function WatchPage({
   return (
     <div className="mx-auto max-w-4xl">
       <ViewTracker videoId={video.id} />
+      {/* Recordings uploaded without a cover (e.g. from the extension) get one
+          captured the first time their owner opens them, so the share link's
+          preview card shows a real frame instead of the generic site image. */}
+      {isOwner && !video.thumbnailUrl && video.videoUrl ? (
+        <ThumbnailBackfill videoId={video.id} videoUrl={video.videoUrl} />
+      ) : null}
 
       <WatchPageClient videoId={video.id} pinEnabled={requiresPin} trackView={!isOwner}>
         <div className="flex items-start justify-between gap-4">
