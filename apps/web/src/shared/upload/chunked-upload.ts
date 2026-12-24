@@ -90,7 +90,7 @@ export interface UploadVideoResult {
   video: UploadedVideo;
 }
 
-export class UploadAbortedError extends Error {
+class UploadAbortedError extends Error {
   constructor() {
     super("Upload cancelled");
     this.name = "UploadAbortedError";

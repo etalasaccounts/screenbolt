@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  "entry": ["src/router.tsx", "src/start.ts", "src/server.ts", "src/routes/**/*.{ts,tsx}", "scripts/*.mjs", "drizzle.config.ts"],
+  "project": ["src/**/*.{ts,tsx}", "scripts/*.mjs"],
+  // Loading its config needs a database address.
+  "drizzle": false,
+  "ignoreExportsUsedInFile": { "interface": true, "type": true },
+  "ignoreDependencies": [
+    // Imported in src/styles/app.css.
+    "@fontsource-variable/inter-tight",
+    "@fontsource/instrument-serif",
+    "tailwindcss",
+    // Used by packages/editor, which has no package.json. See vite.config.ts.
+    "@radix-ui/react-select",
+    "@radix-ui/react-slider",
+    "@radix-ui/react-switch",
+    "@radix-ui/react-toast",
+    "gif.js",
+    "localforage",
+    "mediabunny",
+    "plyr",
+    "plyr-react",
+    "react-advanced-cropper",
+    "react-svg",
+    "wavesurfer.js",
+    "webm-duration-fix"
+  ]
+}

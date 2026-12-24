@@ -6,7 +6,7 @@ import { deviceTokens } from "./schema";
 export const PAIRING_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 /** Generate an opaque bearer token for a paired device. */
-export function generateDeviceToken(): string {
+function generateDeviceToken(): string {
   return `sbt_${randomBytes(32).toString("base64url")}`;
 }
 
@@ -15,7 +15,7 @@ export function generatePairingCode(): string {
   return randomUUID();
 }
 
-export function sha256(value: string): string {
+function sha256(value: string): string {
   return createHash("sha256").update(value).digest("hex");
 }
 

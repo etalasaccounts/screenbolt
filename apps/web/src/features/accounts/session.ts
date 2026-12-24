@@ -89,11 +89,3 @@ export async function getCurrentUserOrToken(
     return null;
   }
 }
-
-export async function requireUser(): Promise<ServerUser> {
-  const user = await getCurrentUser();
-  if (!user) {
-    throw new Error("Unauthorized");
-  }
-  return user;
-}

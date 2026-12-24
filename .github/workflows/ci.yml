@@ -58,3 +58,20 @@ jobs:
       - name: Type check
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run typecheck
+
+      - name: Look for unused code
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run check:unused
+
+      - name: Build
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          # The build only reads the address. It does not connect.
+          DATABASE_URL: postgres://build:build@localhost:5432/build
+          AUTH_SECRET: only-for-the-build
+        run: npm run build
+
+      - name: Check the JavaScript budget
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run check:bundle

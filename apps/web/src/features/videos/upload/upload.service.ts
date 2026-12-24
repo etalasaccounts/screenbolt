@@ -10,14 +10,6 @@ import { createVideo } from '#/features/videos/videos.queries.server';
 import { generateVideoTitleWithTimestamp } from '#/features/videos/video';
 
 /**
- * Result from uploading a file (video or thumbnail).
- */
-export interface UploadedFile {
-  url: string;
-  pathname: string;
-}
-
-/**
  * Result from completing a chunked upload.
  */
 export interface ChunkedUploadCompletion {

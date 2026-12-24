@@ -9,7 +9,7 @@ export type PlanLimits = {
   fullEditing: boolean;
 };
 
-export const PLAN_LIMITS: Record<"free" | "pro" | "business", PlanLimits> = {
+const PLAN_LIMITS: Record<"free" | "pro" | "business", PlanLimits> = {
   free: {
     maxVideos: 15,
     maxDurationSeconds: 300,
