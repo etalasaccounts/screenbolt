@@ -1,12 +1,11 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 
 import { Reveal } from "#/shared/ui/reveal";
-import type { BlogPost } from "./blog";
+import type { BlogPostSummary } from "./blog";
 import { formatPostDate } from "./format-post-date";
 
-export function BlogIndex({ posts }: { posts: BlogPost[] }) {
+export function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
   const [featured, ...rest] = posts;
 
   return (
@@ -33,16 +32,14 @@ export function BlogIndex({ posts }: { posts: BlogPost[] }) {
           {featured && (
             <Reveal y={40} duration={800} className="mb-6 block">
               <Link
-                href={`/blogs/${featured.slug}`}
+                to="/blogs/$slug" params={{ slug: featured.slug }}
                 className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl"
               >
-                <Image
+                <img
                   src={featured.coverImage}
                   alt={featured.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 1280px"
-                  className="absolute inset-0 z-0 object-cover transition-transform duration-700 group-hover:scale-105"
-                  priority
+                  className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  fetchPriority="high"
                 />
                 <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="relative z-[2] flex flex-col gap-4 p-8 md:p-12">
@@ -69,16 +66,15 @@ export function BlogIndex({ posts }: { posts: BlogPost[] }) {
             {rest.map((post, i) => (
               <Reveal key={post.slug} y={30} delay={i * 80} duration={700}>
                 <Link
-                  href={`/blogs/${post.slug}`}
+                  to="/blogs/$slug" params={{ slug: post.slug }}
                   className="group flex h-full flex-col overflow-hidden rounded-3xl border border-black/[.06] bg-white/60"
                 >
                   <div className="relative h-52 w-full overflow-hidden">
-                    <Image
+                    <img
                       src={post.coverImage}
                       alt={post.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="absolute inset-0 z-0 object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                      className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute left-4 top-4 z-[1]">
                       <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[0.6875rem] font-normal uppercase tracking-[0.1rem] text-white backdrop-blur-md">

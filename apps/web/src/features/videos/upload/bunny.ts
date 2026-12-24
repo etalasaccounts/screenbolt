@@ -110,10 +110,8 @@ async function objectSize(pathname: string): Promise<number | null> {
   const res = await fetch(storageUrl(pathname), {
     headers: { AccessKey: accessKey(), Range: "bytes=0-0" },
   });
-  // Read the body, never cancel it. Next.js wraps global fetch, and in that
-  // wrapper `res.body.cancel()` never settles — the request hangs forever with
-  // no error and no log line, which is exactly how this surfaced: an upload
-  // frozen at "Finishing…". Reading is free here; the range is a single byte.
+  // Read the body instead of cancelling it, so that the connection is free
+  // again. The range is a single byte.
   await res.arrayBuffer().catch(() => undefined);
   if (!res.ok) return null;
   const match = /\/(\d+)\s*$/.exec(res.headers.get("content-range") ?? "");
@@ -215,9 +213,8 @@ function joinedPartsStream(
       }
     },
     cancel() {
-      // Deliberately not awaited: cancelling a fetch body can hang under
-      // Next's patched fetch (see objectSize), and this is already the
-      // failure path — blocking here would turn an error into a freeze.
+      // Deliberately not awaited: this is already the failure path, and
+      // waiting for the cancellation could turn an error into a freeze.
       void reader?.cancel().catch(() => {});
     },
   });

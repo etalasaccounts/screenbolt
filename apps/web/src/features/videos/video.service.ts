@@ -2,7 +2,7 @@
  * VideoService - Business logic for video operations.
  *
  * Handles video CRUD, comments, exports, and view tracking.
- * Delegates database operations to videos.queries.ts and comments.queries.ts.
+ * Delegates database operations to videos.queries.server.ts and comments.queries.server.ts.
  */
 
 import {
@@ -16,8 +16,8 @@ import {
   updateVideoTitle as dbUpdateVideoTitle,
   deleteVideo as dbDeleteVideo,
   recordVideoView,
-} from './videos.queries';
-import { createComment as dbCreateComment } from './comments.queries';
+} from './videos.queries.server';
+import { createComment as dbCreateComment } from './comments.queries.server';
 import {
   generateVideoTitleWithTimestamp,
   calculateTimeSaved,

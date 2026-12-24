@@ -17,7 +17,7 @@ vi.mock('#/shared/db/client', () => ({
 }));
 
 import { db } from '#/shared/db/client';
-import { addWorkspaceMember, isWorkspaceMember } from './workspace-members.queries';
+import { addWorkspaceMember, isWorkspaceMember } from './workspace-members.queries.server';
 
 const mockInsert = vi.mocked(db.insert);
 const mockSelect = vi.mocked(db.select);

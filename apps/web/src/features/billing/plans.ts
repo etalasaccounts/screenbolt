@@ -1,6 +1,6 @@
-import { getUserSubscription } from "#/shared/db/subscriptions.queries";
+import { getUserSubscription } from "#/shared/db/subscriptions.queries.server";
 import { ValidationError } from "#/shared/http/errors";
-import { countUserVideos } from "./quota.queries";
+import { countUserVideos } from "./quota.queries.server";
 
 export type PlanLimits = {
   maxVideos: number | null;

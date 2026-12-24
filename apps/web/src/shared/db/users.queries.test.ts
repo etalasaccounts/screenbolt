@@ -8,7 +8,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   findUserById,
-} from './users.queries';
+} from './users.queries.server';
 
 // Mock the db module
 vi.mock('./client', () => {

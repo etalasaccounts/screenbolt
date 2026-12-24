@@ -1,5 +1,3 @@
-"use client";
-
 // Hosts the extension's real editor (app/record/editor-frame -> SharedEditor,
 // see docs/specs/07-shared-editor.md) in an iframe so its global stylesheet
 // (packages/editor/styles/global/_app.scss targets bare `body`/`button`

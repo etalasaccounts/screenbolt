@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import { ApiClientError, apiPatch } from "#/shared/http/api-fetch";
@@ -25,7 +23,7 @@ export function ProfileForm({
     try {
       await apiPatch("/api/user/profile", { name: trimmed });
       toast.success("Profile updated");
-      router.refresh();
+      router.invalidate();
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not update profile");
     } finally {

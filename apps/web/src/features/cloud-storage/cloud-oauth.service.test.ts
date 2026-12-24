@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { findUserById } from '#/shared/db/users.queries';
+import { findUserById } from '#/shared/db/users.queries.server';
 import { ValidationError } from '#/shared/http/errors';
 import { CloudOAuthService } from './cloud-oauth.service';
 import {
@@ -9,12 +9,12 @@ import {
   clearGoogleTokens,
   updateDropboxTokens,
   clearDropboxTokens,
-} from './cloud-tokens.queries';
+} from './cloud-tokens.queries.server';
 import { exchangeDropboxCode } from './dropbox';
 import { exchangeGoogleDriveCode } from './google-drive';
 
-vi.mock('#/shared/db/users.queries', () => ({ findUserById: vi.fn() }));
-vi.mock('./cloud-tokens.queries', () => ({
+vi.mock('#/shared/db/users.queries.server', () => ({ findUserById: vi.fn() }));
+vi.mock('./cloud-tokens.queries.server', () => ({
   updateGoogleTokens: vi.fn(),
   clearGoogleTokens: vi.fn(),
   updateDropboxTokens: vi.fn(),

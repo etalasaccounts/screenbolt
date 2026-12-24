@@ -1,6 +1,6 @@
 # Agent instructions
 
-Screenbolt web app: accounts, workspaces, video library, public sharing, browser recording and billing. Next.js, Drizzle and PostgreSQL.
+Screenbolt web app: accounts, workspaces, video library, public sharing, browser recording and billing. TanStack Start, Drizzle and PostgreSQL.
 
 These instructions apply to people and AI agents equally.
 
@@ -11,27 +11,28 @@ These instructions apply to people and AI agents equally.
 | `npm install`           | Install dependencies and the pre-commit hook                 |
 | `npm run dev`           | Start the development server                                 |
 | `npm run check`         | Lint, check import and route rules, check types, run tests   |
-| `npm run build`         | Create the production build. It reads the database           |
+| `npm run build`         | Create the production build and render the public pages. It needs `DATABASE_URL` |
+| `npm run start`         | Serve the last production build                              |
 | `npm run db:generate`   | Create a migration after a change to the schema              |
 
 ## Where code goes
 
 | Path           | Contains                                                               | May import             |
 | -------------- | ---------------------------------------------------------------------- | ---------------------- |
-| `src/app`      | One file per URL or endpoint: input, session, metadata, composition    | features, shared       |
+| `src/routes`   | One file per URL or endpoint: input, session, metadata, composition    | features, shared       |
 | `src/features` | One folder per business capability, with its UI, data, logic and tests | own feature, shared    |
 | `src/shared`   | Code that two or more features use                                     | shared                 |
 | `../../packages/editor` | The video editor that this app shares with the extension      | nothing from `src`     |
 
-Features never import each other. A route combines them and passes data between them, as `src/app/api/videos/[id]/export/route.ts` does.
+Features never import each other. A route combines them and passes data between them, as `src/routes/api/videos/$id/export.ts` does.
 
 File names inside a feature say what the file may do. `eslint.config.mjs` enforces this:
 
 | File                | Does                                             | Never                                       |
 | ------------------- | ------------------------------------------------ | ------------------------------------------- |
-| `*.queries.ts`      | Database queries                                 | Business rules, vendors                     |
+| `*.queries.server.ts` | Database queries                                 | Business rules, vendors                     |
 | `*.service.ts`      | Business rules, permission checks                | Building queries, HTTP responses, calling another service |
-| `use-*.ts`, `*.tsx` | Browser code. Reads the server through the API   | Importing a service, a query or a vendor    |
+| `use-*.ts`, `*.tsx` | Browser code. Reads the server through the API or the route's loader | Importing a service, a query or a vendor    |
 | `bunny.ts`, `google-drive.ts`, `dropbox.ts`, `midtrans.ts` | One vendor each | Database access                             |
 
 ## Rules
@@ -67,16 +68,6 @@ State what you could not verify.
 | Tests, performance, accessibility, CI                | [Quality](docs/standards/quality.md)             |
 | Deployment, monitoring, scaling                      | [Operations](docs/standards/operations.md)       |
 | Any document                                         | [Documentation](docs/standards/documentation.md) |
-| Endpoints, pages, metadata, images                   | [Next.js](docs/stack/nextjs.md)                  |
+| Endpoints, pages, metadata, images, the build        | [TanStack Start](docs/stack/tanstack-start.md)   |
 | What is still below the standards                    | [Project notes](docs/project/README.md)          |
 | Why something is the way it is                       | [Decision records](docs/decisions/README.md)     |
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->

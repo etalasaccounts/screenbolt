@@ -17,7 +17,7 @@ vi.mock('#/shared/db/client', () => ({
 }));
 
 import { db } from '#/shared/db/client';
-import { generateInviteToken, findActiveInvite, createInvite, getInviteByToken } from './workspace-invites.queries';
+import { generateInviteToken, findActiveInvite, createInvite, getInviteByToken } from './workspace-invites.queries.server';
 
 const mockSelect = vi.mocked(db.select);
 const mockInsert = vi.mocked(db.insert);

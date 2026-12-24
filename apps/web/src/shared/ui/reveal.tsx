@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 
 /** Fires once when the element scrolls within 100px of the viewport. */

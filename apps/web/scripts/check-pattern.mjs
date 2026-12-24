@@ -10,7 +10,7 @@
  *   node scripts/check-pattern.mjs                 # check every API route
  *   node scripts/check-pattern.mjs <paths...>      # check only these (pre-commit)
  *
- * Exits 1 if any route violates the pattern. See docs/stack/nextjs.md for the contract.
+ * Exits 1 if any route violates the pattern. See docs/stack/tanstack-start.md for the contract.
  */
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -18,7 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const WEB_DIR = path.resolve(import.meta.dirname, "..");
-const API_DIR = path.join(WEB_DIR, "src", "app", "api");
+const API_DIR = path.join(WEB_DIR, "src", "routes", "api");
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 /** Known rule names for validation of EXEMPT entries. */
@@ -33,6 +33,7 @@ const KNOWN_RULES = [
   "response-shape",
   "envelope",
   "no-manual-status",
+  "method",
 ];
 
 let frozenContracts = {};
@@ -55,57 +56,57 @@ try {
  * rules carve out specific exemptions without blanket-exempting the file.
  */
 const EXEMPT = {
-  "src/app/api/auth/[...nextauth]/route.ts": {
+  "src/routes/api/auth/$.ts": {
     rules: "*",
     reason:
-      "Three-line re-export of NextAuth `handlers`; there is no handler body to inspect.",
+      "Passes the request to Auth.js; there is no handler body to inspect.",
   },
-  "src/app/api/auth/signup/route.ts": {
+  "src/routes/api/auth/signup.ts": {
     rules: ["auth"],
     reason:
       "Public endpoint: signup is what creates the user, so it cannot require an authenticated caller.",
   },
-  "src/app/api/video-views/route.ts": {
+  "src/routes/api/video-views.ts": {
     rules: ["auth"],
     reason:
       "Public endpoint: records views on shared videos, which anonymous viewers must be able to hit. Attribution falls back to a session id when there is no user.",
   },
-  "src/app/api/videos/[id]/route.ts": {
+  "src/routes/api/videos/$id/index.ts": {
     rules: ["auth:GET"],
     reason:
       "GET is public: fetches video detail for shared video links, which anonymous viewers must be able to access. PUT and DELETE require authentication and are not exempted.",
   },
-  "src/app/api/videos/[id]/comments/route.ts": {
+  "src/routes/api/videos/$id/comments.ts": {
     rules: ["auth:GET"],
     reason:
       "GET is public: fetches comments on shared videos, which anonymous viewers must be able to read. POST requires authentication and is not exempted.",
   },
-  "src/app/api/extension/pair/init/route.ts": {
+  "src/routes/api/extension/pair/init.ts": {
     rules: ["auth", "envelope", "no-manual-status"],
     reason:
       "Public endpoint: the extension generates a pairing code before any user has signed in, so there is no caller to authenticate yet. Frozen external contract with Chrome extension; response shape is audited separately by contract-frozen rule.",
   },
-  "src/app/api/extension/pair/status/route.ts": {
+  "src/routes/api/extension/pair/status.ts": {
     rules: ["auth", "envelope", "no-manual-status"],
     reason:
       "Public endpoint: the unpaired extension polls pairing status by code alone. The code is the bearer credential. Frozen external contract with Chrome extension; response shape is audited separately by contract-frozen rule.",
   },
-  "src/app/api/upload/route.ts": {
+  "src/routes/api/upload/index.ts": {
     rules: ["envelope", "no-manual-status", "response-shape"],
     reason:
       "Frozen external contract with web and extension clients; response shape is audited separately by contract-frozen rule.",
   },
-  "src/app/api/videos/[id]/pin/verify/route.ts": {
+  "src/routes/api/videos/$id/pin/verify.ts": {
     rules: ["auth"],
     reason:
       "Public endpoint: PIN verification for protected videos. No user session required — any viewer with the correct PIN may verify.",
   },
-  "src/app/api/billing/webhook/route.ts": {
+  "src/routes/api/billing/webhook.ts": {
     rules: ["auth"],
     reason:
       "Public endpoint: Midtrans payment notification webhook. Authentication is performed via SHA512 signature verification on the payload rather than a user session.",
   },
-  "src/app/api/billing/cron/route.ts": {
+  "src/routes/api/billing/cron.ts": {
     rules: ["auth", "envelope", "no-manual-status"],
     reason:
       "Bearer-token-secured cron endpoint: called by an external scheduler with Authorization: Bearer <CRON_SECRET>. No user session exists; authentication is the shared secret rather than a user session. Response shape is a plain { ok: true } or { error } rather than the ok()/fail() envelope.",
@@ -113,12 +114,12 @@ const EXEMPT = {
 };
 
 /**
- * OAuth redirect routes return NextResponse.redirect() rather than a JSON
+ * OAuth redirect routes call redirectTo() rather than a JSON
  * envelope, so response-shape does not apply. Detected by content, not by a
  * hardcoded path list, so new OAuth routes are covered automatically.
  */
 function isRedirectRoute(src) {
-  return /NextResponse\.redirect\s*\(/.test(src);
+  return /\bredirectTo\s*\(/.test(src);
 }
 
 const HANDLERS = ["GET", "POST", "PATCH", "PUT", "DELETE"];
@@ -134,7 +135,7 @@ function walk(dir, out = []) {
   for (const entry of entries) {
     const full = path.join(dir, entry);
     if (statSync(full).isDirectory()) walk(full, out);
-    else if (entry === "route.ts") out.push(full);
+    else if (entry.endsWith(".ts") && !entry.endsWith(".test.ts")) out.push(full);
   }
   return out;
 }
@@ -176,7 +177,7 @@ function lineOf(src, idx) {
 function findHandlers(src) {
   const found = [];
   for (const name of HANDLERS) {
-    const re = new RegExp(`export\\s+(?:async\\s+)?(?:function\\s+${name}\\b|const\\s+${name}\\s*=)`);
+    const re = new RegExp(`^\\s+${name}:\\s*(?:async\\s*)?\\(`, "m");
     const m = re.exec(src);
     if (m) found.push({ name, index: m.index, body: handlerBody(src, m.index) });
   }
@@ -241,9 +242,9 @@ function checkRoute(absPath) {
   // the coarse break of wrapping a response in { success, data }. The import check
   // is exact.
   const frozenRoutes = [
-    "src/app/api/extension/pair/init/route.ts",
-    "src/app/api/extension/pair/status/route.ts",
-    "src/app/api/upload/route.ts",
+    "src/routes/api/extension/pair/init.ts",
+    "src/routes/api/extension/pair/status.ts",
+    "src/routes/api/upload/index.ts",
   ];
   if (frozenRoutes.includes(rel)) {
     // Check 1: No import of api-response functions
@@ -254,10 +255,10 @@ function checkRoute(absPath) {
     // Check 2: Verify response shape matches fixture
     const contract = frozenContracts[rel];
     if (contract) {
-      // Extract top-level keys from NextResponse.json() calls
-      // Pattern: NextResponse.json({ key1: val1, key2: val2, ... })
+      // Extract top-level keys from Response.json() calls
+      // Pattern: Response.json({ key1: val1, key2: val2, ... })
       // Extract only property names (identifiers followed by colons, not part of expressions like x.y)
-      const jsonCalls = [...src.matchAll(/NextResponse\.json\s*\(\s*\{([^}]+)\}/g)];
+      const jsonCalls = [...src.matchAll(/Response\.json\s*\(\s*\{([^}]+)\}/g)];
       const foundKeys = new Set();
       for (const m of jsonCalls) {
         const objContent = m[1];
@@ -269,15 +270,15 @@ function checkRoute(absPath) {
         }
       }
 
-      // Extract status codes from NextResponse.json calls
+      // Extract status codes from Response.json calls
       // Look for the { status: NNN } pattern in the options parameter
-      // This regex finds all status codes in the file (not just in NextResponse.json)
+      // This regex finds all status codes in the file (not just in Response.json)
       // but that's acceptable for the frozen routes which should rarely change
       const statusCodeMatches = [...src.matchAll(/\{\s*status\s*:\s*(\d{3})\s*\}/g)];
       const foundStatuses = new Set(statusCodeMatches.map(m => parseInt(m[1], 10)));
 
-      // If the route has a NextResponse.json with only one parameter (implicit 200), add it
-      if (/NextResponse\.json\s*\(\s*\{[^{}]*\}\s*\)(?!\s*,\s*\{)/.test(src)) {
+      // If the route has a Response.json with only one parameter (implicit 200), add it
+      if (/Response\.json\s*\(\s*\{[^{}]*\}\s*\)(?!\s*,\s*\{)/.test(src)) {
         foundStatuses.add(200);
       }
 
@@ -303,7 +304,13 @@ function checkRoute(absPath) {
 
   const handlers = findHandlers(src);
   if (handlers.length === 0) {
-    add(0, "handler", "No exported HTTP handler found.");
+    add(0, "handler", "No handler found in `server.handlers`.");
+  }
+
+  // --- file-level: method ---
+  // Without it the router answers any other method with an empty page and status 200.
+  if (!/\bANY:\s*methodNotAllowed\b/.test(src)) {
+    add(0, "method", "Add `ANY: methodNotAllowed` to the handlers.");
   }
 
   const redirectRoute = isRedirectRoute(src);
@@ -375,12 +382,12 @@ function checkRoute(absPath) {
       add(index, "envelope", `${name} must return through ok() or handleApiError() for the envelope.`, name);
     }
 
-    // no-manual-status: No hand-built NextResponse.json({ error }, { status })
+    // no-manual-status: No hand-built Response.json({ error }, { status })
     // patterns outside the three frozen routes.
-    if (/NextResponse\.json\s*\(\s*\{\s*error\s*[:,]/.test(body)) {
-      const hasManualStatus = /NextResponse\.json\s*\(\s*\{[^}]*error[^}]*\}\s*,\s*\{\s*status\s*:/.test(body);
+    if (/Response\.json\s*\(\s*\{\s*error\s*[:,]/.test(body)) {
+      const hasManualStatus = /Response\.json\s*\(\s*\{[^}]*error[^}]*\}\s*,\s*\{\s*status\s*:/.test(body);
       if (hasManualStatus) {
-        add(index, "no-manual-status", `${name} hand-builds NextResponse.json({ error }, { status }). Use fail() or handleApiError() instead.`, name);
+        add(index, "no-manual-status", `${name} hand-builds Response.json({ error }, { status }). Use fail() or handleApiError() instead.`, name);
       }
     }
   }
@@ -394,7 +401,7 @@ let targets;
 if (argv.length > 0) {
   targets = argv
     .map((p) => path.resolve(WEB_DIR, p))
-    .filter((p) => p.startsWith(API_DIR) && p.endsWith("route.ts"));
+    .filter((p) => p.startsWith(API_DIR) && p.endsWith(".ts"));
   if (targets.length === 0) process.exit(0); // nothing relevant staged
 } else {
   targets = walk(API_DIR);

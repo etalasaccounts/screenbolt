@@ -13,9 +13,9 @@ node_modules
 # testing
 coverage
 
-# next.js
-.next/
-out/
+# TanStack Start and Nitro
+.output/
+.tanstack/
 
 # production
 build
@@ -41,7 +41,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # OG image generator cache (raw gpt-image-1 backgrounds, not for repo)
 apps/web/public/blog/.og-bg/

@@ -64,7 +64,6 @@ export function Hero() {
         <div className="w-[430px] overflow-hidden">
           <div className="flex w-max animate-marquee gap-[54px]">
             {[...LOGOS, ...LOGOS].map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={i}
                 src={src}

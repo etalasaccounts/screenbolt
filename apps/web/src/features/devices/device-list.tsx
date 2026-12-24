@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
 
@@ -37,7 +35,7 @@ export function DeviceList({ devices }: { devices: DeviceRow[] }) {
     try {
       await apiPost("/api/extension/device/revoke", { deviceId: id });
       toast.success("Device disconnected");
-      router.refresh();
+      router.invalidate();
     } catch (error) {
       toast.error(error instanceof ApiClientError ? error.message : "Could not revoke device");
     } finally {

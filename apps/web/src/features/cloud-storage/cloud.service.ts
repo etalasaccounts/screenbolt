@@ -1,4 +1,4 @@
-import { getGoogleAccessToken, getDropboxAccessToken } from "./cloud-tokens.queries";
+import { getGoogleAccessToken, getDropboxAccessToken } from "./cloud-tokens.queries.server";
 import { isDriveConfigured } from "./google-drive";
 import { isDropboxConfigured } from "./dropbox";
 

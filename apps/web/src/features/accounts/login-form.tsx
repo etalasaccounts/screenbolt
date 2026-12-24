@@ -1,9 +1,7 @@
-"use client";
-
 import { useState } from "react";
-import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
+import { signInWithGoogle, signInWithPassword } from "./auth-client";
 
 export function LoginForm({
   googleEnabled,
@@ -23,14 +21,13 @@ export function LoginForm({
     setError(null);
     setPending(true);
     try {
-      const res = await signIn("credentials", { email, password, redirect: false });
-      if (res?.error) {
+      const signedIn = await signInWithPassword(email, password);
+      if (!signedIn) {
         setError("Invalid email or password");
         setPending(false);
         return;
       }
-      router.push(callbackUrl);
-      router.refresh();
+      await router.navigate({ href: callbackUrl });
     } catch {
       setError("Something went wrong. Please try again.");
       setPending(false);
@@ -43,7 +40,7 @@ export function LoginForm({
         <>
           <button
             type="button"
-            onClick={() => signIn("google", { callbackUrl })}
+            onClick={() => signInWithGoogle(callbackUrl)}
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-black/[.12] bg-white text-[0.9375rem] transition-colors hover:bg-black/[.04]"
           >
             <Icon icon="logos:google-icon" style={{ fontSize: "1.1rem" }} />

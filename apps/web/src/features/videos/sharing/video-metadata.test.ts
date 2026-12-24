@@ -10,44 +10,53 @@ const base = {
   pinEnabled: false,
 };
 
+/** The tags as a flat record, such as { title, robots, "og:title", ... }. */
+function tags(video: Parameters<typeof buildVideoShareMetadata>[0]): Record<string, string> {
+  return Object.fromEntries(
+    buildVideoShareMetadata(video).meta.map((tag) =>
+      "title" in tag ? ["title", tag.title] : ["name" in tag ? tag.name : tag.property, tag.content],
+    ),
+  );
+}
+
 describe("buildVideoShareMetadata", () => {
   it("uses the video title and cover frame for a link-shared (non-public) video", () => {
-    const meta = buildVideoShareMetadata(base);
-    expect(meta.title).toBe("Bug repro on checkout");
-    expect(meta.openGraph).toMatchObject({
-      title: "Bug repro on checkout",
-      images: [{ url: base.thumbnailUrl }],
+    expect(tags(base)).toMatchObject({
+      title: "Bug repro on checkout — Screenbolt",
+      "og:title": "Bug repro on checkout",
+      "og:image": base.thumbnailUrl,
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Bug repro on checkout",
+      "twitter:image": base.thumbnailUrl,
+      robots: "noindex, nofollow",
     });
-    expect(meta.twitter).toMatchObject({
-      card: "summary_large_image",
-      title: "Bug repro on checkout",
-      images: [base.thumbnailUrl],
-    });
-    expect(meta.robots).toEqual({ index: false, follow: false });
+  });
+
+  it("does not give a cover frame the size of the site image", () => {
+    expect(tags(base)).not.toHaveProperty("og:image:width");
   });
 
   it("lets public videos be indexed", () => {
-    expect(buildVideoShareMetadata({ ...base, isPublic: true }).robots).toEqual({ index: true, follow: true });
+    expect(tags({ ...base, isPublic: true }).robots).toBe("index, follow");
   });
 
   it("falls back to the site image but keeps the video title when there is no thumbnail", () => {
-    const meta = buildVideoShareMetadata({ ...base, thumbnailUrl: null });
-    expect(meta.openGraph).toMatchObject({
-      title: "Bug repro on checkout",
-      images: [{ url: "/opengraph-image.png" }],
+    expect(tags({ ...base, thumbnailUrl: null })).toMatchObject({
+      "og:title": "Bug repro on checkout",
+      "og:image": "https://screenbolt.com/opengraph-image.png",
+      "twitter:image": "https://screenbolt.com/opengraph-image.png",
     });
-    expect(meta.twitter).toMatchObject({ images: ["/opengraph-image.png"] });
   });
 
   it("does not leak title or frame for PIN-protected videos", () => {
-    const meta = buildVideoShareMetadata({ ...base, isPublic: true, pinEnabled: true });
-    const serialized = JSON.stringify(meta);
+    const protectedVideo = { ...base, isPublic: true, pinEnabled: true };
+    const serialized = JSON.stringify(buildVideoShareMetadata(protectedVideo));
     expect(serialized).not.toContain("Bug repro");
     expect(serialized).not.toContain(base.thumbnailUrl);
-    expect(meta.robots).toEqual({ index: false, follow: false });
+    expect(tags(protectedVideo).robots).toBe("noindex, nofollow");
   });
 
   it("handles a missing video", () => {
-    expect(buildVideoShareMetadata(null).title).toBe("Recording Not Found");
+    expect(tags(null).title).toBe("Recording Not Found — Screenbolt");
   });
 });

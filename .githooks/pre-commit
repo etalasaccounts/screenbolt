@@ -23,7 +23,7 @@ fi
 web_relative=$(printf '%s\n' "$staged" | sed 's|^apps/web/||')
 
 # Route files get the extra shape checks; everything else is lint-only.
-routes=$(printf '%s\n' "$web_relative" | grep '^src/app/api/.*/route\.ts$' || true)
+routes=$(printf '%s\n' "$web_relative" | grep '^src/routes/api/.*\.ts$' || true)
 
 cd "$WEB_DIR"
 

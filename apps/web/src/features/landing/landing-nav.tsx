@@ -1,7 +1,5 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Logo } from "#/shared/ui/logo";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 /**
@@ -42,16 +40,9 @@ export function LandingNav() {
     >
       <div className="relative flex h-12 items-center">
         <a href="#hero" className="flex items-center">
-          <Image
-            src="/logo.svg"
-            alt="Screenbolt"
-            width={613}
-            height={93}
-            className={`h-[22px] w-auto transition-[filter] duration-300 ${
+          <Logo alt="Screenbolt" className={`h-[22px] w-auto transition-[filter] duration-300 ${
               scrolled ? "brightness-0" : ""
-            }`}
-            priority
-          />
+            }`} />
         </a>
 
         <div
@@ -68,7 +59,7 @@ export function LandingNav() {
                 : "text-white/80 hover:bg-white/10"
             }`;
             return item.href.startsWith("/") ? (
-              <Link key={item.label} href={item.href} className={className}>
+              <Link key={item.label} to={item.href} className={className}>
                 {item.label}
               </Link>
             ) : (

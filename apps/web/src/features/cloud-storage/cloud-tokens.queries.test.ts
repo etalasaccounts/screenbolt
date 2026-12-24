@@ -15,7 +15,7 @@ import {
   clearGoogleTokens,
   updateDropboxTokens,
   clearDropboxTokens,
-} from './cloud-tokens.queries';
+} from './cloud-tokens.queries.server';
 
 // Mock drizzle-orm's eq function to spy on its calls
 vi.mock('drizzle-orm', async (importOriginal) => {

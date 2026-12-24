@@ -10,14 +10,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock the database modules
-vi.mock('#/shared/db/device-tokens.queries', () => ({
+vi.mock('#/shared/db/device-tokens.queries.server', () => ({
   createDeviceToken: vi.fn(),
   revokeDeviceToken: vi.fn(),
   listDeviceTokens: vi.fn(),
   generatePairingCode: vi.fn(() => 'CODE-123456'),
 }));
 
-vi.mock('./pairing.queries', () => ({
+vi.mock('./pairing.queries.server', () => ({
   createPairingRequest: vi.fn(),
   getPairingRequest: vi.fn(),
   approvePairingRequest: vi.fn(),
@@ -31,14 +31,14 @@ import {
   revokeDeviceToken,
   listDeviceTokens,
   generatePairingCode,
-} from '#/shared/db/device-tokens.queries';
+} from '#/shared/db/device-tokens.queries.server';
 import {
   createPairingRequest,
   getPairingRequest,
   approvePairingRequest,
   attachTokenToPairing,
   takePairingToken,
-} from './pairing.queries';
+} from './pairing.queries.server';
 
 const mockCreateDeviceToken = vi.mocked(createDeviceToken);
 const mockRevokeDeviceToken = vi.mocked(revokeDeviceToken);

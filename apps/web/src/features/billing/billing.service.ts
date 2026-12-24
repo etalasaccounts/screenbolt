@@ -1,6 +1,6 @@
 import { getUserPlan, getPlanLimits, type PlanLimits } from "./plans";
 import { createSnapToken, verifyWebhookSignature, getTransactionStatus, isSuccessfulTransaction } from "./midtrans";
-import { getUserSubscription, upsertSubscription, expireSubscriptions, cancelSubscriptionAtPeriodEnd } from "#/shared/db/subscriptions.queries";
+import { getUserSubscription, upsertSubscription, expireSubscriptions, cancelSubscriptionAtPeriodEnd } from "#/shared/db/subscriptions.queries.server";
 
 const PLAN_PRICES: Record<"pro" | "business", number> = {
   pro: 50000,

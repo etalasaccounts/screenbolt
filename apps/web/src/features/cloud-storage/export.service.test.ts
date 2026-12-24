@@ -9,7 +9,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { BadGatewayError } from '#/shared/http/errors';
 
-vi.mock('./cloud-tokens.queries', () => ({
+vi.mock('./cloud-tokens.queries.server', () => ({
   getGoogleTokens: vi.fn(),
   saveGoogleTokens: vi.fn(),
   getDropboxTokens: vi.fn(),
@@ -27,7 +27,7 @@ vi.mock('./dropbox', () => ({
   refreshDropboxAccessToken: vi.fn(),
 }));
 
-import { getGoogleTokens, getDropboxTokens } from './cloud-tokens.queries';
+import { getGoogleTokens, getDropboxTokens } from './cloud-tokens.queries.server';
 import { refreshGoogleAccessToken } from './google-drive';
 import { refreshDropboxAccessToken } from './dropbox';
 

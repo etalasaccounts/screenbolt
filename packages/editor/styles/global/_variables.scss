@@ -40,7 +40,7 @@ $font-size-small: 12px;
 $font-weight-bold: 700;
 $font-weight-normal: 500;
 $font-weight-light: 400;
-// apps/web's root layout loads Inter Tight via next/font and exposes it as
+// apps/web's root layout loads Inter Tight and exposes it as
 // --font-inter-tight on <html> -- available here too since /record/editor-frame
 // goes through that same root layout (it's a real page navigation inside an
 // iframe, not just a nested component). Falls back to the original

@@ -1,9 +1,7 @@
-import { unstable_rethrow } from "next/navigation";
-
-import { auth } from "./auth";
-import { getUserById } from "./users.queries";
-import { ensureActiveWorkspace } from "#/shared/db/active-workspace.queries";
-import { findValidDeviceToken, touchDeviceToken } from "#/shared/db/device-tokens.queries";
+import { getSession } from "./auth";
+import { getUserById } from "./users.queries.server";
+import { ensureActiveWorkspace } from "#/shared/db/active-workspace.queries.server";
+import { findValidDeviceToken, touchDeviceToken } from "#/shared/db/device-tokens.queries.server";
 
 export interface ServerUser {
   id: string;
@@ -40,26 +38,22 @@ async function loadUserById(id: string): Promise<ServerUser | null> {
 }
 
 /**
- * Resolve the current user from the NextAuth session. Lazily provisions a
+ * Resolve the current user from the session. Lazily provisions a
  * "Personal" workspace if the user somehow has none.
  */
 export async function getCurrentUser(): Promise<ServerUser | null> {
   try {
-    const session = await auth();
+    const session = await getSession();
     if (!session?.user?.id) return null;
     return loadUserById(session.user.id);
   } catch (error) {
-    // Never swallow Next's control-flow errors (e.g. the dynamic-server
-    // bailout auth() throws when a static render reads cookies/headers) --
-    // catching them turns a prerender bailout into a silent "logged out".
-    unstable_rethrow(error);
     console.error("getCurrentUser error:", error);
     return null;
   }
 }
 
 /**
- * Resolve the current user from either a NextAuth session cookie OR a
+ * Resolve the current user from either a session cookie OR a
  * bearer device token (the extension's auth path). Cookie wins if both are
  * present; otherwise a `sbt_...` bearer token is hashed and looked up in
  * deviceTokens. Returns the same ServerUser shape as getCurrentUser(), so

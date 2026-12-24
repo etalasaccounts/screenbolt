@@ -5,7 +5,7 @@
  * to Google Drive or Dropbox. Vendor calls live in google-drive.ts and dropbox.ts.
  */
 
-import { getGoogleTokens, saveGoogleTokens, getDropboxTokens, saveDropboxTokens } from './cloud-tokens.queries';
+import { getGoogleTokens, saveGoogleTokens, getDropboxTokens, saveDropboxTokens } from './cloud-tokens.queries.server';
 import { uploadFileToGoogleDrive, refreshGoogleAccessToken } from './google-drive';
 import { uploadFileToDropbox, refreshDropboxAccessToken } from './dropbox';
 import { NotFoundError, ForbiddenError, ValidationError, BadGatewayError } from '#/shared/http/errors';

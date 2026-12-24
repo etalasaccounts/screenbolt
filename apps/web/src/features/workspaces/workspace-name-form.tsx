@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -30,7 +28,7 @@ export function WorkspaceNameForm({
       // Invalidate workspaces query to update sidebar
       queryClient.invalidateQueries({ queryKey: ["workspaces"] });
       queryClient.invalidateQueries({ queryKey: ["user"] });
-      router.refresh();
+      router.invalidate();
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not rename workspace");
     } finally {

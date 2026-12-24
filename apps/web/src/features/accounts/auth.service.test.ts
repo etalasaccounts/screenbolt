@@ -13,14 +13,14 @@ import {
 } from '#/shared/http/errors';
 
 // Mock the database modules
-vi.mock('./users.queries', () => ({
+vi.mock('./users.queries.server', () => ({
   findUserByEmail: vi.fn(),
   createUserWithPassword: vi.fn(),
   createUserWithWorkspace: vi.fn(),
   updateUserProfile: vi.fn(),
 }));
 
-vi.mock('#/shared/db/users.queries', () => ({
+vi.mock('#/shared/db/users.queries.server', () => ({
   findUserById: vi.fn(),
 }));
 
@@ -40,8 +40,8 @@ import {
   createUserWithPassword,
   createUserWithWorkspace,
   updateUserProfile,
-} from './users.queries';
-import { findUserById } from '#/shared/db/users.queries';
+} from './users.queries.server';
+import { findUserById } from '#/shared/db/users.queries.server';
 
 const mockFindUserByEmail = vi.mocked(findUserByEmail);
 const mockFindUserById = vi.mocked(findUserById);

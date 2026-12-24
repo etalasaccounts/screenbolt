@@ -2,11 +2,11 @@
  * UploadService - Business logic for video uploads.
  *
  * Handles chunked and simple upload flows, delegating storage to Bunny CDN
- * (bunny.ts) and database operations to videos.queries.ts.
+ * (bunny.ts) and database operations to videos.queries.server.ts.
  */
 
 import { isStorageConfigured, putObject, createMultipartUpload, uploadPart, completeMultipartUpload, abortMultipartUpload } from './bunny';
-import { createVideo } from '#/features/videos/videos.queries';
+import { createVideo } from '#/features/videos/videos.queries.server';
 import { generateVideoTitleWithTimestamp } from '#/features/videos/video';
 
 /**

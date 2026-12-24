@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock the database and integration modules
-vi.mock('./cloud-tokens.queries', () => ({
+vi.mock('./cloud-tokens.queries.server', () => ({
   getGoogleAccessToken: vi.fn(),
   getDropboxAccessToken: vi.fn(),
 }));
@@ -24,7 +24,7 @@ import { CloudService } from './cloud.service';
 import {
   getGoogleAccessToken,
   getDropboxAccessToken,
-} from './cloud-tokens.queries';
+} from './cloud-tokens.queries.server';
 import { isDriveConfigured } from './google-drive';
 import { isDropboxConfigured } from './dropbox';
 

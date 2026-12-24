@@ -1,8 +1,6 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import * as AlertDialog from "@radix-ui/react-alert-dialog";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
@@ -22,11 +20,8 @@ interface VideoCardData {
 }
 
 export function VideoCard({ video }: { video: VideoCardData }) {
-  // /home fetches the video list client-side via TanStack Query
-  // (src/app/(home)/home/page.tsx) -- router.refresh() only re-runs Server
-  // Component data, which this page no longer has, so it was a silent
-  // no-op here: the rename/delete request succeeded but the visible grid
-  // never picked it up. Invalidating the query is the actual refresh.
+  // The list comes from TanStack Query, so a change must invalidate that query.
+  // router.invalidate() only reloads route loaders and would leave the old list.
   const queryClient = useQueryClient();
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -114,9 +109,8 @@ export function VideoCard({ video }: { video: VideoCardData }) {
 
   return (
     <div className={`group relative aspect-video rounded-3xl bg-[#090b0c] transition-transform duration-300 hover:-translate-y-0.5 ${menuOpen ? "z-30" : ""}`}>
-      <Link href={`/watch/${video.id}`} className="absolute inset-0 block overflow-hidden rounded-3xl">
+      <Link to="/watch/$id" params={{ id: video.id }} className="absolute inset-0 block overflow-hidden rounded-3xl">
         {video.thumbnailUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={video.thumbnailUrl}
             alt={video.title}
@@ -239,7 +233,7 @@ export function VideoCard({ video }: { video: VideoCardData }) {
             className="w-full rounded-lg border border-white/25 bg-black/40 px-2 py-1 text-[0.9375rem] font-medium text-white outline-none backdrop-blur-md"
           />
         ) : (
-          <Link href={`/watch/${video.id}`} className="block truncate text-[0.9375rem] font-medium text-white hover:underline">
+          <Link to="/watch/$id" params={{ id: video.id }} className="block truncate text-[0.9375rem] font-medium text-white hover:underline">
             {video.title}
           </Link>
         )}

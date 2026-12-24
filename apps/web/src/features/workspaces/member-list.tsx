@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
@@ -80,7 +78,6 @@ export function MemberList({ members, viewerRole, viewerUserId }: MemberListProp
             <div className="flex items-center gap-3 min-w-0">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#090b0c] text-[0.75rem] font-medium text-white">
                 {member.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
                   <img src={member.image} alt="" className="h-9 w-9 rounded-full object-cover" />
                 ) : (
                   getUserInitials(member.name ?? member.email ?? "?")

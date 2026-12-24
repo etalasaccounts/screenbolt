@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
 
@@ -22,7 +20,7 @@ export function CloudConnections({
     try {
       await apiPost(`/api/auth/${provider === "drive" ? "google" : "dropbox"}/disconnect`, {});
       toast.success("Disconnected");
-      router.refresh();
+      router.invalidate();
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not disconnect");
     } finally {

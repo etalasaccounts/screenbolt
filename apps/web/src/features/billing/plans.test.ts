@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { ValidationError } from "#/shared/http/errors";
 
-vi.mock("#/shared/db/subscriptions.queries", () => ({
+vi.mock("#/shared/db/subscriptions.queries.server", () => ({
   getUserSubscription: vi.fn(),
 }));
 
@@ -11,7 +11,7 @@ vi.mock("#/shared/db/client", () => ({
   },
 }));
 
-import { getUserSubscription } from "#/shared/db/subscriptions.queries";
+import { getUserSubscription } from "#/shared/db/subscriptions.queries.server";
 import { db } from "#/shared/db/client";
 import { getUserPlan, getPlanLimits, assertVideoQuota, assertDurationAllowed } from "./plans";
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { useSyncExternalStore, useState, useEffect } from "react";
 import { PinGate } from "#/features/videos/sharing/pin-gate";
 

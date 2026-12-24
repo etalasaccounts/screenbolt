@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 import type { LegalSection } from "./privacy-content";
 
@@ -17,12 +17,12 @@ export function LegalPage({
     <div className="min-h-screen bg-[#f5f5f2] text-[#090b0c]">
       <header className="border-b border-black/[.06]">
         <div className="mx-auto flex h-14 max-w-3xl items-center px-4">
-          <Link href="/" className="text-[1.125rem] font-semibold tracking-tight">
+          <Link to="/" className="text-[1.125rem] font-semibold tracking-tight">
             Screenbolt
           </Link>
           <span className="ml-4 text-sm text-[#090b0c]/40">{title}</span>
           <Link
-            href="/"
+            to="/"
             className="ml-auto text-[0.875rem] text-[#090b0c]/60 transition-colors hover:text-[#090b0c]"
           >
             ← Home

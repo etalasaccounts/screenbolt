@@ -1,5 +1,5 @@
-import { findUserById } from "#/shared/db/users.queries";
-import { updateUserProfile } from "./users.queries";
+import { findUserById } from "#/shared/db/users.queries.server";
+import { updateUserProfile } from "./users.queries.server";
 import { ValidationError } from "#/shared/http/errors";
 
 export interface UserData {
