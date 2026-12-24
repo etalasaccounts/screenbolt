@@ -14,7 +14,6 @@ const completeSchema = z.object({
   title: z.string().max(200).optional(),
   duration: z.number().nonnegative().optional().nullable(),
   thumbnailUrl: z.string().url().optional().nullable(),
-  workspaceId: z.string().optional(),
 });
 
 export const runtime = "nodejs";
@@ -69,7 +68,7 @@ export async function POST(request: NextRequest) {
       parsed.data.pathname,
       parsed.data.parts,
       user.id,
-      parsed.data.workspaceId ?? user.activeWorkspaceId,
+      user.activeWorkspaceId,
       parsed.data.title,
       parsed.data.duration ?? null,
       parsed.data.thumbnailUrl ?? null,

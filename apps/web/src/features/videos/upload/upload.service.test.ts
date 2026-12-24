@@ -142,7 +142,7 @@ describe('UploadService', () => {
       expect(firstCall[0]).toMatch(/\.mp4$/);
     });
 
-    it('uses filename as extension when file has no dot', async () => {
+    it('uses webm when the filename has no extension', async () => {
       const videoFile = new File(['video data'], 'recording');
       mockPutObject.mockResolvedValueOnce({
         url: 'https://bunny.com/video.recording',
@@ -152,9 +152,9 @@ describe('UploadService', () => {
 
       await UploadService.uploadSimple(videoFile, 'user-1', 'ws-1', 'Test', 60);
 
-      // When there's no dot, the whole filename becomes the extension
+      // Without a dot there is no extension, so the default applies
       const firstCall = mockPutObject.mock.calls[0];
-      expect(firstCall[0]).toMatch(/\.recording$/);
+      expect(firstCall[0]).toMatch(/\.webm$/);
     });
 
     it('uploads thumbnail if provided', async () => {
@@ -267,7 +267,7 @@ describe('UploadService', () => {
       );
     });
 
-    it('uses filename as extension when file has no dot', async () => {
+    it('uses webm when the filename has no extension', async () => {
       mockCreateMultipartUpload.mockResolvedValueOnce({
         uploadId: '123e4567-e89b-12d3-a456-426614174000' as any,
         key: 'videos/uuid-abc.recording',
@@ -275,9 +275,9 @@ describe('UploadService', () => {
 
       await UploadService.initChunkedUpload('recording');
 
-      // When there's no dot, split().pop() returns the whole filename
+      // Without a dot there is no extension, so the default applies
       expect(mockCreateMultipartUpload).toHaveBeenCalledWith(
-        expect.stringContaining('.recording'),
+        expect.stringMatching(/\.webm$/),
         'application/octet-stream'
       );
     });

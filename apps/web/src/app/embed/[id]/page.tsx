@@ -1,8 +1,11 @@
 import { Metadata } from "next";
+import { cookies } from "next/headers";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { VideoService } from "#/features/videos/video.service";
 import { EmbedPlayer } from "#/features/videos/watching/embed-player";
+import { getCurrentUser } from "#/features/accounts/session";
+import { canOpenVideo } from "#/features/videos/sharing/video-access";
 
 // Deduplicate VideoService.getVideo() calls within a single render (both
 // generateMetadata and the page component call it). React's cache() ensures
@@ -18,7 +21,7 @@ export async function generateMetadata({
   const video = await getVideoCached(id);
 
   return {
-    title: video?.title ?? "Recording",
+    title: video && !video.pinEnabled ? video.title : "Recording",
     robots: {
       index: false,
       follow: false,
@@ -39,6 +42,19 @@ export default async function EmbedPage({
   const video = await getVideoCached(id);
   if (!video) {
     notFound();
+  }
+
+  const [user, cookieStore] = await Promise.all([getCurrentUser(), cookies()]);
+  if (!canOpenVideo(video, user?.id, (name) => cookieStore.get(name)?.value)) {
+    // Browsers keep our cookie out of a frame on another site, so the PIN is entered on our own page.
+    return (
+      <div className="fixed inset-0 flex flex-col items-center justify-center gap-3 bg-black px-6 text-center text-sm text-white/70">
+        <p>This video is protected with a PIN.</p>
+        <a href={`/watch/${video.id}`} target="_blank" rel="noopener" className="text-white underline underline-offset-2">
+          Watch on Screenbolt
+        </a>
+      </div>
+    );
   }
 
   // Parse query parameters

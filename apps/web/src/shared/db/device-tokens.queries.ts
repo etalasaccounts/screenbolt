@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from "crypto";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "./client";
 import { deviceTokens } from "./schema";
 
@@ -42,12 +42,12 @@ export async function listDeviceTokens(userId: string) {
 }
 
 export async function revokeDeviceToken(id: string, userId: string) {
-  const [row] = await db
+  const rows = await db
     .update(deviceTokens)
     .set({ revokedAt: new Date() })
-    .where(eq(deviceTokens.id, id))
+    .where(and(eq(deviceTokens.id, id), eq(deviceTokens.userId, userId)))
     .returning();
-  return row && row.userId === userId ? row : null;
+  return rows.length > 0 ? rows[0] : null;
 }
 
 /** Resolve a bearer token to its device-token row (if valid and unrevoked). */

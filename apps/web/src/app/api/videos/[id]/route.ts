@@ -5,6 +5,7 @@ import { getCurrentUser } from "#/features/accounts/session";
 import { VideoService } from "#/features/videos/video.service";
 import { ok, handleApiError, fail } from "#/shared/http/api-response";
 import { countExternalViewers } from "#/features/videos/video";
+import { canOpenVideo } from "#/features/videos/sharing/video-access";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -48,6 +49,11 @@ export async function GET(request: NextRequest, context: RouteContext) {
 
     const video = includeComments ? await VideoService.getVideoWithComments(id) : await VideoService.getVideo(id);
     if (!video) return fail("Video not found", "NOT_FOUND", 404);
+
+    const user = await getCurrentUser();
+    if (!canOpenVideo(video, user?.id, (name) => request.cookies.get(name)?.value)) {
+      return fail("This video needs a PIN", "PIN_REQUIRED", 403);
+    }
 
     return ok(serialize(video));
   } catch (error) {
