@@ -7,8 +7,8 @@ Screen recording SaaS. Record in your browser or via the Chrome extension, edit,
 **Web app:**
 ```bash
 cd apps/web
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 **Extension:**
@@ -23,7 +23,7 @@ npm run build
 
 - Copy `.env.example` to `.env.local` in `apps/web`
 - Database schema is auto-migrated on startup
-- Run `npm test` to verify everything works
+- Run `pnpm test` to verify everything works
 
 ## Project Layout
 
@@ -37,9 +37,9 @@ docs/               Design docs and specs
 ## Development
 
 ```bash
-npm run dev          # Start web server
-npm run check        # Lint, types and tests
-npm run db:studio    # Inspect database
+pnpm dev          # Start web server
+pnpm check        # Lint, types and tests
+pnpm db:studio    # Inspect database
 ```
 
 ## Learn More

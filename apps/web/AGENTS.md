@@ -8,14 +8,14 @@ These instructions apply to people and AI agents equally.
 
 | Command                 | Use it to                                                    |
 | ----------------------- | ------------------------------------------------------------ |
-| `npm install`           | Install dependencies and the pre-commit hook                 |
-| `npm run dev`           | Start the development server                                 |
-| `npm run check`         | Lint, check import and route rules, check types, run tests   |
-| `npm run test:database` | Test the queries. It needs a local PostgreSQL server, and deletes and recreates `screenbolt_test` there, or the database in `TEST_DATABASE_URL` |
-| `npm run test:browser`  | Test the main paths in Chromium, on the last build. It uses the same database as `test:database`. Run `npx playwright install chromium` once |
-| `npm run build`         | Create the production build and render the public pages. It needs `DATABASE_URL` |
-| `npm run start`         | Serve the last production build                              |
-| `npm run db:generate`   | Create a migration after a change to the schema              |
+| `pnpm install`           | Install dependencies and the pre-commit hook                 |
+| `pnpm dev`           | Start the development server                                 |
+| `pnpm check`         | Lint, check import and route rules, check types, run tests   |
+| `pnpm test:database` | Test the queries. It needs a local PostgreSQL server, and deletes and recreates `screenbolt_test` there, or the database in `TEST_DATABASE_URL` |
+| `pnpm test:browser`  | Test the main paths in Chromium, on the last build. It uses the same database as `test:database`. Run `pnpm exec playwright install chromium` once |
+| `pnpm build`         | Create the production build and render the public pages. It needs `DATABASE_URL` |
+| `pnpm start`         | Serve the last production build                              |
+| `pnpm db:generate`   | Create a migration after a change to the schema              |
 
 ## Where code goes
 
@@ -51,7 +51,7 @@ File names inside a feature say what the file may do. `eslint.config.mjs` enforc
 
 ## A change is done when
 
-- `npm run check` and `npm run build` pass, and `npm run test:database` too if you changed a query.
+- `pnpm check` and `pnpm build` pass, and `pnpm test:database` too if you changed a query.
 - You looked at visual changes at 390 px and 1440 px wide.
 - New behavior that could break has a test.
 - Documentation that the change made wrong is corrected in the same change.

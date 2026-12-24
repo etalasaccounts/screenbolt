@@ -1,0 +1,8 @@
+# Waits a week before it installs a new release, because most bad releases are found within days.
+minimumReleaseAge: 10080
+
+# These packages work without their install scripts, so the scripts may not run.
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - core-js
+  - esbuild

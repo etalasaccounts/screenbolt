@@ -2,9 +2,10 @@
   "name": "screenbolt-new",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.34.10",
   "type": "module",
   "engines": {
-    "node": "22.x"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "vite dev",
@@ -18,7 +19,7 @@
     "test": "vitest run",
     "test:database": "vitest run --config vitest.database.config.mts",
     "test:browser": "playwright test",
-    "check": "npm run lint && npm run check:pattern && npm run check:unused && npm run typecheck && npm test",
+    "check": "pnpm lint && pnpm check:pattern && pnpm check:unused && pnpm typecheck && pnpm test",
     "prepare": "cd ../.. && git config core.hooksPath .githooks",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
@@ -61,7 +62,7 @@
   "devDependencies": {
     "@playwright/test": "1.63.0",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^22.20.8",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",

@@ -31,5 +31,5 @@ The move to features kept behavior the same, so these gaps remain. Remove a line
 - `/home` and `/account` repeat the pages under `/d`.
 - The browser tests do not cover recording, uploads, Google login or payments. Check those by hand.
 - `style` attributes set icon sizes, and the `Content-Security-Policy` for scripts only reports. See [0006](../decisions/0006-content-security-policy.md).
-- The tools are npm, ESLint, TypeScript 5 and Node.js 22. The template uses pnpm, Biome, TypeScript 7 and Node.js 24, and file extensions in imports.
+- The tools are ESLint and TypeScript 5. The template uses Biome and TypeScript 7, and file extensions in imports.
 - `nitro` is a release candidate, because version 3 has no stable release. See [0002](../decisions/0002-tanstack-start.md).
