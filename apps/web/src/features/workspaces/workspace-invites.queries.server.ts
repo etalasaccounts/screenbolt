@@ -14,7 +14,7 @@ import { firstRow } from "#/shared/db/first-row";
 
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
-export function generateInviteToken(): string {
+function generateInviteToken(): string {
   return randomBytes(24).toString("base64url");
 }
 

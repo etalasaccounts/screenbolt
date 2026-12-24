@@ -29,7 +29,7 @@ The move to features kept behavior the same, so these gaps remain. Remove a line
 - Five code files are longer than 300 lines: `use-screen-recorder.ts`, `billing-view.tsx`, `sidebar.tsx`, `share-dialog.tsx` and `chunked-upload.ts`.
 - The lists of videos, comments and workspaces have no limit.
 - `/home` and `/account` repeat the pages under `/d`.
-- Query tests use a mocked database, and no test runs in a browser.
+- The browser tests do not cover recording, uploads, Google login or payments. Check those by hand.
 - `style` attributes set icon sizes, and scripts have no `Content-Security-Policy`. The policy needs a nonce per request, and hashes for the pages that the build renders.
 - The tools are npm, ESLint, TypeScript 5 and Node.js 22. The template uses pnpm, Biome, TypeScript 7 and Node.js 24, and file extensions in imports.
 - `nitro` is a release candidate, because version 3 has no stable release. See [0002](../decisions/0002-tanstack-start.md).

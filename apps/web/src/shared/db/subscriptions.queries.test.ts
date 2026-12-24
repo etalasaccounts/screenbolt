@@ -1,0 +1,39 @@
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { cancelSubscriptionAtPeriodEnd, expireSubscriptions, getUserSubscription, upsertSubscription } from "./subscriptions.queries.server";
+import { addUser, emptyDatabase } from "./test-records";
+
+beforeEach(emptyDatabase);
+
+const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
+const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+describe("subscriptions", () => {
+  it("keeps one subscription for each user", async () => {
+    const user = await addUser();
+    const first = await upsertSubscription({ userId: user.id, plan: "pro", status: "active" });
+    const second = await upsertSubscription({ userId: user.id, plan: "business", status: "active" });
+    expect(second.id).toBe(first.id);
+    expect(await getUserSubscription(user.id)).toMatchObject({ plan: "business" });
+  });
+
+  it("ends only the paid periods that are over", async () => {
+    const [active, cancelling, current] = [await addUser(), await addUser(), await addUser()];
+    await upsertSubscription({ userId: active.id, plan: "pro", status: "active", currentPeriodEnd: yesterday });
+    await upsertSubscription({ userId: cancelling.id, plan: "pro", status: "cancelling", currentPeriodEnd: yesterday });
+    await upsertSubscription({ userId: current.id, plan: "pro", status: "active", currentPeriodEnd: tomorrow });
+    await expireSubscriptions();
+
+    expect(await getUserSubscription(active.id)).toMatchObject({ plan: "free", status: "expired" });
+    expect(await getUserSubscription(cancelling.id)).toMatchObject({ plan: "free", status: "expired" });
+    expect(await getUserSubscription(current.id)).toMatchObject({ plan: "pro", status: "active" });
+  });
+
+  it("keeps the plan until the end of the period after a cancellation", async () => {
+    const user = await addUser();
+    expect(await cancelSubscriptionAtPeriodEnd(user.id)).toBeNull();
+    await upsertSubscription({ userId: user.id, plan: "pro", status: "active", currentPeriodEnd: tomorrow });
+    expect(await cancelSubscriptionAtPeriodEnd(user.id)).toMatchObject({ plan: "pro", status: "cancelling" });
+    expect(await cancelSubscriptionAtPeriodEnd(user.id)).toBeNull();
+  });
+});

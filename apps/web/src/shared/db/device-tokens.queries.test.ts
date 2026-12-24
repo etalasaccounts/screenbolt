@@ -1,17 +1,43 @@
-import { PgDialect } from "drizzle-orm/pg-core";
-import type { SQL } from "drizzle-orm";
-import { expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
-const where = vi.hoisted(() => vi.fn(() => ({ returning: () => Promise.resolve([]) })));
-vi.mock("./client", () => ({ db: { update: () => ({ set: () => ({ where }) }) } }));
+import { createDeviceToken, findValidDeviceToken, listDeviceTokens, revokeDeviceToken, touchDeviceToken } from "./device-tokens.queries.server";
+import { addUser, addWorkspace, emptyDatabase } from "./test-records";
 
-import { revokeDeviceToken } from "./device-tokens.queries.server";
+beforeEach(emptyDatabase);
 
-it("revokes a device only when it belongs to the user", async () => {
-  expect(await revokeDeviceToken("device-1", "user-1")).toBeNull();
+async function pairedDevice() {
+  const user = await addUser();
+  const workspace = await addWorkspace(user.id);
+  const { token, row } = await createDeviceToken(user.id, workspace.id);
+  return { user, workspace, token, id: row?.id ?? "" };
+}
 
-  const [condition] = where.mock.calls[0] as unknown as [SQL];
-  const { sql, params } = new PgDialect().sqlToQuery(condition);
-  expect(sql).toContain('"user_id" = ');
-  expect(params).toEqual(["device-1", "user-1"]);
+describe("device tokens", () => {
+  it("finds a device by its token, and stores only a hash of it", async () => {
+    const device = await pairedDevice();
+    const found = await findValidDeviceToken(device.token);
+    expect(found).toMatchObject({ id: device.id, userId: device.user.id, workspaceId: device.workspace.id });
+    expect(JSON.stringify(found)).not.toContain(device.token);
+    expect(await findValidDeviceToken("sbt_unknown")).toBeNull();
+  });
+
+  it("refuses a revoked device", async () => {
+    const device = await pairedDevice();
+    expect(await revokeDeviceToken(device.id, device.user.id)).not.toBeNull();
+    expect(await findValidDeviceToken(device.token)).toBeNull();
+  });
+
+  it("does not let someone revoke or see the device of another user", async () => {
+    const device = await pairedDevice();
+    const other = await addUser();
+    expect(await revokeDeviceToken(device.id, other.id)).toBeNull();
+    expect(await listDeviceTokens(other.id)).toEqual([]);
+    expect(await findValidDeviceToken(device.token)).not.toBeNull();
+  });
+
+  it("remembers when a device was used", async () => {
+    const device = await pairedDevice();
+    await touchDeviceToken(device.id);
+    expect((await listDeviceTokens(device.user.id))[0]?.lastUsedAt).toBeInstanceOf(Date);
+  });
 });
