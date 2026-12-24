@@ -22,6 +22,7 @@ import { Route as HomeAccountRouteImport } from './routes/_home/account'
 import { Route as HomeConnectRouteImport } from './routes/_home/connect'
 import { Route as HomeHomeRouteImport } from './routes/_home/home'
 import { Route as ApiCloudConfigRouteImport } from './routes/api/cloud-config'
+import { Route as ApiCspReportRouteImport } from './routes/api/csp-report'
 import { Route as ApiDevicesRouteImport } from './routes/api/devices'
 import { Route as ApiUploadThumbnailRouteImport } from './routes/api/upload-thumbnail'
 import { Route as ApiVideoViewsRouteImport } from './routes/api/video-views'
@@ -134,6 +135,11 @@ const HomeHomeRoute = HomeHomeRouteImport.update({
 const ApiCloudConfigRoute = ApiCloudConfigRouteImport.update({
   id: '/api/cloud-config',
   path: '/api/cloud-config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCspReportRoute = ApiCspReportRouteImport.update({
+  id: '/api/csp-report',
+  path: '/api/csp-report',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiDevicesRoute = ApiDevicesRouteImport.update({
@@ -403,6 +409,7 @@ export interface FileRoutesByFullPath {
   '/connect': typeof HomeConnectRoute
   '/home': typeof HomeHomeRoute
   '/api/cloud-config': typeof ApiCloudConfigRoute
+  '/api/csp-report': typeof ApiCspReportRoute
   '/api/devices': typeof ApiDevicesRoute
   '/api/upload-thumbnail': typeof ApiUploadThumbnailRoute
   '/api/video-views': typeof ApiVideoViewsRoute
@@ -465,6 +472,7 @@ export interface FileRoutesByTo {
   '/connect': typeof HomeConnectRoute
   '/home': typeof HomeHomeRoute
   '/api/cloud-config': typeof ApiCloudConfigRoute
+  '/api/csp-report': typeof ApiCspReportRoute
   '/api/devices': typeof ApiDevicesRoute
   '/api/upload-thumbnail': typeof ApiUploadThumbnailRoute
   '/api/video-views': typeof ApiVideoViewsRoute
@@ -531,6 +539,7 @@ export interface FileRoutesById {
   '/_home/connect': typeof HomeConnectRoute
   '/_home/home': typeof HomeHomeRoute
   '/api/cloud-config': typeof ApiCloudConfigRoute
+  '/api/csp-report': typeof ApiCspReportRoute
   '/api/devices': typeof ApiDevicesRoute
   '/api/upload-thumbnail': typeof ApiUploadThumbnailRoute
   '/api/video-views': typeof ApiVideoViewsRoute
@@ -596,6 +605,7 @@ export interface FileRouteTypes {
     | '/connect'
     | '/home'
     | '/api/cloud-config'
+    | '/api/csp-report'
     | '/api/devices'
     | '/api/upload-thumbnail'
     | '/api/video-views'
@@ -658,6 +668,7 @@ export interface FileRouteTypes {
     | '/connect'
     | '/home'
     | '/api/cloud-config'
+    | '/api/csp-report'
     | '/api/devices'
     | '/api/upload-thumbnail'
     | '/api/video-views'
@@ -723,6 +734,7 @@ export interface FileRouteTypes {
     | '/_home/connect'
     | '/_home/home'
     | '/api/cloud-config'
+    | '/api/csp-report'
     | '/api/devices'
     | '/api/upload-thumbnail'
     | '/api/video-views'
@@ -784,6 +796,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   ApiCloudConfigRoute: typeof ApiCloudConfigRoute
+  ApiCspReportRoute: typeof ApiCspReportRoute
   ApiDevicesRoute: typeof ApiDevicesRoute
   ApiUploadThumbnailRoute: typeof ApiUploadThumbnailRoute
   ApiVideoViewsRoute: typeof ApiVideoViewsRoute
@@ -922,6 +935,13 @@ declare module '@tanstack/react-router' {
       path: '/api/cloud-config'
       fullPath: '/api/cloud-config'
       preLoaderRoute: typeof ApiCloudConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/csp-report': {
+      id: '/api/csp-report'
+      path: '/api/csp-report'
+      fullPath: '/api/csp-report'
+      preLoaderRoute: typeof ApiCspReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/devices': {
@@ -1330,6 +1350,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   ApiCloudConfigRoute: ApiCloudConfigRoute,
+  ApiCspReportRoute: ApiCspReportRoute,
   ApiDevicesRoute: ApiDevicesRoute,
   ApiUploadThumbnailRoute: ApiUploadThumbnailRoute,
   ApiVideoViewsRoute: ApiVideoViewsRoute,

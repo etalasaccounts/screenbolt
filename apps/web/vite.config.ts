@@ -77,8 +77,16 @@ export default defineConfig({
     }),
     nitro({
       routeRules: {
-        // Only /embed may appear inside a page of another site.
-        "/**": { headers: { "content-security-policy": "frame-ancestors 'self'" } },
+        "/**": {
+          headers: {
+            // Only /embed may appear inside a page of another site.
+            "content-security-policy": "frame-ancestors 'self'",
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            // The recorder needs these three. No page needs the location.
+            "permissions-policy": "camera=(self), microphone=(self), display-capture=(self), geolocation=()",
+          },
+        },
         "/embed/**": { headers: { "content-security-policy": "frame-ancestors *" } },
       },
       vercel: {

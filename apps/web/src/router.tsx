@@ -1,5 +1,8 @@
+import "#/shared/config/zod";
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
+import { getGlobalStartContext } from "@tanstack/react-start";
 
 import { ErrorPage } from "#/features/site-layout/error-page";
 import { NotFoundPage } from "#/features/site-layout/not-found-page";
@@ -9,10 +12,13 @@ export function getRouter() {
   // One per page load in the browser, and one per request on the server, so that
   // visitors never share data.
   const queryClient = new QueryClient();
+  const nonce = getGlobalStartContext()?.nonce;
 
   return createRouter({
     routeTree,
     context: { queryClient },
+    // Marks the scripts that the server writes into the page. See src/start.ts.
+    ...(nonce && { ssr: { nonce } }),
     Wrap: ({ children }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>,
     scrollRestoration: true,
     defaultPreload: "intent",
