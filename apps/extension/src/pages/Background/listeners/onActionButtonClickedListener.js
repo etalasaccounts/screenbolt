@@ -59,7 +59,7 @@ const handleTabMessaging = async (tab) => {
 const openPlaygroundOrPopup = async (tab) => {
   // Inherited from the original extension's editor-tab-reuse check. apps/web
   // never serves a standalone /editor/:id tab (its editor only renders
-  // inside an iframe -- see app/record/editor-frame/page.tsx), so this
+  // inside an iframe -- see src/app/record/editor-frame/page.tsx), so this
   // pattern has no current match and the branch below is effectively dead.
   const editorUrlPattern =
     /https:\/\/app\.screenbolt\.app\/editor\/([^\/]+)(\/edit)?\/?/;

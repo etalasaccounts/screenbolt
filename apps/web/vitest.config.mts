@@ -6,11 +6,11 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 export default defineConfig({
   test: {
     environment: 'node',
-    include: ['lib/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
   },
   resolve: {
     alias: [
-      { find: '@', replacement: root },
+      { find: /^#\//, replacement: `${root}src/` },
     ],
   },
 });

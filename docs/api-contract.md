@@ -101,13 +101,13 @@ thumbnail: <binary image>   # optional, must be image/*
 
 **Extension Consumer:** `apps/extension/src/pages/Background/upload/uploadToWeb.js:84` — reads `body.error` to populate error messages.
 
-**Web Client Consumer:** `components/shell/upload-button.tsx:35` — can upload from both web and extension clients; unchanged by the frozen contract (frozen means response shape stays fixed, not that clients can't call it).
+**Web Client Consumer:** `apps/web/src/shared/upload/chunked-upload.ts` — can upload from both web and extension clients; unchanged by the frozen contract (frozen means response shape stays fixed, not that clients can't call it).
 
 ## Enforcement
 
 The three routes are listed in `apps/web/scripts/check-pattern.mjs` EXEMPT entries with rule `["contract-frozen"]`. The rule verifies:
 
-1. **No envelope functions imported:** Routes must not import `ok()`, `fail()`, or `handleApiError()` from `@/lib/shared/api-response` — these wrap responses, breaking the extension's key reads.
+1. **No envelope functions imported:** Routes must not import `ok()`, `fail()`, or `handleApiError()` from `#/shared/http/api-response` — these wrap responses, breaking the extension's key reads.
 2. **Response shape matches fixture:** Top-level JSON keys and HTTP status codes must match the schema in `apps/web/scripts/frozen-contracts.json`.
 
 To intentionally change a frozen contract (a breaking change requiring extension update and Web Store resubmission):

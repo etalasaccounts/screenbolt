@@ -18,7 +18,7 @@ import { PAIRING_POLL_ALARM } from "../alarms/alarmConstants";
 import { WEB_APP_URL } from "../webApp/config";
 
 const POLL_INTERVAL_MS = 2000;
-// Server-side pairing TTL is 10 minutes (PAIRING_TTL_MS in apps/web/lib/devices.ts).
+// Server-side pairing TTL is 10 minutes (PAIRING_TTL_MS in apps/web/src/shared/db/device-tokens.queries.ts).
 // Poll slightly past that so a late approval is still observed, and the final
 // poll can pick up the server's own "expired" status instead of us timing out
 // early and leaving the user with no explanation. The 11-minute window is a

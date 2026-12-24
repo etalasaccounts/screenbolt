@@ -1,4 +1,5 @@
-# Screenbolt CI — four verification checks per PATTERN.md
+# Screenbolt CI — runs the checks of `npm run check` in apps/web as separate
+# steps, so one run reports every failure
 # Runs on every push and pull request to catch violations early
 
 name: CI

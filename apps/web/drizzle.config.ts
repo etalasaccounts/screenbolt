@@ -23,7 +23,7 @@ function databaseUrl(): string {
 }
 
 export default {
-  schema: "./lib/db/schema.ts",
+  schema: "./src/shared/db/schema.ts",
   out: "./drizzle",
   dialect: "postgresql",
   dbCredentials: {
