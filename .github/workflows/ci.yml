@@ -26,6 +26,14 @@ defaults:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -54,6 +62,10 @@ jobs:
       - name: Run tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
+
+      - name: Test the queries against a database
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:database
 
       - name: Type check
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

@@ -16,6 +16,7 @@
     "check:bundle": "node scripts/check-bundle.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:database": "vitest run --config vitest.database.config.mts",
     "check": "npm run lint && npm run check:pattern && npm run check:unused && npm run typecheck && npm test",
     "prepare": "cd ../.. && git config core.hooksPath .githooks",
     "db:generate": "drizzle-kit generate",
