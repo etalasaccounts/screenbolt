@@ -12,15 +12,15 @@ export function How() {
     <section id="how" className="overflow-hidden bg-[#f5f5f2] px-5 py-20 md:px-12">
       <div className="mx-auto max-w-[1280px]">
         <div className="mb-16">
-          <div className="mb-4 text-[0.75rem] font-normal uppercase tracking-[0.125rem] text-[#090b0c]/50">
+          <div className="mb-4 text-[0.75rem] font-normal tracking-[0.125rem] text-[#090b0c]/50 uppercase">
             HOW IT WORKS
           </div>
           <Reveal y={30} blur={12} duration={800}>
             <h2 className="m-0 text-[#090b0c]">
-              <span className="block text-[3.5rem] font-normal leading-none tracking-tight md:text-[4.5rem]">
+              <span className="block text-[3.5rem] leading-none font-normal tracking-tight md:text-[4.5rem]">
                 From record to
               </span>
-              <span className="block font-serif-italic text-[3.5rem] leading-none tracking-tight md:text-[4.5rem]">
+              <span className="font-serif-italic block text-[3.5rem] leading-none tracking-tight md:text-[4.5rem]">
                 feedback in seconds
               </span>
             </h2>
@@ -40,7 +40,7 @@ export function How() {
             >
               <span className="font-serif-italic text-4xl text-[#090b0c]/40">{step.n}</span>
               <h3 className="text-[1.75rem] font-normal tracking-tight text-[#090b0c]">{step.title}</h3>
-              <p className="max-w-md text-[0.9375rem] font-normal leading-6 text-[#090b0c]/50">{step.body}</p>
+              <p className="max-w-md text-[0.9375rem] leading-6 font-normal text-[#090b0c]/50">{step.body}</p>
             </Reveal>
           ))}
         </div>

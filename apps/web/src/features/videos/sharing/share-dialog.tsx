@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import { useRouter } from '@tanstack/react-router'
-import { toast } from 'sonner'
 import { Icon } from '@iconify/react'
+import { useRouter } from '@tanstack/react-router'
+import { useEffect, useRef, useState } from 'react'
+import { toast } from 'sonner'
 
 import { ApiClientError, apiPut } from '#/shared/http/api-fetch'
 
@@ -165,18 +165,21 @@ export function ShareDialog({
       {open && (
         <>
           <div className="fixed inset-0 z-40 bg-black/20" />
+          {/** biome-ignore lint/a11y/useKeyWithClickEvents: A click outside closes it. The keyboard has other ways. */}
+          {/** biome-ignore lint/a11y/noStaticElementInteractions: A click outside closes it. The keyboard has other ways. */}
           <div className="fixed inset-0 z-50 flex items-center justify-center" onClick={() => setOpen(false)}>
+            {/** biome-ignore lint/a11y/useKeyWithClickEvents: A click outside closes it. The keyboard has other ways. */}
             <div
               ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-label="Share"
               tabIndex={-1}
-              className="w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-black/[.08] bg-white/95 shadow-[0_12px_40px_rgba(0,0,0,.12)] backdrop-blur-xl p-5"
+              className="w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-black/[.08] bg-white/95 p-5 shadow-[0_12px_40px_rgba(0,0,0,.12)] backdrop-blur-xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="flex items-center justify-between mb-5">
+              <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-[0.875rem] font-medium">Share</h2>
                 <button
                   type="button"
@@ -270,7 +273,7 @@ export function ShareDialog({
 
                   {/* Search engine indexing */}
                   <div className={`pt-4 ${pinEnabled ? 'pointer-events-none opacity-40' : ''}`}>
-                    <label className="flex items-center gap-3 cursor-pointer">
+                    <label className="flex cursor-pointer items-center gap-3">
                       <input
                         type="checkbox"
                         checked={pinEnabled ? false : isPublic}
@@ -297,7 +300,7 @@ export function ShareDialog({
               <div
                 className={`mt-4 border-t border-black/[.08] pt-4 ${pinEnabled ? 'pointer-events-none opacity-40' : ''}`}
               >
-                <label className="block text-[0.8125rem] font-medium mb-2 text-[#090b0c]/70">
+                <label htmlFor="embed-code" className="mb-2 block text-[0.8125rem] font-medium text-[#090b0c]/70">
                   Embed on your website
                 </label>
                 {pinEnabled ? (
@@ -305,12 +308,13 @@ export function ShareDialog({
                 ) : (
                   <>
                     <textarea
+                      id="embed-code"
                       ref={textareaRef}
                       rows={3}
                       readOnly
                       value={getEmbedCode()}
                       onFocus={handleTextareaFocus}
-                      className="w-full rounded-xl border border-black/[.08] bg-black/[.02] p-3 font-mono text-[0.75rem] resize-none focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-black/[.08] bg-black/[.02] p-3 font-mono text-[0.75rem] focus:outline-none"
                     />
                     <button
                       type="button"

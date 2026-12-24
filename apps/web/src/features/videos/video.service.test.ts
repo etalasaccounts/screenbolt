@@ -5,9 +5,7 @@
  * data transformation (especially views count calculation).
  */
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the database modules
 vi.mock('./videos.queries.server', () => ({
@@ -33,20 +31,20 @@ vi.mock('./video', async (importOriginal) => ({
   generateVideoTitleWithTimestamp: vi.fn(() => 'Recording 2024-01-01 12:00:00'),
 }))
 
-import { VideoService } from './video.service'
-import {
-  getVideos,
-  getVideo,
-  getVideoWithComments,
-  getCommentsForVideo,
-  createVideo,
-  updateVideo,
-  updateVideoTitle,
-  deleteVideo,
-  recordVideoView,
-} from './videos.queries.server'
 import { createComment } from './comments.queries.server'
 import { generateVideoTitleWithTimestamp } from './video'
+import { VideoService } from './video.service'
+import {
+  createVideo,
+  deleteVideo,
+  getCommentsForVideo,
+  getVideo,
+  getVideos,
+  getVideoWithComments,
+  recordVideoView,
+  updateVideo,
+  updateVideoTitle,
+} from './videos.queries.server'
 
 const mockGetVideos = vi.mocked(getVideos)
 const mockGetVideo = vi.mocked(getVideo)

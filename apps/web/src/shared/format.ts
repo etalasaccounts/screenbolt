@@ -1,5 +1,5 @@
 export function formatDuration(seconds: number | null | undefined): string {
-  if (!seconds || seconds <= 0 || !isFinite(seconds)) return '0:00'
+  if (!seconds || seconds <= 0 || !Number.isFinite(seconds)) return '0:00'
   const total = Math.floor(seconds)
   const hours = Math.floor(total / 3600)
   const minutes = Math.floor((total % 3600) / 60)

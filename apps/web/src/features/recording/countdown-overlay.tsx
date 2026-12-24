@@ -4,6 +4,7 @@ export function CountdownOverlay({ seconds = 3, onComplete }: { seconds?: number
   const [count, setCount] = useState(seconds)
   const firedRef = useRef(false)
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs only when the listed values change.
   useEffect(() => {
     if (count <= 0) {
       // Guard against React StrictMode's dev-mode double-invoke firing
@@ -16,7 +17,6 @@ export function CountdownOverlay({ seconds = 3, onComplete }: { seconds?: number
     }
     const timer = setTimeout(() => setCount((c) => c - 1), 1000)
     return () => clearTimeout(timer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count])
 
   return (

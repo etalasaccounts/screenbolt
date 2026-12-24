@@ -2,9 +2,9 @@
 
 import { eq } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
-import { users, workspaces, workspaceMembers } from '#/shared/db/schema'
-import type { User } from '#/shared/db/schema'
 import { firstRow } from '#/shared/db/first-row'
+import type { User } from '#/shared/db/schema'
+import { users, workspaceMembers, workspaces } from '#/shared/db/schema'
 
 /**
  * Find a user by email address.

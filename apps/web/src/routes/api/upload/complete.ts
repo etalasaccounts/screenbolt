@@ -2,9 +2,9 @@ import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
 import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
-import { assertVideoQuota, assertDurationAllowed } from '#/features/billing/plans'
+import { assertDurationAllowed, assertVideoQuota } from '#/features/billing/plans'
 import { UploadService } from '#/features/videos/upload/upload.service'
-import { ok, handleApiError, fail } from '#/shared/http/api-response'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const completeSchema = z.object({
@@ -31,12 +31,12 @@ export const Route = createFileRoute('/api/upload/complete')({
         // identifiable from the log alone.
         const startedAt = Date.now()
         const since = () => `${Date.now() - startedAt}ms`
-        console.log('[POST /api/upload/complete] received')
+        console.info('[POST /api/upload/complete] received')
 
         try {
           let user = await getCurrentUser()
           if (!user) user = await getCurrentUserOrToken(request)
-          console.log(`[POST /api/upload/complete] authenticated after ${since()}`)
+          console.info(`[POST /api/upload/complete] authenticated after ${since()}`)
           if (!user) return fail('Unauthorized', 'UNAUTHORIZED', 401)
           if (!user.activeWorkspaceId) return fail('No active workspace', 'VALIDATION_ERROR', 400)
 
@@ -71,7 +71,7 @@ export const Route = createFileRoute('/api/upload/complete')({
             parsed.data.thumbnailUrl ?? null,
           )
 
-          console.log(`[POST /api/upload/complete] assembled and recorded after ${since()}`)
+          console.info(`[POST /api/upload/complete] assembled and recorded after ${since()}`)
 
           return ok({ url: result.url, video: result.video, service: 'bunny' })
         } catch (error) {

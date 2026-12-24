@@ -1,14 +1,14 @@
+import { Icon } from '@iconify/react'
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { Icon } from '@iconify/react'
 import { ProfileForm } from '#/features/accounts/profile-form'
-import { CloudConnections } from '#/features/cloud-storage/cloud-connections'
-import { DeviceList } from '#/features/devices/device-list'
-import { getUserInitials, formatDate } from '#/shared/format'
 import { currentUserQuery, useCurrentUser } from '#/features/accounts/use-current-user'
-import { useWorkspaces, workspacesQuery } from '#/features/workspaces/use-workspaces'
-import { deviceTokensQuery, useDeviceTokens } from '#/features/devices/use-device-tokens'
+import { CloudConnections } from '#/features/cloud-storage/cloud-connections'
 import { cloudConnectionsQuery, useCloudConnections } from '#/features/cloud-storage/use-cloud-connections'
+import { DeviceList } from '#/features/devices/device-list'
+import { deviceTokensQuery, useDeviceTokens } from '#/features/devices/use-device-tokens'
+import { useWorkspaces, workspacesQuery } from '#/features/workspaces/use-workspaces'
+import { formatDate, getUserInitials } from '#/shared/format'
 import { preloadQueries } from '#/shared/http/query-config'
 
 export const Route = createFileRoute('/_home/account')({
@@ -49,9 +49,9 @@ function AccountPage() {
       <div className="mb-9 border-b border-black/[.07] pb-8">
         <div className="mb-3 flex items-center gap-2">
           <span className="h-px w-4 bg-[#090b0c]/40" />
-          <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">Settings</p>
+          <p className="text-[0.6875rem] font-normal tracking-[0.14rem] text-[#090b0c]/45 uppercase">Settings</p>
         </div>
-        <h1 className="text-[2.25rem] font-normal leading-[0.98] tracking-tight text-[#090b0c] md:text-[2.75rem]">
+        <h1 className="text-[2.25rem] leading-[0.98] font-normal tracking-tight text-[#090b0c] md:text-[2.75rem]">
           Your <span className="font-serif-italic">account</span>
         </h1>
       </div>

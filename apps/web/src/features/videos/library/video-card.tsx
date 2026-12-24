@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
-import * as AlertDialog from '@radix-ui/react-alert-dialog'
-import { Link } from '@tanstack/react-router'
-import { useQueryClient } from '@tanstack/react-query'
 import { Icon } from '@iconify/react'
+import * as AlertDialog from '@radix-ui/react-alert-dialog'
+import { useQueryClient } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { formatDuration, formatDate } from '#/shared/format'
-import { ApiClientError, apiPut, apiPost, apiFetch } from '#/shared/http/api-fetch'
+import { formatDate, formatDuration } from '#/shared/format'
+import { ApiClientError, apiFetch, apiPost, apiPut } from '#/shared/http/api-fetch'
 
 interface VideoCardData {
   id: string
@@ -32,14 +32,14 @@ export function VideoCard({ video }: { video: VideoCardData }) {
     function dismiss(event: PointerEvent) {
       if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false)
     }
-    function escape(event: KeyboardEvent) {
+    function closeOnEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') setMenuOpen(false)
     }
     document.addEventListener('pointerdown', dismiss)
-    document.addEventListener('keydown', escape)
+    document.addEventListener('keydown', closeOnEscape)
     return () => {
       document.removeEventListener('pointerdown', dismiss)
-      document.removeEventListener('keydown', escape)
+      document.removeEventListener('keydown', closeOnEscape)
     }
   }, [menuOpen])
   const [renaming, setRenaming] = useState(false)
@@ -136,14 +136,14 @@ export function VideoCard({ video }: { video: VideoCardData }) {
 
       {video.duration ? (
         <span
-          className="pointer-events-none absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[0.75rem] font-normal tracking-tight text-white backdrop-blur-md"
+          className="pointer-events-none absolute top-3 left-3 z-[2] rounded-full px-2.5 py-1 text-[0.75rem] font-normal tracking-tight text-white backdrop-blur-md"
           style={{ background: 'rgba(0,0,0,.45)' }}
         >
           {formatDuration(video.duration)}
         </span>
       ) : null}
 
-      <div ref={menuRef} className="absolute right-3 top-3 z-[3]">
+      <div ref={menuRef} className="absolute top-3 right-3 z-[3]">
         <button
           type="button"
           aria-label="Video actions"
@@ -156,61 +156,59 @@ export function VideoCard({ video }: { video: VideoCardData }) {
         </button>
 
         {menuOpen && (
-          <>
-            <div className="absolute right-0 z-50 mt-1 w-44 rounded-2xl border border-black/[.08] bg-white/95 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,.12)] backdrop-blur-xl">
-              <button
-                type="button"
-                onClick={copyLink}
-                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-[#090b0c] hover:bg-black/[.04]"
-              >
-                <Icon icon="solar:link-linear" /> Copy link
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setRenaming(true)
-                  setMenuOpen(false)
-                }}
-                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-[#090b0c] hover:bg-black/[.04]"
-              >
-                <Icon icon="solar:pen-2-linear" /> Rename
-              </button>
-              <button
-                type="button"
-                onClick={() => exportTo('drive')}
-                disabled={busy}
-                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-[#090b0c] hover:bg-black/[.04]"
-              >
-                <Icon icon="logos:google-drive" /> Save to Drive
-              </button>
-              <button
-                type="button"
-                onClick={() => exportTo('dropbox')}
-                disabled={busy}
-                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-[#090b0c] hover:bg-black/[.04]"
-              >
-                <Icon icon="logos:dropbox" /> Save to Dropbox
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  setConfirmDelete(true)
-                }}
-                disabled={busy}
-                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-red-600 hover:bg-red-50"
-              >
-                <Icon icon="solar:trash-bin-trash-linear" /> Delete
-              </button>
-            </div>
-          </>
+          <div className="absolute right-0 z-50 mt-1 w-44 rounded-2xl border border-black/[.08] bg-white/95 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,.12)] backdrop-blur-xl">
+            <button
+              type="button"
+              onClick={copyLink}
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-[#090b0c] hover:bg-black/[.04]"
+            >
+              <Icon icon="solar:link-linear" /> Copy link
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setRenaming(true)
+                setMenuOpen(false)
+              }}
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-[#090b0c] hover:bg-black/[.04]"
+            >
+              <Icon icon="solar:pen-2-linear" /> Rename
+            </button>
+            <button
+              type="button"
+              onClick={() => exportTo('drive')}
+              disabled={busy}
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-[#090b0c] hover:bg-black/[.04]"
+            >
+              <Icon icon="logos:google-drive" /> Save to Drive
+            </button>
+            <button
+              type="button"
+              onClick={() => exportTo('dropbox')}
+              disabled={busy}
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-[#090b0c] hover:bg-black/[.04]"
+            >
+              <Icon icon="logos:dropbox" /> Save to Dropbox
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false)
+                setConfirmDelete(true)
+              }}
+              disabled={busy}
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.875rem] text-red-600 hover:bg-red-50"
+            >
+              <Icon icon="solar:trash-bin-trash-linear" /> Delete
+            </button>
+          </div>
         )}
       </div>
 
       <AlertDialog.Root open={confirmDelete} onOpenChange={setConfirmDelete}>
         <AlertDialog.Portal>
           <AlertDialog.Overlay className="fixed inset-0 z-[100] bg-black/50" />
-          <AlertDialog.Content className="fixed left-1/2 top-1/2 z-[101] w-[min(90vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-xl">
+          <AlertDialog.Content className="fixed top-1/2 left-1/2 z-[101] w-[min(90vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-xl">
             <AlertDialog.Title className="text-lg font-semibold text-[#090b0c]">Delete video?</AlertDialog.Title>
             <AlertDialog.Description className="mt-2 text-sm text-neutral-600">
               Remove “{video.title}” from Screenbolt? This cannot be undone. A copy may remain in its storage provider.
@@ -245,9 +243,10 @@ export function VideoCard({ video }: { video: VideoCardData }) {
               }
             }}
             onBlur={saveTitle}
+            // biome-ignore lint/a11y/noAutofocus: The field appears because the visitor asked for it.
             autoFocus
             onClick={(e) => e.preventDefault()}
-            className="w-full rounded-lg border border-white/25 bg-black/40 px-2 py-1 text-[0.9375rem] font-medium text-white outline-none backdrop-blur-md"
+            className="w-full rounded-lg border border-white/25 bg-black/40 px-2 py-1 text-[0.9375rem] font-medium text-white backdrop-blur-md outline-none"
           />
         ) : (
           <Link

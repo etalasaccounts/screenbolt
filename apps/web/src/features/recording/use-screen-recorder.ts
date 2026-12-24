@@ -6,9 +6,9 @@
 // permissions) and the actual MediaRecorder start are separate steps —
 // the caller runs a countdown in between.
 import { useCallback, useRef, useState } from 'react'
-import { pickSupportedMimeType } from './mime-types'
-import { mixAudioTracks } from './audio-mixer'
 import { fixWebmBlobDuration } from '#/features/recording/editor/fix-webm-duration'
+import { mixAudioTracks } from './audio-mixer'
+import { pickSupportedMimeType } from './mime-types'
 
 export type RecorderStatus = 'idle' | 'ready' | 'recording' | 'paused' | 'stopped'
 
@@ -42,6 +42,7 @@ export function useScreenRecorder({ onScreenShareEnded }: UseScreenRecorderArgs 
   // Device labels are only populated once a getUserMedia permission has
   // been granted at least once (browser privacy rule) -- call this again
   // after that happens to pick up real labels instead of "Camera 1" etc.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs only when the listed values change.
   const refreshDevices = useCallback(async () => {
     try {
       const devices = await navigator.mediaDevices.enumerateDevices()
@@ -60,7 +61,6 @@ export function useScreenRecorder({ onScreenShareEnded }: UseScreenRecorderArgs 
       // browser without the API at all -- leave device lists empty rather
       // than surface an error for something this non-critical.
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const screenStreamRef = useRef<MediaStream | null>(null)
@@ -95,9 +95,15 @@ export function useScreenRecorder({ onScreenShareEnded }: UseScreenRecorderArgs 
       screenStreamRef.current.getVideoTracks()[0]?.removeEventListener('ended', screenStreamEndedHandlerRef.current)
       screenStreamEndedHandlerRef.current = null
     }
-    screenStreamRef.current?.getTracks().forEach((t) => t.stop())
-    micStreamRef.current?.getTracks().forEach((t) => t.stop())
-    recorderStreamRef.current?.getTracks().forEach((t) => t.stop())
+    screenStreamRef.current?.getTracks().forEach((t) => {
+      t.stop()
+    })
+    micStreamRef.current?.getTracks().forEach((t) => {
+      t.stop()
+    })
+    recorderStreamRef.current?.getTracks().forEach((t) => {
+      t.stop()
+    })
     audioMixCleanupRef.current()
     audioMixCleanupRef.current = () => {}
     screenStreamRef.current = null
@@ -117,7 +123,9 @@ export function useScreenRecorder({ onScreenShareEnded }: UseScreenRecorderArgs 
 
   const stopCamera = useCallback(() => {
     setCameraStream((prev) => {
-      prev?.getTracks().forEach((t) => t.stop())
+      prev?.getTracks().forEach((t) => {
+        t.stop()
+      })
       return null
     })
     cameraStreamRef.current = null
@@ -140,7 +148,9 @@ export function useScreenRecorder({ onScreenShareEnded }: UseScreenRecorderArgs 
         })
         cameraStreamRef.current = stream
         setCameraStream((prev) => {
-          prev?.getTracks().forEach((t) => t.stop())
+          prev?.getTracks().forEach((t) => {
+            t.stop()
+          })
           return stream
         })
         setCameraEnabled(true)
@@ -155,7 +165,9 @@ export function useScreenRecorder({ onScreenShareEnded }: UseScreenRecorderArgs 
 
   const toggleMic = useCallback((enabled: boolean) => {
     setMicEnabled(enabled)
-    micStreamRef.current?.getAudioTracks().forEach((t) => (t.enabled = enabled))
+    micStreamRef.current?.getAudioTracks().forEach((t) => {
+      t.enabled = enabled
+    })
   }, [])
 
   // Requests display + (optional) mic permission. Doesn't start

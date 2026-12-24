@@ -1,4 +1,4 @@
-import { randomUUID } from 'crypto'
+import { randomUUID } from 'node:crypto'
 
 import { ValidationError } from '#/shared/http/errors'
 import { PART_TRANSFER_TIMEOUT_MS, VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from '#/shared/http/time-limits'
@@ -55,7 +55,7 @@ function storageUrl(pathname: string): string {
 }
 
 function accessKey(): string {
-  return process.env.BUNNY_STORAGE_ACCESS_KEY!
+  return process.env.BUNNY_STORAGE_ACCESS_KEY ?? ''
 }
 
 async function putToBunny(pathname: string, body: BodyInit, timeoutMs: number, contentType?: string) {
@@ -189,16 +189,15 @@ function joinedPartsStream(uploadId: string, ordered: { partNumber: number }[]):
   let next = 0
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null
 
-  async function openNextPart(): Promise<boolean> {
+  async function openNextPart(): Promise<ReadableStreamDefaultReader<Uint8Array> | null> {
     const part = ordered[next++]
-    if (!part) return false
+    if (!part) return null
     const { partNumber } = part
     const res = await getFromBunny(partPath(uploadId, partNumber), VIDEO_TRANSFER_TIMEOUT_MS)
     if (!res.ok || !res.body) {
       throw new Error(`Bunny part ${partNumber} could not be read (${res.status})`)
     }
-    reader = res.body.getReader()
-    return true
+    return res.body.getReader()
   }
 
   return new ReadableStream<Uint8Array>({
@@ -206,11 +205,12 @@ function joinedPartsStream(uploadId: string, ordered: { partNumber: number }[]):
       // Loops because a part can end exactly on a pull, and because a zero
       // -length part must not be mistaken for the end of the whole stream.
       for (;;) {
-        if (!reader && !(await openNextPart())) {
+        reader ??= await openNextPart()
+        if (!reader) {
           controller.close()
           return
         }
-        const { done, value } = await reader!.read()
+        const { done, value } = await reader.read()
         if (done) {
           reader = null
           continue

@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { ApiError, UnauthorizedError, NotFoundError, ValidationError, ForbiddenError, BadGatewayError } from './errors'
+import { describe, expect, it } from 'vitest'
+import { ApiError, BadGatewayError, ForbiddenError, NotFoundError, UnauthorizedError, ValidationError } from './errors'
 
 describe('ApiError', () => {
   it('creates an error with message, status, and code', () => {

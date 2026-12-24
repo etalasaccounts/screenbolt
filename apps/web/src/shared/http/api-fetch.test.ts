@@ -1,6 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { apiFetch, apiFetchRaw, apiPost, apiPut, apiPatch, ApiClientError } from './api-fetch'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { ApiClientError, apiFetch, apiFetchRaw, apiPatch, apiPost, apiPut } from './api-fetch'
 
 describe('ApiClientError', () => {
   it('is an instance of Error', () => {

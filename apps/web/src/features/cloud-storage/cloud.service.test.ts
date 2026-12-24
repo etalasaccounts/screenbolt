@@ -4,7 +4,7 @@
  * Tests verify cloud provider configuration and connection status checks.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the database and integration modules
 vi.mock('./cloud-tokens.queries.server', () => ({
@@ -21,9 +21,9 @@ vi.mock('./dropbox', () => ({
 }))
 
 import { CloudService } from './cloud.service'
-import { getGoogleAccessToken, getDropboxAccessToken } from './cloud-tokens.queries.server'
-import { isDriveConfigured } from './google-drive'
+import { getDropboxAccessToken, getGoogleAccessToken } from './cloud-tokens.queries.server'
 import { isDropboxConfigured } from './dropbox'
+import { isDriveConfigured } from './google-drive'
 
 const mockGetGoogleAccessToken = vi.mocked(getGoogleAccessToken)
 const mockGetDropboxAccessToken = vi.mocked(getDropboxAccessToken)

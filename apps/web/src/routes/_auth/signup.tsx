@@ -24,7 +24,7 @@ function SignupPage() {
 
   return (
     <div className="w-full max-w-sm">
-      <h1 className="mb-8 text-center text-[2rem] font-normal leading-tight tracking-tight">
+      <h1 className="mb-8 text-center text-[2rem] leading-tight font-normal tracking-tight">
         Record &amp; share — <span className="font-serif-italic">free</span>
       </h1>
       <SignupForm googleEnabled={googleEnabled} callbackUrl={callbackUrl} />

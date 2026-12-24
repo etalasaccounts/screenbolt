@@ -1,14 +1,14 @@
 import {
   createDeviceToken,
-  revokeDeviceToken,
-  listDeviceTokens,
   generatePairingCode,
+  listDeviceTokens,
+  revokeDeviceToken,
 } from '#/shared/db/device-tokens.queries.server'
 import {
-  createPairingRequest,
-  getPairingRequest,
   approvePairingRequest,
   attachTokenToPairing,
+  createPairingRequest,
+  getPairingRequest,
   takePairingToken,
 } from './pairing.queries.server'
 

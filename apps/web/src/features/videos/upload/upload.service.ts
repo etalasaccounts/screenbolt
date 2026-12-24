@@ -5,16 +5,16 @@
  * (bunny.ts) and database operations to videos.queries.server.ts.
  */
 
+import { generateVideoTitleWithTimestamp } from '#/features/videos/video'
+import { createVideo } from '#/features/videos/videos.queries.server'
 import {
+  abortMultipartUpload,
+  completeMultipartUpload,
+  createMultipartUpload,
   isStorageConfigured,
   putObject,
-  createMultipartUpload,
   uploadPart,
-  completeMultipartUpload,
-  abortMultipartUpload,
 } from './bunny'
-import { createVideo } from '#/features/videos/videos.queries.server'
-import { generateVideoTitleWithTimestamp } from '#/features/videos/video'
 
 /**
  * Result from completing a chunked upload.
@@ -65,7 +65,7 @@ export class UploadService {
 
     // Optional thumbnail upload
     let thumbnailUrl: string | null = null
-    if (thumbnail && thumbnail.type.startsWith('image/')) {
+    if (thumbnail?.type.startsWith('image/')) {
       const thumbUploaded = await putObject(`thumbnails/${crypto.randomUUID()}.jpg`, thumbnail, thumbnail.type)
       thumbnailUrl = thumbUploaded.url
     }
@@ -75,7 +75,7 @@ export class UploadService {
       title: title || generateVideoTitleWithTimestamp(),
       videoUrl: uploaded.url,
       thumbnailUrl,
-      duration: duration && !isNaN(duration) ? duration : null,
+      duration: duration && !Number.isNaN(duration) ? duration : null,
       source: 'bunny',
       userId,
       workspaceId,

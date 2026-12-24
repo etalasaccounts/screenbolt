@@ -6,12 +6,13 @@
  * responses. The status is always set.
  */
 export class ApiClientError extends Error {
-  constructor(
-    message: string,
-    public code: string,
-    public status: number,
-  ) {
+  readonly code: string
+  readonly status: number
+
+  constructor(message: string, code: string, status: number) {
     super(message)
+    this.code = code
+    this.status = status
     this.name = 'ApiClientError'
     Object.setPrototypeOf(this, ApiClientError.prototype)
   }

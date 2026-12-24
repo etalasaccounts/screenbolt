@@ -1,5 +1,5 @@
-import { toast } from 'sonner'
 import { Icon } from '@iconify/react'
+import { toast } from 'sonner'
 
 export function CopyLinkButton({ videoId, pinEnabled = false }: { videoId: string; pinEnabled?: boolean }) {
   async function copy() {

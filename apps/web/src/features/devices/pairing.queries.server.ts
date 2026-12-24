@@ -1,8 +1,8 @@
 import { and, eq, lt } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
-import { pairingRequests } from '#/shared/db/schema'
 import { PAIRING_TTL_MS } from '#/shared/db/device-tokens.queries.server'
 import { firstRow } from '#/shared/db/first-row'
+import { pairingRequests } from '#/shared/db/schema'
 
 /** Register a pending pairing request (called by the extension via init). */
 export async function createPairingRequest(code: string) {

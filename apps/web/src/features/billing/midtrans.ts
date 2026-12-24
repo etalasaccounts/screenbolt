@@ -1,4 +1,4 @@
-import crypto from 'crypto'
+import crypto from 'node:crypto'
 
 import { VENDOR_CALL_TIMEOUT_MS } from '#/shared/http/time-limits'
 

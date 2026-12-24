@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { ProfileForm } from '#/features/accounts/profile-form'
 import { CloudConnections } from '#/features/cloud-storage/cloud-connections'
 import { DeviceList } from '#/features/devices/device-list'
-import { getUserInitials, formatDate } from '#/shared/format'
+import { formatDate, getUserInitials } from '#/shared/format'
 
 interface User {
   id: string
@@ -43,9 +43,9 @@ export function SettingsView({ user, workspaces, devices, cloudConfig }: Setting
       <div className="mb-9 border-b border-black/[.07] pb-8">
         <div className="mb-3 flex items-center gap-2">
           <span className="h-px w-4 bg-[#090b0c]/40" />
-          <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">Settings</p>
+          <p className="text-[0.6875rem] font-normal tracking-[0.14rem] text-[#090b0c]/45 uppercase">Settings</p>
         </div>
-        <h1 className="text-[2.25rem] font-normal leading-[0.98] tracking-tight text-[#090b0c] md:text-[2.75rem]">
+        <h1 className="text-[2.25rem] leading-[0.98] font-normal tracking-tight text-[#090b0c] md:text-[2.75rem]">
           Your <span className="font-serif-italic">account</span>
         </h1>
       </div>

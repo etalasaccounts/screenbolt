@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
-import { assertVideoQuota, assertDurationAllowed } from '#/features/billing/plans'
+import { assertDurationAllowed, assertVideoQuota } from '#/features/billing/plans'
 import { UploadService } from '#/features/videos/upload/upload.service'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 import { VENDOR_CALL_TIMEOUT_MS } from '#/shared/http/time-limits'
@@ -78,7 +78,7 @@ export const Route = createFileRoute('/api/upload/')({
 
           const title = (formData.get('title') as string) || undefined
           const duration = formData.get('duration') ? Number(formData.get('duration')) : null
-          if (duration && !isNaN(duration)) {
+          if (duration && !Number.isNaN(duration)) {
             await assertDurationAllowed(user.id, duration)
           }
 
@@ -94,7 +94,7 @@ export const Route = createFileRoute('/api/upload/')({
             user.id,
             user.activeWorkspaceId,
             title,
-            duration && !isNaN(duration) ? duration : null,
+            duration && !Number.isNaN(duration) ? duration : null,
             thumbnail,
           )
 

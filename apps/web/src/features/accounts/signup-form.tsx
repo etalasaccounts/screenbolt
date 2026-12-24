@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { Icon } from '@iconify/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
-import { Icon } from '@iconify/react'
+import { useState } from 'react'
 
 import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
 import { signInWithGoogle, signInWithPassword } from './auth-client'
@@ -76,7 +76,7 @@ export function SignupForm({ googleEnabled, callbackUrl = '/home' }: { googleEna
           placeholder="Full name"
           required
           autoComplete="name"
-          className="h-12 w-full rounded-2xl border border-black/[.12] bg-white px-4 text-[0.9375rem] outline-none transition-colors focus:border-black/30"
+          className="h-12 w-full rounded-2xl border border-black/[.12] bg-white px-4 text-[0.9375rem] transition-colors outline-none focus:border-black/30"
         />
         <input
           type="email"
@@ -85,7 +85,7 @@ export function SignupForm({ googleEnabled, callbackUrl = '/home' }: { googleEna
           placeholder="Email"
           required
           autoComplete="email"
-          className="h-12 w-full rounded-2xl border border-black/[.12] bg-white px-4 text-[0.9375rem] outline-none transition-colors focus:border-black/30"
+          className="h-12 w-full rounded-2xl border border-black/[.12] bg-white px-4 text-[0.9375rem] transition-colors outline-none focus:border-black/30"
         />
         <input
           type="password"
@@ -94,7 +94,7 @@ export function SignupForm({ googleEnabled, callbackUrl = '/home' }: { googleEna
           placeholder="Password"
           required
           autoComplete="new-password"
-          className="h-12 w-full rounded-2xl border border-black/[.12] bg-white px-4 text-[0.9375rem] outline-none transition-colors focus:border-black/30"
+          className="h-12 w-full rounded-2xl border border-black/[.12] bg-white px-4 text-[0.9375rem] transition-colors outline-none focus:border-black/30"
         />
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button

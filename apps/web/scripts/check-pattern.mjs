@@ -2,8 +2,8 @@
 /**
  * API route pattern compliance checker.
  *
- * Enforces the shape rules that ESLint cannot express. Layer *import* boundaries
- * are enforced separately by no-restricted-imports in eslint.config.mjs; this
+ * Enforces the shape rules that Biome cannot express. Layer *import* boundaries
+ * are enforced separately by noRestrictedImports in biome.json; this
  * script checks the *structure* of each handler.
  *
  * Usage:
@@ -13,7 +13,7 @@
  * Exits 1 if any route violates the pattern. See docs/stack/tanstack-start.md for the contract.
  */
 
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 

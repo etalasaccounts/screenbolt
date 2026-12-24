@@ -1,9 +1,9 @@
-import { useState } from 'react'
-import { useRouter } from '@tanstack/react-router'
-import { toast } from 'sonner'
 import { Icon } from '@iconify/react'
+import { useRouter } from '@tanstack/react-router'
+import { useState } from 'react'
+import { toast } from 'sonner'
 
-import { getUserInitials, formatDate } from '#/shared/format'
+import { formatDate, getUserInitials } from '#/shared/format'
 import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
 
 export interface SerializedComment {
@@ -67,7 +67,7 @@ export function CommentSection({
             type="button"
             onClick={() => postComment()}
             disabled={!content.trim() || busy}
-            className="self-end flex h-11 items-center rounded-full bg-[#090b0c] px-5 text-[0.875rem] text-white transition-opacity hover:opacity-85 disabled:opacity-40"
+            className="flex h-11 items-center self-end rounded-full bg-[#090b0c] px-5 text-[0.875rem] text-white transition-opacity hover:opacity-85 disabled:opacity-40"
           >
             Post
           </button>
@@ -95,7 +95,7 @@ export function CommentSection({
                   <span className="text-[0.875rem] font-medium">{comment.user.name ?? 'Anonymous'}</span>
                   <span className="text-[0.75rem] text-[#090b0c]/40">{formatDate(comment.createdAt)}</span>
                 </div>
-                <p className="mt-1 whitespace-pre-wrap text-[0.9375rem] text-[#090b0c]/80">{comment.content}</p>
+                <p className="mt-1 text-[0.9375rem] whitespace-pre-wrap text-[#090b0c]/80">{comment.content}</p>
 
                 {isAuthenticated && (
                   <button
@@ -122,7 +122,7 @@ export function CommentSection({
                             <span className="text-[0.8125rem] font-medium">{reply.user.name ?? 'Anonymous'}</span>
                             <span className="text-[0.75rem] text-[#090b0c]/40">{formatDate(reply.createdAt)}</span>
                           </div>
-                          <p className="mt-0.5 whitespace-pre-wrap text-[0.875rem] text-[#090b0c]/80">
+                          <p className="mt-0.5 text-[0.875rem] whitespace-pre-wrap text-[#090b0c]/80">
                             {reply.content}
                           </p>
                         </div>
@@ -138,6 +138,7 @@ export function CommentSection({
                       onChange={(e) => setReplyContent(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && postComment(comment.id)}
                       placeholder="Write a reply…"
+                      // biome-ignore lint/a11y/noAutofocus: The field appears because the visitor asked for it.
                       autoFocus
                       className="h-10 flex-1 rounded-xl border border-black/[.12] bg-white px-3 text-[0.875rem] outline-none focus:border-black/30"
                     />

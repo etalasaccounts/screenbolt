@@ -1,8 +1,8 @@
-import { eq, and, lt, or } from 'drizzle-orm'
+import { and, eq, lt, or } from 'drizzle-orm'
 import { db } from './client'
-import { subscriptions } from './schema'
-import type { Subscription } from './schema'
 import { firstRow } from './first-row'
+import type { Subscription } from './schema'
+import { subscriptions } from './schema'
 
 export type UpsertSubscriptionData = {
   userId: string
@@ -57,7 +57,7 @@ export async function expireSubscriptions(): Promise<void> {
 
 export async function cancelSubscriptionAtPeriodEnd(userId: string): Promise<Subscription | null> {
   const existing = await getUserSubscription(userId)
-  if (!existing || existing.status !== 'active') return null
+  if (existing?.status !== 'active') return null
   const [row] = await db
     .update(subscriptions)
     .set({ status: 'cancelling', updatedAt: new Date() })

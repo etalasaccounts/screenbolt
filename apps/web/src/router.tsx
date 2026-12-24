@@ -19,6 +19,7 @@ export function getRouter() {
     context: { queryClient },
     // Marks the scripts that the server writes into the page. See src/start.ts.
     ...(nonce && { ssr: { nonce } }),
+    // biome-ignore lint/correctness/noComponentHookFactories: The router needs one query client for each request.
     Wrap: ({ children }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>,
     scrollRestoration: true,
     defaultPreload: 'intent',

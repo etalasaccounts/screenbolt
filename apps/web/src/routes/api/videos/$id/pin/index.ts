@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 import { getCurrentUser } from '#/features/accounts/session'
 import { PinService } from '#/features/videos/sharing/pin.service'
-import { ok, fail, handleApiError } from '#/shared/http/api-response'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const schema = z.object({ enabled: z.boolean() })

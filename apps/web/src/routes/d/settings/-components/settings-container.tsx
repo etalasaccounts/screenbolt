@@ -1,10 +1,10 @@
+import { Icon } from '@iconify/react'
 import { useRouter } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { Icon } from '@iconify/react'
 import { useCurrentUser } from '#/features/accounts/use-current-user'
-import { useWorkspaces } from '#/features/workspaces/use-workspaces'
-import { useDeviceTokens } from '#/features/devices/use-device-tokens'
 import { useCloudConnections } from '#/features/cloud-storage/use-cloud-connections'
+import { useDeviceTokens } from '#/features/devices/use-device-tokens'
+import { useWorkspaces } from '#/features/workspaces/use-workspaces'
 import { SettingsSkeleton } from './settings-skeleton'
 import { SettingsView } from './settings-view'
 

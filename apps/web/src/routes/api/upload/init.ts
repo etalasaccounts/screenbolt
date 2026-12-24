@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
 import { UploadService } from '#/features/videos/upload/upload.service'
-import { ok, handleApiError, fail } from '#/shared/http/api-response'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const initSchema = z.object({

@@ -42,7 +42,7 @@ export function useShell(loaded: Shell | null): Shell | null {
 
 export function AppShell({ shell, children }: { shell: Shell; children: ReactNode }) {
   return (
-    <div className="flex min-h-screen bg-[#f5f5f2] text-[#090b0c] md:flex-row flex-col">
+    <div className="flex min-h-screen flex-col bg-[#f5f5f2] text-[#090b0c] md:flex-row">
       <AppSidebar {...shell} />
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-8 md:px-8">{children}</main>
       <Toaster position="bottom-center" />

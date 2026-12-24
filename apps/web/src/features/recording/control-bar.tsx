@@ -1,6 +1,6 @@
+import { Icon } from '@iconify/react'
 import { useState } from 'react'
 import { Rnd } from 'react-rnd'
-import { Icon } from '@iconify/react'
 import { formatDuration } from '#/shared/format'
 
 // Draggable, matching apps/extension's real recording toolbar
@@ -50,7 +50,7 @@ export function ControlBar({
       bounds="window"
     >
       <div
-        className="flex items-center gap-1.5 rounded-full py-2 pl-2 pr-2"
+        className="flex items-center gap-1.5 rounded-full py-2 pr-2 pl-2"
         style={{
           // See the matching comment in source-panel.tsx -- no saturate()
           // boost, this floats over arbitrary recorded content too.
@@ -76,7 +76,7 @@ export function ControlBar({
             opacity: paused ? 0.4 : 1,
           }}
         />
-        <span className="w-[3.25rem] text-[0.875rem] font-normal leading-none tracking-tight text-white tabular-nums">
+        <span className="w-[3.25rem] text-[0.875rem] leading-none font-normal tracking-tight text-white tabular-nums">
           {formatDuration(elapsedMs / 1000)}
         </span>
 

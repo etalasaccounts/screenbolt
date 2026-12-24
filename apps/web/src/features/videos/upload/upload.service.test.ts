@@ -5,9 +5,7 @@
  * configuration checks.
  */
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the integrations and database
 vi.mock('./bunny', () => ({
@@ -26,10 +24,10 @@ vi.mock('#/features/videos/video', () => ({
   generateVideoTitleWithTimestamp: vi.fn(() => 'Recording 2024-01-01 12:00:00'),
 }))
 
-import { UploadService } from './upload.service'
-import { isStorageConfigured, putObject, createMultipartUpload, uploadPart, completeMultipartUpload } from './bunny'
-import { createVideo } from '#/features/videos/videos.queries.server'
 import { generateVideoTitleWithTimestamp } from '#/features/videos/video'
+import { createVideo } from '#/features/videos/videos.queries.server'
+import { completeMultipartUpload, createMultipartUpload, isStorageConfigured, putObject, uploadPart } from './bunny'
+import { UploadService } from './upload.service'
 
 const mockIsStorageConfigured = vi.mocked(isStorageConfigured)
 const mockPutObject = vi.mocked(putObject)

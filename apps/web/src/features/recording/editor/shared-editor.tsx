@@ -11,16 +11,16 @@
 // inside of, in its own iframe document -- the same "the editor owns its
 // whole page" model apps/extension gets for free from editor.html being a
 // separate top-level page.
-import { useState } from 'react'
 
 // packages/editor is plain JS/JSX with `allowJs` on, so these resolve and
 // type-check (loosely, as `any`) without needing `@ts-expect-error`.
 import ContentState from '@screenbolt/editor/context/ContentState'
 import EditorApp from '@screenbolt/editor/EditorApp'
+import { useState } from 'react'
 
 import { installChromeShim } from './chrome-shim'
-import { createWebVideoSource } from './video-source-adapter'
 import { createWebSaveDestination } from './save-destination-adapter'
+import { createWebVideoSource } from './video-source-adapter'
 
 export function SharedEditor({ blob, onUploaded }: { blob: Blob; onUploaded: (video: { id: string }) => void }) {
   // Must run before <ContentState>/<EditorApp> render (they call

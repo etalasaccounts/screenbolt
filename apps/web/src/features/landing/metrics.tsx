@@ -22,7 +22,7 @@ function MetricCounter({
     let frame: number
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration)
-      const eased = 1 - Math.pow(1 - t, 4)
+      const eased = 1 - (1 - t) ** 4
       setValue(target * eased)
       if (t < 1) frame = requestAnimationFrame(tick)
     }
@@ -33,7 +33,7 @@ function MetricCounter({
   return (
     <div
       ref={ref}
-      className="text-[3.5rem] font-normal leading-none tracking-tight text-[#090b0c] tabular-nums md:text-[5rem]"
+      className="text-[3.5rem] leading-none font-normal tracking-tight text-[#090b0c] tabular-nums md:text-[5rem]"
     >
       {value.toLocaleString('en-US', {
         minimumFractionDigits: decimals,
@@ -58,7 +58,7 @@ export function Metrics() {
           {METRICS.map((m) => (
             <div key={m.label} className="border-t border-black/15 pt-6">
               <MetricCounter target={m.target} suffix={m.suffix} decimals={m.decimals} />
-              <p className="mt-4 text-[0.75rem] font-normal uppercase tracking-[0.125rem] text-[#090b0c]/50">
+              <p className="mt-4 text-[0.75rem] font-normal tracking-[0.125rem] text-[#090b0c]/50 uppercase">
                 {m.label}
               </p>
             </div>

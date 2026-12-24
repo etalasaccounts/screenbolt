@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { pickSupportedMimeType, canStartMp4Recorder } from './mime-types'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { canStartMp4Recorder, pickSupportedMimeType } from './mime-types'
 
 const MP4_MIME = 'video/mp4;codecs=avc1.42E01E,mp4a.40.2'
 const WEBM_VP9_MIME = 'video/webm;codecs=vp9,opus'
@@ -24,7 +24,7 @@ describe('pickSupportedMimeType', () => {
 
   it('should return MP4 when isTypeSupported returns true and probe succeeds', () => {
     // Create a proper constructor function
-    const mockConstructor = function (stream: MediaStream, options?: any) {
+    function mockConstructor(_stream: MediaStream, options?: any) {
       if (options?.mimeType === MP4_MIME) {
         return {
           state: 'recording',
@@ -46,7 +46,7 @@ describe('pickSupportedMimeType', () => {
 
   it('should choose WebM VP9 when MP4 probe throws NotSupportedError', () => {
     // This is the critical Windows/Chrome regression case
-    const mockConstructor = function (stream: MediaStream, options?: any) {
+    function mockConstructor(_stream: MediaStream, options?: any) {
       if (options?.mimeType === MP4_MIME) {
         // Advertise support but throw on start (the regression)
         return {
@@ -78,7 +78,7 @@ describe('pickSupportedMimeType', () => {
   })
 
   it('should choose WebM VP9 when MP4 mime is not supported at all', () => {
-    const mockConstructor = function (stream: MediaStream, options?: any) {
+    function mockConstructor(_stream: MediaStream, options?: any) {
       if (options?.mimeType === WEBM_VP9_MIME) {
         return {
           state: 'recording',
@@ -150,7 +150,7 @@ describe('canStartMp4Recorder', () => {
   })
 
   it('should return true when probe starts successfully', () => {
-    const mockConstructor = function (_stream: MediaStream, _options?: any) {
+    function mockConstructor(_stream: MediaStream, _options?: any) {
       return {
         state: 'recording',
         start: vi.fn(),
@@ -167,7 +167,7 @@ describe('canStartMp4Recorder', () => {
   })
 
   it('should return false when probe throws', () => {
-    const mockConstructor = function (_stream: MediaStream, _options?: any) {
+    function mockConstructor(_stream: MediaStream, _options?: any) {
       const recorder = {
         state: 'recording',
         start: vi.fn().mockImplementation(() => {
@@ -191,7 +191,7 @@ describe('canStartMp4Recorder', () => {
       throw new Error('Stop failed')
     })
 
-    const mockConstructor = function (_stream: MediaStream, _options?: any) {
+    function mockConstructor(_stream: MediaStream, _options?: any) {
       return {
         state: 'recording',
         start: vi.fn(),
@@ -229,7 +229,7 @@ describe('canStartMp4Recorder', () => {
   it('should not try to stop if recorder is null', () => {
     const stopMock = vi.fn()
 
-    const mockConstructor = function (_stream: MediaStream, _options?: any) {
+    function mockConstructor(_stream: MediaStream, _options?: any) {
       return {
         state: 'inactive', // Already inactive, so stop() should not be called
         start: vi.fn().mockImplementation(() => {

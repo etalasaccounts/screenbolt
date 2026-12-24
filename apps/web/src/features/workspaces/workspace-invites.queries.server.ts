@@ -5,12 +5,12 @@
  * with the link can join the workspace while it is "active" and unexpired.
  */
 
-import { randomBytes } from 'crypto'
+import { randomBytes } from 'node:crypto'
 import { and, desc, eq, gt } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
-import { workspaceInvites } from '#/shared/db/schema'
-import type { WorkspaceInvite } from '#/shared/db/schema'
 import { firstRow } from '#/shared/db/first-row'
+import type { WorkspaceInvite } from '#/shared/db/schema'
+import { workspaceInvites } from '#/shared/db/schema'
 
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 

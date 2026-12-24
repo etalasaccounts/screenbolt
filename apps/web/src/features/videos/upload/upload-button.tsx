@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
-import { toast } from 'sonner'
 import { Icon } from '@iconify/react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useRef, useState } from 'react'
+import { toast } from 'sonner'
 
 import { captureThumbnail } from '#/shared/upload/capture-thumbnail'
 import { uploadVideo } from '#/shared/upload/chunked-upload'

@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Hero } from '#/features/landing/hero'
-import { Metrics } from '#/features/landing/metrics'
-import { UseCases } from '#/features/landing/use-cases'
-import { Testimonials } from '#/features/landing/testimonials'
 import { Analytics } from '#/features/landing/analytics'
-import { How } from '#/features/landing/how'
-import { Pricing } from '#/features/landing/pricing'
-import { Faq } from '#/features/landing/faq'
 import { Cta } from '#/features/landing/cta'
+import { Faq } from '#/features/landing/faq'
+import { Hero } from '#/features/landing/hero'
+import { How } from '#/features/landing/how'
+import { Metrics } from '#/features/landing/metrics'
+import { Pricing } from '#/features/landing/pricing'
+import { Testimonials } from '#/features/landing/testimonials'
+import { UseCases } from '#/features/landing/use-cases'
 import { Footer } from '#/features/site-layout/footer'
 import { pageHead } from '#/shared/config/page-head'
 
@@ -42,6 +42,7 @@ export const Route = createFileRoute('/')({
 function Home() {
   return (
     <>
+      {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Search engines read this JSON, and it comes from our own files. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main>
         <Hero />

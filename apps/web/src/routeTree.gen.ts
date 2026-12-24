@@ -317,11 +317,12 @@ const ApiAuthDropboxCallbackRoute = ApiAuthDropboxCallbackRouteImport.update({
   path: '/api/auth/dropbox/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthDropboxDisconnectRoute = ApiAuthDropboxDisconnectRouteImport.update({
-  id: '/api/auth/dropbox/disconnect',
-  path: '/api/auth/dropbox/disconnect',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const ApiAuthDropboxDisconnectRoute =
+  ApiAuthDropboxDisconnectRouteImport.update({
+    id: '/api/auth/dropbox/disconnect',
+    path: '/api/auth/dropbox/disconnect',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiAuthGoogleIndexRoute = ApiAuthGoogleIndexRouteImport.update({
   id: '/api/auth/google/',
   path: '/api/auth/google/',
@@ -337,11 +338,12 @@ const ApiAuthGoogleDisconnectRoute = ApiAuthGoogleDisconnectRouteImport.update({
   path: '/api/auth/google/disconnect',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiExtensionDeviceRevokeRoute = ApiExtensionDeviceRevokeRouteImport.update({
-  id: '/api/extension/device/revoke',
-  path: '/api/extension/device/revoke',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const ApiExtensionDeviceRevokeRoute =
+  ApiExtensionDeviceRevokeRouteImport.update({
+    id: '/api/extension/device/revoke',
+    path: '/api/extension/device/revoke',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiExtensionPairApproveRoute = ApiExtensionPairApproveRouteImport.update({
   id: '/api/extension/pair/approve',
   path: '/api/extension/pair/approve',
@@ -372,16 +374,18 @@ const ApiVideosIdExportRoute = ApiVideosIdExportRouteImport.update({
   path: '/api/videos/$id/export',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiWorkspaceMembersIndexRoute = ApiWorkspaceMembersIndexRouteImport.update({
-  id: '/api/workspace/members/',
-  path: '/api/workspace/members/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiWorkspaceMembersUserIdRoute = ApiWorkspaceMembersUserIdRouteImport.update({
-  id: '/api/workspace/members/$userId',
-  path: '/api/workspace/members/$userId',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const ApiWorkspaceMembersIndexRoute =
+  ApiWorkspaceMembersIndexRouteImport.update({
+    id: '/api/workspace/members/',
+    path: '/api/workspace/members/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiWorkspaceMembersUserIdRoute =
+  ApiWorkspaceMembersUserIdRouteImport.update({
+    id: '/api/workspace/members/$userId',
+    path: '/api/workspace/members/$userId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiVideosIdPinIndexRoute = ApiVideosIdPinIndexRouteImport.update({
   id: '/api/videos/$id/pin/',
   path: '/api/videos/$id/pin/',
@@ -1393,7 +1397,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiVideosIdPinVerifyRoute: ApiVideosIdPinVerifyRoute,
   ApiVideosIdPinIndexRoute: ApiVideosIdPinIndexRoute,
 }
-export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
+export const routeTree = rootRouteImport
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
 import type { startInstance } from './start.ts'

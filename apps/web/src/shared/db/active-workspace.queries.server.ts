@@ -1,6 +1,6 @@
 import { and, asc, eq } from 'drizzle-orm'
 import { db } from './client'
-import { users, workspaces, workspaceMembers } from './schema'
+import { users, workspaceMembers, workspaces } from './schema'
 
 export async function isWorkspaceMember(workspaceId: string, userId: string): Promise<boolean> {
   const [row] = await db

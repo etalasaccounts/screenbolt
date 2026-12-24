@@ -4,10 +4,8 @@
  * Tests verify signup validation, workspace creation, password verification, and profile updates.
  */
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { ValidationError, ConflictError } from '#/shared/http/errors'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { ConflictError, ValidationError } from '#/shared/http/errors'
 
 // Mock the database modules
 vi.mock('./users.queries.server', () => ({
@@ -31,14 +29,14 @@ vi.mock('bcryptjs', () => ({
   },
 }))
 
+import { findUserById } from '#/shared/db/users.queries.server'
 import { AuthService } from './auth.service'
 import {
-  findUserByEmail,
   createUserWithPassword,
   createUserWithWorkspace,
+  findUserByEmail,
   updateUserProfile,
 } from './users.queries.server'
-import { findUserById } from '#/shared/db/users.queries.server'
 
 const mockFindUserByEmail = vi.mocked(findUserByEmail)
 const mockFindUserById = vi.mocked(findUserById)

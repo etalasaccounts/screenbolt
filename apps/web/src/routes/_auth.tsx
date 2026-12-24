@@ -1,5 +1,5 @@
-import { Logo } from '#/shared/ui/logo'
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
+import { Logo } from '#/shared/ui/logo'
 
 export const Route = createFileRoute('/_auth')({ component: AuthLayout })
 

@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import { Icon } from '@iconify/react'
-import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import { toast } from 'sonner'
 
 import { getUserInitials } from '#/shared/format'
-import { ApiClientError, apiPost, apiFetch } from '#/shared/http/api-fetch'
+import { ApiClientError, apiFetch, apiPost } from '#/shared/http/api-fetch'
 import type { WorkspaceMember } from './use-workspace-members'
 
 interface MemberListProps {
@@ -73,7 +73,7 @@ export function MemberList({ members, viewerRole, viewerUserId }: MemberListProp
             key={member.userId}
             className="flex items-center justify-between rounded-lg border border-black/[.06] p-3 transition-colors hover:bg-black/[.02]"
           >
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#090b0c] text-[0.75rem] font-medium text-white">
                 {member.image ? (
                   <img src={member.image} alt="" className="h-9 w-9 rounded-full object-cover" />
@@ -87,7 +87,7 @@ export function MemberList({ members, viewerRole, viewerUserId }: MemberListProp
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0 ml-2">
+            <div className="ml-2 flex shrink-0 items-center gap-2.5">
               {isOwner(member) && (
                 <span className="rounded-full bg-black/[.06] px-2.5 py-1 text-[0.75rem] font-medium text-[#090b0c]/70">
                   Owner

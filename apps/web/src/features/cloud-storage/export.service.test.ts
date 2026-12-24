@@ -6,7 +6,7 @@
  * - Errors are logged server-side (console.error)
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { BadGatewayError } from '#/shared/http/errors'
 
 vi.mock('./cloud-tokens.queries.server', () => ({
@@ -27,11 +27,10 @@ vi.mock('./dropbox', () => ({
   refreshDropboxAccessToken: vi.fn(),
 }))
 
-import { getGoogleTokens, getDropboxTokens } from './cloud-tokens.queries.server'
-import { refreshGoogleAccessToken } from './google-drive'
+import { getDropboxTokens, getGoogleTokens } from './cloud-tokens.queries.server'
 import { refreshDropboxAccessToken } from './dropbox'
-
-import { ExportService, type ExportableVideo } from './export.service'
+import { type ExportableVideo, ExportService } from './export.service'
+import { refreshGoogleAccessToken } from './google-drive'
 
 const mockGetGoogleTokens = vi.mocked(getGoogleTokens)
 const mockGetDropboxTokens = vi.mocked(getDropboxTokens)

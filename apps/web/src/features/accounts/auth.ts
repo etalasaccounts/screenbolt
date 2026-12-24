@@ -1,4 +1,4 @@
-import { Auth, createActionURL, setEnvDefaults, type AuthConfig } from '@auth/core'
+import { Auth, type AuthConfig, createActionURL, setEnvDefaults } from '@auth/core'
 import type { Provider } from '@auth/core/providers'
 import Credentials from '@auth/core/providers/credentials'
 import Google from '@auth/core/providers/google'
@@ -7,12 +7,11 @@ import { DrizzleAdapter } from '@auth/drizzle-adapter'
 import { getRequest } from '@tanstack/react-start/server'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
-
+import { ensureActiveWorkspace } from '#/shared/db/active-workspace.queries.server'
 import { db } from '#/shared/db/client'
 import { authSchema } from '#/shared/db/schema'
-import { getUserByEmail } from './users.queries.server'
-import { ensureActiveWorkspace } from '#/shared/db/active-workspace.queries.server'
 import { upsertSubscription } from '#/shared/db/subscriptions.queries.server'
+import { getUserByEmail } from './users.queries.server'
 
 const credentialsSchema = z.object({
   email: z.string().email(),
@@ -33,7 +32,7 @@ const providers: Provider[] = [
       const email = parsed.data.email.toLowerCase()
       const user = await getUserByEmail(email)
 
-      if (!user || !user.password) return null
+      if (!user?.password) return null
 
       const valid = await bcrypt.compare(parsed.data.password, user.password)
       if (!valid) return null

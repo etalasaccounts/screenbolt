@@ -1,5 +1,5 @@
-import { Logo } from '#/shared/ui/logo'
 import { Link } from '@tanstack/react-router'
+import { Logo } from '#/shared/ui/logo'
 
 /**
  * Public marketing header — mirrors the landing hero's pill nav, tuned for the

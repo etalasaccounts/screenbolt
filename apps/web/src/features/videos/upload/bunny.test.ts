@@ -3,9 +3,9 @@
  * bug produces a *silently* broken result: a truncated object that still gets
  * a database row and only reveals itself when someone tries to watch it.
  */
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { completeMultipartUpload, abortMultipartUpload, createMultipartUpload, uploadPart } from './bunny'
+import { abortMultipartUpload, completeMultipartUpload, createMultipartUpload, uploadPart } from './bunny'
 
 interface RecordedCall {
   method: string

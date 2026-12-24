@@ -6,36 +6,37 @@ These instructions apply to people and AI agents equally.
 
 ## Commands
 
-| Command                 | Use it to                                                    |
-| ----------------------- | ------------------------------------------------------------ |
-| `pnpm install`           | Install dependencies and the pre-commit hook                 |
-| `pnpm dev`           | Start the development server                                 |
-| `pnpm check`         | Lint, check import and route rules, check types, run tests   |
-| `pnpm test:database` | Test the queries. It needs a local PostgreSQL server, and deletes and recreates `screenbolt_test` there, or the database in `TEST_DATABASE_URL` |
+| Command              | Use it to                                                                                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`       | Install dependencies and the pre-commit hook                                                                                                       |
+| `pnpm dev`           | Start the development server                                                                                                                       |
+| `pnpm check`         | Lint, check import and route rules, check types, run tests                                                                                         |
+| `pnpm fix`           | Format the code and fix what the linter can fix safely                                                                                             |
+| `pnpm test:database` | Test the queries. It needs a local PostgreSQL server, and deletes and recreates `screenbolt_test` there, or the database in `TEST_DATABASE_URL`    |
 | `pnpm test:browser`  | Test the main paths in Chromium, on the last build. It uses the same database as `test:database`. Run `pnpm exec playwright install chromium` once |
-| `pnpm build`         | Create the production build and render the public pages. It needs `DATABASE_URL` |
-| `pnpm start`         | Serve the last production build                              |
-| `pnpm db:generate`   | Create a migration after a change to the schema              |
+| `pnpm build`         | Create the production build and render the public pages. It needs `DATABASE_URL`                                                                   |
+| `pnpm start`         | Serve the last production build                                                                                                                    |
+| `pnpm db:generate`   | Create a migration after a change to the schema                                                                                                    |
 
 ## Where code goes
 
-| Path           | Contains                                                               | May import             |
-| -------------- | ---------------------------------------------------------------------- | ---------------------- |
-| `src/routes`   | One file per URL or endpoint: input, session, metadata, composition    | features, shared       |
-| `src/features` | One folder per business capability, with its UI, data, logic and tests | own feature, shared    |
-| `src/shared`   | Code that two or more features use                                     | shared                 |
-| `../../packages/editor` | The video editor that this app shares with the extension      | nothing from `src`     |
+| Path                    | Contains                                                               | May import          |
+| ----------------------- | ---------------------------------------------------------------------- | ------------------- |
+| `src/routes`            | One file per URL or endpoint: input, session, metadata, composition    | features, shared    |
+| `src/features`          | One folder per business capability, with its UI, data, logic and tests | own feature, shared |
+| `src/shared`            | Code that two or more features use                                     | shared              |
+| `../../packages/editor` | The video editor that this app shares with the extension               | nothing from `src`  |
 
 Features never import each other. A route combines them and passes data between them, as `src/routes/api/videos/$id/export.ts` does.
 
-File names inside a feature say what the file may do. `eslint.config.mjs` enforces this:
+File names inside a feature say what the file may do. `biome.json` enforces this:
 
-| File                | Does                                             | Never                                       |
-| ------------------- | ------------------------------------------------ | ------------------------------------------- |
-| `*.queries.server.ts` | Database queries                                 | Business rules, vendors                     |
-| `*.service.ts`      | Business rules, permission checks                | Building queries, HTTP responses, calling another service |
-| `use-*.ts`, `*.tsx` | Browser code. Reads the server through the API or the route's loader | Importing a service, a query or a vendor    |
-| `bunny.ts`, `google-drive.ts`, `dropbox.ts`, `midtrans.ts` | One vendor each | Database access                             |
+| File                                                       | Does                                                                 | Never                                                     |
+| ---------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------- |
+| `*.queries.server.ts`                                      | Database queries                                                     | Business rules, vendors                                   |
+| `*.service.ts`                                             | Business rules, permission checks                                    | Building queries, HTTP responses, calling another service |
+| `use-*.ts`, `*.tsx`                                        | Browser code. Reads the server through the API or the route's loader | Importing a service, a query or a vendor                  |
+| `bunny.ts`, `google-drive.ts`, `dropbox.ts`, `midtrans.ts` | One vendor each                                                      | Database access                                           |
 
 ## Rules
 

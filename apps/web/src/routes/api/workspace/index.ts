@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { getCurrentUser } from '#/features/accounts/session'
 import { WorkspaceService } from '#/features/workspaces/workspace.service'
-import { ok, handleApiError, fail } from '#/shared/http/api-response'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const createSchema = z.object({ name: z.string().min(1).max(100) })

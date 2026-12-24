@@ -30,10 +30,11 @@ export function mixAudioTracks(tracks: MediaStreamTrack[]): {
   })
 
   // A destination node always has exactly one track.
-  const mixedTrack = destination.stream.getAudioTracks()[0]!
+  const mixedTrack = destination.stream.getAudioTracks()[0]
+  if (!mixedTrack) throw new Error('The mixed audio has no track')
 
   const cleanup = () => {
-    sources.forEach((source) => source.disconnect())
+    for (const source of sources) source.disconnect()
     destination.disconnect()
     audioContext.close().catch(() => {})
   }

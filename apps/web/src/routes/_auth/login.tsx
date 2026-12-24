@@ -23,7 +23,7 @@ function LoginPage() {
 
   return (
     <div className="w-full max-w-sm">
-      <h1 className="mb-8 text-center text-[2rem] font-normal leading-tight tracking-tight">
+      <h1 className="mb-8 text-center text-[2rem] leading-tight font-normal tracking-tight">
         Straight back to <span className="font-serif-italic">recording</span>
       </h1>
       <LoginForm googleEnabled={googleEnabled} callbackUrl={callbackUrl} />

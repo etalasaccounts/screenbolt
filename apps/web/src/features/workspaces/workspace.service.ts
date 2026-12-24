@@ -1,19 +1,19 @@
+import { ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors'
+import { createInvite, findActiveInvite, getInviteByToken } from './workspace-invites.queries.server'
 import {
-  getWorkspacesForUser,
-  createWorkspace,
-  setActiveWorkspace,
-  getWorkspace,
-  renameWorkspace,
-} from './workspaces.queries.server'
-import {
-  isWorkspaceMember,
   addWorkspaceMember,
   getWorkspaceMemberRole,
+  isWorkspaceMember,
   listWorkspaceMembers,
   removeWorkspaceMember,
 } from './workspace-members.queries.server'
-import { findActiveInvite, createInvite, getInviteByToken } from './workspace-invites.queries.server'
-import { ValidationError, NotFoundError, ForbiddenError } from '#/shared/http/errors'
+import {
+  createWorkspace,
+  getWorkspace,
+  getWorkspacesForUser,
+  renameWorkspace,
+  setActiveWorkspace,
+} from './workspaces.queries.server'
 
 export interface WorkspaceData {
   id: string
@@ -51,7 +51,7 @@ export class WorkspaceService {
   }
 
   static async createWorkspace(userId: string, name: string): Promise<WorkspaceData> {
-    if (!name || !name.trim()) {
+    if (!name?.trim()) {
       throw new ValidationError('Workspace name is required')
     }
 
@@ -126,7 +126,7 @@ export class WorkspaceService {
     workspaceId: string,
     name: string,
   ): Promise<Pick<WorkspaceData, 'id' | 'name'>> {
-    if (!name || !name.trim()) {
+    if (!name?.trim()) {
       throw new ValidationError('Workspace name is required')
     }
 

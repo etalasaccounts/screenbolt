@@ -1,8 +1,8 @@
-import { eq, desc, inArray } from 'drizzle-orm'
+import { desc, eq, inArray } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
-import { workspaces, users, workspaceMembers } from '#/shared/db/schema'
-import { isWorkspaceMember } from './workspace-members.queries.server'
 import { firstRow } from '#/shared/db/first-row'
+import { users, workspaceMembers, workspaces } from '#/shared/db/schema'
+import { isWorkspaceMember } from './workspace-members.queries.server'
 
 export async function getWorkspacesForUser(userId: string) {
   const memberships = await db

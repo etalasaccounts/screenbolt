@@ -14,11 +14,11 @@ import { countExternalViewers } from '#/features/videos/video'
 import { VideoService } from '#/features/videos/video.service'
 import { CommentSection } from '#/features/videos/watching/comment-section'
 import { serializeComments } from '#/features/videos/watching/serialize-comments'
-import { WatchEvent } from '#/features/videos/watching/watch-event'
-import { WatchSkeleton } from '#/features/videos/watching/watch-skeleton'
 import { VideoPlayer } from '#/features/videos/watching/video-player'
 import { VideoTitle } from '#/features/videos/watching/video-title'
 import { ViewTracker } from '#/features/videos/watching/view-tracker'
+import { WatchEvent } from '#/features/videos/watching/watch-event'
+import { WatchSkeleton } from '#/features/videos/watching/watch-skeleton'
 import { formatDate, formatDuration, getUserInitials } from '#/shared/format'
 
 /** Everything returned here reaches the browser, so it lists each field instead of passing the row on. */

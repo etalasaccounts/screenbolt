@@ -1,6 +1,6 @@
 import { findUserById } from '#/shared/db/users.queries.server'
-import { updateUserProfile } from './users.queries.server'
 import { ValidationError } from '#/shared/http/errors'
+import { updateUserProfile } from './users.queries.server'
 
 export interface UserData {
   id: string

@@ -4,9 +4,9 @@ import { z } from 'zod'
 
 import { getCurrentUser } from '#/features/accounts/session'
 import { canOpenVideo } from '#/features/videos/sharing/video-access'
-import { VideoService } from '#/features/videos/video.service'
-import { ok, handleApiError, fail } from '#/shared/http/api-response'
 import { countExternalViewers } from '#/features/videos/video'
+import { VideoService } from '#/features/videos/video.service'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const updateSchema = z.object({

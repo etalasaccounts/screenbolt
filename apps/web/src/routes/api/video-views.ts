@@ -1,10 +1,10 @@
+import { randomUUID } from 'node:crypto'
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
-import { randomUUID } from 'crypto'
 
 import { getCurrentUser } from '#/features/accounts/session'
 import { VideoService } from '#/features/videos/video.service'
-import { ok, handleApiError, fail } from '#/shared/http/api-response'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const viewSchema = z.object({

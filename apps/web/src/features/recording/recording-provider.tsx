@@ -16,13 +16,12 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
-
-import { useScreenRecorder } from './use-screen-recorder'
-import { CountdownOverlay } from './countdown-overlay'
-import { ControlBar } from './control-bar'
-import { SourcePanel } from './source-panel'
-import { CameraBubble } from './camera-bubble'
 import { EditingView } from '#/features/recording/editor/editing-view'
+import { CameraBubble } from './camera-bubble'
+import { ControlBar } from './control-bar'
+import { CountdownOverlay } from './countdown-overlay'
+import { SourcePanel } from './source-panel'
+import { useScreenRecorder } from './use-screen-recorder'
 
 type Phase = 'idle' | 'preparing' | 'countdown' | 'recording' | 'editing'
 
@@ -66,11 +65,11 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
   const phaseRef = useRef<Phase>(phase)
   phaseRef.current = phase
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs only when the listed values change.
   const handleScreenShareEnded = useCallback(() => {
     if (phaseRef.current === 'recording' || phaseRef.current === 'countdown') {
       void handleStop()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const recorder = useScreenRecorder({ onScreenShareEnded: handleScreenShareEnded })
@@ -95,11 +94,11 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs only when the listed values change.
   const openPanel = useCallback(() => {
     if (phaseRef.current !== 'idle') return // already mid-flow somewhere
     setPhase('preparing')
     void recorder.refreshDevices()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   async function handleStartFromPanel() {

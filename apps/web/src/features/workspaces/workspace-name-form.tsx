@@ -1,6 +1,6 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { useQueryClient } from '@tanstack/react-query'
 
 import { ApiClientError, apiPatch } from '#/shared/http/api-fetch'
 
@@ -29,8 +29,11 @@ export function WorkspaceNameForm({ initialName, canEdit = true }: { initialName
   return (
     <form onSubmit={save} className="space-y-4">
       <div>
-        <label className="mb-1.5 block text-[0.8125rem] font-medium text-[#090b0c]/60">Workspace name</label>
+        <label htmlFor="workspace-name" className="mb-1.5 block text-[0.8125rem] font-medium text-[#090b0c]/60">
+          Workspace name
+        </label>
         <input
+          id="workspace-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           disabled={!canEdit}

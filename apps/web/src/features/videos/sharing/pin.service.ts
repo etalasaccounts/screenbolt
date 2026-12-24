@@ -1,4 +1,4 @@
-import { createHash, randomInt, randomUUID } from 'crypto'
+import { createHash, randomInt, randomUUID } from 'node:crypto'
 
 import { addPinAttempt, removePinAttempt } from '#/features/videos/sharing/pin-attempts.queries.server'
 import { getVideo, updateVideoPin } from '#/features/videos/videos.queries.server'

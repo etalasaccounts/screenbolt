@@ -1,5 +1,5 @@
-import { Logo } from '#/shared/ui/logo'
 import { Link } from '@tanstack/react-router'
+import { Logo } from '#/shared/ui/logo'
 
 /**
  * Public header for anonymous viewers on /watch/[id].

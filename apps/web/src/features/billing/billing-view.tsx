@@ -1,7 +1,6 @@
-import { useState, useRef, useEffect } from 'react'
-import { useRouter } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
+import { Link, useRouter } from '@tanstack/react-router'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useBillingPlan } from '#/features/billing/use-billing-plan'
 
@@ -162,7 +161,8 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
         })
       }
 
-      window.snap!.pay(data.data.snapToken, {
+      if (!window.snap) throw new Error('The payment window did not load')
+      window.snap.pay(data.data.snapToken, {
         onSuccess: () => verifyAndReload(),
         onPending: () => verifyAndReload(),
         onError: () => {
@@ -179,12 +179,12 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
     }
   }
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs only when the listed values change.
   useEffect(() => {
     if (autoCheckout && !autoCheckoutFired.current && livePlan === 'free') {
       autoCheckoutFired.current = true
       handleUpgrade(autoCheckout)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoCheckout])
 
   return (
@@ -192,9 +192,9 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
       <div className="mb-9 border-b border-black/[.07] pb-8">
         <div className="mb-3 flex items-center gap-2">
           <span className="h-px w-4 bg-[#090b0c]/40" />
-          <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">Settings</p>
+          <p className="text-[0.6875rem] font-normal tracking-[0.14rem] text-[#090b0c]/45 uppercase">Settings</p>
         </div>
-        <h1 className="text-[2.25rem] font-normal leading-[0.98] tracking-tight text-[#090b0c] md:text-[2.75rem]">
+        <h1 className="text-[2.25rem] leading-[0.98] font-normal tracking-tight text-[#090b0c] md:text-[2.75rem]">
           Your <span className="font-serif-italic">plan</span>
         </h1>
       </div>
@@ -215,8 +215,15 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
       </div>
 
       {liveSub?.status === 'cancelling' && liveSub.currentPeriodEnd && (
-        <section className="mb-6 rounded-3xl border border-amber-200 bg-amber-50 p-5 sm:p-6 flex items-start gap-3">
-          <svg className="mt-0.5 shrink-0 text-amber-500" width="16" height="16" viewBox="0 0 15 15" fill="none">
+        <section className="mb-6 flex items-start gap-3 rounded-3xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
+          <svg
+            aria-hidden="true"
+            className="mt-0.5 shrink-0 text-amber-500"
+            width="16"
+            height="16"
+            viewBox="0 0 15 15"
+            fill="none"
+          >
             <path
               d="M8.4449 0.608765C8.0183 -0.107015 6.9817 -0.107015 6.55509 0.608765L0.161178 11.3368C-0.275824 12.07 0.252503 13 1.10608 13H13.8939C14.7475 13 15.2758 12.07 14.8388 11.3368L8.4449 0.608765ZM7.4141 1.12073C7.45288 1.05566 7.54712 1.05566 7.5859 1.12073L13.9798 11.8488C14.0196 11.9154 13.9715 12 13.8939 12H1.10608C1.02849 12 0.980454 11.9154 1.02018 11.8488L7.4141 1.12073ZM6.8269 4.48611C6.81221 4.10423 7.11783 3.78663 7.5 3.78663C7.88217 3.78663 8.18778 4.10423 8.1731 4.48611L8.01921 8.48686C8.00848 8.76585 7.77908 8.98663 7.5 8.98663C7.22092 8.98663 6.99152 8.76585 6.98079 8.48686L6.8269 4.48611ZM8.24989 10.476C8.24989 10.8902 7.9141 11.226 7.49989 11.226C7.08568 11.226 6.74989 10.8902 6.74989 10.476C6.74989 10.0618 7.08568 9.72599 7.49989 9.72599C7.9141 9.72599 8.24989 10.0618 8.24989 10.476Z"
               fill="currentColor"
@@ -229,7 +236,7 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
             <p className="text-[0.8125rem] text-amber-700/80">
               You still have full access until{' '}
               <span className="font-medium">
-                {new Date(liveSub!.currentPeriodEnd!).toLocaleDateString('id-ID', {
+                {new Date(liveSub.currentPeriodEnd).toLocaleDateString('id-ID', {
                   day: 'numeric',
                   month: 'long',
                   year: 'numeric',
@@ -258,6 +265,7 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
             </p>
             <div className="flex gap-2">
               <button
+                type="button"
                 onClick={() => setShowCancelConfirm(false)}
                 disabled={cancelling}
                 className="flex-1 rounded-xl border border-black/[.08] py-2 text-[0.8125rem] font-medium text-[#090b0c] disabled:opacity-50"
@@ -265,6 +273,7 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
                 Keep plan
               </button>
               <button
+                type="button"
                 onClick={handleCancel}
                 disabled={cancelling}
                 className="flex-1 rounded-xl bg-red-600 py-2 text-[0.8125rem] font-medium text-white disabled:opacity-50"
@@ -284,16 +293,16 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
             return (
               <div
                 key={p}
-                className={`flex flex-col gap-4 rounded-2xl border p-7 min-h-72 transition-shadow duration-200 ${
+                className={`flex min-h-72 flex-col gap-4 rounded-2xl border p-7 transition-shadow duration-200 ${
                   isCurrent
                     ? 'border-transparent bg-[#090b0c]'
-                    : 'border-black/[.08] bg-white hover:shadow-md hover:border-black/[.15] cursor-pointer'
+                    : 'cursor-pointer border-black/[.08] bg-white hover:border-black/[.15] hover:shadow-md'
                 }`}
               >
                 <div>
                   <p className={`mb-0.5 text-[0.9375rem] font-medium ${isCurrent ? 'text-white' : ''}`}>{d.label}</p>
                   <p
-                    className={`mt-4 text-[3rem] font-normal leading-none tracking-tight ${isCurrent ? 'text-white' : 'text-[#090b0c]'}`}
+                    className={`mt-4 text-[3rem] leading-none font-normal tracking-tight ${isCurrent ? 'text-white' : 'text-[#090b0c]'}`}
                   >
                     {d.price}
                     {d.priceSuffix && (
@@ -308,6 +317,7 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
                     <li key={f.text} className="flex items-center gap-2">
                       {f.included ? (
                         <svg
+                          aria-hidden="true"
                           className={`shrink-0 ${isCurrent ? 'text-white/70' : 'text-green-500'}`}
                           width="15"
                           height="15"
@@ -323,6 +333,7 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
                         </svg>
                       ) : (
                         <svg
+                          aria-hidden="true"
                           className={`shrink-0 ${isCurrent ? 'text-white/25' : 'text-[#090b0c]/25'}`}
                           width="15"
                           height="15"
@@ -355,20 +366,23 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
                 </ul>
                 {isCurrent ? (
                   <button
+                    type="button"
                     disabled
-                    className="mt-auto w-full rounded-xl bg-white py-2 text-[0.8125rem] font-medium text-[#090b0c] cursor-default"
+                    className="mt-auto w-full cursor-default rounded-xl bg-white py-2 text-[0.8125rem] font-medium text-[#090b0c]"
                   >
                     Current
                   </button>
                 ) : p === 'free' ? (
                   <button
+                    type="button"
                     disabled
-                    className="mt-auto w-full rounded-xl bg-[#090b0c] py-2 text-[0.8125rem] font-medium text-white cursor-default"
+                    className="mt-auto w-full cursor-default rounded-xl bg-[#090b0c] py-2 text-[0.8125rem] font-medium text-white"
                   >
                     Free
                   </button>
                 ) : (
                   <button
+                    type="button"
                     onClick={() => handleUpgrade(p)}
                     disabled={loading === p}
                     className="mt-auto w-full rounded-xl bg-[#090b0c] py-2 text-[0.8125rem] font-medium text-white disabled:opacity-50"
@@ -383,8 +397,9 @@ export function BillingView({ plan, subscription, clientKey, isProduction, autoC
         {liveSub?.status === 'active' && livePlan !== 'free' && (
           <div className="mt-6 text-center">
             <button
+              type="button"
               onClick={() => setShowCancelConfirm(true)}
-              className="text-[0.8125rem] text-[#090b0c]/40 underline-offset-2 hover:text-red-500 hover:underline transition-colors"
+              className="text-[0.8125rem] text-[#090b0c]/40 underline-offset-2 transition-colors hover:text-red-500 hover:underline"
             >
               Cancel subscription
             </button>

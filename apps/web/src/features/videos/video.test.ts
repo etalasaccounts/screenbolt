@@ -1,8 +1,8 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import {
-  generateVideoTitleWithTimestamp,
-  countExternalViewers,
   calculateTimeSaved,
+  countExternalViewers,
+  generateVideoTitleWithTimestamp,
   TIME_SAVED_WINDOW_DAYS,
 } from './video'
 

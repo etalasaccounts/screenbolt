@@ -1,5 +1,5 @@
-import { Link } from '@tanstack/react-router'
 import { Icon } from '@iconify/react'
+import { Link } from '@tanstack/react-router'
 
 import { Reveal } from '#/shared/ui/reveal'
 import type { BlogPostSummary } from './blog'
@@ -10,14 +10,14 @@ export function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
 
   return (
     <main>
-      <section className="overflow-hidden px-5 pb-16 pt-16 md:px-12 md:pt-24">
+      <section className="overflow-hidden px-5 pt-16 pb-16 md:px-12 md:pt-24">
         <div className="mx-auto max-w-[1280px]">
           <Reveal y={30} duration={800}>
-            <p className="mb-4 text-[0.75rem] font-normal uppercase tracking-[0.125rem] text-[#090b0c]/50">BLOG</p>
-            <h1 className="max-w-3xl text-[3.5rem] font-normal leading-[0.95] tracking-tight text-[#090b0c] md:text-[5rem]">
+            <p className="mb-4 text-[0.75rem] font-normal tracking-[0.125rem] text-[#090b0c]/50 uppercase">BLOG</p>
+            <h1 className="max-w-3xl text-[3.5rem] leading-[0.95] font-normal tracking-tight text-[#090b0c] md:text-[5rem]">
               Guides for a <span className="font-serif-italic">faster</span> way to communicate.
             </h1>
-            <p className="mt-6 max-w-xl text-[1.0625rem] font-normal leading-[1.6] text-[#090b0c]/60">
+            <p className="mt-6 max-w-xl text-[1.0625rem] leading-[1.6] font-normal text-[#090b0c]/60">
               Recording, sharing, and getting your team out of long threads — notes from the people building Screenbolt.
             </p>
           </Reveal>
@@ -41,10 +41,10 @@ export function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
                 />
                 <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="relative z-[2] flex flex-col gap-4 p-8 md:p-12">
-                  <span className="w-fit rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[0.6875rem] font-normal uppercase tracking-[0.1rem] text-white backdrop-blur-md">
+                  <span className="w-fit rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[0.6875rem] font-normal tracking-[0.1rem] text-white uppercase backdrop-blur-md">
                     {featured.category}
                   </span>
-                  <h2 className="max-w-2xl text-[2rem] font-normal leading-[1.05] tracking-tight text-white md:text-[2.75rem]">
+                  <h2 className="max-w-2xl text-[2rem] leading-[1.05] font-normal tracking-tight text-white md:text-[2.75rem]">
                     {featured.title}
                   </h2>
                   <p className="max-w-xl text-[0.9375rem] leading-[1.6] text-white/70">{featured.excerpt}</p>
@@ -73,14 +73,14 @@ export function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
                       loading="lazy"
                       className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute left-4 top-4 z-[1]">
-                      <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[0.6875rem] font-normal uppercase tracking-[0.1rem] text-white backdrop-blur-md">
+                    <div className="absolute top-4 left-4 z-[1]">
+                      <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[0.6875rem] font-normal tracking-[0.1rem] text-white uppercase backdrop-blur-md">
                         {post.category}
                       </span>
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-[1.25rem] font-normal leading-[1.2] tracking-tight text-[#090b0c]">
+                    <h3 className="text-[1.25rem] leading-[1.2] font-normal tracking-tight text-[#090b0c]">
                       {post.title}
                     </h3>
                     <p className="mt-3 flex-1 text-[0.875rem] leading-[1.6] text-[#090b0c]/55">{post.excerpt}</p>

@@ -1,6 +1,6 @@
 import { Reveal } from '#/shared/ui/reveal'
-import { TestimonialCarousel } from './testimonial-carousel'
 import { SmartCards } from './smart-cards'
+import { TestimonialCarousel } from './testimonial-carousel'
 
 export function Testimonials() {
   return (
@@ -16,7 +16,7 @@ export function Testimonials() {
       />
       <div className="relative mx-auto max-w-[1280px]">
         <Reveal y={30} blur={12} duration={900} className="relative mx-auto max-w-4xl text-center">
-          <div className="mb-8 text-[0.75rem] font-normal uppercase tracking-[0.125rem] text-[#090b0c]/50">
+          <div className="mb-8 text-[0.75rem] font-normal tracking-[0.125rem] text-[#090b0c]/50 uppercase">
             WHAT PEOPLE SAY
           </div>
           <TestimonialCarousel />

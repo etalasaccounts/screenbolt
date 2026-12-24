@@ -1,7 +1,7 @@
-import { getSession } from './auth'
-import { getUserById } from './users.queries.server'
 import { ensureActiveWorkspace, isWorkspaceMember } from '#/shared/db/active-workspace.queries.server'
 import { findValidDeviceToken, touchDeviceToken } from '#/shared/db/device-tokens.queries.server'
+import { getSession } from './auth'
+import { getUserById } from './users.queries.server'
 
 export interface ServerUser {
   id: string

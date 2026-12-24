@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'crypto'
+import { createHmac, timingSafeEqual } from 'node:crypto'
 
 /**
  * Who may open a video with a PIN: the owner, and visitors who entered the PIN.

@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
-import { Rnd } from 'react-rnd'
 import { Icon } from '@iconify/react'
+import { useEffect, useState } from 'react'
+import { Rnd } from 'react-rnd'
 import type { DeviceOption } from './use-screen-recorder'
 
 // Draggable top-right panel, matching apps/extension's real recording
@@ -115,12 +115,13 @@ export function SourcePanel({
           }}
         >
           <div className="drag-handle mb-2 flex cursor-grab items-center justify-between px-1 active:cursor-grabbing">
-            <span className="text-[0.6875rem] font-normal uppercase tracking-[0.12em] text-white/45">
+            <span className="text-[0.6875rem] font-normal tracking-[0.12em] text-white/45 uppercase">
               New recording
             </span>
             <Icon icon="solar:menu-dots-bold" style={{ fontSize: '0.875rem' }} className="text-white/25" />
           </div>
 
+          {/** biome-ignore lint/a11y/useSemanticElements: A fieldset would change the layout. */}
           <div className="mb-3 flex gap-2" role="group" aria-label="Recording source">
             <button
               type="button"
@@ -128,7 +129,7 @@ export function SourcePanel({
               disabled={starting || !screenSupported}
               aria-pressed={recordingType === 'screen'}
               title={!screenSupported ? 'Screen recording requires Chrome or Edge on desktop' : undefined}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                 recordingType === 'screen'
                   ? 'bg-white/[.20] text-white'
                   : 'bg-white/[.08] text-white/80 hover:bg-white/[.16]'
@@ -142,7 +143,7 @@ export function SourcePanel({
               onClick={() => onSelectRecordingType?.('camera')}
               disabled={starting}
               aria-pressed={recordingType === 'camera'}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+              className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                 recordingType === 'camera'
                   ? 'bg-white/[.20] text-white'
                   : 'bg-white/[.08] text-white/80 hover:bg-white/[.16]'

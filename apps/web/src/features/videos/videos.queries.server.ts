@@ -1,7 +1,7 @@
-import { desc, eq, asc } from 'drizzle-orm'
+import { asc, desc, eq } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
-import { videos, videoViews, comments } from '#/shared/db/schema'
 import { firstRow } from '#/shared/db/first-row'
+import { comments, videos, videoViews } from '#/shared/db/schema'
 
 export type VideoSource = 'local' | 'bunny' | 'drive' | 'dropbox'
 

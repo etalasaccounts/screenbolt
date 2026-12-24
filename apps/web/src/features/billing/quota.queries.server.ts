@@ -1,4 +1,4 @@
-import { eq, count } from 'drizzle-orm'
+import { count, eq } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
 import { videos } from '#/shared/db/schema'
 

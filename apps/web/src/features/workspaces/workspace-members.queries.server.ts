@@ -4,7 +4,7 @@
 
 import { and, eq } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
-import { workspaceMembers, users } from '#/shared/db/schema'
+import { users, workspaceMembers } from '#/shared/db/schema'
 
 export { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server'
 

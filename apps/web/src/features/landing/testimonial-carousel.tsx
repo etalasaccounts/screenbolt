@@ -41,6 +41,7 @@ export function TestimonialCarousel() {
     }, 5000)
   }
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs only when the listed values change.
   useEffect(() => {
     start()
     return () => {
@@ -55,6 +56,7 @@ export function TestimonialCarousel() {
           const active = i === index
           return (
             <figure
+              // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
               key={i}
               className="absolute inset-0 m-0 flex flex-col items-center justify-center"
               style={{
@@ -64,7 +66,7 @@ export function TestimonialCarousel() {
                 pointerEvents: active ? 'auto' : 'none',
               }}
             >
-              <blockquote className="m-0 text-[2.5rem] font-normal leading-[1.1] tracking-tight text-[#090b0c] md:text-[4rem]">
+              <blockquote className="m-0 text-[2.5rem] leading-[1.1] font-normal tracking-tight text-[#090b0c] md:text-[4rem]">
                 {t.quote}
               </blockquote>
               <figcaption className="mt-8 text-sm font-normal text-[#090b0c]/50">{t.author}</figcaption>
@@ -76,6 +78,8 @@ export function TestimonialCarousel() {
       <div className="mt-12 flex items-center justify-center gap-2">
         {TESTIMONIALS.map((_, i) => (
           <button
+            type="button"
+            // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
             key={i}
             aria-label={`Testimonial ${i + 1}`}
             onClick={() => {

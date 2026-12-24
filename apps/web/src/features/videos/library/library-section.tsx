@@ -1,9 +1,9 @@
+import { Icon } from '@iconify/react'
 import { useRouter } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { Icon } from '@iconify/react'
-import { useVideos } from './use-videos'
 import { LibrarySkeleton } from './library-skeleton'
 import { LibraryView } from './library-view'
+import { useVideos } from './use-videos'
 
 export function LibrarySection() {
   const router = useRouter()

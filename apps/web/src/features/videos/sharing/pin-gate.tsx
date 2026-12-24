@@ -55,6 +55,7 @@ export function PinGate({ videoId }: { videoId: string }) {
             setError(null)
           }}
           placeholder="000000"
+          // biome-ignore lint/a11y/noAutofocus: The field appears because the visitor asked for it.
           autoFocus
           className={`w-40 rounded-xl border px-4 py-3 text-center font-mono text-[1.5rem] tracking-[0.3em] focus:outline-none ${
             error

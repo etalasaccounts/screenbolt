@@ -8,6 +8,7 @@ export function VideoPlayer({ src, poster, title }: { src: string; poster?: stri
   }
 
   return (
+    // biome-ignore lint/a11y/useMediaCaption: Recordings have no captions yet.
     <video
       className="aspect-video w-full rounded-2xl bg-black object-contain"
       src={src}

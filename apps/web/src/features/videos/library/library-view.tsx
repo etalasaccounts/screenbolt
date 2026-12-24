@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react'
-import { VideoCard } from './video-card'
 import { UploadButton } from '#/features/videos/upload/upload-button'
-import { TimeSavedBanner, type TimeSaved } from './time-saved-banner'
+import { type TimeSaved, TimeSavedBanner } from './time-saved-banner'
+import { VideoCard } from './video-card'
 
 interface LibraryViewProps {
   videos: Video[]
@@ -26,9 +26,9 @@ export function LibraryView({ videos, timeSaved }: LibraryViewProps) {
         <div>
           <div className="mb-3 flex items-center gap-2">
             <span className="h-px w-4 bg-[#090b0c]/40" />
-            <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">Library</p>
+            <p className="text-[0.6875rem] font-normal tracking-[0.14rem] text-[#090b0c]/45 uppercase">Library</p>
           </div>
-          <h1 className="text-[2.25rem] font-normal leading-[0.98] tracking-tight text-[#090b0c] md:text-[2.75rem]">
+          <h1 className="text-[2.25rem] leading-[0.98] font-normal tracking-tight text-[#090b0c] md:text-[2.75rem]">
             Your <span className="font-serif-italic">recordings</span>
           </h1>
           <p className="mt-2 text-[0.9375rem] text-[#090b0c]/50">

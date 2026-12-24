@@ -72,6 +72,7 @@ function BlogPostPage() {
 
   return (
     <div className="min-h-screen bg-[#f5f5f2] text-[#090b0c]">
+      {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Search engines read this JSON, and it comes from our own files. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
 

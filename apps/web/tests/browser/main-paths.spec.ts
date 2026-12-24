@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
 /** Creates an account through the form and ends on the video library. */
 async function signUp(page: Page, name: string) {

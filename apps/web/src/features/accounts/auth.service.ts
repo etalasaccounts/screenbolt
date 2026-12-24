@@ -2,11 +2,11 @@
 
 import bcrypt from 'bcryptjs'
 import { findUserById } from '#/shared/db/users.queries.server'
-import { ValidationError, ConflictError } from '#/shared/http/errors'
+import { ConflictError, ValidationError } from '#/shared/http/errors'
 import {
-  findUserByEmail,
   createUserWithPassword,
   createUserWithWorkspace,
+  findUserByEmail,
   updateUserProfile,
 } from './users.queries.server'
 
@@ -41,7 +41,7 @@ export class AuthService {
     const { email, password, name = '' } = input
 
     // Validate email
-    if (!email || !email.includes('@')) {
+    if (!email?.includes('@')) {
       throw new ValidationError('Invalid email format')
     }
 
@@ -80,7 +80,7 @@ export class AuthService {
     const { email, password, name = '' } = input
 
     // Validate email
-    if (!email || !email.includes('@')) {
+    if (!email?.includes('@')) {
       throw new ValidationError('Invalid email format')
     }
 

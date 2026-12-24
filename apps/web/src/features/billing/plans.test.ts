@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ValidationError } from '#/shared/http/errors'
 
 vi.mock('#/shared/db/subscriptions.queries.server', () => ({
@@ -11,9 +11,9 @@ vi.mock('#/shared/db/client', () => ({
   },
 }))
 
-import { getUserSubscription } from '#/shared/db/subscriptions.queries.server'
 import { db } from '#/shared/db/client'
-import { getUserPlan, getPlanLimits, assertVideoQuota, assertDurationAllowed } from './plans'
+import { getUserSubscription } from '#/shared/db/subscriptions.queries.server'
+import { assertDurationAllowed, assertVideoQuota, getPlanLimits, getUserPlan } from './plans'
 
 const mockGetUserSubscription = vi.mocked(getUserSubscription)
 const mockDb = vi.mocked(db)

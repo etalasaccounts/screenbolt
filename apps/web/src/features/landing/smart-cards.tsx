@@ -1,11 +1,11 @@
+import { Icon } from '@iconify/react'
 import { useEffect, useRef, useState } from 'react'
 import { Logo } from '#/shared/ui/logo'
-import { Icon } from '@iconify/react'
-import { Reveal, useInView } from '#/shared/ui/reveal'
 import { Picture } from '#/shared/ui/picture'
+import { Reveal, useInView } from '#/shared/ui/reveal'
 import daisy from './images/daisy.webp?w=320;736&format=avif;webp&as=picture'
-import yard from './images/yard.webp?w=320;843&format=avif;webp&as=picture'
 import sky from './images/sky.webp?w=320;627&format=avif;webp&as=picture'
+import yard from './images/yard.webp?w=320;843&format=avif;webp&as=picture'
 
 const QUESTIONS = [
   {
@@ -37,7 +37,8 @@ function QaRotator() {
     return () => clearInterval(id)
   }, [])
 
-  const current = QUESTIONS[index]! // index stays below the length
+  const current = QUESTIONS[index]
+  if (!current) throw new Error('The index passed the last question')
   const style = {
     transition:
       'opacity 600ms cubic-bezier(.22,1,.36,1), transform 600ms cubic-bezier(.22,1,.36,1), filter 600ms cubic-bezier(.22,1,.36,1)',
@@ -49,12 +50,12 @@ function QaRotator() {
   return (
     <div className="relative h-40">
       <div className="absolute inset-0" style={style}>
-        <p className="mb-3 text-[1rem] font-normal leading-[1.4] text-white">{current.q}</p>
+        <p className="mb-3 text-[1rem] leading-[1.4] font-normal text-white">{current.q}</p>
         <div className="flex items-start gap-2">
           <div className="flex h-5 shrink-0 items-center justify-center rounded-md bg-white/15 px-1.5">
             <Logo alt="" className="h-2 w-auto opacity-80" />
           </div>
-          <p className="m-0 text-[0.75rem] font-normal leading-[1.6] text-white/55">{current.a}</p>
+          <p className="m-0 text-[0.75rem] leading-[1.6] font-normal text-white/55">{current.a}</p>
         </div>
       </div>
     </div>
@@ -75,7 +76,7 @@ function ViewerInsightsChart() {
     let frame: number
     const draw = (now: number) => {
       const t = Math.max(0, Math.min(1, (now - start) / 1400))
-      const eased = 1 - Math.pow(1 - t, 3)
+      const eased = 1 - (1 - t) ** 3
       rectRef.current?.setAttribute('width', String(220 * eased))
       if (t < 1) frame = requestAnimationFrame(draw)
     }
@@ -104,6 +105,7 @@ function ViewerInsightsChart() {
   return (
     <div ref={ref} className="relative mx-auto h-[145px] w-[280px] max-w-full overflow-visible">
       <svg
+        aria-hidden="true"
         viewBox="60 -25 220 145"
         width="100%"
         height="100%"
@@ -193,25 +195,30 @@ function SmartChaptersTree() {
   })
 
   return (
-    <div ref={ref} className="absolute left-4 right-4 top-8 bottom-[110px] z-[2]">
+    <div ref={ref} className="absolute top-8 right-4 bottom-[110px] left-4 z-[2]">
       <svg
+        aria-hidden="true"
         className="absolute inset-0 z-[1] h-full w-full overflow-visible"
         viewBox="0 0 360 380"
         preserveAspectRatio="none"
       >
         <defs>
           {TREE_PATHS.map((d, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
             <path key={i} id={`tree-path-${i}`} d={d} />
           ))}
         </defs>
         <g style={{ transition: 'opacity 700ms ease-out 700ms', opacity: inView ? 1 : 0 }}>
           {TREE_PATHS.map((d, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
             <path key={i} d={d} stroke="rgba(255,255,255,.35)" strokeWidth="1" fill="none" />
           ))}
           {TREE_DOTS.map((p, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
             <circle key={i} cx={p.cx} cy={p.cy} r="2.5" fill="rgba(255,255,255,.9)" />
           ))}
           {TREE_BEGINS.map((begin, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
             <circle key={i} r="3" fill="#fff" style={{ filter: 'drop-shadow(0 0 4px rgba(255,255,255,.8))' }}>
               <animateMotion dur="2.4s" repeatCount="indefinite" begin={begin}>
                 <mpath href={`#tree-path-${i}`} />
@@ -223,7 +230,7 @@ function SmartChaptersTree() {
 
       <div className="relative z-[2] flex h-full flex-col items-center gap-[18px]">
         <div
-          className="rounded-full border px-5 py-2.5 text-[1rem] font-serif-italic text-white"
+          className="font-serif-italic rounded-full border px-5 py-2.5 text-[1rem] text-white"
           style={{
             ...nodeStyle(0),
             borderColor: 'rgba(255,255,255,.25)',
@@ -235,7 +242,7 @@ function SmartChaptersTree() {
         </div>
         <div className="flex gap-4">
           <div
-            className="rounded-full border px-5 py-2.5 text-[1rem] font-serif-italic text-white"
+            className="font-serif-italic rounded-full border px-5 py-2.5 text-[1rem] text-white"
             style={{
               ...nodeStyle(180),
               borderColor: 'rgba(255,255,255,.25)',
@@ -246,7 +253,7 @@ function SmartChaptersTree() {
             Intro
           </div>
           <div
-            className="rounded-full border px-5 py-2.5 text-[1rem] font-serif-italic text-white"
+            className="font-serif-italic rounded-full border px-5 py-2.5 text-[1rem] text-white"
             style={{
               ...nodeStyle(360),
               borderColor: 'rgba(255,255,255,.25)',
@@ -259,20 +266,20 @@ function SmartChaptersTree() {
         </div>
         <div className="flex items-start gap-4">
           <div
-            className="max-w-[160px] rounded-xl px-4 py-2.5 text-[0.75rem] font-normal leading-[1.5] text-black/75"
+            className="max-w-[160px] rounded-xl px-4 py-2.5 text-[0.75rem] leading-[1.5] font-normal text-black/75"
             style={{ ...nodeStyle(540), background: 'rgba(255,255,255,.92)' }}
           >
             Hook, agenda, quick intro
           </div>
           <div
-            className="max-w-[160px] rounded-xl px-4 py-2.5 text-[0.75rem] font-normal leading-[1.5] text-black/75"
+            className="max-w-[160px] rounded-xl px-4 py-2.5 text-[0.75rem] leading-[1.5] font-normal text-black/75"
             style={{ ...nodeStyle(720), background: 'rgba(255,255,255,.92)' }}
           >
             Screen share, walkthrough, highlights
           </div>
         </div>
         <div
-          className="mt-auto rounded-full border px-5 py-2.5 text-[1rem] font-serif-italic text-white"
+          className="font-serif-italic mt-auto rounded-full border px-5 py-2.5 text-[1rem] text-white"
           style={{
             ...nodeStyle(900),
             borderColor: 'rgba(255,255,255,.25)',
@@ -283,7 +290,7 @@ function SmartChaptersTree() {
           Next steps
         </div>
         <div
-          className="max-w-[160px] rounded-xl px-4 py-2.5 text-center text-[0.75rem] font-normal leading-[1.5] text-black/75"
+          className="max-w-[160px] rounded-xl px-4 py-2.5 text-center text-[0.75rem] leading-[1.5] font-normal text-black/75"
           style={{ ...nodeStyle(1080), background: 'rgba(255,255,255,.92)' }}
         >
           Recap, action items, CTA
@@ -306,7 +313,7 @@ export function SmartCards() {
         <div className="absolute inset-0 z-[1] bg-black/50" />
 
         <div
-          className="absolute left-6 right-6 top-8 z-[2] rounded-[20px] border p-5"
+          className="absolute top-8 right-6 left-6 z-[2] rounded-[20px] border p-5"
           style={{
             borderColor: 'rgba(255,255,255,.20)',
             background: 'rgba(255,255,255,.10)',
@@ -322,21 +329,25 @@ export function SmartCards() {
           <div className="mb-4 border-t border-dashed border-white/20" />
           <QaRotator />
           <div className="mt-4 flex items-center justify-between">
-            <button className="flex items-center gap-2 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-[0.8125rem] font-normal text-black">
+            <button
+              type="button"
+              className="flex items-center gap-2 rounded-full bg-white py-1.5 pr-1.5 pl-4 text-[0.8125rem] font-normal text-black"
+            >
               View video
               <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-black text-white">
                 <Icon icon="solar:arrow-right-up-linear" style={{ fontSize: '.75rem' }} />
               </span>
             </button>
+            {/** biome-ignore lint/a11y/useValidAnchor: The page has no target for this link yet. */}
             <a className="text-[0.8125rem] font-normal text-white/80 underline" href="#">
               ASK AI
             </a>
           </div>
         </div>
 
-        <div className="absolute bottom-7 left-6 right-6 z-[2]">
-          <h3 className="mb-2 text-[1.625rem] font-serif-italic tracking-tight text-white">Ask your videos anything</h3>
-          <p className="text-[0.8125rem] font-normal leading-[1.6] text-white/65">
+        <div className="absolute right-6 bottom-7 left-6 z-[2]">
+          <h3 className="font-serif-italic mb-2 text-[1.625rem] tracking-tight text-white">Ask your videos anything</h3>
+          <p className="text-[0.8125rem] leading-[1.6] font-normal text-white/65">
             Type a question and Screenbolt&apos;s AI answers from your video&apos;s transcript.
           </p>
         </div>
@@ -351,14 +362,14 @@ export function SmartCards() {
         />
         <div className="absolute inset-0 z-[1] bg-black/20" />
 
-        <div className="absolute left-6 right-6 top-8 z-[2]">
-          <div className="rounded-[20px] px-5 pb-5 pt-6 text-center" style={{ background: 'rgba(255,255,255,.92)' }}>
-            <div className="mb-1 text-[0.75rem] font-normal leading-[1.5] text-black/50">
+        <div className="absolute top-8 right-6 left-6 z-[2]">
+          <div className="rounded-[20px] px-5 pt-6 pb-5 text-center" style={{ background: 'rgba(255,255,255,.92)' }}>
+            <div className="mb-1 text-[0.75rem] leading-[1.5] font-normal text-black/50">
               Watch time
               <br />
               up this month
             </div>
-            <div className="text-[3.25rem] font-serif-italic leading-none tracking-tight text-black">+18%</div>
+            <div className="font-serif-italic text-[3.25rem] leading-none tracking-tight text-black">+18%</div>
             <div className="h-4" />
             <ViewerInsightsChart />
             <div
@@ -374,14 +385,14 @@ export function SmartCards() {
           </div>
         </div>
 
-        <div className="absolute bottom-7 left-6 right-6 z-[2]">
+        <div className="absolute right-6 bottom-7 left-6 z-[2]">
           <div className="mb-2 flex items-center gap-2">
-            <h3 className="text-[1.625rem] font-serif-italic tracking-tight text-white">Viewer Insights</h3>
-            <span className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[0.625rem] font-normal uppercase tracking-[0.08rem] text-white/75">
+            <h3 className="font-serif-italic text-[1.625rem] tracking-tight text-white">Viewer Insights</h3>
+            <span className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[0.625rem] font-normal tracking-[0.08rem] text-white/75 uppercase">
               Coming soon
             </span>
           </div>
-          <p className="text-[0.8125rem] font-normal leading-[1.6] text-white/65">
+          <p className="text-[0.8125rem] leading-[1.6] font-normal text-white/65">
             Next up: see where viewers watch, rewatch, and drop off — so you can make tighter videos.
           </p>
         </div>
@@ -398,9 +409,9 @@ export function SmartCards() {
 
         <SmartChaptersTree />
 
-        <div className="absolute bottom-7 left-6 right-6 z-[2]">
-          <h3 className="mb-2 text-[1.625rem] font-serif-italic tracking-tight text-white">Smart Chapters</h3>
-          <p className="text-[0.8125rem] font-normal leading-[1.6] text-white/65">
+        <div className="absolute right-6 bottom-7 left-6 z-[2]">
+          <h3 className="font-serif-italic mb-2 text-[1.625rem] tracking-tight text-white">Smart Chapters</h3>
+          <p className="text-[0.8125rem] leading-[1.6] font-normal text-white/65">
             Screenbolt detects topics in your recording and turns them into clickable chapters automatically.
           </p>
         </div>

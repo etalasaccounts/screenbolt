@@ -6,11 +6,11 @@ Status: accepted. Date: 2026-12-24.
 
 The [quality standards](../standards/quality.md) ask for a limit on the JavaScript of each page, checked in CI. Measured on this date, compressed with gzip:
 
-| Page                        | Size         |
-| --------------------------- | ------------ |
-| Library (`/d`, `/home`)     | 203 kB       |
-| Landing page                | 194 kB       |
-| Shared video (`/watch/$id`) | 188 kB       |
+| Page                        | Size          |
+| --------------------------- | ------------- |
+| Library (`/d`, `/home`)     | 203 kB        |
+| Landing page                | 194 kB        |
+| Shared video (`/watch/$id`) | 188 kB        |
 | Every other page            | 182 to 187 kB |
 
 About 180 kB is the same on every page: React, the router, the query library and the recording panel.

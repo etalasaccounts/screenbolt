@@ -4,9 +4,7 @@
  * Tests verify user fetching and profile updates with proper validation.
  */
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ValidationError } from '#/shared/http/errors'
 
 // Mock the database module
@@ -17,8 +15,8 @@ vi.mock('./users.queries.server', () => ({
   updateUserProfile: vi.fn(),
 }))
 
-import { UserService } from './user.service'
 import { findUserById } from '#/shared/db/users.queries.server'
+import { UserService } from './user.service'
 import { updateUserProfile } from './users.queries.server'
 
 const mockFindUserById = vi.mocked(findUserById)

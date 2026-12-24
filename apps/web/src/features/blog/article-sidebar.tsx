@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
-import { Link } from '@tanstack/react-router'
 import { Icon } from '@iconify/react'
+import { Link } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
 
 export type ArticleHeading = { id: string; text: string }
 
@@ -28,7 +28,7 @@ export function ArticleSidebar({ headings }: { headings: ArticleHeading[] }) {
       { rootMargin: '-88px 0px -70% 0px', threshold: 0 },
     )
 
-    els.forEach((el) => observer.observe(el))
+    for (const el of els) observer.observe(el)
     return () => observer.disconnect()
   }, [headings])
 
@@ -36,7 +36,7 @@ export function ArticleSidebar({ headings }: { headings: ArticleHeading[] }) {
     <div className="sticky top-20 flex flex-col gap-8">
       {headings.length > 0 && (
         <nav aria-label="Table of contents">
-          <p className="mb-4 flex items-center gap-2 text-[0.6875rem] font-normal uppercase tracking-[0.125rem] text-[#090b0c]/50">
+          <p className="mb-4 flex items-center gap-2 text-[0.6875rem] font-normal tracking-[0.125rem] text-[#090b0c]/50 uppercase">
             <Icon icon="solar:list-check-linear" style={{ fontSize: '0.875rem' }} />
             On this page
           </p>
@@ -67,7 +67,7 @@ export function ArticleSidebar({ headings }: { headings: ArticleHeading[] }) {
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#090b0c] text-white">
           <Icon icon="solar:videocamera-record-bold" style={{ fontSize: '1.125rem' }} />
         </span>
-        <p className="mt-4 font-serif-italic text-[1.375rem] leading-[1.15] text-[#090b0c]">
+        <p className="font-serif-italic mt-4 text-[1.375rem] leading-[1.15] text-[#090b0c]">
           Record your screen in seconds.
         </p>
         <p className="mt-2 text-[0.8125rem] leading-[1.55] text-[#090b0c]/55">

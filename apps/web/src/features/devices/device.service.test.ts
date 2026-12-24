@@ -5,9 +5,7 @@
  * proper state transitions and error handling.
  */
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the database modules
 vi.mock('#/shared/db/device-tokens.queries.server', () => ({
@@ -25,18 +23,18 @@ vi.mock('./pairing.queries.server', () => ({
   takePairingToken: vi.fn(),
 }))
 
-import { DeviceService } from './device.service'
 import {
   createDeviceToken,
-  revokeDeviceToken,
-  listDeviceTokens,
   generatePairingCode,
+  listDeviceTokens,
+  revokeDeviceToken,
 } from '#/shared/db/device-tokens.queries.server'
+import { DeviceService } from './device.service'
 import {
-  createPairingRequest,
-  getPairingRequest,
   approvePairingRequest,
   attachTokenToPairing,
+  createPairingRequest,
+  getPairingRequest,
   takePairingToken,
 } from './pairing.queries.server'
 

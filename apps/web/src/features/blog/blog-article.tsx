@@ -1,5 +1,5 @@
-import { Link } from '@tanstack/react-router'
 import { Icon } from '@iconify/react'
+import { Link } from '@tanstack/react-router'
 
 import { Reveal } from '#/shared/ui/reveal'
 import { ArticleSidebar } from './article-sidebar'
@@ -23,8 +23,7 @@ function renderRichText(text: string): React.ReactNode[] {
   const pattern = /\[([^\]]+)\]\(([^)]+)\)/g
   let lastIndex = 0
   let key = 0
-  let match: RegExpExecArray | null
-  while ((match = pattern.exec(text)) !== null) {
+  for (const match of text.matchAll(pattern)) {
     if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index))
     const [, label = '', href = ''] = match
     if (href.startsWith('/')) {
@@ -40,7 +39,7 @@ function renderRichText(text: string): React.ReactNode[] {
         </a>,
       )
     }
-    lastIndex = pattern.lastIndex
+    lastIndex = match.index + match[0].length
   }
   if (lastIndex < text.length) nodes.push(text.slice(lastIndex))
   return nodes
@@ -51,7 +50,7 @@ function ContentBlock({ block }: { block: BlogContentBlock }) {
     return (
       <h2
         id={slugify(block.text)}
-        className="mb-4 mt-14 scroll-mt-24 text-[1.75rem] font-normal leading-[1.15] tracking-tight text-[#090b0c]"
+        className="mt-14 mb-4 scroll-mt-24 text-[1.75rem] leading-[1.15] font-normal tracking-tight text-[#090b0c]"
       >
         {block.text}
       </h2>
@@ -86,7 +85,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
 
   return (
     <main>
-      <div className="mx-auto max-w-[1060px] px-5 pb-16 pt-14 md:px-8">
+      <div className="mx-auto max-w-[1060px] px-5 pt-14 pb-16 md:px-8">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_248px] lg:gap-x-14">
           <article className="min-w-0">
             <Link
@@ -99,16 +98,16 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
 
             <Reveal y={20} duration={700}>
               <header>
-                <span className="mb-5 inline-block rounded-full border border-black/[.10] px-3 py-1 text-[0.6875rem] font-normal uppercase tracking-[0.1rem] text-[#090b0c]/60">
+                <span className="mb-5 inline-block rounded-full border border-black/[.10] px-3 py-1 text-[0.6875rem] font-normal tracking-[0.1rem] text-[#090b0c]/60 uppercase">
                   {post.category}
                 </span>
-                <h1 className="text-[2.25rem] font-normal leading-[1.08] tracking-tight text-[#090b0c] md:text-[3.25rem]">
+                <h1 className="text-[2.25rem] leading-[1.08] font-normal tracking-tight text-[#090b0c] md:text-[3.25rem]">
                   {post.title}
                 </h1>
                 <p className="mt-5 text-[1.125rem] leading-[1.6] text-[#090b0c]/55">{post.excerpt}</p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3 border-y border-black/[.08] py-5 text-[0.875rem] text-[#090b0c]/50">
-                  <address className="not-italic font-normal text-[#090b0c]/80">{post.author.name}</address>
+                  <address className="font-normal text-[#090b0c]/80 not-italic">{post.author.name}</address>
                   <span>·</span>
                   <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
                   <span>·</span>
@@ -141,7 +140,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                     style={{ fontSize: '1rem' }}
                   />
                 </summary>
-                <ul className="border-t border-black/[.06] px-3 pb-3 pt-2">
+                <ul className="border-t border-black/[.06] px-3 pt-2 pb-3">
                   {headings.map((h) => (
                     <li key={h.id}>
                       <a
@@ -158,6 +157,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
 
             <div className="mt-12">
               {post.content.map((block, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
                 <ContentBlock key={i} block={block} />
               ))}
 
@@ -170,7 +170,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                 </p>
                 <Link
                   to="/signup"
-                  className="mt-1 flex items-center gap-2 rounded-full bg-[#090b0c] py-2 pl-6 pr-2 text-[0.9375rem] font-normal text-white transition-opacity hover:opacity-85"
+                  className="mt-1 flex items-center gap-2 rounded-full bg-[#090b0c] py-2 pr-2 pl-6 text-[0.9375rem] font-normal text-white transition-opacity hover:opacity-85"
                 >
                   Start recording free
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#090b0c]">
@@ -190,7 +190,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
       {related.length > 0 && (
         <section className="border-t border-black/[.08] px-5 py-16 md:px-12">
           <div className="mx-auto max-w-[1280px]">
-            <p className="mb-8 text-[0.75rem] font-normal uppercase tracking-[0.125rem] text-[#090b0c]/50">
+            <p className="mb-8 text-[0.75rem] font-normal tracking-[0.125rem] text-[#090b0c]/50 uppercase">
               MORE FROM THE BLOG
             </p>
             <div className="grid gap-6 md:grid-cols-3">
@@ -210,7 +210,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                     />
                   </div>
                   <div className="p-5">
-                    <h3 className="text-[1rem] font-normal leading-[1.3] tracking-tight text-[#090b0c]">{p.title}</h3>
+                    <h3 className="text-[1rem] leading-[1.3] font-normal tracking-tight text-[#090b0c]">{p.title}</h3>
                     <span className="mt-3 block text-[0.75rem] text-[#090b0c]/40">{p.readingTime} min read</span>
                   </div>
                 </Link>

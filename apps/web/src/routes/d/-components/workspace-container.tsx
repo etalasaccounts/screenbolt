@@ -1,9 +1,9 @@
+import { Icon } from '@iconify/react'
 import { useRouter } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { Icon } from '@iconify/react'
 import { useCurrentUser } from '#/features/accounts/use-current-user'
-import { useWorkspaces } from '#/features/workspaces/use-workspaces'
 import { useWorkspaceMembers } from '#/features/workspaces/use-workspace-members'
+import { useWorkspaces } from '#/features/workspaces/use-workspaces'
 import { WorkspaceSkeleton } from '#/features/workspaces/workspace-skeleton'
 import { WorkspaceView } from '#/features/workspaces/workspace-view'
 

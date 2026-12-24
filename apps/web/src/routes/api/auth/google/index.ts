@@ -4,8 +4,8 @@ import { setCookie } from '@tanstack/react-start/server'
 import { getCurrentUser } from '#/features/accounts/session'
 import { CloudOAuthService } from '#/features/cloud-storage/cloud-oauth.service'
 import { generateOAuthState } from '#/features/cloud-storage/oauth-state'
-import { redirectTo } from '#/shared/http/redirect'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { redirectTo } from '#/shared/http/redirect'
 
 export const Route = createFileRoute('/api/auth/google/')({
   server: {

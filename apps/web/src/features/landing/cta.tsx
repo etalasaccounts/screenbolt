@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react'
-import { Reveal } from '#/shared/ui/reveal'
 import { Picture } from '#/shared/ui/picture'
+import { Reveal } from '#/shared/ui/reveal'
 import landscape from './images/landscape.webp?w=640;1308&format=avif;webp&as=picture'
 
 export function Cta() {
@@ -17,15 +17,16 @@ export function Cta() {
       />
       <div className="absolute inset-0 z-[1] bg-black/[.42]" />
       <Reveal y={30} blur={12} duration={800} className="relative z-[2] mx-auto flex max-w-3xl flex-col items-center">
-        <p className="mb-5 text-xs font-normal uppercase tracking-[0.16rem] text-white/50">START TODAY</p>
-        <h2 className="text-[3rem] font-normal leading-[0.9] tracking-tight text-white md:text-[5.5rem]">
+        <p className="mb-5 text-xs font-normal tracking-[0.16rem] text-white/50 uppercase">START TODAY</p>
+        <h2 className="text-[3rem] leading-[0.9] font-normal tracking-tight text-white md:text-[5.5rem]">
           Stop typing.
           <br />
           <span className="font-serif-italic">Start recording.</span>
         </h2>
         <a
+          // biome-ignore lint/a11y/useValidAnchor: The page has no target for this link yet.
           href="#"
-          className="mt-9 flex items-center gap-2 rounded-full bg-white py-2 pl-6 pr-2 text-[0.9375rem] font-normal text-[#090b0c] transition-opacity hover:opacity-85"
+          className="mt-9 flex items-center gap-2 rounded-full bg-white py-2 pr-2 pl-6 text-[0.9375rem] font-normal text-[#090b0c] transition-opacity hover:opacity-85"
         >
           Start recording free
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#090b0c] text-white">

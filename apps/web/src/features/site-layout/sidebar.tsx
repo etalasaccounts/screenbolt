@@ -1,13 +1,11 @@
-import { useState } from 'react'
-import { Logo } from '#/shared/ui/logo'
-import { useQueryClient } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
-import { useLocation, useRouter } from '@tanstack/react-router'
 import { Icon } from '@iconify/react'
+import { useQueryClient } from '@tanstack/react-query'
+import { Link, useLocation, useRouter } from '@tanstack/react-router'
+import { useState } from 'react'
 import { toast } from 'sonner'
-
 import { getUserInitials } from '#/shared/format'
 import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
+import { Logo } from '#/shared/ui/logo'
 
 interface ShellUser {
   id: string
@@ -205,13 +203,15 @@ export function Sidebar({
 
             {wsOpen && (
               <>
+                {/** biome-ignore lint/a11y/useKeyWithClickEvents: A click outside closes it. The button that opens it does too. */}
+                {/** biome-ignore lint/a11y/noStaticElementInteractions: A click outside closes it. The button that opens it does too. */}
                 <div className="fixed inset-0 z-40" onClick={() => setWsOpen(false)} />
                 {/* Opens upward: this card is pinned to the bottom of a full-height
                     sidebar, so a downward panel would run off the viewport.
                     Width tracks the card (left-0 right-0) rather than a fixed
                     w-64, which overhung the 15rem sidebar. */}
-                <div className="absolute bottom-full left-0 right-0 z-50 mb-2 max-h-[60vh] overflow-y-auto rounded-2xl border border-black/[.08] bg-white/95 p-2 shadow-[0_16px_48px_rgba(0,0,0,.12)] backdrop-blur-xl">
-                  <p className="px-2 pb-1 pt-1 text-[0.6875rem] uppercase tracking-[0.12rem] text-[#090b0c]/40">
+                <div className="absolute right-0 bottom-full left-0 z-50 mb-2 max-h-[60vh] overflow-y-auto rounded-2xl border border-black/[.08] bg-white/95 p-2 shadow-[0_16px_48px_rgba(0,0,0,.12)] backdrop-blur-xl">
+                  <p className="px-2 pt-1 pb-1 text-[0.6875rem] tracking-[0.12rem] text-[#090b0c]/40 uppercase">
                     Workspaces
                   </p>
                   {workspaces.map((ws) => (
@@ -266,7 +266,7 @@ export function Sidebar({
               <div className="flex items-center gap-1.5">
                 <p className="truncate text-[0.8125rem] font-medium text-[#090b0c]">{user.name ?? 'Account'}</p>
                 <span
-                  className={`shrink-0 rounded px-1.5 py-0.5 text-[0.625rem] font-semibold leading-none ${PLAN_BADGE[plan].className}`}
+                  className={`shrink-0 rounded px-1.5 py-0.5 text-[0.625rem] leading-none font-semibold ${PLAN_BADGE[plan].className}`}
                 >
                   {PLAN_BADGE[plan].label}
                 </span>

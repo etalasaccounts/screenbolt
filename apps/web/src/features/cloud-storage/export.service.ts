@@ -5,11 +5,11 @@
  * to Google Drive or Dropbox. Vendor calls live in google-drive.ts and dropbox.ts.
  */
 
-import { getGoogleTokens, saveGoogleTokens, getDropboxTokens, saveDropboxTokens } from './cloud-tokens.queries.server'
-import { uploadFileToGoogleDrive, refreshGoogleAccessToken } from './google-drive'
-import { uploadFileToDropbox, refreshDropboxAccessToken } from './dropbox'
-import { NotFoundError, ForbiddenError, ValidationError, BadGatewayError } from '#/shared/http/errors'
+import { BadGatewayError, ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors'
 import { VIDEO_TRANSFER_TIMEOUT_MS } from '#/shared/http/time-limits'
+import { getDropboxTokens, getGoogleTokens, saveDropboxTokens, saveGoogleTokens } from './cloud-tokens.queries.server'
+import { refreshDropboxAccessToken, uploadFileToDropbox } from './dropbox'
+import { refreshGoogleAccessToken, uploadFileToGoogleDrive } from './google-drive'
 
 /** The parts of a video that an export needs. The route loads it from the videos feature. */
 export interface ExportableVideo {
@@ -115,7 +115,7 @@ export class ExportService {
     }
 
     // Validate that the video has a downloadable source
-    if (!video.videoUrl || !video.videoUrl.startsWith('http')) {
+    if (!video.videoUrl?.startsWith('http')) {
       throw new ValidationError('Video has no downloadable source')
     }
 
@@ -142,7 +142,7 @@ export class ExportService {
 
     // Branch on provider and upload
     if (provider === 'drive') {
-      const accessToken = await this.resolveGoogleAccessToken(userId)
+      const accessToken = await ExportService.resolveGoogleAccessToken(userId)
       const fileId = await uploadFileToGoogleDrive({
         accessToken,
         name: `${safeTitle}.${ext}`,
@@ -157,7 +157,7 @@ export class ExportService {
     }
 
     // provider === 'dropbox'
-    const accessToken = await this.resolveDropboxAccessToken(userId)
+    const accessToken = await ExportService.resolveDropboxAccessToken(userId)
     const result = await uploadFileToDropbox({
       accessToken,
       path: `/Screenbolt/${safeTitle}.${ext}`,

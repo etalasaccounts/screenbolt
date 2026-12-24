@@ -5,20 +5,20 @@
  * Delegates database operations to videos.queries.server.ts and comments.queries.server.ts.
  */
 
+import { createComment as dbCreateComment } from './comments.queries.server'
+import { calculateTimeSaved, countExternalViewers, generateVideoTitleWithTimestamp } from './video'
 import {
-  getVideos,
-  getVideo,
-  getVideoWithComments,
-  getCommentsForVideo,
-  getPublicVideos,
   createVideo as dbCreateVideo,
+  deleteVideo as dbDeleteVideo,
   updateVideo as dbUpdateVideo,
   updateVideoTitle as dbUpdateVideoTitle,
-  deleteVideo as dbDeleteVideo,
+  getCommentsForVideo,
+  getPublicVideos,
+  getVideo,
+  getVideos,
+  getVideoWithComments,
   recordVideoView,
 } from './videos.queries.server'
-import { createComment as dbCreateComment } from './comments.queries.server'
-import { generateVideoTitleWithTimestamp, calculateTimeSaved, countExternalViewers } from './video'
 
 export class VideoService {
   /**

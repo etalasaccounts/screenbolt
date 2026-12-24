@@ -35,7 +35,7 @@ export function EditorFrameClient() {
           // Terminal action -- leave the SPA/iframe entirely rather than try
           // to thread a client-side router navigation across the iframe
           // boundary.
-          window.top!.location.href = `/watch/${video.id}`
+          if (window.top) window.top.location.href = `/watch/${video.id}`
         }}
       />
     </Suspense>

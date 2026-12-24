@@ -44,13 +44,13 @@ export function Pricing() {
     <section id="pricing" className="overflow-hidden bg-[#f5f5f2] px-5 py-20 md:px-12">
       <div className="mx-auto max-w-[1280px]">
         <div className="mb-20 text-center">
-          <div className="mb-4 text-[0.75rem] font-normal uppercase tracking-[0.125rem] text-[#090b0c]/50">PRICING</div>
+          <div className="mb-4 text-[0.75rem] font-normal tracking-[0.125rem] text-[#090b0c]/50 uppercase">PRICING</div>
           <Reveal y={30} blur={12} duration={800}>
             <h2 className="m-0 text-[#090b0c]">
-              <span className="block text-[3.5rem] font-normal leading-none tracking-tight md:text-[4.5rem]">
+              <span className="block text-[3.5rem] leading-none font-normal tracking-tight md:text-[4.5rem]">
                 Start free. Upgrade
               </span>
-              <span className="block font-serif-italic text-[3.5rem] leading-none tracking-tight md:text-[4.5rem]">
+              <span className="font-serif-italic block text-[3.5rem] leading-none tracking-tight md:text-[4.5rem]">
                 when you&apos;re ready
               </span>
             </h2>
@@ -73,7 +73,7 @@ export function Pricing() {
                 }
               >
                 <p
-                  className={`flex items-center justify-between text-xs font-normal uppercase tracking-[0.14rem] ${dark ? 'text-white/50' : 'text-[#090b0c]/50'}`}
+                  className={`flex items-center justify-between text-xs font-normal tracking-[0.14rem] uppercase ${dark ? 'text-white/50' : 'text-[#090b0c]/50'}`}
                 >
                   <span>{plan.name}</span>
                   {plan.badge && (
@@ -83,7 +83,7 @@ export function Pricing() {
                   )}
                 </p>
                 <p
-                  className={`mt-6 text-[3.5rem] font-normal leading-none tracking-tight ${dark ? 'text-white' : 'text-[#090b0c]'}`}
+                  className={`mt-6 text-[3.5rem] leading-none font-normal tracking-tight ${dark ? 'text-white' : 'text-[#090b0c]'}`}
                 >
                   {plan.price}
                   {plan.priceSuffix && (
@@ -107,8 +107,8 @@ export function Pricing() {
                   href={plan.href}
                   className={
                     dark
-                      ? 'mt-auto flex items-center justify-between rounded-full bg-[#f5f5f2] px-5 py-3 text-xs font-normal uppercase tracking-wider text-[#090b0c] transition-opacity hover:opacity-80'
-                      : 'mt-auto flex items-center justify-between rounded-full border border-black/20 px-5 py-3 text-xs font-normal uppercase tracking-wider text-[#090b0c] transition-colors hover:bg-[#090b0c] hover:text-white'
+                      ? 'mt-auto flex items-center justify-between rounded-full bg-[#f5f5f2] px-5 py-3 text-xs font-normal tracking-wider text-[#090b0c] uppercase transition-opacity hover:opacity-80'
+                      : 'mt-auto flex items-center justify-between rounded-full border border-black/20 px-5 py-3 text-xs font-normal tracking-wider text-[#090b0c] uppercase transition-colors hover:bg-[#090b0c] hover:text-white'
                   }
                 >
                   {plan.cta}

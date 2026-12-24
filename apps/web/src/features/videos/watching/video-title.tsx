@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
+import { useState } from 'react'
 import { toast } from 'sonner'
 
 import { ApiClientError, apiPut } from '#/shared/http/api-fetch'
@@ -46,7 +46,7 @@ export function VideoTitle({
   }
 
   if (!editable) {
-    return <h1 className="text-[1.5rem] font-normal leading-tight tracking-tight md:text-[1.75rem]">{initialTitle}</h1>
+    return <h1 className="text-[1.5rem] leading-tight font-normal tracking-tight md:text-[1.75rem]">{initialTitle}</h1>
   }
 
   if (renaming) {
@@ -62,9 +62,10 @@ export function VideoTitle({
           }
         }}
         onBlur={saveTitle}
+        // biome-ignore lint/a11y/noAutofocus: The field appears because the visitor asked for it.
         autoFocus
         disabled={busy}
-        className="w-full rounded-lg border border-black/[.15] bg-white px-2 py-1 text-[1.5rem] font-normal leading-tight tracking-tight outline-none md:text-[1.75rem]"
+        className="w-full rounded-lg border border-black/[.15] bg-white px-2 py-1 text-[1.5rem] leading-tight font-normal tracking-tight outline-none md:text-[1.75rem]"
       />
     )
   }
@@ -74,7 +75,7 @@ export function VideoTitle({
       type="button"
       onClick={() => setRenaming(true)}
       title="Click to rename"
-      className="rounded-lg text-left text-[1.5rem] font-normal leading-tight tracking-tight transition-colors hover:bg-black/[.04] md:text-[1.75rem]"
+      className="rounded-lg text-left text-[1.5rem] leading-tight font-normal tracking-tight transition-colors hover:bg-black/[.04] md:text-[1.75rem]"
     >
       {initialTitle}
     </button>

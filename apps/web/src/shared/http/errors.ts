@@ -2,12 +2,13 @@
  * Base API error class for consistent error handling
  */
 export class ApiError extends Error {
-  constructor(
-    message: string,
-    public status: number,
-    public code: string,
-  ) {
+  readonly status: number
+  readonly code: string
+
+  constructor(message: string, status: number, code: string) {
     super(message)
+    this.status = status
+    this.code = code
     this.name = 'ApiError'
     // Maintain proper prototype chain for instanceof checks
     Object.setPrototypeOf(this, ApiError.prototype)
@@ -43,11 +44,14 @@ export class NotFoundError extends ApiError {
  * Thrown when input validation fails
  */
 export class ValidationError extends ApiError {
+  readonly details: Record<string, unknown> | Array<Record<string, unknown>> | undefined
+
   constructor(
     message: string = 'Validation failed',
-    public details?: Record<string, unknown> | Array<Record<string, unknown>>,
+    details?: Record<string, unknown> | Array<Record<string, unknown>>,
   ) {
     super(message, 400, 'VALIDATION_ERROR')
+    this.details = details
     this.name = 'ValidationError'
     Object.setPrototypeOf(this, ValidationError.prototype)
   }

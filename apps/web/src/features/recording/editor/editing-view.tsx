@@ -9,8 +9,9 @@
 // and discarding back to the library when the editor's own nav asks to
 // (PlayerNav's logo/Cancel -> chrome.runtime.sendMessage("open-home") ->
 // src/features/recording/editor/chrome-shim.ts forwards it here as "screenbolt-editor-discard").
-import { useEffect, useRef, useState } from 'react'
+
 import { Icon } from '@iconify/react'
+import { useEffect, useRef, useState } from 'react'
 
 export function EditingView({ blob, onDiscard }: { blob: Blob; onDiscard: () => void }) {
   const iframeRef = useRef<HTMLIFrameElement>(null)

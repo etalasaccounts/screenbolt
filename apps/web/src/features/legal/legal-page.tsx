@@ -28,7 +28,7 @@ export function LegalPage({
       </header>
 
       <main className="mx-auto max-w-3xl px-4 py-12">
-        <h1 className="text-[2.25rem] font-normal leading-tight tracking-tight">{title}</h1>
+        <h1 className="text-[2.25rem] leading-tight font-normal tracking-tight">{title}</h1>
         <p className="mt-2 text-[0.875rem] text-[#090b0c]/45">Last updated: {lastUpdated}</p>
 
         <div className="mt-10 space-y-10">
@@ -38,7 +38,8 @@ export function LegalPage({
               {section.blocks.map((block, i) => {
                 if (block.kind === 'h3') {
                   return (
-                    <h3 key={i} className="mb-2 mt-5 text-base font-medium text-[#090b0c]/80">
+                    // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
+                    <h3 key={i} className="mt-5 mb-2 text-base font-medium text-[#090b0c]/80">
                       {block.text}
                     </h3>
                   )
@@ -46,6 +47,7 @@ export function LegalPage({
                 if (block.kind === 'list') {
                   return (
                     <ul
+                      // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
                       key={i}
                       className="mb-3 list-disc space-y-1.5 pl-6 text-[0.9375rem] leading-relaxed text-[#090b0c]/70"
                     >
@@ -56,6 +58,7 @@ export function LegalPage({
                   )
                 }
                 return (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
                   <p key={i} className="mb-3 text-[0.9375rem] leading-relaxed text-[#090b0c]/70">
                     {block.text}
                   </p>

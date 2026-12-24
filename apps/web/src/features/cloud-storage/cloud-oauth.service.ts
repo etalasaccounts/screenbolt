@@ -3,13 +3,13 @@
 import { findUserById } from '#/shared/db/users.queries.server'
 import { ValidationError } from '#/shared/http/errors'
 import {
-  updateGoogleTokens,
+  clearDropboxTokens,
   clearGoogleTokens,
   updateDropboxTokens,
-  clearDropboxTokens,
+  updateGoogleTokens,
 } from './cloud-tokens.queries.server'
-import { generateDropboxAuthUrl, exchangeDropboxCode, isDropboxConfigured } from './dropbox'
-import { generateGoogleDriveAuthUrl, exchangeGoogleDriveCode, isDriveConfigured } from './google-drive'
+import { exchangeDropboxCode, generateDropboxAuthUrl, isDropboxConfigured } from './dropbox'
+import { exchangeGoogleDriveCode, generateGoogleDriveAuthUrl, isDriveConfigured } from './google-drive'
 
 export class CloudOAuthService {
   /**

@@ -1,6 +1,6 @@
-import { Logo } from '#/shared/ui/logo'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import { Logo } from '#/shared/ui/logo'
 
 /**
  * Landing header. Floats transparently over the dark video hero (white logo),
@@ -32,7 +32,7 @@ export function LandingNav() {
 
   return (
     <nav
-      className={`fixed left-0 right-0 top-0 z-50 border-b px-4 py-4 transition-colors duration-300 md:px-8 ${
+      className={`fixed top-0 right-0 left-0 z-50 border-b px-4 py-4 transition-colors duration-300 md:px-8 ${
         scrolled ? 'border-black/[.06] bg-[#f5f5f2]/85 backdrop-blur-md' : 'border-transparent'
       }`}
     >

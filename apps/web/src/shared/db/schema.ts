@@ -1,15 +1,15 @@
-import {
-  pgTable,
-  pgEnum,
-  text,
-  integer,
-  timestamp,
-  primaryKey,
-  doublePrecision,
-  boolean,
-  type AnyPgColumn,
-} from 'drizzle-orm/pg-core'
 import { relations } from 'drizzle-orm'
+import {
+  type AnyPgColumn,
+  boolean,
+  doublePrecision,
+  integer,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+} from 'drizzle-orm/pg-core'
 
 /**
  * Screenbolt database schema (Drizzle + Postgres/Neon).

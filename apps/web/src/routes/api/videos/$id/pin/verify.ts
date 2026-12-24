@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { setCookie } from '@tanstack/react-start/server'
 import { z } from 'zod'
-import { PIN_COOKIE_OPTIONS, pinCookieName, pinCookieValue } from '#/features/videos/sharing/video-access'
 import { PinService } from '#/features/videos/sharing/pin.service'
+import { PIN_COOKIE_OPTIONS, pinCookieName, pinCookieValue } from '#/features/videos/sharing/video-access'
 import { VideoService } from '#/features/videos/video.service'
-import { ok, fail, handleApiError } from '#/shared/http/api-response'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const schema = z.object({ pin: z.string() })

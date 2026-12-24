@@ -154,7 +154,7 @@ function makeRuntime() {
       // chrome-extension://<id>/<path> resolves against the extension's
       // origin -- see the packages/editor call sites that were simplified
       // to plain "/assets/..." strings for the same reason.
-      return '/' + String(path).replace(/^\/+/, '')
+      return `/${String(path).replace(/^\/+/, '')}`
     },
     getManifest() {
       return { version: '0.0.0' }
@@ -316,7 +316,7 @@ export function installChromeShim() {
   // the blob and immediately calls mediabunny's webm->mp4 conversion just
   // to load the editor -- most of what made recordings show up as an
   // unplayable black frame with a dead transport.
-  window.chrome!.storage!.local!.set({
+  window.chrome?.storage?.local?.set({
     lastRecordingBackendRef: { backend: 'opfs', fileName: 'web-recording.webm' },
   })
 }

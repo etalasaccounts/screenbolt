@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { db } from './client'
-import { users } from './schema'
 import type { User } from './schema'
+import { users } from './schema'
 
 /**
  * Find a user by their ID.

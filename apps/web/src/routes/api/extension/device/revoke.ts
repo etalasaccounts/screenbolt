@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 import { getCurrentUser } from '#/features/accounts/session'
 import { DeviceService } from '#/features/devices/device.service'
-import { ok, handleApiError, fail } from '#/shared/http/api-response'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const revokeSchema = z.object({ deviceId: z.string().min(1) })
