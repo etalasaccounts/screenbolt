@@ -10,7 +10,7 @@
  *   node scripts/check-pattern.mjs                 # check every API route
  *   node scripts/check-pattern.mjs <paths...>      # check only these (pre-commit)
  *
- * Exits 1 if any route violates the pattern. See PATTERN.md for the contract.
+ * Exits 1 if any route violates the pattern. See docs/stack/nextjs.md for the contract.
  */
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -18,7 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const WEB_DIR = path.resolve(import.meta.dirname, "..");
-const API_DIR = path.join(WEB_DIR, "app", "api");
+const API_DIR = path.join(WEB_DIR, "src", "app", "api");
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 /** Known rule names for validation of EXEMPT entries. */
@@ -55,57 +55,57 @@ try {
  * rules carve out specific exemptions without blanket-exempting the file.
  */
 const EXEMPT = {
-  "app/api/auth/[...nextauth]/route.ts": {
+  "src/app/api/auth/[...nextauth]/route.ts": {
     rules: "*",
     reason:
       "Three-line re-export of NextAuth `handlers`; there is no handler body to inspect.",
   },
-  "app/api/auth/signup/route.ts": {
+  "src/app/api/auth/signup/route.ts": {
     rules: ["auth"],
     reason:
       "Public endpoint: signup is what creates the user, so it cannot require an authenticated caller.",
   },
-  "app/api/video-views/route.ts": {
+  "src/app/api/video-views/route.ts": {
     rules: ["auth"],
     reason:
       "Public endpoint: records views on shared videos, which anonymous viewers must be able to hit. Attribution falls back to a session id when there is no user.",
   },
-  "app/api/videos/[id]/route.ts": {
+  "src/app/api/videos/[id]/route.ts": {
     rules: ["auth:GET"],
     reason:
       "GET is public: fetches video detail for shared video links, which anonymous viewers must be able to access. PUT and DELETE require authentication and are not exempted.",
   },
-  "app/api/videos/[id]/comments/route.ts": {
+  "src/app/api/videos/[id]/comments/route.ts": {
     rules: ["auth:GET"],
     reason:
       "GET is public: fetches comments on shared videos, which anonymous viewers must be able to read. POST requires authentication and is not exempted.",
   },
-  "app/api/extension/pair/init/route.ts": {
+  "src/app/api/extension/pair/init/route.ts": {
     rules: ["auth", "envelope", "no-manual-status"],
     reason:
       "Public endpoint: the extension generates a pairing code before any user has signed in, so there is no caller to authenticate yet. Frozen external contract with Chrome extension; response shape is audited separately by contract-frozen rule.",
   },
-  "app/api/extension/pair/status/route.ts": {
+  "src/app/api/extension/pair/status/route.ts": {
     rules: ["auth", "envelope", "no-manual-status"],
     reason:
       "Public endpoint: the unpaired extension polls pairing status by code alone. The code is the bearer credential. Frozen external contract with Chrome extension; response shape is audited separately by contract-frozen rule.",
   },
-  "app/api/upload/route.ts": {
+  "src/app/api/upload/route.ts": {
     rules: ["envelope", "no-manual-status", "response-shape"],
     reason:
       "Frozen external contract with web and extension clients; response shape is audited separately by contract-frozen rule.",
   },
-  "app/api/videos/[id]/pin/verify/route.ts": {
+  "src/app/api/videos/[id]/pin/verify/route.ts": {
     rules: ["auth"],
     reason:
       "Public endpoint: PIN verification for protected videos. No user session required — any viewer with the correct PIN may verify.",
   },
-  "app/api/billing/webhook/route.ts": {
+  "src/app/api/billing/webhook/route.ts": {
     rules: ["auth"],
     reason:
       "Public endpoint: Midtrans payment notification webhook. Authentication is performed via SHA512 signature verification on the payload rather than a user session.",
   },
-  "app/api/billing/cron/route.ts": {
+  "src/app/api/billing/cron/route.ts": {
     rules: ["auth", "envelope", "no-manual-status"],
     reason:
       "Bearer-token-secured cron endpoint: called by an external scheduler with Authorization: Bearer <CRON_SECRET>. No user session exists; authentication is the shared secret rather than a user session. Response shape is a plain { ok: true } or { error } rather than the ok()/fail() envelope.",
@@ -213,11 +213,11 @@ function checkRoute(absPath) {
     violations.push({ line: lineOf(src, idx), rule, message });
   };
 
-  // --- file-level: service layer ---
-  // Check service IMPORT count only at file level (exactly one import is required).
-  // The "service is actually called" check is per-handler (see below in handler loop).
+  // --- file-level: feature service ---
+  // A route calls at least one service, and may combine services of several
+  // features. The "service is actually called" check is per handler, below.
   const serviceImports = [
-    ...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']@\/lib\/services\/[^"']+["']/g),
+    ...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']#\/features\/[^"']+\.service["']/g),
   ];
   const imported = serviceImports.flatMap((m) =>
     m[1]
@@ -227,13 +227,7 @@ function checkRoute(absPath) {
   );
 
   if (serviceImports.length === 0) {
-    add(0, "service", "No service imported. API routes must delegate to a service in @/lib/services.");
-  } else if (serviceImports.length > 1) {
-    add(
-      serviceImports[1].index,
-      "service",
-      `Imports ${serviceImports.length} services. A route must depend on exactly one — keep dependencies flat.`
-    );
+    add(0, "service", "No service imported. API routes must delegate to a service in src/features.");
   }
 
   // --- file-level: auth ---
@@ -247,14 +241,14 @@ function checkRoute(absPath) {
   // the coarse break of wrapping a response in { success, data }. The import check
   // is exact.
   const frozenRoutes = [
-    "app/api/extension/pair/init/route.ts",
-    "app/api/extension/pair/status/route.ts",
-    "app/api/upload/route.ts",
+    "src/app/api/extension/pair/init/route.ts",
+    "src/app/api/extension/pair/status/route.ts",
+    "src/app/api/upload/route.ts",
   ];
   if (frozenRoutes.includes(rel)) {
     // Check 1: No import of api-response functions
-    if (/import\s*\{[^}]*(?:ok|fail|handleApiError)[^}]*\}\s*from\s*["']@\/lib\/shared\/api-response["']/.test(src)) {
-      add(0, "contract-frozen", `${rel} imports envelope functions from @/lib/shared/api-response. Frozen routes must not use ok()/fail()/handleApiError() — they have a fixed external contract.`);
+    if (/import\s*\{[^}]*(?:ok|fail|handleApiError)[^}]*\}\s*from\s*["']#\/shared\/http\/api-response["']/.test(src)) {
+      add(0, "contract-frozen", `${rel} imports envelope functions from #/shared/http/api-response. Frozen routes must not use ok()/fail()/handleApiError() — they have a fixed external contract.`);
     }
 
     // Check 2: Verify response shape matches fixture
@@ -370,7 +364,7 @@ function checkRoute(absPath) {
     // envelope is NOT checked: it is used by 1 of 30 routes and was never adopted.
     // Typed-error handling (ValidationError/NotFoundError/ConflictError) is likewise
     // not enforced -- only 4 of 30 routes import them. Both are tracked follow-ups
-    // in PATTERN.md rather than hard rules, so this check stays meaningful.
+    // rather than hard rules, so this check stays meaningful.
     if (!redirectRoute && !/\{\s*error\s*[:,}]|fail\s*\(|handleApiError\s*\(/.test(body)) {
       add(index, "response-shape", `${name} does not return { error: ... }, fail(), or handleApiError() on failure.`, name);
     }

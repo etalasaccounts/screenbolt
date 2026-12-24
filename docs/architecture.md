@@ -47,25 +47,9 @@ This keeps them independent and allows independent deployment, scaling, and upda
 
 The exact upload API contract is defined in the integration spec.
 
-## Backend Layer Model (apps/web)
+## Structure of apps/web
 
-Strict layer separation prevents coupling and enforces a clear data flow. Seven named layers, each with defined responsibilities and import restrictions:
-
-| Layer | Path | Responsibility | May import | Must not import |
-|---|---|---|---|---|
-| **Route** | `app/api/**/route.ts` | Auth check, input validation, call one service | `@/lib/services`, `@/lib/auth`, `@/lib/shared` | `@/lib/db`, `@/lib/integrations`, `drizzle-orm`, `postgres` |
-| **Service** | `lib/services/*.service.ts` | Business logic, data transformation, call DB and integrations | `@/lib/db`, `@/lib/integrations`, `@/lib/shared` | other services, `next/server`, `drizzle-orm`, `postgres` |
-| **Database** | `lib/db/*.ts` | Drizzle queries only | `drizzle-orm`, schema files | services, integrations, `next/server` |
-| **Integration** | `lib/integrations/*.ts` | Vendor clients (Bunny, Google, Dropbox) — pure | vendor SDKs, `node:*` builtins, `@/lib/shared` | services, `@/lib/db`, `next/server` |
-| **Auth adapter** | `lib/auth/*.ts` | NextAuth config, session loading, current-user lookup | `@/lib/db`, `@/lib/shared` | services, integrations |
-| **Shared** | `lib/shared/*.ts` | Typed errors, success/failure envelopes, domain helpers | (nothing internal) | everything internal |
-| **Client util** | `lib/client/*.ts` | DOM code, presentation formatters (browser-only) | React, DOM, `@/lib/shared` | db, services, integrations |
-
-**Hooks** are React Query wrappers that sit between components and routes — they call routes via fetch, never touch services or the database.
-
-**Components** call hooks or server components — never call services or touch the database directly.
-
-Layer boundaries are enforced by eslint `no-restricted-imports` zones (checked by `npm run lint`) and route shape rules (checked by `npm run check:pattern`). See `PATTERN.md` for details.
+Code is grouped by capability, and dependencies point one way: `src/app` → `src/features` → `src/shared`. See [its instructions](../apps/web/AGENTS.md) for the rules and the checks that enforce them.
 
 ## Tech Stack
 

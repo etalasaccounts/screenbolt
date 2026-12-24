@@ -38,14 +38,13 @@ docs/               Design docs and specs
 
 ```bash
 npm run dev          # Start web server
-npm test             # Run tests
-npm run lint         # Check code
+npm run check        # Lint, types and tests
 npm run db:studio    # Inspect database
 ```
 
 ## Learn More
 
-- **How to work here:** See `CLAUDE.md`
+- **How to work here:** See `CLAUDE.md` and `apps/web/AGENTS.md`
 - **System design:** See `docs/architecture.md`
 - **Features:** See `docs/specs/`
 - **Plans:** See `docs/superpowers/plans/`
