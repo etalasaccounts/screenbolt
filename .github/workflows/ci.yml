@@ -87,3 +87,12 @@ jobs:
       - name: Check the JavaScript budget
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npm run check:bundle
+
+      - name: Install Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Test the main paths in a browser
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: npm run test:browser -- --trace off

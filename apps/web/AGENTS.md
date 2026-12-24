@@ -12,6 +12,7 @@ These instructions apply to people and AI agents equally.
 | `npm run dev`           | Start the development server                                 |
 | `npm run check`         | Lint, check import and route rules, check types, run tests   |
 | `npm run test:database` | Test the queries. It needs a local PostgreSQL server, and deletes and recreates `screenbolt_test` there, or the database in `TEST_DATABASE_URL` |
+| `npm run test:browser`  | Test the main paths in Chromium, on the last build. It uses the same database as `test:database`. Run `npx playwright install chromium` once |
 | `npm run build`         | Create the production build and render the public pages. It needs `DATABASE_URL` |
 | `npm run start`         | Serve the last production build                              |
 | `npm run db:generate`   | Create a migration after a change to the schema              |
