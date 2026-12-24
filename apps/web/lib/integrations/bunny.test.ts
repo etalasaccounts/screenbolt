@@ -5,7 +5,7 @@
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-import { completeMultipartUpload, abortMultipartUpload } from "./bunny";
+import { completeMultipartUpload, abortMultipartUpload, createMultipartUpload, uploadPart } from "./bunny";
 
 interface RecordedCall {
   method: string;
@@ -102,11 +102,11 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const UPLOAD_ID = "upload-1";
+const UPLOAD_ID = "11111111-2222-4333-8444-555555555555";
 const DIR = `tmp/uploads/${UPLOAD_ID}`;
 
 function seedParts(parts: Record<number, Buffer>) {
-  objects.set(`${DIR}/meta.json`, Buffer.from(JSON.stringify({ contentType: "video/mp4" })));
+  objects.set(`${DIR}/meta.json`, Buffer.from(JSON.stringify({ contentType: "video/mp4", pathname: "videos/final.mp4" })));
   for (const [partNumber, buf] of Object.entries(parts)) {
     objects.set(`${DIR}/part-${String(partNumber).padStart(6, "0")}`, buf);
   }
@@ -120,6 +120,15 @@ function partList(numbers: number[]) {
 }
 
 describe("completeMultipartUpload", () => {
+  it("finishes an upload that went through every step", async () => {
+    const { uploadId, key } = await createMultipartUpload("videos/new.mp4", "video/mp4");
+    const part = await uploadPart(new Uint8Array(Buffer.from("aaa")).buffer, { uploadId, partNumber: 1 });
+
+    await completeMultipartUpload(key, [part], { uploadId });
+
+    expect(objects.get("videos/new.mp4")?.toString()).toBe("aaa");
+  });
+
   it("concatenates parts in order regardless of the order they are listed in", async () => {
     seedParts({ 1: Buffer.from("aaa"), 2: Buffer.from("bbb"), 3: Buffer.from("ccc") });
 
@@ -216,5 +225,25 @@ describe("abortMultipartUpload", () => {
     await abortMultipartUpload(UPLOAD_ID);
 
     expect([...objects.keys()].filter((k) => k.startsWith(DIR))).toEqual([]);
+  });
+});
+
+describe("paths from the client", () => {
+  it("does not write over a video that belongs to another upload", async () => {
+    objects.set("videos/other.mp4", Buffer.from("original"));
+    seedParts({ 1: Buffer.from("aaa") });
+
+    await expect(
+      completeMultipartUpload("videos/other.mp4", partList([1]), { uploadId: UPLOAD_ID }),
+    ).rejects.toThrow("Unknown upload");
+    expect(objects.get("videos/other.mp4")?.toString()).toBe("original");
+  });
+
+  it("does not touch storage for an upload id that points at another folder", async () => {
+    await expect(abortMultipartUpload("../../videos")).rejects.toThrow("Unknown upload");
+    await expect(
+      uploadPart(new ArrayBuffer(1), { uploadId: "../../videos", partNumber: 1 }),
+    ).rejects.toThrow("Unknown upload");
+    expect(calls).toEqual([]);
   });
 });

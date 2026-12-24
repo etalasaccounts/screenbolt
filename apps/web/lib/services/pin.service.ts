@@ -1,8 +1,10 @@
+import { randomInt } from "crypto";
+
 import { getVideo, updateVideoPin } from "@/lib/db/videos";
 import { ApiError } from "@/lib/shared/errors";
 
 function generatePin(): string {
-  return String(Math.floor(100000 + Math.random() * 900000));
+  return String(randomInt(100000, 1000000));
 }
 
 export class PinService {

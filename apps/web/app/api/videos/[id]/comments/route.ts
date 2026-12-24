@@ -4,12 +4,18 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/server-auth";
 import { VideoService } from "@/lib/services/video.service";
 import { ok, handleApiError, fail } from "@/lib/shared/api-response";
+import { canOpenVideo } from "@/lib/shared/video-access";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
-export async function GET(_request: NextRequest, context: RouteContext) {
+export async function GET(request: NextRequest, context: RouteContext) {
   try {
     const { id } = await context.params;
+    const [video, user] = await Promise.all([VideoService.getVideo(id), getCurrentUser()]);
+    if (video && !canOpenVideo(video, user?.id, (name) => request.cookies.get(name)?.value)) {
+      return fail("This video needs a PIN", "PIN_REQUIRED", 403);
+    }
+
     const comments = await VideoService.getCommentsForVideo(id);
     return ok(comments);
   } catch (error) {
@@ -32,6 +38,11 @@ export async function POST(request: NextRequest, context: RouteContext) {
     const parsed = commentSchema.safeParse(body);
     if (!parsed.success) {
       return fail("Invalid comment", "VALIDATION_ERROR", 400);
+    }
+
+    const video = await VideoService.getVideo(id);
+    if (video && !canOpenVideo(video, user.id, (name) => request.cookies.get(name)?.value)) {
+      return fail("This video needs a PIN", "PIN_REQUIRED", 403);
     }
 
     const comment = await VideoService.addComment(id, user.id, parsed.data.content, parsed.data.parentId);
