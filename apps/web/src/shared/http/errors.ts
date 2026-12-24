@@ -77,6 +77,15 @@ export class ForbiddenError extends ApiError {
   }
 }
 
+/** Too many requests (429). Thrown when someone must wait before the next attempt. */
+export class TooManyRequestsError extends ApiError {
+  constructor(message: string = 'Too many requests') {
+    super(message, 429, 'TOO_MANY_REQUESTS');
+    this.name = 'TooManyRequestsError';
+    Object.setPrototypeOf(this, TooManyRequestsError.prototype);
+  }
+}
+
 /**
  * Bad Gateway error (502)
  * Thrown when an external service fails
