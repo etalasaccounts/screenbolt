@@ -1,113 +1,68 @@
-import { Icon } from "@iconify/react";
-import { Reveal } from "#/shared/ui/reveal";
+import businessArt from "./art/plan-business.svg";
+import freeArt from "./art/plan-free.svg";
+import proArt from "./art/plan-pro.svg";
+import { CONTAINER, Heading } from "./parts";
 
+// The limits must match src/features/billing/plans.ts, which enforces them.
 const PLANS = [
   {
     name: "Free",
+    art: freeArt,
     price: "$0",
-    tagline: "For getting started.",
-    features: ["Up to 25 videos", "5-minute recording limit", "Screen + camera", "Instant link sharing"],
-    cta: "Start free",
-    href: "/login",
-    variant: "outline" as const,
+    period: "always",
+    features: ["15 videos", "5 minutes each", "Screen, camera and voice"],
+    action: "Start free",
+    href: "/signup",
+    buttonClassName: "bg-fog",
   },
   {
     name: "Pro",
-    badge: "Most popular",
+    art: proArt,
     price: "$10",
-    priceSuffix: "/mo",
-    tagline: "For individuals who record often.",
-    features: ["Unlimited videos & length", "AI titles & transcripts", "Remove filler words", "View counts & time saved"],
-    cta: "Go Pro",
+    period: "a month",
+    features: ["Unlimited videos", "30 minutes each", "Full editing and added audio"],
+    action: "Go Pro",
     href: "/d/settings/billing",
-    variant: "dark" as const,
+    buttonClassName: "bg-cobalt text-white",
   },
   {
     name: "Business",
+    art: businessArt,
     price: "$25",
-    priceSuffix: "/user/mo",
-    tagline: "For teams who need more.",
-    features: ["Everything in Pro", "Shared workspace", "Workspace time-saved report", "SSO & admin controls"],
-    cta: "Go Business",
+    period: "a person, a month",
+    features: ["Unlimited videos", "No time limit", "Shared workspace"],
+    action: "Go Business",
     href: "/d/settings/billing",
-    variant: "outline" as const,
+    buttonClassName: "bg-fog",
   },
 ];
 
+const DIVIDER =
+  "not-first:bg-[linear-gradient(transparent,rgba(9,11,12,.16)_25%,rgba(9,11,12,.16)_70%,transparent)] not-first:bg-[length:1px_100%] not-first:bg-no-repeat";
+
+/** On a phone the plans scroll sideways, with the edge of the next plan in view. */
 export function Pricing() {
   return (
-    <section id="pricing" className="overflow-hidden bg-[#f5f5f2] px-5 py-20 md:px-12">
-      <div className="mx-auto max-w-[1280px]">
-        <div className="mb-20 text-center">
-          <div className="mb-4 text-[0.75rem] font-normal uppercase tracking-[0.125rem] text-[#090b0c]/50">
-            PRICING
-          </div>
-          <Reveal y={30} blur={12} duration={800}>
-            <h2 className="m-0 text-[#090b0c]">
-              <span className="block text-[3.5rem] font-normal leading-none tracking-tight md:text-[4.5rem]">
-                Start free. Upgrade
-              </span>
-              <span className="block font-serif-italic text-[3.5rem] leading-none tracking-tight md:text-[4.5rem]">
-                when you&apos;re ready
-              </span>
-            </h2>
-          </Reveal>
-        </div>
-
-        <div className="grid gap-4 lg:grid-cols-3 lg:items-stretch">
-          {PLANS.map((plan, i) => {
-            const dark = plan.variant === "dark";
-            return (
-              <Reveal
-                key={plan.name}
-                y={30}
-                delay={i * 100}
-                duration={700}
-                className={
-                  dark
-                    ? "flex min-h-[26rem] flex-col rounded-3xl bg-[#090b0c] p-7 shadow-[0_24px_80px_rgba(0,0,0,.5)]"
-                    : "flex min-h-[26rem] flex-col rounded-3xl border border-black/[.12] bg-black/[.04] p-7"
-                }
-              >
-                <p className={`flex items-center justify-between text-xs font-normal uppercase tracking-[0.14rem] ${dark ? "text-white/50" : "text-[#090b0c]/50"}`}>
-                  <span>{plan.name}</span>
-                  {plan.badge && (
-                    <span className="rounded-full bg-[#f5f5f2] px-3 py-1 text-[0.625rem] font-normal text-[#090b0c]">
-                      {plan.badge}
-                    </span>
-                  )}
-                </p>
-                <p className={`mt-6 text-[3.5rem] font-normal leading-none tracking-tight ${dark ? "text-white" : "text-[#090b0c]"}`}>
-                  {plan.price}
-                  {plan.priceSuffix && (
-                    <span className={`text-base ${dark ? "text-white/40" : "text-[#090b0c]/40"}`}>{plan.priceSuffix}</span>
-                  )}
-                </p>
-                <p className={`mt-3 text-sm font-normal ${dark ? "text-white/45" : "text-[#090b0c]/45"}`}>{plan.tagline}</p>
-                <ul className={`mt-8 space-y-3 text-sm font-normal ${dark ? "text-white/70" : "text-[#090b0c]/70"}`}>
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex gap-3">
-                      <Icon icon="solar:check-circle-linear" className="shrink-0" style={{ fontSize: "1.125rem" }} />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={plan.href}
-                  className={
-                    dark
-                      ? "mt-auto flex items-center justify-between rounded-full bg-[#f5f5f2] px-5 py-3 text-xs font-normal uppercase tracking-wider text-[#090b0c] transition-opacity hover:opacity-80"
-                      : "mt-auto flex items-center justify-between rounded-full border border-black/20 px-5 py-3 text-xs font-normal uppercase tracking-wider text-[#090b0c] transition-colors hover:bg-[#090b0c] hover:text-white"
-                  }
-                >
-                  {plan.cta}
-                  <Icon icon="solar:arrow-right-linear" style={{ fontSize: "1.125rem" }} />
-                </a>
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
+    <section id="pricing" className={`${CONTAINER} pt-28 pb-21 text-center`}>
+      <Heading lead="Start free, and pay when" emphasis="it’s part of the job." breakLine="desktop" />
+      <ul className="mt-7 -mx-4 flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain px-[19%] md:mx-0 md:mt-9 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        {PLANS.map((plan) => (
+          <li key={plan.name} className={`flex w-full shrink-0 snap-center flex-col items-center pt-2 pb-1 md:px-6 md:py-0 ${DIVIDER}`}>
+            <img src={plan.art} alt="" width={400} height={330} loading="lazy" className="w-[190px] md:w-[220px]" />
+            <h3 className="mt-5 text-[19px] leading-[1.3]">{plan.name}</h3>
+            <p className="mt-1 font-serif text-[80px] leading-none tracking-[-0.025em]">{plan.price}</p>
+            <p className="mt-0.5 text-base leading-[1.4] text-ash">{plan.period}</p>
+            <ul className="mt-4 mb-[22px] text-[17px] leading-normal">
+              {plan.features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+            <a href={plan.href} className={`mt-auto flex h-13 w-[200px] items-center justify-center rounded-full text-base hover:opacity-85 ${plan.buttonClassName}`}>
+              {plan.action}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -6,7 +6,15 @@
 
 @theme inline {
   --font-sans: "Inter Tight Variable", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  /* The landing page uses these. The app still has its colors in the components. */
+  --color-ink: #090b0c;
+  --color-ash: #5f6162;
+  --color-fog: #f4f5f5;
+  --color-cobalt: #1743d1;
+  --color-leaf: #a8e07c;
+  --color-ember: #d63f0c;
 }
 
 /* packages/editor reads this name to use the same font. */
@@ -44,16 +52,6 @@ body {
     transform: scale(1.5);
     opacity: 0.45;
   }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 14s linear infinite;
 }
 
 @keyframes countdownPop {

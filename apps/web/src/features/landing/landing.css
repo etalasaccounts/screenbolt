@@ -1,0 +1,120 @@
+/* The parts of the landing page that utility classes cannot express clearly. */
+
+.landing {
+  --focus-ring: var(--color-cobalt);
+}
+
+.landing :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Fades the sky of the hero into the white page. Eased, because two stops leave a visible edge. */
+.hero-mist {
+  background: linear-gradient(
+    rgb(255 255 255 / 0) 0%,
+    rgb(255 255 255 / 0.05) 14%,
+    rgb(255 255 255 / 0.18) 28%,
+    rgb(255 255 255 / 0.42) 42%,
+    rgb(255 255 255 / 0.68) 54%,
+    rgb(255 255 255 / 0.87) 66%,
+    rgb(255 255 255 / 0.97) 78%,
+    #fff 88%
+  );
+}
+
+/*
+ * On a phone, the cards of a section lie on a pile that people swipe through.
+ * On wider screens these rules do not apply and the cards form a grid.
+ * Each card sets --tilt for the top of the pile, and --rest, --x and --y for further down.
+ */
+@media (width < 48rem) {
+  .card-deck {
+    position: relative;
+    isolation: isolate;
+    height: 500px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .card-deck > li {
+    position: absolute;
+    inset: 16px 10px auto;
+    height: 454px;
+    min-height: 0;
+    background-color: #fff;
+    box-shadow: 0 10px 24px -16px rgb(4 24 42 / 0.5);
+    transform: translate(var(--x), var(--y)) rotate(var(--rest));
+    transform-origin: 50% 60%;
+    transition:
+      transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.2s;
+  }
+
+  .card-deck img {
+    pointer-events: none;
+  }
+
+  .card-deck > [data-position="0"] {
+    z-index: 5;
+    box-shadow: 0 18px 36px -18px rgb(4 24 42 / 0.55);
+    transform: rotate(var(--tilt));
+  }
+
+  .card-deck > [data-position="1"] {
+    z-index: 4;
+  }
+
+  .card-deck > [data-position="2"] {
+    z-index: 3;
+  }
+
+  .card-deck > [data-position="3"] {
+    z-index: 2;
+  }
+
+  /* The fifth card is invisible, so a card that was swiped away returns to the bottom unseen. */
+  .card-deck > [data-position="4"] {
+    z-index: 1;
+    opacity: 0;
+    transition: none;
+  }
+
+  .card-deck > [data-leaving="left"] {
+    transform: translateX(-130%) rotate(-16deg);
+  }
+
+  .card-deck > [data-leaving="right"] {
+    transform: translateX(130%) rotate(16deg);
+  }
+
+  /* Two blank cards, because a pile of two looks empty. */
+  .card-deck-pair::before,
+  .card-deck-pair::after {
+    content: "";
+    position: absolute;
+    inset: 16px 10px auto;
+    height: 454px;
+    border-radius: 28px;
+  }
+
+  .card-deck-pair::before {
+    z-index: 1;
+    background: var(--color-leaf);
+    transform: translate(8px, 8px) rotate(6.5deg);
+  }
+
+  .card-deck-pair::after {
+    z-index: 2;
+    background: #cfe6f8;
+    transform: translate(-6px, 10px) rotate(-7deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-deck > li {
+    transition: none;
+  }
+}

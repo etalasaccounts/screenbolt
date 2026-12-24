@@ -1,0 +1,46 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('landing page on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    // The cards and the menu work only after the scripts have loaded.
+    await page.waitForLoadState('networkidle');
+  });
+
+  test('a visitor goes through the cards with a swipe and with the buttons', async ({ page }) => {
+    const section = page.locator('#record');
+    const position = section.getByText(/^\d of 5$/);
+    await expect(position).toHaveText('1 of 5');
+
+    const card = section.getByRole('img', { name: 'A screen being recorded' });
+    await card.scrollIntoViewIfNeeded();
+    const box = await card.boundingBox();
+    if (!box) throw new Error('The first card is not visible.');
+    await page.mouse.move(box.x + 200, box.y + 100);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 60, box.y + 100, { steps: 5 });
+    await page.mouse.up();
+    await expect(position).toHaveText('2 of 5');
+
+    await section.getByRole('button', { name: 'Previous Record card' }).click();
+    await expect(position).toHaveText('1 of 5');
+    await section.getByRole('button', { name: 'Previous Record card' }).click();
+    await expect(position).toHaveText('5 of 5');
+  });
+
+  test('the menu opens, leads to a section and closes', async ({ page }) => {
+    const menu = page.getByRole('navigation', { name: 'Menu' });
+    await expect(menu).toBeHidden();
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await menu.getByRole('link', { name: 'Pricing' }).click();
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(/#pricing$/);
+    await expect(page.getByRole('heading', { name: /Start free, and pay when/ })).toBeInViewport();
+  });
+
+  test('the page does not scroll sideways', async ({ page }) => {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  });
+});

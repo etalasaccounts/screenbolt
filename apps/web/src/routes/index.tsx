@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Hero } from "#/features/landing/hero";
-import { Metrics } from "#/features/landing/metrics";
-import { UseCases } from "#/features/landing/use-cases";
-import { Testimonials } from "#/features/landing/testimonials";
-import { Analytics } from "#/features/landing/analytics";
-import { How } from "#/features/landing/how";
-import { Pricing } from "#/features/landing/pricing";
-import { Faq } from "#/features/landing/faq";
+import { AiSection } from "#/features/landing/ai-section";
 import { Cta } from "#/features/landing/cta";
-import { Footer } from "#/features/site-layout/footer";
+import { Faq } from "#/features/landing/faq";
+import { FeedbackSection } from "#/features/landing/feedback-section";
+import { Hero } from "#/features/landing/hero";
+import { LandingFooter } from "#/features/landing/landing-footer";
+import { Overview } from "#/features/landing/overview";
+import { Pricing } from "#/features/landing/pricing";
+import { RecordSection } from "#/features/landing/record-section";
+import { Testimonials } from "#/features/landing/testimonials";
 import { pageHead } from "#/shared/config/page-head";
+import "#/features/landing/landing.css";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -40,20 +41,20 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <>
+    <div className="landing bg-white text-[15px] text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main>
         <Hero />
-        <Metrics />
-        <UseCases />
+        <Overview />
+        <RecordSection />
+        <FeedbackSection />
+        <AiSection />
         <Testimonials />
-        <Analytics />
-        <How />
         <Pricing />
         <Faq />
         <Cta />
       </main>
-      <Footer />
-    </>
+      <LandingFooter />
+    </div>
   );
 }
