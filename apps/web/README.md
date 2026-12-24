@@ -1,9 +1,9 @@
 # Screenbolt web app
 
 ```sh
-npm install
+pnpm install
 cp .env.example .env.local
-npm run dev
+pnpm dev
 ```
 
 Fill in the database and login values in `.env.local`. The other groups turn on storage, exports, billing and analytics.

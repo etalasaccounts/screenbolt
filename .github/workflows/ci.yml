@@ -1,4 +1,4 @@
-# Screenbolt CI — runs the checks of `npm run check` in apps/web as separate
+# Screenbolt CI — runs the checks of `pnpm check` in apps/web as separate
 # steps, so one run reports every failure
 # Runs on every push and pull request to catch violations early
 
@@ -38,42 +38,44 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/web/package.json
+
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
-
-      - name: Update npm
-        run: npm install -g npm@11
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
 
       - name: Install dependencies
         id: install
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
-        run: npm run lint
+        run: pnpm lint
 
       - name: Check pattern
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run check:pattern
+        run: pnpm check:pattern
 
       - name: Run tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm test
+        run: pnpm test
 
       - name: Test the queries against a database
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run test:database
+        run: pnpm test:database
 
       - name: Type check
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run typecheck
+        run: pnpm typecheck
 
       - name: Look for unused code
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run check:unused
+        run: pnpm check:unused
 
       - name: Build
         id: build
@@ -82,17 +84,17 @@ jobs:
           # The build only reads the address. It does not connect.
           DATABASE_URL: postgres://build:build@localhost:5432/build
           AUTH_SECRET: only-for-the-build
-        run: npm run build
+        run: pnpm build
 
       - name: Check the JavaScript budget
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: npm run check:bundle
+        run: pnpm check:bundle
 
       - name: Install Chromium
         id: chromium
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Test the main paths in a browser
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
-        run: npm run test:browser -- --trace off
+        run: pnpm test:browser --trace off

@@ -11,7 +11,7 @@ const BUDGET_KB = 215;
 
 const output = new URL("../.output/", import.meta.url);
 const manifestFile = readdirSync(new URL("server/", output)).find((name) => name.startsWith("_tanstack-start-manifest"));
-if (!manifestFile) throw new Error("No build found. Run `npm run build` first.");
+if (!manifestFile) throw new Error("No build found. Run `pnpm build` first.");
 const { tsrStartManifest } = await import(new URL(`server/${manifestFile}`, output).href);
 const { routes } = tsrStartManifest();
 

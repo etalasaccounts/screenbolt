@@ -28,7 +28,7 @@ Still no Turborepo/Nx/npm-workspaces-for-installing — `packages/editor` is
 plain source with no build step or `package.json` of its own. Each app
 resolves it via a path alias in its own bundler config (`resolve.alias`
 in `vite.config.ts` and in `webpack.config.js`), not an
-npm dependency. This keeps both apps' `npm install`/`node_modules` fully
+npm dependency. This keeps both apps' installs and `node_modules` fully
 independent — only module resolution is shared.
 
 ## Separation

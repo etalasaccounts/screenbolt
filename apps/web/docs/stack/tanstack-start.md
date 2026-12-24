@@ -4,7 +4,7 @@ The [official documentation](https://tanstack.com/start/latest/docs/framework/re
 
 ## How the build works
 
-`npm run build` writes to `.output`: files for the browser in `public`, and the server. On Vercel, Nitro writes Vercel's own format instead.
+`pnpm build` writes to `.output`: files for the browser in `public`, and the server. On Vercel, Nitro writes Vercel's own format instead.
 
 - `/`, `/blogs`, every blog post, `/privacy` and `/terms` are rendered to HTML during the build. Everything else runs on the server.
 - The build follows links to find blog posts. A public page of another kind needs an entry in `prerender` in `vite.config.ts`.
