@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRouter } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
 
@@ -27,7 +27,7 @@ function relative(iso: string | null): string {
 }
 
 export function DeviceList({ devices }: { devices: DeviceRow[] }) {
-  const router = useRouter();
+  const queryClient = useQueryClient();
   const [busyId, setBusyId] = useState<string | null>(null);
 
   async function revoke(id: string) {
@@ -35,7 +35,7 @@ export function DeviceList({ devices }: { devices: DeviceRow[] }) {
     try {
       await apiPost("/api/extension/device/revoke", { deviceId: id });
       toast.success("Device disconnected");
-      router.invalidate();
+      queryClient.invalidateQueries({ queryKey: ["devices"] });
     } catch (error) {
       toast.error(error instanceof ApiClientError ? error.message : "Could not revoke device");
     } finally {

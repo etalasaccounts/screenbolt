@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 
 import { ErrorPage } from "#/features/site-layout/error-page";
@@ -5,10 +6,19 @@ import { NotFoundPage } from "#/features/site-layout/not-found-page";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
+  // One per page load in the browser, and one per request on the server, so that
+  // visitors never share data.
+  const queryClient = new QueryClient();
+
   return createRouter({
     routeTree,
+    context: { queryClient },
+    Wrap: ({ children }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>,
     scrollRestoration: true,
     defaultPreload: "intent",
+    // Shows the skeleton of a slow page soon after the click, and only as long as it is needed.
+    defaultPendingMs: 150,
+    defaultPendingMinMs: 0,
     defaultNotFoundComponent: NotFoundPage,
     defaultErrorComponent: ErrorPage,
     // The router's own format writes text as JSON, so `?t=5` would become a number

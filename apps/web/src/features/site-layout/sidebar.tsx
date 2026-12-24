@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Logo } from "#/shared/ui/logo";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
@@ -44,6 +45,7 @@ export function Sidebar({
   onSignOut: () => void;
 }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const pathname = useLocation({ select: (location) => location.pathname });
   const [wsOpen, setWsOpen] = useState(false);
   const [newWsName, setNewWsName] = useState("");
@@ -54,6 +56,11 @@ export function Sidebar({
   const activeWorkspace =
     workspaces.find((ws) => ws.id === activeWorkspaceId) ?? workspaces[0] ?? null;
 
+  /** Everything in memory belongs to the previous workspace, so load it again. */
+  async function openActiveWorkspace() {
+    await Promise.all([queryClient.resetQueries(), router.navigate({ to: "/home" })]);
+  }
+
   async function switchWorkspace(id: string) {
     if (id === activeWorkspaceId) return setWsOpen(false);
     setBusy(true);
@@ -62,8 +69,7 @@ export function Sidebar({
     } finally {
       setBusy(false);
       setWsOpen(false);
-      router.navigate({ to: "/home" });
-      router.invalidate();
+      await openActiveWorkspace();
     }
   }
 
@@ -78,8 +84,7 @@ export function Sidebar({
       setBusy(false);
       setNewWsName("");
       setWsOpen(false);
-      router.navigate({ to: "/home" });
-      router.invalidate();
+      await openActiveWorkspace();
     }
   }
 

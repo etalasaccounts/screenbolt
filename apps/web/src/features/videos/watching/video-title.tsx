@@ -1,12 +1,13 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import { ApiClientError, apiPut } from "#/shared/http/api-fetch";
 
 // Click-to-rename title on /watch/$id, editable for the video's owner only.
-// The page reads the video in its route loader, so router.invalidate() is the
-// refresh here. The library uses TanStack Query instead (see video-card.tsx).
+// The page reads the video in its route loader, and the library in a query, so
+// a new title refreshes both.
 export function VideoTitle({
   videoId,
   title: initialTitle,
@@ -17,6 +18,7 @@ export function VideoTitle({
   editable: boolean;
 }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [renaming, setRenaming] = useState(false);
   const [title, setTitle] = useState(initialTitle);
   const [busy, setBusy] = useState(false);
@@ -33,6 +35,7 @@ export function VideoTitle({
       await apiPut(`/api/videos/${videoId}`, { title: trimmed });
       toast.success("Title updated");
       router.invalidate();
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not rename video");
       setTitle(initialTitle);

@@ -1,13 +1,24 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Navigate, Outlet, redirect } from "@tanstack/react-router";
 
-import { DashboardShell } from "./d/-components/dashboard-shell";
+import { AppShell, shellQuery, useShell } from "./-components/app-shell";
 
-export const Route = createFileRoute("/d")({ component: DashboardLayout });
+export const Route = createFileRoute("/d")({
+  loader: async ({ context }) => {
+    const shell = await context.queryClient.ensureQueryData(shellQuery);
+    if (!shell) throw redirect({ to: "/login" });
+    return shell;
+  },
+  component: DashboardLayout,
+});
 
 function DashboardLayout() {
+  const shell = useShell(Route.useLoaderData());
+  // The session ended while the page was open.
+  if (!shell) return <Navigate to="/login" />;
+
   return (
-    <DashboardShell>
+    <AppShell shell={shell}>
       <Outlet />
-    </DashboardShell>
+    </AppShell>
   );
 }

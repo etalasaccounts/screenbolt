@@ -90,7 +90,7 @@ export function BillingView({
   const autoCheckoutFired = useRef(false);
 
   const refreshBilling = () => {
-    queryClient.invalidateQueries({ queryKey: ["billing-plan"] });
+    queryClient.invalidateQueries();
     router.invalidate();
   };
 

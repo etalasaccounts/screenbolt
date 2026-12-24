@@ -5,12 +5,21 @@ import { ProfileForm } from "#/features/accounts/profile-form";
 import { CloudConnections } from "#/features/cloud-storage/cloud-connections";
 import { DeviceList } from "#/features/devices/device-list";
 import { getUserInitials, formatDate } from "#/shared/format";
-import { useCurrentUser } from "#/features/accounts/use-current-user";
-import { useWorkspaces } from "#/features/workspaces/use-workspaces";
-import { useDeviceTokens } from "#/features/devices/use-device-tokens";
-import { useCloudConnections } from "#/features/cloud-storage/use-cloud-connections";
+import { currentUserQuery, useCurrentUser } from "#/features/accounts/use-current-user";
+import { useWorkspaces, workspacesQuery } from "#/features/workspaces/use-workspaces";
+import { deviceTokensQuery, useDeviceTokens } from "#/features/devices/use-device-tokens";
+import { cloudConnectionsQuery, useCloudConnections } from "#/features/cloud-storage/use-cloud-connections";
+import { preloadQueries } from "#/shared/http/query-config";
 
-export const Route = createFileRoute("/_home/account")({ component: AccountPage });
+export const Route = createFileRoute("/_home/account")({
+  loader: ({ context: { queryClient } }) => {
+    preloadQueries(queryClient, currentUserQuery);
+    preloadQueries(queryClient, workspacesQuery);
+    preloadQueries(queryClient, deviceTokensQuery);
+    preloadQueries(queryClient, cloudConnectionsQuery);
+  },
+  component: AccountPage,
+});
 
 function AccountPage() {
   const router = useRouter();

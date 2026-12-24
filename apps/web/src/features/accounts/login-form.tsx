@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 import { signInWithGoogle, signInWithPassword } from "./auth-client";
@@ -11,6 +12,7 @@ export function LoginForm({
   callbackUrl?: string;
 }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -27,6 +29,8 @@ export function LoginForm({
         setPending(false);
         return;
       }
+      // Answers from before the login belong to a visitor without an account.
+      queryClient.clear();
       await router.navigate({ href: callbackUrl });
     } catch {
       setError("Something went wrong. Please try again.");

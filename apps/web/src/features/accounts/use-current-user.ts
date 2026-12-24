@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { accountQueryConfig } from "#/shared/http/query-config";
 
@@ -19,10 +19,12 @@ async function fetchCurrentUser(): Promise<User> {
   return body.data;
 }
 
+export const currentUserQuery = queryOptions({
+  queryKey: ["user"],
+  queryFn: fetchCurrentUser,
+  ...accountQueryConfig,
+});
+
 export function useCurrentUser() {
-  return useQuery({
-    queryKey: ["user"],
-    queryFn: fetchCurrentUser,
-    ...accountQueryConfig,
-  });
+  return useQuery(currentUserQuery);
 }

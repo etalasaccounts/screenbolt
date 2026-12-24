@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 
 interface VideoListItem {
   id: string;
@@ -32,13 +32,14 @@ async function fetchVideos(): Promise<VideoLibrary> {
   return { videos: body.data.videos, timeSaved: body.data.timeSaved };
 }
 
+export const videosQuery = queryOptions({
+  queryKey: ["videos"],
+  queryFn: fetchVideos,
+  staleTime: 1000 * 60 * 5, // 5 minutes
+  gcTime: 1000 * 60 * 10, // 10 minutes (formerly cacheTime)
+  refetchOnWindowFocus: true,
+});
+
 export function useVideos() {
-  return useQuery({
-    queryKey: ["videos"],
-    queryFn: fetchVideos,
-    staleTime: 1000 * 60 * 5, // 5 minutes
-    gcTime: 1000 * 60 * 10, // 10 minutes (formerly cacheTime)
-    refetchOnWindowFocus: true,
-    refetchOnMount: true,
-  });
+  return useQuery(videosQuery);
 }

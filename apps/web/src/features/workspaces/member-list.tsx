@@ -42,9 +42,8 @@ export function MemberList({ members, viewerRole, viewerUserId }: MemberListProp
     try {
       await apiFetch(`/api/workspace/members/${memberId}`, { method: "DELETE" });
       toast.success("Member removed");
-      // Invalidate both queries
-      queryClient.invalidateQueries({ queryKey: ["workspace-members"] });
-      queryClient.invalidateQueries({ queryKey: ["workspaces"] });
+      // The member count also appears in the sidebar.
+      queryClient.invalidateQueries();
     } catch (error) {
       toast.error(error instanceof ApiClientError ? error.message : "Could not remove member");
     } finally {

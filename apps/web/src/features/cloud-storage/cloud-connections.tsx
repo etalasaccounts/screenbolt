@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRouter } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
 
@@ -12,7 +12,7 @@ export function CloudConnections({
   drive: { configured: boolean; connected: boolean };
   dropbox: { configured: boolean; connected: boolean };
 }) {
-  const router = useRouter();
+  const queryClient = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
 
   async function disconnect(provider: "drive" | "dropbox") {
@@ -20,7 +20,7 @@ export function CloudConnections({
     try {
       await apiPost(`/api/auth/${provider === "drive" ? "google" : "dropbox"}/disconnect`, {});
       toast.success("Disconnected");
-      router.invalidate();
+      queryClient.invalidateQueries({ queryKey: ["cloud-config"] });
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not disconnect");
     } finally {

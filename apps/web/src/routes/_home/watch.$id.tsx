@@ -11,6 +11,7 @@ import { countExternalViewers } from "#/features/videos/video";
 import { VideoService } from "#/features/videos/video.service";
 import { CommentSection } from "#/features/videos/watching/comment-section";
 import { serializeComments } from "#/features/videos/watching/serialize-comments";
+import { WatchSkeleton } from "#/features/videos/watching/watch-skeleton";
 import { VideoPlayer } from "#/features/videos/watching/video-player";
 import { VideoTitle } from "#/features/videos/watching/video-title";
 import { ViewTracker } from "#/features/videos/watching/view-tracker";
@@ -49,6 +50,7 @@ const getWatchPage = createServerFn()
 export const Route = createFileRoute("/_home/watch/$id")({
   loader: ({ params }) => getWatchPage({ data: params }),
   head: ({ loaderData }) => buildVideoShareMetadata(loaderData?.video),
+  pendingComponent: WatchSkeleton,
   component: WatchPage,
 });
 

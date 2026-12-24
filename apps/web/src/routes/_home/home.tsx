@@ -4,10 +4,14 @@ import { Icon } from "@iconify/react";
 
 import { VideoCard } from "#/features/videos/library/video-card";
 import { UploadButton } from "#/features/videos/upload/upload-button";
-import { useVideos } from "#/features/videos/library/use-videos";
+import { useVideos, videosQuery } from "#/features/videos/library/use-videos";
 import { TimeSavedBanner } from "#/features/videos/library/time-saved-banner";
+import { preloadQueries } from "#/shared/http/query-config";
 
-export const Route = createFileRoute("/_home/home")({ component: HomePage });
+export const Route = createFileRoute("/_home/home")({
+  loader: ({ context }) => preloadQueries(context.queryClient, videosQuery),
+  component: HomePage,
+});
 
 function HomePage() {
   const router = useRouter();

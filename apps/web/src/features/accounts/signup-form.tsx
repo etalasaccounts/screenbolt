@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 
@@ -13,6 +14,7 @@ export function SignupForm({
   callbackUrl?: string;
 }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,6 +42,8 @@ export function SignupForm({
         return;
       }
       window.umami?.track("signup-completed", { method: "email" });
+      // Answers from before the login belong to a visitor without an account.
+      queryClient.clear();
       await router.navigate({ href: callbackUrl });
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : "Something went wrong. Please try again.");
