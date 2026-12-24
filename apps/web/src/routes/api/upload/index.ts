@@ -3,6 +3,7 @@ import { getCurrentUser, getCurrentUserOrToken } from "#/features/accounts/sessi
 import { assertVideoQuota, assertDurationAllowed } from "#/features/billing/plans";
 import { UploadService } from "#/features/videos/upload/upload.service";
 import { methodNotAllowed } from "#/shared/http/method-not-allowed";
+import { VENDOR_CALL_TIMEOUT_MS } from "#/shared/http/time-limits";
 
 /**
  * Note this is not the effective ceiling on Vercel, which rejects any request
@@ -28,6 +29,7 @@ function trackUmamiEvent(event: string, data: Record<string, string>) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ type: "event", payload: { website: websiteId, name: event, data } }),
+    signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
   }).catch(() => {});
 }
 

@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 
 import { ValidationError } from "#/shared/http/errors";
+import { PART_TRANSFER_TIMEOUT_MS, VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from "#/shared/http/time-limits";
 
 /**
  * Bunny CDN (Edge Storage) client. Bunny's Storage API is a plain PUT/GET/
@@ -61,7 +62,7 @@ function accessKey(): string {
   return process.env.BUNNY_STORAGE_ACCESS_KEY!;
 }
 
-async function putToBunny(pathname: string, body: BodyInit, contentType?: string) {
+async function putToBunny(pathname: string, body: BodyInit, timeoutMs: number, contentType?: string) {
   const res = await fetch(storageUrl(pathname), {
     method: "PUT",
     headers: {
@@ -69,6 +70,7 @@ async function putToBunny(pathname: string, body: BodyInit, contentType?: string
       "Content-Type": contentType || "application/octet-stream",
     },
     body,
+    signal: AbortSignal.timeout(timeoutMs),
     // Node's fetch requires this when the body is a stream.
     duplex: "half",
   } as RequestInit & { duplex: "half" });
@@ -78,8 +80,11 @@ async function putToBunny(pathname: string, body: BodyInit, contentType?: string
   }
 }
 
-async function getFromBunny(pathname: string): Promise<Response> {
-  return fetch(storageUrl(pathname), { headers: { AccessKey: accessKey() } });
+async function getFromBunny(pathname: string, timeoutMs = VENDOR_CALL_TIMEOUT_MS): Promise<Response> {
+  return fetch(storageUrl(pathname), {
+    headers: { AccessKey: accessKey() },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
 }
 
 /**
@@ -111,6 +116,7 @@ async function listDirectory(prefix: string): Promise<Map<string, number>> {
 async function objectSize(pathname: string): Promise<number | null> {
   const res = await fetch(storageUrl(pathname), {
     headers: { AccessKey: accessKey(), Range: "bytes=0-0" },
+    signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
   });
   // Read the body instead of cancelling it, so that the connection is free
   // again. The range is a single byte.
@@ -125,6 +131,7 @@ async function deleteDirectory(prefix: string): Promise<void> {
   await fetch(storageUrl(`${prefix}/`), {
     method: "DELETE",
     headers: { AccessKey: accessKey() },
+    signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
   })
     // Drain rather than abandon the body, for the reason in objectSize.
     .then((res) => res.arrayBuffer())
@@ -135,7 +142,7 @@ async function deleteDirectory(prefix: string): Promise<void> {
  * Store a single payload to Bunny with a public, randomized pathname.
  */
 export async function putObject(pathname: string, body: BodyInit, contentType?: string) {
-  await putToBunny(pathname, body, contentType);
+  await putToBunny(pathname, body, VIDEO_TRANSFER_TIMEOUT_MS, contentType);
   return { url: publicUrl(pathname), pathname };
 }
 
@@ -163,6 +170,7 @@ export async function createMultipartUpload(pathname: string, contentType?: stri
   await putToBunny(
     `${uploadDir(uploadId)}/meta.json`,
     JSON.stringify({ contentType: contentType ?? null, pathname }),
+    VENDOR_CALL_TIMEOUT_MS,
     "application/json",
   );
   return { uploadId, key: pathname };
@@ -172,7 +180,7 @@ export async function uploadPart(
   body: ArrayBuffer,
   { uploadId, partNumber }: { uploadId: string; partNumber: number },
 ) {
-  await putToBunny(partPath(uploadId, partNumber), Buffer.from(body));
+  await putToBunny(partPath(uploadId, partNumber), Buffer.from(body), PART_TRANSFER_TIMEOUT_MS);
   // No real per-part checksum from Bunny (it has no multipart API) — the
   // "etag" here just orders/identifies parts for the completion step.
   return { etag: partFilename(partNumber), partNumber };
@@ -193,7 +201,7 @@ function joinedPartsStream(
   async function openNextPart(): Promise<boolean> {
     if (next >= ordered.length) return false;
     const { partNumber } = ordered[next++];
-    const res = await getFromBunny(partPath(uploadId, partNumber));
+    const res = await getFromBunny(partPath(uploadId, partNumber), VIDEO_TRANSFER_TIMEOUT_MS);
     if (!res.ok || !res.body) {
       throw new Error(`Bunny part ${partNumber} could not be read (${res.status})`);
     }
@@ -267,7 +275,12 @@ export async function completeMultipartUpload(
   // The client sends the pathname back, and it must not replace another video.
   if (meta.pathname !== pathname) throw new ValidationError("Unknown upload");
 
-  await putToBunny(pathname, joinedPartsStream(uploadId, ordered), meta.contentType ?? undefined);
+  await putToBunny(
+    pathname,
+    joinedPartsStream(uploadId, ordered),
+    VIDEO_TRANSFER_TIMEOUT_MS,
+    meta.contentType ?? undefined,
+  );
 
   // A stream that dies mid-flight can still leave a short object behind, so
   // verify the assembled length rather than trusting the PUT's status alone.

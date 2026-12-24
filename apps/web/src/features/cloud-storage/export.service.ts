@@ -9,6 +9,7 @@ import { getGoogleTokens, saveGoogleTokens, getDropboxTokens, saveDropboxTokens 
 import { uploadFileToGoogleDrive, refreshGoogleAccessToken } from './google-drive';
 import { uploadFileToDropbox, refreshDropboxAccessToken } from './dropbox';
 import { NotFoundError, ForbiddenError, ValidationError, BadGatewayError } from '#/shared/http/errors';
+import { VIDEO_TRANSFER_TIMEOUT_MS } from '#/shared/http/time-limits';
 
 /** The parts of a video that an export needs. The route loads it from the videos feature. */
 export interface ExportableVideo {
@@ -121,7 +122,7 @@ export class ExportService {
     // Download the source video bytes
     let download: Response;
     try {
-      download = await fetch(video.videoUrl);
+      download = await fetch(video.videoUrl, { signal: AbortSignal.timeout(VIDEO_TRANSFER_TIMEOUT_MS) });
     } catch (error) {
       throw new BadGatewayError(
         `Failed to download video: ${error instanceof Error ? error.message : 'Unknown error'}`

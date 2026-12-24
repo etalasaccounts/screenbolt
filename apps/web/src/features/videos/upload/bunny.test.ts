@@ -49,6 +49,7 @@ beforeEach(() => {
   objects = new Map();
 
   vi.stubGlobal("fetch", async (url: string, init: RequestInit = {}) => {
+    if (!init.signal) throw new Error(`No time limit on ${init.method ?? "GET"} ${url}`);
     const method = init.method ?? "GET";
     const key = pathOf(url);
     const body = await readBody(init.body);
