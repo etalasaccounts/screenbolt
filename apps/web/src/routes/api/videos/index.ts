@@ -12,7 +12,6 @@ const createVideoSchema = z.object({
   thumbnailUrl: z.string().url("Invalid thumbnail URL").optional().nullable(),
   duration: z.number().nonnegative().optional().nullable(),
   source: z.enum(["local", "bunny", "drive", "dropbox"]).optional(),
-  workspaceId: z.string().uuid().optional(),
   userTimestamp: z.string().optional(),
 });
 
@@ -45,7 +44,7 @@ export const Route = createFileRoute("/api/videos/")({
             return fail("Validation error", "VALIDATION_ERROR", 400);
           }
 
-          const workspaceId = parsed.data.workspaceId ?? user.activeWorkspaceId;
+          const workspaceId = user.activeWorkspaceId;
           if (!workspaceId) return fail("No active workspace", "NO_ACTIVE_WORKSPACE", 400);
 
           const video = await VideoService.createVideo({

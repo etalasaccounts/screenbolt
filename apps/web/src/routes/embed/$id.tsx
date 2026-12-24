@@ -1,7 +1,10 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { getCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
 
+import { getCurrentUser } from "#/features/accounts/session";
+import { canOpenVideo } from "#/features/videos/sharing/video-access";
 import { VideoService } from "#/features/videos/video.service";
 import { EmbedNotFound } from "#/features/videos/watching/embed-not-found";
 import { EmbedPlayer } from "#/features/videos/watching/embed-player";
@@ -10,9 +13,11 @@ import { pageHead } from "#/shared/config/page-head";
 const getEmbedPage = createServerFn()
   .validator(z.object({ id: z.string() }))
   .handler(async ({ data: { id } }) => {
-    const video = await VideoService.getVideo(id);
+    const [video, user] = await Promise.all([VideoService.getVideo(id), getCurrentUser()]);
     if (!video) throw notFound();
-    return { title: video.title, videoUrl: video.videoUrl, thumbnailUrl: video.thumbnailUrl };
+    if (!canOpenVideo(video, user?.id, getCookie)) return { isLocked: true as const, id: video.id };
+
+    return { isLocked: false as const, title: video.title, videoUrl: video.videoUrl, thumbnailUrl: video.thumbnailUrl };
   });
 
 export const Route = createFileRoute("/embed/$id")({
@@ -24,7 +29,7 @@ export const Route = createFileRoute("/embed/$id")({
   }),
   loader: ({ params }) => getEmbedPage({ data: params }),
   head: ({ loaderData }) =>
-    pageHead({ title: loaderData?.title ?? "Recording", robots: { index: false, follow: false } }),
+    pageHead({ title: loaderData && !loaderData.isLocked ? loaderData.title : "Recording", robots: { index: false, follow: false } }),
   notFoundComponent: EmbedNotFound,
   component: EmbedPage,
 });
@@ -32,6 +37,18 @@ export const Route = createFileRoute("/embed/$id")({
 function EmbedPage() {
   const video = Route.useLoaderData();
   const search = Route.useSearch();
+
+  if (video.isLocked) {
+    // Browsers keep our cookie out of a frame on another site, so the PIN is entered on our own page.
+    return (
+      <div className="fixed inset-0 flex flex-col items-center justify-center gap-3 bg-black px-6 text-center text-sm text-white/70">
+        <p>This video is protected with a PIN.</p>
+        <a href={`/watch/${video.id}`} target="_blank" rel="noopener" className="text-white underline underline-offset-2">
+          Watch on Screenbolt
+        </a>
+      </div>
+    );
+  }
 
   // Treat "1" and "true" as ON
   const autoplay = search.autoplay === "1" || search.autoplay === "true";

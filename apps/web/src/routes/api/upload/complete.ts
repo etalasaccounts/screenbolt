@@ -15,7 +15,6 @@ const completeSchema = z.object({
   title: z.string().max(200).optional(),
   duration: z.number().nonnegative().optional().nullable(),
   thumbnailUrl: z.string().url().optional().nullable(),
-  workspaceId: z.string().optional(),
 });
 
 export const Route = createFileRoute("/api/upload/complete")({
@@ -62,7 +61,7 @@ export const Route = createFileRoute("/api/upload/complete")({
             parsed.data.pathname,
             parsed.data.parts,
             user.id,
-            parsed.data.workspaceId ?? user.activeWorkspaceId,
+            user.activeWorkspaceId,
             parsed.data.title,
             parsed.data.duration ?? null,
             parsed.data.thumbnailUrl ?? null,

@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 import { getCurrentUser } from "#/features/accounts/session";
+import { canOpenVideo } from "#/features/videos/sharing/video-access";
 import { VideoService } from "#/features/videos/video.service";
 import { ok, handleApiError, fail } from "#/shared/http/api-response";
 import { methodNotAllowed } from "#/shared/http/method-not-allowed";
@@ -17,6 +19,11 @@ export const Route = createFileRoute("/api/videos/$id/comments")({
       GET: async ({ params }) => {
         try {
           const { id } = params;
+          const [video, user] = await Promise.all([VideoService.getVideo(id), getCurrentUser()]);
+          if (video && !canOpenVideo(video, user?.id, getCookie)) {
+            return fail("This video needs a PIN", "PIN_REQUIRED", 403);
+          }
+
           const comments = await VideoService.getCommentsForVideo(id);
           return ok(comments);
         } catch (error) {
@@ -33,6 +40,11 @@ export const Route = createFileRoute("/api/videos/$id/comments")({
           const parsed = commentSchema.safeParse(body);
           if (!parsed.success) {
             return fail("Invalid comment", "VALIDATION_ERROR", 400);
+          }
+
+          const video = await VideoService.getVideo(id);
+          if (video && !canOpenVideo(video, user.id, getCookie)) {
+            return fail("This video needs a PIN", "PIN_REQUIRED", 403);
           }
 
           const comment = await VideoService.addComment(id, user.id, parsed.data.content, parsed.data.parentId);

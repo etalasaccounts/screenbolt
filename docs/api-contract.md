@@ -72,7 +72,6 @@ Content-Type: multipart/form-data
 video: <binary file>      # required
 title: "My Recording"     # optional
 duration: 1234         # optional (milliseconds)
-workspaceId: "workspace-uuid" # optional; defaults to user's active workspace
 thumbnail: <binary image>   # optional, must be image/*
 ```
 

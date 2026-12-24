@@ -34,6 +34,11 @@ export interface InitChunkedUploadResult {
   pathname: string;
 }
 
+/** The extension becomes part of a storage path, so only letters and digits pass. */
+function fileExtension(filename: string): string {
+  return /\.([a-z0-9]{1,5})$/i.exec(filename)?.[1].toLowerCase() ?? 'webm';
+}
+
 export class UploadService {
   /**
    * Check if Bunny storage is properly configured.
@@ -56,7 +61,7 @@ export class UploadService {
   ): Promise<{ url: string; video: Awaited<ReturnType<typeof createVideo>> }> {
     // Upload video to Bunny
     const filename = video.name || `recording-${Date.now()}.webm`;
-    const ext = filename.split('.').pop()?.toLowerCase() || 'webm';
+    const ext = fileExtension(filename);
     const uploaded = await putObject(`videos/${crypto.randomUUID()}.${ext}`, video, video.type || undefined);
 
     // Optional thumbnail upload
@@ -92,7 +97,7 @@ export class UploadService {
     filename: string,
     contentType?: string,
   ): Promise<InitChunkedUploadResult> {
-    const ext = filename.split('.').pop()?.toLowerCase() || 'webm';
+    const ext = fileExtension(filename);
     const pathname = `videos/${crypto.randomUUID()}.${ext}`;
 
     const { key, uploadId } = await createMultipartUpload(

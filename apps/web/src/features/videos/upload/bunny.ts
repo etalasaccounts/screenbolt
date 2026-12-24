@@ -1,5 +1,7 @@
 import { randomUUID } from "crypto";
 
+import { ValidationError } from "#/shared/http/errors";
+
 /**
  * Bunny CDN (Edge Storage) client. Bunny's Storage API is a plain PUT/GET/
  * DELETE REST API with no native multipart-upload primitive, so the
@@ -137,7 +139,11 @@ export async function putObject(pathname: string, body: BodyInit, contentType?: 
   return { url: publicUrl(pathname), pathname };
 }
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** The id comes from the client, so anything but our own format could point at another folder. */
 function uploadDir(uploadId: string) {
+  if (!UUID.test(uploadId)) throw new ValidationError("Unknown upload");
   return `${TMP_PREFIX}/${uploadId}`;
 }
 
@@ -151,11 +157,12 @@ function partPath(uploadId: string, partNumber: number) {
 
 export async function createMultipartUpload(pathname: string, contentType?: string) {
   const uploadId = randomUUID();
-  // The final PUT needs the content type the client declared at init, and
-  // nothing else survives between requests, so park it alongside the parts.
+  // The final PUT needs the content type the client declared at init, and the
+  // pathname we chose for it. Nothing else survives between requests, so park
+  // both alongside the parts.
   await putToBunny(
     `${uploadDir(uploadId)}/meta.json`,
-    JSON.stringify({ contentType: contentType ?? null }),
+    JSON.stringify({ contentType: contentType ?? null, pathname }),
     "application/json",
   );
   return { uploadId, key: pathname };
@@ -252,10 +259,15 @@ export async function completeMultipartUpload(
   );
 
   const meta = await getFromBunny(`${uploadDir(uploadId)}/meta.json`)
-    .then((res) => (res.ok ? (res.json() as Promise<{ contentType: string | null }>) : null))
+    .then((res) => (res.ok ? (res.json() as Promise<{ contentType: string | null; pathname?: string }>) : null))
     .catch(() => null);
 
-  await putToBunny(pathname, joinedPartsStream(uploadId, ordered), meta?.contentType ?? undefined);
+  if (!meta) throw new Error("Upload details could not be read");
+
+  // The client sends the pathname back, and it must not replace another video.
+  if (meta.pathname !== pathname) throw new ValidationError("Unknown upload");
+
+  await putToBunny(pathname, joinedPartsStream(uploadId, ordered), meta.contentType ?? undefined);
 
   // A stream that dies mid-flight can still leave a short object behind, so
   // verify the assembled length rather than trusting the PUT's status alone.

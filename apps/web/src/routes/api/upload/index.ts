@@ -14,7 +14,7 @@ const MAX_SIZE = 500 * 1024 * 1024;
 
 /**
  * Simple upload endpoint: accepts a single multipart `video` file (plus
- * optional `title`, `duration`, `workspaceId` fields and an optional
+ * optional `title`, `duration` fields and an optional
  * `thumbnail` image), stores it to Bunny CDN, and creates a video record
  * in the active workspace.
  *
@@ -69,7 +69,6 @@ export const Route = createFileRoute("/api/upload/")({
           if (duration && !isNaN(duration)) {
             await assertDurationAllowed(user.id, duration);
           }
-          const workspaceId = (formData.get("workspaceId") as string) || user.activeWorkspaceId;
 
           // Optional thumbnail
           let thumbnail: File | null = null;
@@ -81,7 +80,7 @@ export const Route = createFileRoute("/api/upload/")({
           const result = await UploadService.uploadSimple(
             video,
             user.id,
-            workspaceId,
+            user.activeWorkspaceId,
             title,
             duration && !isNaN(duration) ? duration : null,
             thumbnail,

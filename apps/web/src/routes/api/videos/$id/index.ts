@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 import { getCurrentUser } from "#/features/accounts/session";
+import { canOpenVideo } from "#/features/videos/sharing/video-access";
 import { VideoService } from "#/features/videos/video.service";
 import { ok, handleApiError, fail } from "#/shared/http/api-response";
 import { countExternalViewers } from "#/features/videos/video";
@@ -50,6 +52,11 @@ export const Route = createFileRoute("/api/videos/$id/")({
 
           const video = includeComments ? await VideoService.getVideoWithComments(id) : await VideoService.getVideo(id);
           if (!video) return fail("Video not found", "NOT_FOUND", 404);
+
+          const user = await getCurrentUser();
+          if (!canOpenVideo(video, user?.id, getCookie)) {
+            return fail("This video needs a PIN", "PIN_REQUIRED", 403);
+          }
 
           return ok(serialize(video));
         } catch (error) {

@@ -1,12 +1,9 @@
+import { useRouter } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 
-export function PinGate({
-  videoId,
-  onUnlock,
-}: {
-  videoId: string;
-  onUnlock: () => void;
-}) {
+/** Asks for the PIN. The server then sets a cookie and renders the page with the video. */
+export function PinGate({ videoId }: { videoId: string }) {
+  const router = useRouter();
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -25,8 +22,7 @@ export function PinGate({
         body: JSON.stringify({ pin: value }),
       });
       if (res.ok) {
-        sessionStorage.setItem(`pin-unlocked-${videoId}`, "1");
-        onUnlock();
+        await router.invalidate();
       } else {
         setError(true);
         setValue("");
