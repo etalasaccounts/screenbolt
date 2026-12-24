@@ -6,6 +6,8 @@ import { and, eq } from "drizzle-orm";
 import { db } from "#/shared/db/client";
 import { workspaceMembers, users } from "#/shared/db/schema";
 
+export { isWorkspaceMember } from "#/shared/db/active-workspace.queries.server";
+
 export async function addWorkspaceMember(
   workspaceId: string,
   userId: string,
@@ -15,15 +17,6 @@ export async function addWorkspaceMember(
     .insert(workspaceMembers)
     .values({ workspaceId, userId, role })
     .onConflictDoNothing();
-}
-
-export async function isWorkspaceMember(workspaceId: string, userId: string): Promise<boolean> {
-  const [row] = await db
-    .select({ userId: workspaceMembers.userId })
-    .from(workspaceMembers)
-    .where(and(eq(workspaceMembers.workspaceId, workspaceId), eq(workspaceMembers.userId, userId)))
-    .limit(1);
-  return !!row;
 }
 
 export async function getWorkspaceMemberRole(workspaceId: string, userId: string): Promise<"owner" | "member" | null> {

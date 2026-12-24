@@ -1,6 +1,6 @@
 import { getSession } from "./auth";
 import { getUserById } from "./users.queries.server";
-import { ensureActiveWorkspace } from "#/shared/db/active-workspace.queries.server";
+import { ensureActiveWorkspace, isWorkspaceMember } from "#/shared/db/active-workspace.queries.server";
 import { findValidDeviceToken, touchDeviceToken } from "#/shared/db/device-tokens.queries.server";
 
 export interface ServerUser {
@@ -13,18 +13,10 @@ export interface ServerUser {
   createdAt: Date | null;
 }
 
-/** Load a user (with active workspace) by their id, provisioning if needed. */
+/** Load a user by their id, with a workspace that they are still a member of. */
 async function loadUserById(id: string): Promise<ServerUser | null> {
   const user = await getUserById(id);
   if (!user) return null;
-
-  // Provision a workspace if missing.
-  if (!user.activeWorkspaceId) {
-    const workspaceId = await ensureActiveWorkspace(id);
-    if (workspaceId) {
-      user.activeWorkspaceId = workspaceId;
-    }
-  }
 
   return {
     id: user.id,
@@ -32,7 +24,7 @@ async function loadUserById(id: string): Promise<ServerUser | null> {
     email: user.email,
     image: user.image,
     avatarUrl: user.avatarUrl,
-    activeWorkspaceId: user.activeWorkspaceId,
+    activeWorkspaceId: await ensureActiveWorkspace(id),
     createdAt: user.createdAt,
   };
 }
@@ -74,6 +66,9 @@ export async function getCurrentUserOrToken(
 
     const device = await findValidDeviceToken(token);
     if (!device) return null;
+
+    // Someone who was removed from the workspace must not reach it with an old device.
+    if (!(await isWorkspaceMember(device.workspaceId, device.userId))) return null;
 
     // Scope: use the workspace bound at pairing time, not the user's current
     // active workspace — this keeps extension uploads deterministic even if

@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 export function PinGate({ videoId }: { videoId: string }) {
   const router = useRouter();
   const [value, setValue] = useState("");
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -13,7 +13,7 @@ export function PinGate({ videoId }: { videoId: string }) {
     e.preventDefault();
     if (busy || value.length !== 6) return;
     setBusy(true);
-    setError(false);
+    setError(null);
 
     try {
       const res = await fetch(`/api/videos/${videoId}/pin/verify`, {
@@ -24,12 +24,12 @@ export function PinGate({ videoId }: { videoId: string }) {
       if (res.ok) {
         await router.invalidate();
       } else {
-        setError(true);
+        setError(res.status === 429 ? "Too many attempts. Try again in 15 minutes." : "Incorrect PIN. Try again.");
         setValue("");
         inputRef.current?.focus();
       }
     } catch {
-      setError(true);
+      setError("Could not check the PIN. Try again.");
     } finally {
       setBusy(false);
     }
@@ -56,7 +56,7 @@ export function PinGate({ videoId }: { videoId: string }) {
           value={value}
           onChange={(e) => {
             setValue(e.target.value.replace(/\D/g, "").slice(0, 6));
-            setError(false);
+            setError(null);
           }}
           placeholder="000000"
           autoFocus
@@ -67,7 +67,7 @@ export function PinGate({ videoId }: { videoId: string }) {
           }`}
         />
         {error && (
-          <p className="text-[0.8125rem] text-red-500">Incorrect PIN. Try again.</p>
+          <p className="text-[0.8125rem] text-red-500">{error}</p>
         )}
         <button
           type="submit"
