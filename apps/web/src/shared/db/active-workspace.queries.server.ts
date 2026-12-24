@@ -1,19 +1,22 @@
-import { eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { db } from "./client";
 import { users, workspaces, workspaceMembers } from "./schema";
 
+export async function isWorkspaceMember(workspaceId: string, userId: string): Promise<boolean> {
+  const [row] = await db
+    .select({ userId: workspaceMembers.userId })
+    .from(workspaceMembers)
+    .where(and(eq(workspaceMembers.workspaceId, workspaceId), eq(workspaceMembers.userId, userId)))
+    .limit(1);
+  return !!row;
+}
+
 /**
- * Ensure a user has an active workspace, provisioning one if needed.
- * If the user has an activeWorkspaceId, returns it unchanged.
- * If the user has no activeWorkspaceId, creates a "Personal" workspace,
- * adds the user as its owner member, updates the user's activeWorkspaceId,
- * and returns the new id.
- *
- * @param userId - The user ID
- * @returns The active workspace ID (existing or newly created)
+ * The workspace that a user works in. Everything in it is open to them, so this
+ * checks on every request that they are still a member. Someone who was removed
+ * moves to their oldest workspace, or to a new "Personal" one when they have none.
  */
 export async function ensureActiveWorkspace(userId: string): Promise<string | null> {
-  // First, check if user already has an active workspace
   const [user] = await db
     .select({ activeWorkspaceId: users.activeWorkspaceId })
     .from(users)
@@ -21,7 +24,18 @@ export async function ensureActiveWorkspace(userId: string): Promise<string | nu
     .limit(1);
 
   if (!user) return null;
-  if (user.activeWorkspaceId) return user.activeWorkspaceId;
+  if (user.activeWorkspaceId && (await isWorkspaceMember(user.activeWorkspaceId, userId))) return user.activeWorkspaceId;
+
+  const [membership] = await db
+    .select({ workspaceId: workspaceMembers.workspaceId })
+    .from(workspaceMembers)
+    .where(eq(workspaceMembers.userId, userId))
+    .orderBy(asc(workspaceMembers.createdAt))
+    .limit(1);
+  if (membership) {
+    await db.update(users).set({ activeWorkspaceId: membership.workspaceId }).where(eq(users.id, userId));
+    return membership.workspaceId;
+  }
 
   return db.transaction(async (tx) => {
     const [workspace] = await tx

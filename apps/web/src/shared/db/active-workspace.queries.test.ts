@@ -44,23 +44,25 @@ const mockDbInsert = vi.mocked(db.insert);
 const mockDbUpdate = vi.mocked(db.update);
 const mockDbTransaction = vi.mocked(db.transaction);
 
+/** Makes the next queries return these rows, one set for each query. */
+function queueRows(...sets: unknown[][]) {
+  for (const rows of sets) {
+    const limit = vi.fn().mockResolvedValueOnce(rows);
+    const where = vi.fn().mockReturnValue({ limit, orderBy: () => ({ limit }) });
+    mockDbSelect.mockReturnValueOnce({ from: () => ({ where }) } as never);
+  }
+}
+
 describe('ensureActiveWorkspace', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockDbSelect.mockReset();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     mockDbTransaction.mockImplementation((cb: any) => cb(db));
   });
 
   it('returns existing activeWorkspaceId if user already has one', async () => {
-    const selectChain = {
-      from: vi.fn().mockReturnValue({
-        where: vi.fn().mockReturnValue({
-          limit: vi.fn().mockResolvedValueOnce([{ activeWorkspaceId: 'ws-123' }]),
-        }),
-      }),
-    };
-    // @ts-expect-error mock setup for testing
-    mockDbSelect.mockReturnValue(selectChain);
+    queueRows([{ activeWorkspaceId: 'ws-123' }], [{ userId: 'user-1' }]);
 
     const result = await ensureActiveWorkspace('user-1');
 
@@ -69,15 +71,7 @@ describe('ensureActiveWorkspace', () => {
   });
 
   it('creates workspace, adds owner as member, and updates user if no activeWorkspaceId', async () => {
-    const selectChain = {
-      from: vi.fn().mockReturnValue({
-        where: vi.fn().mockReturnValue({
-          limit: vi.fn().mockResolvedValueOnce([{ activeWorkspaceId: null }]),
-        }),
-      }),
-    };
-    // @ts-expect-error mock setup for testing
-    mockDbSelect.mockReturnValue(selectChain);
+    queueRows([{ activeWorkspaceId: null }], []);
 
     const insertReturning = vi.fn().mockResolvedValueOnce([{ id: 'ws-456' }]);
     const insertValuesWorkspace = vi.fn().mockReturnValue({ returning: insertReturning });
@@ -100,16 +94,17 @@ describe('ensureActiveWorkspace', () => {
     expect(updateSet).toHaveBeenCalledWith({ activeWorkspaceId: 'ws-456' });
   });
 
+  it('moves someone who was removed from the active workspace to one of their own', async () => {
+    queueRows([{ activeWorkspaceId: 'ws-removed' }], [], [{ workspaceId: 'ws-own' }]);
+    const set = vi.fn().mockReturnValue({ where: vi.fn().mockResolvedValueOnce(undefined) });
+    mockDbUpdate.mockReturnValue({ set } as never);
+
+    expect(await ensureActiveWorkspace('user-1')).toBe('ws-own');
+    expect(set).toHaveBeenCalledWith({ activeWorkspaceId: 'ws-own' });
+  });
+
   it('returns null if user does not exist', async () => {
-    const selectChain = {
-      from: vi.fn().mockReturnValue({
-        where: vi.fn().mockReturnValue({
-          limit: vi.fn().mockResolvedValueOnce([]),
-        }),
-      }),
-    };
-    // @ts-expect-error mock setup for testing
-    mockDbSelect.mockReturnValue(selectChain);
+    queueRows([]);
 
     const result = await ensureActiveWorkspace('nonexistent-user');
 
@@ -118,15 +113,7 @@ describe('ensureActiveWorkspace', () => {
   });
 
   it('returns null if workspace insert returns nothing', async () => {
-    const selectChain = {
-      from: vi.fn().mockReturnValue({
-        where: vi.fn().mockReturnValue({
-          limit: vi.fn().mockResolvedValueOnce([{ activeWorkspaceId: null }]),
-        }),
-      }),
-    };
-    // @ts-expect-error mock setup for testing
-    mockDbSelect.mockReturnValue(selectChain);
+    queueRows([{ activeWorkspaceId: null }], []);
 
     const insertReturning = vi.fn().mockResolvedValueOnce([]);
     const insertValuesWorkspace = vi.fn().mockReturnValue({ returning: insertReturning });
