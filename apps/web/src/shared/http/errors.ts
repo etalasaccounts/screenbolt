@@ -5,12 +5,12 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status: number,
-    public code: string
+    public code: string,
   ) {
-    super(message);
-    this.name = 'ApiError';
+    super(message)
+    this.name = 'ApiError'
     // Maintain proper prototype chain for instanceof checks
-    Object.setPrototypeOf(this, ApiError.prototype);
+    Object.setPrototypeOf(this, ApiError.prototype)
   }
 }
 
@@ -20,9 +20,9 @@ export class ApiError extends Error {
  */
 export class UnauthorizedError extends ApiError {
   constructor(message: string = 'Unauthorized') {
-    super(message, 401, 'UNAUTHORIZED');
-    this.name = 'UnauthorizedError';
-    Object.setPrototypeOf(this, UnauthorizedError.prototype);
+    super(message, 401, 'UNAUTHORIZED')
+    this.name = 'UnauthorizedError'
+    Object.setPrototypeOf(this, UnauthorizedError.prototype)
   }
 }
 
@@ -32,9 +32,9 @@ export class UnauthorizedError extends ApiError {
  */
 export class NotFoundError extends ApiError {
   constructor(message: string = 'Not found') {
-    super(message, 404, 'NOT_FOUND');
-    this.name = 'NotFoundError';
-    Object.setPrototypeOf(this, NotFoundError.prototype);
+    super(message, 404, 'NOT_FOUND')
+    this.name = 'NotFoundError'
+    Object.setPrototypeOf(this, NotFoundError.prototype)
   }
 }
 
@@ -45,11 +45,11 @@ export class NotFoundError extends ApiError {
 export class ValidationError extends ApiError {
   constructor(
     message: string = 'Validation failed',
-    public details?: Record<string, unknown> | Array<Record<string, unknown>>
+    public details?: Record<string, unknown> | Array<Record<string, unknown>>,
   ) {
-    super(message, 400, 'VALIDATION_ERROR');
-    this.name = 'ValidationError';
-    Object.setPrototypeOf(this, ValidationError.prototype);
+    super(message, 400, 'VALIDATION_ERROR')
+    this.name = 'ValidationError'
+    Object.setPrototypeOf(this, ValidationError.prototype)
   }
 }
 
@@ -59,9 +59,9 @@ export class ValidationError extends ApiError {
  */
 export class ConflictError extends ApiError {
   constructor(message: string = 'Resource already exists') {
-    super(message, 409, 'CONFLICT');
-    this.name = 'ConflictError';
-    Object.setPrototypeOf(this, ConflictError.prototype);
+    super(message, 409, 'CONFLICT')
+    this.name = 'ConflictError'
+    Object.setPrototypeOf(this, ConflictError.prototype)
   }
 }
 
@@ -71,18 +71,18 @@ export class ConflictError extends ApiError {
  */
 export class ForbiddenError extends ApiError {
   constructor(message: string = 'Forbidden') {
-    super(message, 403, 'FORBIDDEN');
-    this.name = 'ForbiddenError';
-    Object.setPrototypeOf(this, ForbiddenError.prototype);
+    super(message, 403, 'FORBIDDEN')
+    this.name = 'ForbiddenError'
+    Object.setPrototypeOf(this, ForbiddenError.prototype)
   }
 }
 
 /** Too many requests (429). Thrown when someone must wait before the next attempt. */
 export class TooManyRequestsError extends ApiError {
   constructor(message: string = 'Too many requests') {
-    super(message, 429, 'TOO_MANY_REQUESTS');
-    this.name = 'TooManyRequestsError';
-    Object.setPrototypeOf(this, TooManyRequestsError.prototype);
+    super(message, 429, 'TOO_MANY_REQUESTS')
+    this.name = 'TooManyRequestsError'
+    Object.setPrototypeOf(this, TooManyRequestsError.prototype)
   }
 }
 
@@ -92,9 +92,9 @@ export class TooManyRequestsError extends ApiError {
  */
 export class BadGatewayError extends ApiError {
   constructor(message: string = 'Bad gateway') {
-    super(message, 502, 'BAD_GATEWAY');
-    this.name = 'BadGatewayError';
-    Object.setPrototypeOf(this, BadGatewayError.prototype);
+    super(message, 502, 'BAD_GATEWAY')
+    this.name = 'BadGatewayError'
+    Object.setPrototypeOf(this, BadGatewayError.prototype)
   }
 }
 
@@ -104,8 +104,8 @@ export class BadGatewayError extends ApiError {
  */
 export class InternalServerError extends ApiError {
   constructor(message: string = 'Internal server error') {
-    super(message, 500, 'INTERNAL_SERVER_ERROR');
-    this.name = 'InternalServerError';
-    Object.setPrototypeOf(this, InternalServerError.prototype);
+    super(message, 500, 'INTERNAL_SERVER_ERROR')
+    this.name = 'InternalServerError'
+    Object.setPrototypeOf(this, InternalServerError.prototype)
   }
 }

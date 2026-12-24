@@ -1,18 +1,18 @@
-import "#/shared/config/zod";
+import '#/shared/config/zod'
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
-import { getGlobalStartContext } from "@tanstack/react-start";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { createRouter } from '@tanstack/react-router'
+import { getGlobalStartContext } from '@tanstack/react-start'
 
-import { ErrorPage } from "#/features/site-layout/error-page";
-import { NotFoundPage } from "#/features/site-layout/not-found-page";
-import { routeTree } from "./routeTree.gen";
+import { ErrorPage } from '#/features/site-layout/error-page'
+import { NotFoundPage } from '#/features/site-layout/not-found-page'
+import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
   // One per page load in the browser, and one per request on the server, so that
   // visitors never share data.
-  const queryClient = new QueryClient();
-  const nonce = getGlobalStartContext()?.nonce;
+  const queryClient = new QueryClient()
+  const nonce = getGlobalStartContext()?.nonce
 
   return createRouter({
     routeTree,
@@ -21,7 +21,7 @@ export function getRouter() {
     ...(nonce && { ssr: { nonce } }),
     Wrap: ({ children }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>,
     scrollRestoration: true,
-    defaultPreload: "intent",
+    defaultPreload: 'intent',
     // Shows the skeleton of a slow page soon after the click, and only as long as it is needed.
     defaultPendingMs: 150,
     defaultPendingMinMs: 0,
@@ -31,15 +31,15 @@ export function getRouter() {
     // and `?code="5"` would gain quotes. Links that are already shared use plain text.
     parseSearch: (search) => Object.fromEntries(new URLSearchParams(search)),
     stringifySearch: (search) => {
-      const entries = Object.entries(search).filter(([, value]) => value !== undefined);
-      const query = new URLSearchParams(entries.map(([key, value]) => [key, String(value)])).toString();
-      return query ? `?${query}` : "";
+      const entries = Object.entries(search).filter(([, value]) => value !== undefined)
+      const query = new URLSearchParams(entries.map(([key, value]) => [key, String(value)])).toString()
+      return query ? `?${query}` : ''
     },
-  });
+  })
 }
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface Register {
-    router: ReturnType<typeof getRouter>;
+    router: ReturnType<typeof getRouter>
   }
 }

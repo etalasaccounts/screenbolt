@@ -1,7 +1,7 @@
-import { Icon } from "@iconify/react";
-import { Reveal } from "#/shared/ui/reveal";
-import { Picture } from "#/shared/ui/picture";
-import landscape from "./images/landscape.webp?w=640;1308&format=avif;webp&as=picture";
+import { Icon } from '@iconify/react'
+import { Reveal } from '#/shared/ui/reveal'
+import { Picture } from '#/shared/ui/picture'
+import landscape from './images/landscape.webp?w=640;1308&format=avif;webp&as=picture'
 
 export function Cta() {
   return (
@@ -9,7 +9,12 @@ export function Cta() {
       id="cta"
       className="relative mx-auto mb-10 w-full max-w-[1280px] overflow-hidden rounded-[28px] border border-white/[.12] px-5 py-24 text-center md:px-12 md:py-32"
     >
-      <Picture source={landscape} alt="" sizes="(max-width: 1280px) 100vw, 1280px" className="absolute inset-0 z-0 h-full w-full object-cover" />
+      <Picture
+        source={landscape}
+        alt=""
+        sizes="(max-width: 1280px) 100vw, 1280px"
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+      />
       <div className="absolute inset-0 z-[1] bg-black/[.42]" />
       <Reveal y={30} blur={12} duration={800} className="relative z-[2] mx-auto flex max-w-3xl flex-col items-center">
         <p className="mb-5 text-xs font-normal uppercase tracking-[0.16rem] text-white/50">START TODAY</p>
@@ -24,11 +29,11 @@ export function Cta() {
         >
           Start recording free
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#090b0c] text-white">
-            <Icon icon="solar:arrow-right-up-linear" style={{ fontSize: "1rem" }} />
+            <Icon icon="solar:arrow-right-up-linear" style={{ fontSize: '1rem' }} />
           </span>
         </a>
         <p className="mt-4 text-sm font-normal text-white/45">No credit card required.</p>
       </Reveal>
     </section>
-  );
+  )
 }

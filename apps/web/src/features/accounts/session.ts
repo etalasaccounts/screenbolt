@@ -1,22 +1,22 @@
-import { getSession } from "./auth";
-import { getUserById } from "./users.queries.server";
-import { ensureActiveWorkspace, isWorkspaceMember } from "#/shared/db/active-workspace.queries.server";
-import { findValidDeviceToken, touchDeviceToken } from "#/shared/db/device-tokens.queries.server";
+import { getSession } from './auth'
+import { getUserById } from './users.queries.server'
+import { ensureActiveWorkspace, isWorkspaceMember } from '#/shared/db/active-workspace.queries.server'
+import { findValidDeviceToken, touchDeviceToken } from '#/shared/db/device-tokens.queries.server'
 
 export interface ServerUser {
-  id: string;
-  name: string | null;
-  email: string | null;
-  image: string | null;
-  avatarUrl: string | null;
-  activeWorkspaceId: string | null;
-  createdAt: Date | null;
+  id: string
+  name: string | null
+  email: string | null
+  image: string | null
+  avatarUrl: string | null
+  activeWorkspaceId: string | null
+  createdAt: Date | null
 }
 
 /** Load a user by their id, with a workspace that they are still a member of. */
 async function loadUserById(id: string): Promise<ServerUser | null> {
-  const user = await getUserById(id);
-  if (!user) return null;
+  const user = await getUserById(id)
+  if (!user) return null
 
   return {
     id: user.id,
@@ -26,7 +26,7 @@ async function loadUserById(id: string): Promise<ServerUser | null> {
     avatarUrl: user.avatarUrl,
     activeWorkspaceId: await ensureActiveWorkspace(id),
     createdAt: user.createdAt,
-  };
+  }
 }
 
 /**
@@ -35,12 +35,12 @@ async function loadUserById(id: string): Promise<ServerUser | null> {
  */
 export async function getCurrentUser(): Promise<ServerUser | null> {
   try {
-    const session = await getSession();
-    if (!session?.user?.id) return null;
-    return loadUserById(session.user.id);
+    const session = await getSession()
+    if (!session?.user?.id) return null
+    return loadUserById(session.user.id)
   } catch (error) {
-    console.error("getCurrentUser error:", error);
-    return null;
+    console.error('getCurrentUser error:', error)
+    return null
   }
 }
 
@@ -51,36 +51,34 @@ export async function getCurrentUser(): Promise<ServerUser | null> {
  * deviceTokens. Returns the same ServerUser shape as getCurrentUser(), so
  * upload routes can swap this in without changing their logic.
  */
-export async function getCurrentUserOrToken(
-  request: Request,
-): Promise<ServerUser | null> {
+export async function getCurrentUserOrToken(request: Request): Promise<ServerUser | null> {
   try {
-    const sessionUser = await getCurrentUser();
-    if (sessionUser) return sessionUser;
+    const sessionUser = await getCurrentUser()
+    if (sessionUser) return sessionUser
 
-    const header = request.headers.get("authorization");
-    if (!header?.startsWith("Bearer ")) return null;
+    const header = request.headers.get('authorization')
+    if (!header?.startsWith('Bearer ')) return null
 
-    const token = header.slice("Bearer ".length).trim();
-    if (!token) return null;
+    const token = header.slice('Bearer '.length).trim()
+    if (!token) return null
 
-    const device = await findValidDeviceToken(token);
-    if (!device) return null;
+    const device = await findValidDeviceToken(token)
+    if (!device) return null
 
     // Someone who was removed from the workspace must not reach it with an old device.
-    if (!(await isWorkspaceMember(device.workspaceId, device.userId))) return null;
+    if (!(await isWorkspaceMember(device.workspaceId, device.userId))) return null
 
     // Scope: use the workspace bound at pairing time, not the user's current
     // active workspace — this keeps extension uploads deterministic even if
     // the user switches workspaces in the web app.
-    const user = await loadUserById(device.userId);
-    if (!user) return null;
+    const user = await loadUserById(device.userId)
+    if (!user) return null
 
-    user.activeWorkspaceId = device.workspaceId;
-    await touchDeviceToken(device.id);
-    return user;
+    user.activeWorkspaceId = device.workspaceId
+    await touchDeviceToken(device.id)
+    return user
   } catch (error) {
-    console.error("getCurrentUserOrToken error:", error);
-    return null;
+    console.error('getCurrentUserOrToken error:', error)
+    return null
   }
 }

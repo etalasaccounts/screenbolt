@@ -1,26 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { getCurrentUser } from "#/features/accounts/session";
-import { BillingService } from "#/features/billing/billing.service";
-import { ok, fail, handleApiError } from "#/shared/http/api-response";
-import { methodNotAllowed } from "#/shared/http/method-not-allowed";
+import { createFileRoute } from '@tanstack/react-router'
+import { getCurrentUser } from '#/features/accounts/session'
+import { BillingService } from '#/features/billing/billing.service'
+import { ok, fail, handleApiError } from '#/shared/http/api-response'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
-export const Route = createFileRoute("/api/billing/cancel")({
+export const Route = createFileRoute('/api/billing/cancel')({
   server: {
     handlers: {
       POST: async () => {
         try {
-          const user = await getCurrentUser();
-          if (!user) return fail("Unauthorized", "UNAUTHORIZED", 401);
+          const user = await getCurrentUser()
+          if (!user) return fail('Unauthorized', 'UNAUTHORIZED', 401)
 
-          const result = await BillingService.cancelSubscription(user.id);
-          if (!result.cancelled) return fail("No active subscription to cancel", "NOT_FOUND", 404);
+          const result = await BillingService.cancelSubscription(user.id)
+          if (!result.cancelled) return fail('No active subscription to cancel', 'NOT_FOUND', 404)
 
-          return ok(result);
+          return ok(result)
         } catch (error) {
-          return handleApiError(error, "POST /api/billing/cancel");
+          return handleApiError(error, 'POST /api/billing/cancel')
         }
       },
       ANY: methodNotAllowed,
     },
   },
-});
+})

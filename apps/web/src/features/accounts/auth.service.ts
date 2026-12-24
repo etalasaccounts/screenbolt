@@ -1,25 +1,25 @@
 /** Signup, password verification and profile changes. */
 
-import bcrypt from 'bcryptjs';
-import { findUserById } from '#/shared/db/users.queries.server';
-import { ValidationError, ConflictError } from '#/shared/http/errors';
+import bcrypt from 'bcryptjs'
+import { findUserById } from '#/shared/db/users.queries.server'
+import { ValidationError, ConflictError } from '#/shared/http/errors'
 import {
   findUserByEmail,
   createUserWithPassword,
   createUserWithWorkspace,
   updateUserProfile,
-} from './users.queries.server';
+} from './users.queries.server'
 
 export interface SignupInput {
-  email: string;
-  password: string;
-  name?: string;
+  email: string
+  password: string
+  name?: string
 }
 
 export interface AuthUserData {
-  id: string;
-  email: string;
-  name: string | null;
+  id: string
+  email: string
+  name: string | null
 }
 
 /**
@@ -27,8 +27,8 @@ export interface AuthUserData {
  * accounts created through an OAuth provider may have no email on record.
  */
 export type UserProfileData = Omit<AuthUserData, 'email'> & {
-  email: string | null;
-};
+  email: string | null
+}
 
 export class AuthService {
   /**
@@ -38,35 +38,35 @@ export class AuthService {
    * @throws ConflictError if email already registered
    */
   static async signup(input: SignupInput): Promise<AuthUserData> {
-    const { email, password, name = '' } = input;
+    const { email, password, name = '' } = input
 
     // Validate email
     if (!email || !email.includes('@')) {
-      throw new ValidationError('Invalid email format');
+      throw new ValidationError('Invalid email format')
     }
 
     // Validate password
     if (!password || password.length < 8) {
-      throw new ValidationError('Password must be at least 8 characters');
+      throw new ValidationError('Password must be at least 8 characters')
     }
 
     // Check for existing user
-    const existing = await findUserByEmail(email);
+    const existing = await findUserByEmail(email)
     if (existing) {
-      throw new ConflictError('Email already registered');
+      throw new ConflictError('Email already registered')
     }
 
     // Hash password
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, 10)
 
     // Create user
-    const user = await createUserWithPassword(email, hashedPassword, name);
+    const user = await createUserWithPassword(email, hashedPassword, name)
 
     return {
       id: user.id,
       email: user.email,
       name: user.name,
-    };
+    }
   }
 
   /**
@@ -76,76 +76,68 @@ export class AuthService {
    * @throws ValidationError if email or password is invalid
    * @throws ConflictError if email already registered
    */
-  static async signupWithWorkspace(
-    input: SignupInput,
-  ): Promise<AuthUserData & { activeWorkspaceId: string }> {
-    const { email, password, name = '' } = input;
+  static async signupWithWorkspace(input: SignupInput): Promise<AuthUserData & { activeWorkspaceId: string }> {
+    const { email, password, name = '' } = input
 
     // Validate email
     if (!email || !email.includes('@')) {
-      throw new ValidationError('Invalid email format');
+      throw new ValidationError('Invalid email format')
     }
 
     // Validate password
     if (!password || password.length < 8) {
-      throw new ValidationError('Password must be at least 8 characters');
+      throw new ValidationError('Password must be at least 8 characters')
     }
 
     // Check for existing user
-    const existing = await findUserByEmail(email);
+    const existing = await findUserByEmail(email)
     if (existing) {
-      throw new ConflictError('Email already registered');
+      throw new ConflictError('Email already registered')
     }
 
     // Hash password
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, 10)
 
     // Create user + workspace in transaction (handled at db layer)
-    const result = await createUserWithWorkspace(email, hashedPassword, name);
+    const result = await createUserWithWorkspace(email, hashedPassword, name)
 
     return {
       id: result.id,
       email: result.email as string,
       name: result.name,
       activeWorkspaceId: result.activeWorkspaceId,
-    };
+    }
   }
 
   /**
    * Verify a password against a stored hash.
    */
-  static async verifyPassword(
-    storedHash: string,
-    inputPassword: string,
-  ): Promise<boolean> {
+  static async verifyPassword(storedHash: string, inputPassword: string): Promise<boolean> {
     try {
-      return await bcrypt.compare(inputPassword, storedHash);
+      return await bcrypt.compare(inputPassword, storedHash)
     } catch {
-      return false;
+      return false
     }
   }
 
   /**
    * Update user profile.
    */
-  static async updateProfile(
-    userId: string,
-    data: { name?: string; email?: string },
-  ): Promise<UserProfileData> {
-    const user = await findUserById(userId);
-    if (!user) throw new ValidationError('User not found');
+  static async updateProfile(userId: string, data: { name?: string; email?: string }): Promise<UserProfileData> {
+    const user = await findUserById(userId)
+    if (!user) throw new ValidationError('User not found')
 
     if (data.email && data.email !== user.email) {
-      const existing = await findUserByEmail(data.email);
-      if (existing) throw new ConflictError('Email already in use');
+      const existing = await findUserByEmail(data.email)
+      if (existing) throw new ConflictError('Email already in use')
     }
 
-    const updated = await updateUserProfile(userId, data);
+    const updated = await updateUserProfile(userId, data)
 
     return {
       id: updated.id,
       email: updated.email,
       name: updated.name,
-    };
+    }
   }
 }

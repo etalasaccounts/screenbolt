@@ -1,11 +1,11 @@
-import { Reveal } from "#/shared/ui/reveal";
+import { Reveal } from '#/shared/ui/reveal'
 
 const STEPS = [
-  { n: "01", title: "Record", body: "Capture your screen, camera, and voice in one click." },
-  { n: "02", title: "Edit", body: "Trim, add chapters, and remove filler words automatically." },
-  { n: "03", title: "Share", body: "Copy a link and drop it anywhere — no downloads, no accounts." },
-  { n: "04", title: "Get feedback", body: "See who watched, and collect comments right on the video." },
-];
+  { n: '01', title: 'Record', body: 'Capture your screen, camera, and voice in one click.' },
+  { n: '02', title: 'Edit', body: 'Trim, add chapters, and remove filler words automatically.' },
+  { n: '03', title: 'Share', body: 'Copy a link and drop it anywhere — no downloads, no accounts.' },
+  { n: '04', title: 'Get feedback', body: 'See who watched, and collect comments right on the video.' },
+]
 
 export function How() {
   return (
@@ -35,7 +35,7 @@ export function How() {
               delay={i * 80}
               duration={700}
               className={`grid gap-5 py-9 md:grid-cols-[0.45fr_1fr_1fr] ${
-                i === STEPS.length - 1 ? "border-y" : "border-t"
+                i === STEPS.length - 1 ? 'border-y' : 'border-t'
               } border-black/15`}
             >
               <span className="font-serif-italic text-4xl text-[#090b0c]/40">{step.n}</span>
@@ -46,5 +46,5 @@ export function How() {
         </div>
       </div>
     </section>
-  );
+  )
 }

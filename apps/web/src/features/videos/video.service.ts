@@ -16,13 +16,9 @@ import {
   updateVideoTitle as dbUpdateVideoTitle,
   deleteVideo as dbDeleteVideo,
   recordVideoView,
-} from './videos.queries.server';
-import { createComment as dbCreateComment } from './comments.queries.server';
-import {
-  generateVideoTitleWithTimestamp,
-  calculateTimeSaved,
-  countExternalViewers,
-} from './video';
+} from './videos.queries.server'
+import { createComment as dbCreateComment } from './comments.queries.server'
+import { generateVideoTitleWithTimestamp, calculateTimeSaved, countExternalViewers } from './video'
 
 export class VideoService {
   /**
@@ -30,7 +26,7 @@ export class VideoService {
    * workspace's time-saved estimate (see src/features/videos/video.ts for the formula).
    */
   static async listVideos(workspaceId: string) {
-    const videos = await getVideos(workspaceId);
+    const videos = await getVideos(workspaceId)
 
     return {
       videos: videos.map((v) => ({
@@ -49,35 +45,35 @@ export class VideoService {
         workspace: v.workspace,
       })),
       timeSaved: calculateTimeSaved(videos),
-    };
+    }
   }
 
   /**
    * Get video by ID (no ownership check - public endpoint).
    */
   static async getVideo(videoId: string) {
-    return getVideo(videoId);
+    return getVideo(videoId)
   }
 
   /**
    * Get video with comments by ID.
    */
   static async getVideoWithComments(videoId: string) {
-    return getVideoWithComments(videoId);
+    return getVideoWithComments(videoId)
   }
 
   /**
    * Get comments for a video.
    */
   static async getCommentsForVideo(videoId: string) {
-    return getCommentsForVideo(videoId);
+    return getCommentsForVideo(videoId)
   }
 
   /**
    * List videos the owner has flagged as public, for sitemap generation.
    */
   static async listPublicVideos() {
-    return getPublicVideos();
+    return getPublicVideos()
   }
 
   /**
@@ -85,16 +81,16 @@ export class VideoService {
    * If no title is provided, generates a default title with the current timestamp.
    */
   static async createVideo(data: {
-    title?: string | undefined;
-    videoUrl: string;
-    thumbnailUrl?: string | null | undefined;
-    duration?: number | null | undefined;
-    source?: 'local' | 'bunny' | 'drive' | 'dropbox' | undefined;
-    userId: string;
-    workspaceId: string;
+    title?: string | undefined
+    videoUrl: string
+    thumbnailUrl?: string | null | undefined
+    duration?: number | null | undefined
+    source?: 'local' | 'bunny' | 'drive' | 'dropbox' | undefined
+    userId: string
+    workspaceId: string
   }) {
-    const title = data.title || generateVideoTitleWithTimestamp();
-    return dbCreateVideo({ ...data, title });
+    const title = data.title || generateVideoTitleWithTimestamp()
+    return dbCreateVideo({ ...data, title })
   }
 
   /**
@@ -104,19 +100,19 @@ export class VideoService {
   static async updateVideo(
     videoId: string,
     data: {
-      title?: string | undefined;
-      videoUrl?: string | undefined;
-      thumbnailUrl?: string | null | undefined;
-      duration?: number | null | undefined;
-      source?: 'local' | 'bunny' | 'drive' | 'dropbox' | undefined;
+      title?: string | undefined
+      videoUrl?: string | undefined
+      thumbnailUrl?: string | null | undefined
+      duration?: number | null | undefined
+      source?: 'local' | 'bunny' | 'drive' | 'dropbox' | undefined
     },
   ) {
     // Route optimization: if only title is being updated, use the optimized method
     if (data.title && Object.keys(data).length === 1) {
-      return dbUpdateVideoTitle(videoId, data.title);
+      return dbUpdateVideoTitle(videoId, data.title)
     }
 
-    return dbUpdateVideo(videoId, data);
+    return dbUpdateVideo(videoId, data)
   }
 
   /**
@@ -124,7 +120,7 @@ export class VideoService {
    * Caller must verify ownership before calling.
    */
   static async deleteVideo(videoId: string) {
-    await dbDeleteVideo(videoId);
+    await dbDeleteVideo(videoId)
   }
 
   /**
@@ -132,26 +128,25 @@ export class VideoService {
    */
   static async addComment(videoId: string, userId: string, content: string, parentId?: string | null) {
     // Verify video exists
-    const video = await getVideo(videoId);
-    if (!video) return null;
+    const video = await getVideo(videoId)
+    if (!video) return null
 
     return dbCreateComment({
       content,
       videoId,
       userId,
       parentId: parentId ?? null,
-    });
+    })
   }
 
   /**
    * Record a video view.
    */
   static async recordVideoView(data: {
-    videoId: string;
-    userId?: string | null | undefined;
-    sessionId?: string | null | undefined;
+    videoId: string
+    userId?: string | null | undefined
+    sessionId?: string | null | undefined
   }) {
-    return recordVideoView(data);
+    return recordVideoView(data)
   }
-
 }

@@ -1,22 +1,22 @@
-import { Icon } from "@iconify/react";
-import { VideoCard } from "./video-card";
-import { UploadButton } from "#/features/videos/upload/upload-button";
-import { TimeSavedBanner, type TimeSaved } from "./time-saved-banner";
+import { Icon } from '@iconify/react'
+import { VideoCard } from './video-card'
+import { UploadButton } from '#/features/videos/upload/upload-button'
+import { TimeSavedBanner, type TimeSaved } from './time-saved-banner'
 
 interface LibraryViewProps {
-  videos: Video[];
-  timeSaved: TimeSaved;
+  videos: Video[]
+  timeSaved: TimeSaved
 }
 
 interface Video {
-  id: string;
-  title: string;
-  videoUrl: string;
-  thumbnailUrl: string | null;
-  duration: number | null;
-  createdAt: string;
-  views: number;
-  user: { name: string | null; email: string | null } | null;
+  id: string
+  title: string
+  videoUrl: string
+  thumbnailUrl: string | null
+  duration: number | null
+  createdAt: string
+  views: number
+  user: { name: string | null; email: string | null } | null
 }
 
 export function LibraryView({ videos, timeSaved }: LibraryViewProps) {
@@ -26,15 +26,13 @@ export function LibraryView({ videos, timeSaved }: LibraryViewProps) {
         <div>
           <div className="mb-3 flex items-center gap-2">
             <span className="h-px w-4 bg-[#090b0c]/40" />
-            <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">
-              Library
-            </p>
+            <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">Library</p>
           </div>
           <h1 className="text-[2.25rem] font-normal leading-[0.98] tracking-tight text-[#090b0c] md:text-[2.75rem]">
             Your <span className="font-serif-italic">recordings</span>
           </h1>
           <p className="mt-2 text-[0.9375rem] text-[#090b0c]/50">
-            {videos.length} {videos.length === 1 ? "recording" : "recordings"} in this workspace
+            {videos.length} {videos.length === 1 ? 'recording' : 'recordings'} in this workspace
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -47,7 +45,7 @@ export function LibraryView({ videos, timeSaved }: LibraryViewProps) {
       {videos.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-3xl border border-black/[.08] bg-white px-6 py-24 text-center">
           <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-black/[.05]">
-            <Icon icon="solar:clapperboard-linear" style={{ fontSize: "1.75rem" }} className="text-[#090b0c]/55" />
+            <Icon icon="solar:clapperboard-linear" style={{ fontSize: '1.75rem' }} className="text-[#090b0c]/55" />
           </div>
           <h2 className="text-[1.5rem] font-normal tracking-tight text-[#090b0c]">
             No <span className="font-serif-italic">recordings</span> yet
@@ -69,12 +67,12 @@ export function LibraryView({ videos, timeSaved }: LibraryViewProps) {
                 duration: video.duration,
                 createdAt: video.createdAt,
                 views: video.views,
-                ownerName: video.user?.name ?? video.user?.email ?? "Unknown",
+                ownerName: video.user?.name ?? video.user?.email ?? 'Unknown',
               }}
             />
           ))}
         </div>
       )}
     </div>
-  );
+  )
 }

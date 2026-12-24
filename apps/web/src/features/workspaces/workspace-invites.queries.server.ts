@@ -5,17 +5,17 @@
  * with the link can join the workspace while it is "active" and unexpired.
  */
 
-import { randomBytes } from "crypto";
-import { and, desc, eq, gt } from "drizzle-orm";
-import { db } from "#/shared/db/client";
-import { workspaceInvites } from "#/shared/db/schema";
-import type { WorkspaceInvite } from "#/shared/db/schema";
-import { firstRow } from "#/shared/db/first-row";
+import { randomBytes } from 'crypto'
+import { and, desc, eq, gt } from 'drizzle-orm'
+import { db } from '#/shared/db/client'
+import { workspaceInvites } from '#/shared/db/schema'
+import type { WorkspaceInvite } from '#/shared/db/schema'
+import { firstRow } from '#/shared/db/first-row'
 
-const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
 function generateInviteToken(): string {
-  return randomBytes(24).toString("base64url");
+  return randomBytes(24).toString('base64url')
 }
 
 export async function findActiveInvite(workspaceId: string): Promise<WorkspaceInvite | null> {
@@ -25,13 +25,13 @@ export async function findActiveInvite(workspaceId: string): Promise<WorkspaceIn
     .where(
       and(
         eq(workspaceInvites.workspaceId, workspaceId),
-        eq(workspaceInvites.status, "active"),
+        eq(workspaceInvites.status, 'active'),
         gt(workspaceInvites.expiresAt, new Date()),
       ),
     )
     .orderBy(desc(workspaceInvites.createdAt))
-    .limit(1);
-  return invite ?? null;
+    .limit(1)
+  return invite ?? null
 }
 
 export async function createInvite(workspaceId: string, invitedByUserId: string): Promise<WorkspaceInvite> {
@@ -45,15 +45,11 @@ export async function createInvite(workspaceId: string, invitedByUserId: string)
         expiresAt: new Date(Date.now() + INVITE_TTL_MS),
       })
       .returning(),
-  );
-  return invite;
+  )
+  return invite
 }
 
 export async function getInviteByToken(token: string): Promise<WorkspaceInvite | null> {
-  const [invite] = await db
-    .select()
-    .from(workspaceInvites)
-    .where(eq(workspaceInvites.token, token))
-    .limit(1);
-  return invite ?? null;
+  const [invite] = await db.select().from(workspaceInvites).where(eq(workspaceInvites.token, token)).limit(1)
+  return invite ?? null
 }

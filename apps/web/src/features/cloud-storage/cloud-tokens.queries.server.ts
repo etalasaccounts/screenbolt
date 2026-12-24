@@ -1,8 +1,8 @@
 /** Queries for the Google Drive and Dropbox tokens stored on a user. */
 
-import { eq } from "drizzle-orm";
-import { db } from "#/shared/db/client";
-import { users } from "#/shared/db/schema";
+import { eq } from 'drizzle-orm'
+import { db } from '#/shared/db/client'
+import { users } from '#/shared/db/schema'
 
 /**
  * Get a user's Google access token.
@@ -11,13 +11,9 @@ import { users } from "#/shared/db/schema";
  * @returns Google access token, or null if not connected
  */
 export async function getGoogleAccessToken(userId: string): Promise<string | null> {
-  const [result] = await db
-    .select({ token: users.googleAccessToken })
-    .from(users)
-    .where(eq(users.id, userId))
-    .limit(1);
+  const [result] = await db.select({ token: users.googleAccessToken }).from(users).where(eq(users.id, userId)).limit(1)
 
-  return result?.token ?? null;
+  return result?.token ?? null
 }
 
 /**
@@ -27,13 +23,9 @@ export async function getGoogleAccessToken(userId: string): Promise<string | nul
  * @returns Dropbox access token, or null if not connected
  */
 export async function getDropboxAccessToken(userId: string): Promise<string | null> {
-  const [result] = await db
-    .select({ token: users.dropboxAccessToken })
-    .from(users)
-    .where(eq(users.id, userId))
-    .limit(1);
+  const [result] = await db.select({ token: users.dropboxAccessToken }).from(users).where(eq(users.id, userId)).limit(1)
 
-  return result?.token ?? null;
+  return result?.token ?? null
 }
 
 /**
@@ -54,9 +46,9 @@ export async function getGoogleTokens(
     })
     .from(users)
     .where(eq(users.id, userId))
-    .limit(1);
+    .limit(1)
 
-  return user ?? null;
+  return user ?? null
 }
 
 /**
@@ -76,7 +68,7 @@ export async function saveGoogleTokens(
       googleAccessToken: tokens.accessToken,
       googleTokenExpiry: new Date(Date.now() + tokens.expiresIn * 1000),
     })
-    .where(eq(users.id, userId));
+    .where(eq(users.id, userId))
 }
 
 /**
@@ -97,9 +89,9 @@ export async function getDropboxTokens(
     })
     .from(users)
     .where(eq(users.id, userId))
-    .limit(1);
+    .limit(1)
 
-  return user ?? null;
+  return user ?? null
 }
 
 /**
@@ -119,7 +111,7 @@ export async function saveDropboxTokens(
       dropboxAccessToken: tokens.accessToken,
       dropboxTokenExpiry: new Date(Date.now() + tokens.expiresIn * 1000),
     })
-    .where(eq(users.id, userId));
+    .where(eq(users.id, userId))
 }
 
 /**
@@ -138,19 +130,16 @@ export async function updateGoogleTokens(
 ): Promise<void> {
   const updateData: Record<string, unknown> = {
     googleAccessToken: accessToken,
-  };
+  }
   if (refreshToken !== null) {
-    updateData.googleRefreshToken = refreshToken;
+    updateData.googleRefreshToken = refreshToken
   }
   if (expiresIn) {
-    updateData.googleTokenExpiry = new Date(Date.now() + expiresIn * 1000);
+    updateData.googleTokenExpiry = new Date(Date.now() + expiresIn * 1000)
   }
-  updateData.updatedAt = new Date();
+  updateData.updatedAt = new Date()
 
-  await db
-    .update(users)
-    .set(updateData)
-    .where(eq(users.id, userId));
+  await db.update(users).set(updateData).where(eq(users.id, userId))
 }
 
 /**
@@ -165,7 +154,7 @@ export async function clearGoogleTokens(userId: string): Promise<void> {
       googleTokenExpiry: null,
       updatedAt: new Date(),
     })
-    .where(eq(users.id, userId));
+    .where(eq(users.id, userId))
 }
 
 /**
@@ -183,19 +172,16 @@ export async function updateDropboxTokens(
 ): Promise<void> {
   const updateData: Record<string, unknown> = {
     dropboxAccessToken: accessToken,
-  };
+  }
   if (refreshToken !== undefined && refreshToken !== null) {
-    updateData.dropboxRefreshToken = refreshToken;
+    updateData.dropboxRefreshToken = refreshToken
   }
   if (expiresIn) {
-    updateData.dropboxTokenExpiry = new Date(Date.now() + expiresIn * 1000);
+    updateData.dropboxTokenExpiry = new Date(Date.now() + expiresIn * 1000)
   }
-  updateData.updatedAt = new Date();
+  updateData.updatedAt = new Date()
 
-  await db
-    .update(users)
-    .set(updateData)
-    .where(eq(users.id, userId));
+  await db.update(users).set(updateData).where(eq(users.id, userId))
 }
 
 /**
@@ -210,5 +196,5 @@ export async function clearDropboxTokens(userId: string): Promise<void> {
       dropboxTokenExpiry: null,
       updatedAt: new Date(),
     })
-    .where(eq(users.id, userId));
+    .where(eq(users.id, userId))
 }

@@ -1,7 +1,7 @@
-import { eq } from "drizzle-orm";
-import { db } from "./client";
-import { users } from "./schema";
-import type { User } from "./schema";
+import { eq } from 'drizzle-orm'
+import { db } from './client'
+import { users } from './schema'
+import type { User } from './schema'
 
 /**
  * Find a user by their ID.
@@ -12,6 +12,6 @@ import type { User } from "./schema";
 export async function findUserById(userId: string): Promise<User | null> {
   const user = await db.query.users.findFirst({
     where: eq(users.id, userId),
-  });
-  return user ?? null;
+  })
+  return user ?? null
 }

@@ -1,59 +1,62 @@
-import { getUserPlan, getPlanLimits, type PlanLimits } from "./plans";
-import { createSnapToken, verifyWebhookSignature, getTransactionStatus, isSuccessfulTransaction } from "./midtrans";
-import { getUserSubscription, upsertSubscription, expireSubscriptions, cancelSubscriptionAtPeriodEnd } from "#/shared/db/subscriptions.queries.server";
+import { getUserPlan, getPlanLimits, type PlanLimits } from './plans'
+import { createSnapToken, verifyWebhookSignature, getTransactionStatus, isSuccessfulTransaction } from './midtrans'
+import {
+  getUserSubscription,
+  upsertSubscription,
+  expireSubscriptions,
+  cancelSubscriptionAtPeriodEnd,
+} from '#/shared/db/subscriptions.queries.server'
 
-const PLAN_PRICES: Record<"pro" | "business", number> = {
+const PLAN_PRICES: Record<'pro' | 'business', number> = {
   pro: 50000,
   business: 100000,
-};
+}
 
-const PLAN_LABELS: Record<"pro" | "business", string> = {
-  pro: "Screenbolt Pro",
-  business: "Screenbolt Business",
-};
+const PLAN_LABELS: Record<'pro' | 'business', string> = {
+  pro: 'Screenbolt Pro',
+  business: 'Screenbolt Business',
+}
 
 /** Reads our order id: sb-<plan>-<user id without hyphens>-<random>. */
 function parseOrderId(orderId: string) {
-  const [, plan, uid] = orderId.split("-");
-  if (!plan || !uid) throw new Error("Unknown order id");
+  const [, plan, uid] = orderId.split('-')
+  if (!plan || !uid) throw new Error('Unknown order id')
   return {
-    plan: plan as "pro" | "business",
+    plan: plan as 'pro' | 'business',
     userId: `${uid.slice(0, 8)}-${uid.slice(8, 12)}-${uid.slice(12, 16)}-${uid.slice(16, 20)}-${uid.slice(20)}`,
-  };
+  }
 }
 
 export class BillingService {
-  static getUserSubscription(
-    userId: string,
-  ): ReturnType<typeof getUserSubscription> {
-    return getUserSubscription(userId);
+  static getUserSubscription(userId: string): ReturnType<typeof getUserSubscription> {
+    return getUserSubscription(userId)
   }
 
   static async getUserPlanWithLimits(
     userId: string,
-  ): Promise<{ plan: "free" | "pro" | "business"; limits: PlanLimits }> {
-    const plan = await getUserPlan(userId);
-    const limits = getPlanLimits(plan);
-    return { plan, limits };
+  ): Promise<{ plan: 'free' | 'pro' | 'business'; limits: PlanLimits }> {
+    const plan = await getUserPlan(userId)
+    const limits = getPlanLimits(plan)
+    return { plan, limits }
   }
 
   static async createCheckoutToken(
     userId: string,
     userEmail: string,
     userName: string,
-    plan: "pro" | "business",
+    plan: 'pro' | 'business',
   ): Promise<{ snapToken: string; redirectUrl: string; orderId: string }> {
-    const uid = userId.replace(/-/g, ""); // 32 hex chars, no hyphens
-    const rand = Math.random().toString(36).slice(2, 6);
-    const orderId = `sb-${plan}-${uid}-${rand}`; // max 49 chars (business)
+    const uid = userId.replace(/-/g, '') // 32 hex chars, no hyphens
+    const rand = Math.random().toString(36).slice(2, 6)
+    const orderId = `sb-${plan}-${uid}-${rand}` // max 49 chars (business)
     const { token: snapToken, redirectUrl } = await createSnapToken({
       orderId,
       grossAmount: PLAN_PRICES[plan],
       customerName: userName,
       customerEmail: userEmail,
       planLabel: PLAN_LABELS[plan],
-    });
-    return { snapToken, redirectUrl, orderId };
+    })
+    return { snapToken, redirectUrl, orderId }
   }
 
   /**
@@ -62,93 +65,92 @@ export class BillingService {
    * Returns false if signature is invalid.
    */
   static async handleWebhookNotification(payload: {
-    order_id: string;
-    transaction_status: string;
-    status_code: string;
-    gross_amount: string;
-    signature_key: string;
-    transaction_id: string;
-    fraud_status?: string;
+    order_id: string
+    transaction_status: string
+    status_code: string
+    gross_amount: string
+    signature_key: string
+    transaction_id: string
+    fraud_status?: string
   }): Promise<{ valid: boolean }> {
-    const serverKey = process.env.MIDTRANS_SERVER_KEY;
-    if (!serverKey) throw new Error("MIDTRANS_SERVER_KEY is not set");
+    const serverKey = process.env.MIDTRANS_SERVER_KEY
+    if (!serverKey) throw new Error('MIDTRANS_SERVER_KEY is not set')
 
-    const { order_id, transaction_status, status_code, gross_amount, signature_key, transaction_id, fraud_status } = payload;
+    const { order_id, transaction_status, status_code, gross_amount, signature_key, transaction_id, fraud_status } =
+      payload
 
-    const expected = verifyWebhookSignature(order_id, status_code, gross_amount, serverKey);
-    if (expected !== signature_key) return { valid: false };
+    const expected = verifyWebhookSignature(order_id, status_code, gross_amount, serverKey)
+    if (expected !== signature_key) return { valid: false }
 
-    const { plan, userId } = parseOrderId(order_id);
+    const { plan, userId } = parseOrderId(order_id)
 
     if (isSuccessfulTransaction(transaction_status, fraud_status)) {
-      const now = new Date();
-      const periodEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+      const now = new Date()
+      const periodEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000)
       await upsertSubscription({
         userId,
         plan,
-        status: "active",
+        status: 'active',
         midtransOrderId: order_id,
         midtransTransactionId: transaction_id,
         currentPeriodStart: now,
         currentPeriodEnd: periodEnd,
-      });
-    } else if (transaction_status === "expire" || transaction_status === "cancel") {
+      })
+    } else if (transaction_status === 'expire' || transaction_status === 'cancel') {
       await upsertSubscription({
         userId,
-        plan: "free",
-        status: "cancelled",
+        plan: 'free',
+        status: 'cancelled',
         midtransOrderId: order_id,
         midtransTransactionId: transaction_id,
-      });
+      })
     }
 
-    return { valid: true };
+    return { valid: true }
   }
 
   /**
    * Verify a transaction by orderId via Midtrans status API and activate subscription if settled.
    * Used after SNAP onSuccess callback when webhook cannot reach localhost in dev.
    */
-  static async verifyAndActivate(
-    orderId: string,
-  ): Promise<{ activated: boolean; status: string }> {
-    const txn = await getTransactionStatus(orderId);
-    const { transaction_status, transaction_id } = txn;
+  static async verifyAndActivate(orderId: string): Promise<{ activated: boolean; status: string }> {
+    const txn = await getTransactionStatus(orderId)
+    const { transaction_status, transaction_id } = txn
 
     if (!isSuccessfulTransaction(transaction_status, txn.fraud_status)) {
-      return { activated: false, status: transaction_status };
+      return { activated: false, status: transaction_status }
     }
 
-    const { plan, userId } = parseOrderId(orderId);
+    const { plan, userId } = parseOrderId(orderId)
 
     // Skip upsert if webhook already activated this exact order — avoids
     // a double-write race in prod where both this endpoint and the Midtrans
     // webhook fire within seconds of each other.
-    const existing = await getUserSubscription(userId);
-    if (existing?.status === "active" && existing.midtransOrderId === orderId) {
-      return { activated: true, status: transaction_status };
+    const existing = await getUserSubscription(userId)
+    if (existing?.status === 'active' && existing.midtransOrderId === orderId) {
+      return { activated: true, status: transaction_status }
     }
 
-    const now = new Date();
+    const now = new Date()
     await upsertSubscription({
       userId,
       plan,
-      status: "active",
+      status: 'active',
       midtransOrderId: orderId,
       midtransTransactionId: transaction_id,
       currentPeriodStart: now,
       currentPeriodEnd: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000),
-    });
-    return { activated: true, status: transaction_status };
+    })
+    return { activated: true, status: transaction_status }
   }
 
   static async cancelSubscription(userId: string): Promise<{ cancelled: boolean; periodEnd: string | null }> {
-    const row = await cancelSubscriptionAtPeriodEnd(userId);
-    if (!row) return { cancelled: false, periodEnd: null };
-    return { cancelled: true, periodEnd: row.currentPeriodEnd?.toISOString() ?? null };
+    const row = await cancelSubscriptionAtPeriodEnd(userId)
+    if (!row) return { cancelled: false, periodEnd: null }
+    return { cancelled: true, periodEnd: row.currentPeriodEnd?.toISOString() ?? null }
   }
 
   static async runDailyExpiry(): Promise<void> {
-    await expireSubscriptions();
+    await expireSubscriptions()
   }
 }

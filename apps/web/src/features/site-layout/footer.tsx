@@ -1,17 +1,17 @@
-import { Logo } from "#/shared/ui/logo";
+import { Logo } from '#/shared/ui/logo'
 
 const EXPLORE = [
-  { href: "#how", label: "How it works" },
-  { href: "#analytics", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
-];
+  { href: '#how', label: 'How it works' },
+  { href: '#analytics', label: 'Features' },
+  { href: '#pricing', label: 'Pricing' },
+]
 
 const COMPANY = [
-  { href: "#", label: "About" },
-  { href: "/blogs", label: "Blog" },
-  { href: "#", label: "Careers" },
-  { href: "#", label: "Contact" },
-];
+  { href: '#', label: 'About' },
+  { href: '/blogs', label: 'Blog' },
+  { href: '#', label: 'Careers' },
+  { href: '#', label: 'Contact' },
+]
 
 export function Footer() {
   return (
@@ -51,8 +51,12 @@ export function Footer() {
         <div className="flex flex-col gap-4 py-6 text-xs font-normal uppercase tracking-wider text-[#090b0c]/35 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Screenbolt</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-[#090b0c]">Privacy</a>
-            <a href="#" className="hover:text-[#090b0c]">Terms</a>
+            <a href="#" className="hover:text-[#090b0c]">
+              Privacy
+            </a>
+            <a href="#" className="hover:text-[#090b0c]">
+              Terms
+            </a>
           </div>
         </div>
       </div>
@@ -61,5 +65,5 @@ export function Footer() {
         SCREENBOLT
       </p>
     </footer>
-  );
+  )
 }

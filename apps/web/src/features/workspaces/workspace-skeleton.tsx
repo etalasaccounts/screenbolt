@@ -4,9 +4,7 @@ export function WorkspaceSkeleton() {
       <div className="mb-9 border-b border-black/[.07] pb-8">
         <div className="mb-3 flex items-center gap-2">
           <span className="h-px w-4 bg-[#090b0c]/40" />
-          <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">
-            Workspace
-          </p>
+          <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">Workspace</p>
         </div>
         <div className="h-10 w-64 animate-pulse rounded bg-black/[.08]" />
       </div>
@@ -25,5 +23,5 @@ export function WorkspaceSkeleton() {
         </div>
       </section>
     </div>
-  );
+  )
 }

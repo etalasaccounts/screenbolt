@@ -1,44 +1,44 @@
-import { createHash, randomBytes, randomUUID } from "crypto";
-import { and, eq } from "drizzle-orm";
-import { db } from "./client";
-import { deviceTokens } from "./schema";
+import { createHash, randomBytes, randomUUID } from 'crypto'
+import { and, eq } from 'drizzle-orm'
+import { db } from './client'
+import { deviceTokens } from './schema'
 
-export const PAIRING_TTL_MS = 10 * 60 * 1000; // 10 minutes
+export const PAIRING_TTL_MS = 10 * 60 * 1000 // 10 minutes
 
 /** Generate an opaque bearer token for a paired device. */
 function generateDeviceToken(): string {
-  return `sbt_${randomBytes(32).toString("base64url")}`;
+  return `sbt_${randomBytes(32).toString('base64url')}`
 }
 
 /** Generate the pairing code the extension registers locally. */
 export function generatePairingCode(): string {
-  return randomUUID();
+  return randomUUID()
 }
 
 function sha256(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
+  return createHash('sha256').update(value).digest('hex')
 }
 
 /** Mint + persist a device token scoped to a user + workspace. */
 export async function createDeviceToken(userId: string, workspaceId: string, label?: string) {
-  const token = generateDeviceToken();
+  const token = generateDeviceToken()
   const [row] = await db
     .insert(deviceTokens)
     .values({
       userId,
       workspaceId,
       tokenHash: sha256(token),
-      label: label ?? "Chrome extension",
+      label: label ?? 'Chrome extension',
     })
-    .returning();
-  return { token, row };
+    .returning()
+  return { token, row }
 }
 
 export async function listDeviceTokens(userId: string) {
   return db.query.deviceTokens.findMany({
     where: eq(deviceTokens.userId, userId),
     orderBy: (tokens, { desc }) => [desc(tokens.createdAt)],
-  });
+  })
 }
 
 export async function revokeDeviceToken(id: string, userId: string) {
@@ -46,8 +46,8 @@ export async function revokeDeviceToken(id: string, userId: string) {
     .update(deviceTokens)
     .set({ revokedAt: new Date() })
     .where(and(eq(deviceTokens.id, id), eq(deviceTokens.userId, userId)))
-    .returning();
-  return rows.length > 0 ? rows[0] : null;
+    .returning()
+  return rows.length > 0 ? rows[0] : null
 }
 
 /** Resolve a bearer token to its device-token row (if valid and unrevoked). */
@@ -56,12 +56,12 @@ export async function findValidDeviceToken(token: string) {
     .select()
     .from(deviceTokens)
     .where(eq(deviceTokens.tokenHash, sha256(token)))
-    .limit(1);
+    .limit(1)
 
-  if (!row || row.revokedAt) return null;
-  return row;
+  if (!row || row.revokedAt) return null
+  return row
 }
 
 export async function touchDeviceToken(id: string) {
-  await db.update(deviceTokens).set({ lastUsedAt: new Date() }).where(eq(deviceTokens.id, id));
+  await db.update(deviceTokens).set({ lastUsedAt: new Date() }).where(eq(deviceTokens.id, id))
 }

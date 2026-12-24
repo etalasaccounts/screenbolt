@@ -1,20 +1,17 @@
-import { Icon } from "@iconify/react";
-import { Reveal } from "#/shared/ui/reveal";
-import { LandingNav } from "./landing-nav";
+import { Icon } from '@iconify/react'
+import { Reveal } from '#/shared/ui/reveal'
+import { LandingNav } from './landing-nav'
 
 const LOGOS = [
-  "https://qclay.design/lovable/synergy/logo-taa.png",
-  "https://qclay.design/lovable/synergy/logo-harris.png",
-  "https://qclay.design/lovable/synergy/logo-siemens.png",
-  "https://qclay.design/lovable/synergy/logo-summit.png",
-];
+  'https://qclay.design/lovable/synergy/logo-taa.png',
+  'https://qclay.design/lovable/synergy/logo-harris.png',
+  'https://qclay.design/lovable/synergy/logo-siemens.png',
+  'https://qclay.design/lovable/synergy/logo-summit.png',
+]
 
 export function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen overflow-hidden bg-black"
-    >
+    <section id="hero" className="relative min-h-screen overflow-hidden bg-black">
       <video
         className="absolute inset-0 z-0 h-full w-full object-cover"
         autoPlay
@@ -26,8 +23,7 @@ export function Hero() {
       <div
         className="absolute inset-0 z-[1]"
         style={{
-          background:
-            "linear-gradient(to bottom,rgba(0,0,0,.60) 0%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.65) 100%)",
+          background: 'linear-gradient(to bottom,rgba(0,0,0,.60) 0%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.65) 100%)',
         }}
       />
 
@@ -48,10 +44,7 @@ export function Hero() {
           <button className="mt-8 flex items-center gap-2 rounded-full bg-white py-1.5 pl-6 pr-2 text-[0.9375rem] font-normal text-black">
             Start recording free
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black text-white">
-              <Icon
-                icon="solar:arrow-right-up-linear"
-                style={{ fontSize: ".875rem" }}
-              />
+              <Icon icon="solar:arrow-right-up-linear" style={{ fontSize: '.875rem' }} />
             </span>
           </button>
         </Reveal>
@@ -68,7 +61,7 @@ export function Hero() {
                 key={i}
                 src={src}
                 className="h-[30px] w-auto shrink-0 object-contain"
-                style={{ filter: "brightness(0) invert(1) opacity(.55)" }}
+                style={{ filter: 'brightness(0) invert(1) opacity(.55)' }}
                 alt=""
               />
             ))}
@@ -78,13 +71,12 @@ export function Hero() {
 
       <div className="absolute bottom-10 right-10 z-10 hidden max-w-[430px] lg:block">
         <p className="mb-3 text-[1.3125rem] font-normal leading-[1.4] tracking-tight text-white">
-          Screenbolt is the fastest way to record your screen and share it
-          with anyone, anywhere.
+          Screenbolt is the fastest way to record your screen and share it with anyone, anywhere.
         </p>
         <a href="#" className="text-[1.3125rem] font-normal tracking-tight text-white underline">
           Learn more
         </a>
       </div>
     </section>
-  );
+  )
 }

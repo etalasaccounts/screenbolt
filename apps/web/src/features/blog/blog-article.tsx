@@ -1,53 +1,53 @@
-import { Link } from "@tanstack/react-router";
-import { Icon } from "@iconify/react";
+import { Link } from '@tanstack/react-router'
+import { Icon } from '@iconify/react'
 
-import { Reveal } from "#/shared/ui/reveal";
-import { ArticleSidebar } from "./article-sidebar";
-import type { BlogContentBlock, BlogPost, BlogPostSummary } from "./blog";
-import { formatPostDate } from "./format-post-date";
+import { Reveal } from '#/shared/ui/reveal'
+import { ArticleSidebar } from './article-sidebar'
+import type { BlogContentBlock, BlogPost, BlogPostSummary } from './blog'
+import { formatPostDate } from './format-post-date'
 
 /** Stable anchor id from a heading's text — shared by the headings and the TOC. */
 function slugify(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
 }
 
 /** Renders inline markdown-style links ([label](href)) inside body text.
  *  Internal paths use the router; external URLs open safely in a new tab. */
 function renderRichText(text: string): React.ReactNode[] {
   const linkClass =
-    "font-medium text-[#090b0c] underline decoration-[#090b0c]/30 underline-offset-2 transition-colors hover:decoration-[#090b0c]";
-  const nodes: React.ReactNode[] = [];
-  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
-  let lastIndex = 0;
-  let key = 0;
-  let match: RegExpExecArray | null;
+    'font-medium text-[#090b0c] underline decoration-[#090b0c]/30 underline-offset-2 transition-colors hover:decoration-[#090b0c]'
+  const nodes: React.ReactNode[] = []
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g
+  let lastIndex = 0
+  let key = 0
+  let match: RegExpExecArray | null
   while ((match = pattern.exec(text)) !== null) {
-    if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
-    const [, label = "", href = ""] = match;
-    if (href.startsWith("/")) {
+    if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index))
+    const [, label = '', href = ''] = match
+    if (href.startsWith('/')) {
       nodes.push(
         <Link key={key++} to={href} className={linkClass}>
           {label}
-        </Link>
-      );
+        </Link>,
+      )
     } else {
       nodes.push(
         <a key={key++} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
           {label}
-        </a>
-      );
+        </a>,
+      )
     }
-    lastIndex = pattern.lastIndex;
+    lastIndex = pattern.lastIndex
   }
-  if (lastIndex < text.length) nodes.push(text.slice(lastIndex));
-  return nodes;
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex))
+  return nodes
 }
 
 function ContentBlock({ block }: { block: BlogContentBlock }) {
-  if (block.type === "heading") {
+  if (block.type === 'heading') {
     return (
       <h2
         id={slugify(block.text)}
@@ -55,9 +55,9 @@ function ContentBlock({ block }: { block: BlogContentBlock }) {
       >
         {block.text}
       </h2>
-    );
+    )
   }
-  if (block.type === "list") {
+  if (block.type === 'list') {
     return (
       <ul className="mb-6 space-y-3 pl-1">
         {block.items.map((item) => (
@@ -67,28 +67,22 @@ function ContentBlock({ block }: { block: BlogContentBlock }) {
           </li>
         ))}
       </ul>
-    );
+    )
   }
-  if (block.type === "quote") {
+  if (block.type === 'quote') {
     return (
       <blockquote className="my-10 border-l-2 border-[#090b0c]/20 pl-6">
-        <p className="font-serif-italic text-[1.5rem] leading-[1.4] text-[#090b0c]">
-          {renderRichText(block.text)}
-        </p>
+        <p className="font-serif-italic text-[1.5rem] leading-[1.4] text-[#090b0c]">{renderRichText(block.text)}</p>
       </blockquote>
-    );
+    )
   }
-  return (
-    <p className="mb-6 text-[1.0625rem] leading-[1.8] text-[#090b0c]/75">
-      {renderRichText(block.text)}
-    </p>
-  );
+  return <p className="mb-6 text-[1.0625rem] leading-[1.8] text-[#090b0c]/75">{renderRichText(block.text)}</p>
 }
 
 export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPostSummary[] }) {
   const headings = post.content.flatMap((block) =>
-    block.type === "heading" ? [{ id: slugify(block.text), text: block.text }] : []
-  );
+    block.type === 'heading' ? [{ id: slugify(block.text), text: block.text }] : [],
+  )
 
   return (
     <main>
@@ -99,7 +93,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
               to="/blogs"
               className="mb-8 inline-flex items-center gap-1.5 text-[0.875rem] font-normal text-[#090b0c]/50 transition-colors hover:text-[#090b0c]"
             >
-              <Icon icon="solar:arrow-left-linear" style={{ fontSize: "1rem" }} />
+              <Icon icon="solar:arrow-left-linear" style={{ fontSize: '1rem' }} />
               Back to blog
             </Link>
 
@@ -111,14 +105,10 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                 <h1 className="text-[2.25rem] font-normal leading-[1.08] tracking-tight text-[#090b0c] md:text-[3.25rem]">
                   {post.title}
                 </h1>
-                <p className="mt-5 text-[1.125rem] leading-[1.6] text-[#090b0c]/55">
-                  {post.excerpt}
-                </p>
+                <p className="mt-5 text-[1.125rem] leading-[1.6] text-[#090b0c]/55">{post.excerpt}</p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3 border-y border-black/[.08] py-5 text-[0.875rem] text-[#090b0c]/50">
-                  <address className="not-italic font-normal text-[#090b0c]/80">
-                    {post.author.name}
-                  </address>
+                  <address className="not-italic font-normal text-[#090b0c]/80">{post.author.name}</address>
                   <span>·</span>
                   <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
                   <span>·</span>
@@ -142,13 +132,13 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
               <details className="group mt-10 rounded-2xl border border-black/[.08] bg-white/60 lg:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-5 py-3.5 text-[0.8125rem] font-medium text-[#090b0c] [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center gap-2">
-                    <Icon icon="solar:list-check-linear" style={{ fontSize: "1rem" }} />
+                    <Icon icon="solar:list-check-linear" style={{ fontSize: '1rem' }} />
                     On this page
                   </span>
                   <Icon
                     icon="solar:alt-arrow-down-linear"
                     className="transition-transform group-open:rotate-180"
-                    style={{ fontSize: "1rem" }}
+                    style={{ fontSize: '1rem' }}
                   />
                 </summary>
                 <ul className="border-t border-black/[.06] px-3 pb-3 pt-2">
@@ -184,7 +174,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                 >
                   Start recording free
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#090b0c]">
-                    <Icon icon="solar:arrow-right-up-linear" style={{ fontSize: "1rem" }} />
+                    <Icon icon="solar:arrow-right-up-linear" style={{ fontSize: '1rem' }} />
                   </span>
                 </Link>
               </div>
@@ -207,7 +197,8 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
               {related.map((p) => (
                 <Link
                   key={p.slug}
-                  to="/blogs/$slug" params={{ slug: p.slug }}
+                  to="/blogs/$slug"
+                  params={{ slug: p.slug }}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-black/[.06] bg-white/60"
                 >
                   <div className="relative h-40 w-full overflow-hidden">
@@ -219,12 +210,8 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                     />
                   </div>
                   <div className="p-5">
-                    <h3 className="text-[1rem] font-normal leading-[1.3] tracking-tight text-[#090b0c]">
-                      {p.title}
-                    </h3>
-                    <span className="mt-3 block text-[0.75rem] text-[#090b0c]/40">
-                      {p.readingTime} min read
-                    </span>
+                    <h3 className="text-[1rem] font-normal leading-[1.3] tracking-tight text-[#090b0c]">{p.title}</h3>
+                    <span className="mt-3 block text-[0.75rem] text-[#090b0c]/40">{p.readingTime} min read</span>
                   </div>
                 </Link>
               ))}
@@ -233,5 +220,5 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
         </section>
       )}
     </main>
-  );
+  )
 }

@@ -7,37 +7,36 @@
 // reference codebase needed this since they never combine two live audio
 // sources. See docs/specs/06-web-recording.md.
 export function mixAudioTracks(tracks: MediaStreamTrack[]): {
-  track: MediaStreamTrack;
-  cleanup: () => void;
+  track: MediaStreamTrack
+  cleanup: () => void
 } | null {
-  const usable = tracks.filter(Boolean);
-  const [firstTrack] = usable;
-  if (!firstTrack) return null;
+  const usable = tracks.filter(Boolean)
+  const [firstTrack] = usable
+  if (!firstTrack) return null
 
   if (usable.length === 1) {
-    return { track: firstTrack, cleanup: () => {} };
+    return { track: firstTrack, cleanup: () => {} }
   }
 
   const AudioContextCtor: typeof AudioContext =
-    window.AudioContext ||
-    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-  const audioContext = new AudioContextCtor();
-  const destination = audioContext.createMediaStreamDestination();
+    window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+  const audioContext = new AudioContextCtor()
+  const destination = audioContext.createMediaStreamDestination()
 
   const sources = usable.map((track) => {
-    const source = audioContext.createMediaStreamSource(new MediaStream([track]));
-    source.connect(destination);
-    return source;
-  });
+    const source = audioContext.createMediaStreamSource(new MediaStream([track]))
+    source.connect(destination)
+    return source
+  })
 
   // A destination node always has exactly one track.
-  const mixedTrack = destination.stream.getAudioTracks()[0]!;
+  const mixedTrack = destination.stream.getAudioTracks()[0]!
 
   const cleanup = () => {
-    sources.forEach((source) => source.disconnect());
-    destination.disconnect();
-    audioContext.close().catch(() => {});
-  };
+    sources.forEach((source) => source.disconnect())
+    destination.disconnect()
+    audioContext.close().catch(() => {})
+  }
 
-  return { track: mixedTrack, cleanup };
+  return { track: mixedTrack, cleanup }
 }

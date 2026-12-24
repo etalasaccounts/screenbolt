@@ -1,60 +1,59 @@
-import { useState } from "react";
-import { Icon } from "@iconify/react";
-import { toast } from "sonner";
-import { useQueryClient } from "@tanstack/react-query";
+import { useState } from 'react'
+import { Icon } from '@iconify/react'
+import { toast } from 'sonner'
+import { useQueryClient } from '@tanstack/react-query'
 
-import { getUserInitials } from "#/shared/format";
-import { ApiClientError, apiPost, apiFetch } from "#/shared/http/api-fetch";
-import type { WorkspaceMember } from "./use-workspace-members";
+import { getUserInitials } from '#/shared/format'
+import { ApiClientError, apiPost, apiFetch } from '#/shared/http/api-fetch'
+import type { WorkspaceMember } from './use-workspace-members'
 
 interface MemberListProps {
-  members: WorkspaceMember[];
-  viewerRole: "owner" | "member";
-  viewerUserId: string;
+  members: WorkspaceMember[]
+  viewerRole: 'owner' | 'member'
+  viewerUserId: string
 }
 
 export function MemberList({ members, viewerRole, viewerUserId }: MemberListProps) {
-  const queryClient = useQueryClient();
-  const [inviteBusy, setInviteBusy] = useState(false);
-  const [removingMemberId, setRemovingMemberId] = useState<string | null>(null);
+  const queryClient = useQueryClient()
+  const [inviteBusy, setInviteBusy] = useState(false)
+  const [removingMemberId, setRemovingMemberId] = useState<string | null>(null)
 
   async function inviteTeammates() {
-    if (inviteBusy) return;
-    setInviteBusy(true);
+    if (inviteBusy) return
+    setInviteBusy(true)
     try {
-      const invite = await apiPost<{ token: string }>("/api/workspace/invite", {});
-      const url = `${window.location.origin}/invite/${invite.token}`;
-      await navigator.clipboard.writeText(url);
-      toast.success("Invite link copied to clipboard");
+      const invite = await apiPost<{ token: string }>('/api/workspace/invite', {})
+      const url = `${window.location.origin}/invite/${invite.token}`
+      await navigator.clipboard.writeText(url)
+      toast.success('Invite link copied to clipboard')
     } catch (error) {
-      toast.error(error instanceof ApiClientError ? error.message : "Could not create invite link");
+      toast.error(error instanceof ApiClientError ? error.message : 'Could not create invite link')
     } finally {
-      setInviteBusy(false);
+      setInviteBusy(false)
     }
   }
 
   async function removeMember(memberId: string, memberName: string | null) {
-    if (!window.confirm(`Remove ${memberName || "this member"} from the workspace?`)) {
-      return;
+    if (!window.confirm(`Remove ${memberName || 'this member'} from the workspace?`)) {
+      return
     }
 
-    setRemovingMemberId(memberId);
+    setRemovingMemberId(memberId)
     try {
-      await apiFetch(`/api/workspace/members/${memberId}`, { method: "DELETE" });
-      toast.success("Member removed");
+      await apiFetch(`/api/workspace/members/${memberId}`, { method: 'DELETE' })
+      toast.success('Member removed')
       // The member count also appears in the sidebar.
-      queryClient.invalidateQueries();
+      queryClient.invalidateQueries()
     } catch (error) {
-      toast.error(error instanceof ApiClientError ? error.message : "Could not remove member");
+      toast.error(error instanceof ApiClientError ? error.message : 'Could not remove member')
     } finally {
-      setRemovingMemberId(null);
+      setRemovingMemberId(null)
     }
   }
 
-  const isOwner = (member: WorkspaceMember) => member.role === "owner";
-  const isViewer = (member: WorkspaceMember) => member.userId === viewerUserId;
-  const canRemove = (member: WorkspaceMember) =>
-    viewerRole === "owner" && !isOwner(member) && !isViewer(member);
+  const isOwner = (member: WorkspaceMember) => member.role === 'owner'
+  const isViewer = (member: WorkspaceMember) => member.userId === viewerUserId
+  const canRemove = (member: WorkspaceMember) => viewerRole === 'owner' && !isOwner(member) && !isViewer(member)
 
   return (
     <div className="space-y-4">
@@ -64,7 +63,7 @@ export function MemberList({ members, viewerRole, viewerUserId }: MemberListProp
         disabled={inviteBusy}
         className="flex items-center gap-1.5 text-[0.875rem] text-[#090b0c]/70 transition-colors hover:text-[#090b0c] disabled:opacity-50"
       >
-        <Icon icon="solar:user-plus-linear" style={{ fontSize: "1rem" }} />
+        <Icon icon="solar:user-plus-linear" style={{ fontSize: '1rem' }} />
         Invite teammates
       </button>
 
@@ -79,13 +78,11 @@ export function MemberList({ members, viewerRole, viewerUserId }: MemberListProp
                 {member.image ? (
                   <img src={member.image} alt="" className="h-9 w-9 rounded-full object-cover" />
                 ) : (
-                  getUserInitials(member.name ?? member.email ?? "?")
+                  getUserInitials(member.name ?? member.email ?? '?')
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[0.9375rem] font-medium text-[#090b0c]">
-                  {member.name ?? "Member"}
-                </p>
+                <p className="truncate text-[0.9375rem] font-medium text-[#090b0c]">{member.name ?? 'Member'}</p>
                 <p className="truncate text-[0.8125rem] text-[#090b0c]/50">{member.email}</p>
               </div>
             </div>
@@ -106,9 +103,9 @@ export function MemberList({ members, viewerRole, viewerUserId }: MemberListProp
                   title="Remove member"
                 >
                   {removingMemberId === member.userId ? (
-                    <Icon icon="solar:refresh-linear" className="animate-spin" style={{ fontSize: "1rem" }} />
+                    <Icon icon="solar:refresh-linear" className="animate-spin" style={{ fontSize: '1rem' }} />
                   ) : (
-                    <Icon icon="solar:trash-bin-2-linear" style={{ fontSize: "1rem" }} />
+                    <Icon icon="solar:trash-bin-2-linear" style={{ fontSize: '1rem' }} />
                   )}
                 </button>
               )}
@@ -117,5 +114,5 @@ export function MemberList({ members, viewerRole, viewerUserId }: MemberListProp
         ))}
       </div>
     </div>
-  );
+  )
 }

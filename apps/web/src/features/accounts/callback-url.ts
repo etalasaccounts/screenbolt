@@ -3,6 +3,6 @@
  * "/connect?code=...". Any other address could send a visitor to another site.
  */
 export function safeCallbackUrl(url: string | undefined): string {
-  if (!url || !url.startsWith("/") || url.startsWith("//")) return "/home";
-  return url;
+  if (!url || !url.startsWith('/') || url.startsWith('//')) return '/home'
+  return url
 }

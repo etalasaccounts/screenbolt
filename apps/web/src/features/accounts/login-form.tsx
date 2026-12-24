@@ -1,40 +1,34 @@
-import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
-import { Icon } from "@iconify/react";
-import { signInWithGoogle, signInWithPassword } from "./auth-client";
+import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useRouter } from '@tanstack/react-router'
+import { Icon } from '@iconify/react'
+import { signInWithGoogle, signInWithPassword } from './auth-client'
 
-export function LoginForm({
-  googleEnabled,
-  callbackUrl = "/home",
-}: {
-  googleEnabled: boolean;
-  callbackUrl?: string;
-}) {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState(false);
+export function LoginForm({ googleEnabled, callbackUrl = '/home' }: { googleEnabled: boolean; callbackUrl?: string }) {
+  const router = useRouter()
+  const queryClient = useQueryClient()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState(false)
 
   async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setPending(true);
+    e.preventDefault()
+    setError(null)
+    setPending(true)
     try {
-      const signedIn = await signInWithPassword(email, password);
+      const signedIn = await signInWithPassword(email, password)
       if (!signedIn) {
-        setError("Invalid email or password");
-        setPending(false);
-        return;
+        setError('Invalid email or password')
+        setPending(false)
+        return
       }
       // Answers from before the login belong to a visitor without an account.
-      queryClient.clear();
-      await router.navigate({ href: callbackUrl });
+      queryClient.clear()
+      await router.navigate({ href: callbackUrl })
     } catch {
-      setError("Something went wrong. Please try again.");
-      setPending(false);
+      setError('Something went wrong. Please try again.')
+      setPending(false)
     }
   }
 
@@ -47,7 +41,7 @@ export function LoginForm({
             onClick={() => signInWithGoogle(callbackUrl)}
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-black/[.12] bg-white text-[0.9375rem] transition-colors hover:bg-black/[.04]"
           >
-            <Icon icon="logos:google-icon" style={{ fontSize: "1.1rem" }} />
+            <Icon icon="logos:google-icon" style={{ fontSize: '1.1rem' }} />
             Continue with Google
           </button>
           <div className="flex items-center gap-2">
@@ -83,16 +77,16 @@ export function LoginForm({
           disabled={pending}
           className="flex h-12 w-full items-center justify-center rounded-full bg-[#090b0c] px-5 text-[0.9375rem] text-white transition-opacity hover:opacity-85 disabled:opacity-50"
         >
-          {pending ? "Logging in…" : "Continue with email"}
+          {pending ? 'Logging in…' : 'Continue with email'}
         </button>
       </form>
 
       <p className="text-center text-sm text-[#090b0c]/50">
-        Don&apos;t have an account?{" "}
+        Don&apos;t have an account?{' '}
         <a href="/signup" className="font-medium text-[#090b0c] underline underline-offset-2">
           Sign up
         </a>
       </p>
     </div>
-  );
+  )
 }

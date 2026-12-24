@@ -1,33 +1,27 @@
-import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 
-import { ApiClientError, apiPatch } from "#/shared/http/api-fetch";
+import { ApiClientError, apiPatch } from '#/shared/http/api-fetch'
 
-export function ProfileForm({
-  initialName,
-  email,
-}: {
-  initialName: string;
-  email: string;
-}) {
-  const queryClient = useQueryClient();
-  const [name, setName] = useState(initialName);
-  const [saving, setSaving] = useState(false);
+export function ProfileForm({ initialName, email }: { initialName: string; email: string }) {
+  const queryClient = useQueryClient()
+  const [name, setName] = useState(initialName)
+  const [saving, setSaving] = useState(false)
 
   async function save(e: React.FormEvent) {
-    e.preventDefault();
-    const trimmed = name.trim();
-    if (!trimmed || trimmed === initialName) return;
-    setSaving(true);
+    e.preventDefault()
+    const trimmed = name.trim()
+    if (!trimmed || trimmed === initialName) return
+    setSaving(true)
     try {
-      await apiPatch("/api/user/profile", { name: trimmed });
-      toast.success("Profile updated");
-      queryClient.invalidateQueries();
+      await apiPatch('/api/user/profile', { name: trimmed })
+      toast.success('Profile updated')
+      queryClient.invalidateQueries()
     } catch (err) {
-      toast.error(err instanceof ApiClientError ? err.message : "Could not update profile");
+      toast.error(err instanceof ApiClientError ? err.message : 'Could not update profile')
     } finally {
-      setSaving(false);
+      setSaving(false)
     }
   }
 
@@ -54,8 +48,8 @@ export function ProfileForm({
         disabled={saving || !name.trim() || name.trim() === initialName}
         className="flex h-10 items-center rounded-full bg-[#090b0c] px-5 text-[0.875rem] text-white transition-opacity hover:opacity-85 disabled:opacity-40"
       >
-        {saving ? "Saving…" : "Save changes"}
+        {saving ? 'Saving…' : 'Save changes'}
       </button>
     </form>
-  );
+  )
 }
