@@ -66,6 +66,11 @@ const EXEMPT = {
     reason:
       "Public endpoint: signup is what creates the user, so it cannot require an authenticated caller.",
   },
+  "src/routes/api/csp-report.ts": {
+    rules: ["auth", "service"],
+    reason:
+      "Public endpoint: the browser of any visitor sends a report here when a page breaks the Content-Security-Policy. It only writes a line to the log, so there is no business rule for a service.",
+  },
   "src/routes/api/video-views.ts": {
     rules: ["auth"],
     reason:
