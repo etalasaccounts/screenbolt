@@ -38,7 +38,7 @@ function normalizeHost(value: string | undefined): string {
   if (!value) return "";
   return value
     .replace(/^https?:\/\//i, "")
-    .split("/")[0]
+    .replace(/\/.*$/, "")
     .trim();
 }
 
@@ -199,8 +199,9 @@ function joinedPartsStream(
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
 
   async function openNextPart(): Promise<boolean> {
-    if (next >= ordered.length) return false;
-    const { partNumber } = ordered[next++];
+    const part = ordered[next++];
+    if (!part) return false;
+    const { partNumber } = part;
     const res = await getFromBunny(partPath(uploadId, partNumber), VIDEO_TRANSFER_TIMEOUT_MS);
     if (!res.ok || !res.body) {
       throw new Error(`Bunny part ${partNumber} could not be read (${res.status})`);

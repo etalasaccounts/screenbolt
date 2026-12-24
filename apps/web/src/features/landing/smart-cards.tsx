@@ -37,7 +37,7 @@ function QaRotator() {
     return () => clearInterval(id);
   }, []);
 
-  const current = QUESTIONS[index];
+  const current = QUESTIONS[index]!; // index stays below the length
   const style = {
     transition: "opacity 600ms cubic-bezier(.22,1,.36,1), transform 600ms cubic-bezier(.22,1,.36,1), filter 600ms cubic-bezier(.22,1,.36,1)",
     opacity: visible ? 1 : 0,

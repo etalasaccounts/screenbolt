@@ -2,20 +2,23 @@ import { and, eq, lt } from "drizzle-orm";
 import { db } from "#/shared/db/client";
 import { pairingRequests } from "#/shared/db/schema";
 import { PAIRING_TTL_MS } from "#/shared/db/device-tokens.queries.server";
+import { firstRow } from "#/shared/db/first-row";
 
 export type PairingStatus = "pending" | "approved" | "expired";
 export type PairingRow = typeof pairingRequests.$inferSelect;
 
 /** Register a pending pairing request (called by the extension via init). */
 export async function createPairingRequest(code: string) {
-  const [row] = await db
-    .insert(pairingRequests)
-    .values({
-      id: code,
-      status: "pending",
-      expiresAt: new Date(Date.now() + PAIRING_TTL_MS),
-    })
-    .returning();
+  const row = firstRow(
+    await db
+      .insert(pairingRequests)
+      .values({
+        id: code,
+        status: "pending",
+        expiresAt: new Date(Date.now() + PAIRING_TTL_MS),
+      })
+      .returning(),
+  );
   return row;
 }
 

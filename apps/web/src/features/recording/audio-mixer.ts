@@ -11,10 +11,11 @@ export function mixAudioTracks(tracks: MediaStreamTrack[]): {
   cleanup: () => void;
 } | null {
   const usable = tracks.filter(Boolean);
-  if (usable.length === 0) return null;
+  const [firstTrack] = usable;
+  if (!firstTrack) return null;
 
   if (usable.length === 1) {
-    return { track: usable[0], cleanup: () => {} };
+    return { track: firstTrack, cleanup: () => {} };
   }
 
   const AudioContextCtor: typeof AudioContext =
@@ -29,7 +30,8 @@ export function mixAudioTracks(tracks: MediaStreamTrack[]): {
     return source;
   });
 
-  const [mixedTrack] = destination.stream.getAudioTracks();
+  // A destination node always has exactly one track.
+  const mixedTrack = destination.stream.getAudioTracks()[0]!;
 
   const cleanup = () => {
     sources.forEach((source) => source.disconnect());

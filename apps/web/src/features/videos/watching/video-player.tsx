@@ -4,7 +4,7 @@ export function VideoPlayer({
   title,
 }: {
   src: string;
-  poster?: string;
+  poster?: string | undefined;
   title: string;
 }) {
   if (!src) {

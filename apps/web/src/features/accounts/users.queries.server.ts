@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { db } from "#/shared/db/client";
 import { users, workspaces, workspaceMembers } from "#/shared/db/schema";
 import type { User } from "#/shared/db/schema";
+import { firstRow } from "#/shared/db/first-row";
 
 /**
  * Find a user by email address.
@@ -31,14 +32,16 @@ export async function createUserWithPassword(
   hashedPassword: string,
   name: string,
 ): Promise<User & { email: string }> {
-  const [user] = await db
-    .insert(users)
-    .values({
-      name: name.trim(),
-      email: email.toLowerCase(),
-      password: hashedPassword,
-    })
-    .returning();
+  const user = firstRow(
+    await db
+      .insert(users)
+      .values({
+        name: name.trim(),
+        email: email.toLowerCase(),
+        password: hashedPassword,
+      })
+      .returning(),
+  );
 
   // The email column is nullable for OAuth accounts, but this insert always
   // writes one, so the returned row is guaranteed to carry it.
@@ -56,11 +59,13 @@ export async function updateUserProfile(
   if (data.name !== undefined) updateData.name = data.name.trim();
   if (data.email !== undefined) updateData.email = data.email.toLowerCase();
 
-  const [user] = await db
-    .update(users)
-    .set(updateData)
-    .where(eq(users.id, userId))
-    .returning();
+  const user = firstRow(
+    await db
+      .update(users)
+      .set(updateData)
+      .where(eq(users.id, userId))
+      .returning(),
+  );
 
   return user;
 }
@@ -147,19 +152,23 @@ export async function createUserWithWorkspace(
   name: string,
 ): Promise<{ id: string; name: string | null; email: string | null; activeWorkspaceId: string }> {
   const result = await db.transaction(async (tx) => {
-    const [user] = await tx
-      .insert(users)
-      .values({
-        name: name.trim(),
-        email: email.toLowerCase(),
-        password: hashedPassword,
-      })
-      .returning({ id: users.id, name: users.name, email: users.email });
+    const user = firstRow(
+      await tx
+        .insert(users)
+        .values({
+          name: name.trim(),
+          email: email.toLowerCase(),
+          password: hashedPassword,
+        })
+        .returning({ id: users.id, name: users.name, email: users.email }),
+    );
 
-    const [workspace] = await tx
-      .insert(workspaces)
-      .values({ name: "Personal", userId: user.id })
-      .returning({ id: workspaces.id });
+    const workspace = firstRow(
+      await tx
+        .insert(workspaces)
+        .values({ name: "Personal", userId: user.id })
+        .returning({ id: workspaces.id }),
+    );
 
     await tx.insert(workspaceMembers).values({ workspaceId: workspace.id, userId: user.id, role: "owner" });
 

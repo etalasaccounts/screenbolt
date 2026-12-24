@@ -33,7 +33,7 @@ export class UserService {
 
   static async updateProfile(
     userId: string,
-    data: { name?: string; avatarUrl?: string | null },
+    data: { name?: string | undefined; avatarUrl?: string | null | undefined },
   ): Promise<UserData> {
     const user = await findUserById(userId);
     if (!user) {

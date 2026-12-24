@@ -85,11 +85,11 @@ export class VideoService {
    * If no title is provided, generates a default title with the current timestamp.
    */
   static async createVideo(data: {
-    title?: string;
+    title?: string | undefined;
     videoUrl: string;
-    thumbnailUrl?: string | null;
-    duration?: number | null;
-    source?: 'local' | 'bunny' | 'drive' | 'dropbox';
+    thumbnailUrl?: string | null | undefined;
+    duration?: number | null | undefined;
+    source?: 'local' | 'bunny' | 'drive' | 'dropbox' | undefined;
     userId: string;
     workspaceId: string;
   }) {
@@ -104,11 +104,11 @@ export class VideoService {
   static async updateVideo(
     videoId: string,
     data: {
-      title?: string;
-      videoUrl?: string;
-      thumbnailUrl?: string | null;
-      duration?: number | null;
-      source?: 'local' | 'bunny' | 'drive' | 'dropbox';
+      title?: string | undefined;
+      videoUrl?: string | undefined;
+      thumbnailUrl?: string | null | undefined;
+      duration?: number | null | undefined;
+      source?: 'local' | 'bunny' | 'drive' | 'dropbox' | undefined;
     },
   ) {
     // Route optimization: if only title is being updated, use the optimized method
@@ -148,8 +148,8 @@ export class VideoService {
    */
   static async recordVideoView(data: {
     videoId: string;
-    userId?: string | null;
-    sessionId?: string | null;
+    userId?: string | null | undefined;
+    sessionId?: string | null | undefined;
   }) {
     return recordVideoView(data);
   }

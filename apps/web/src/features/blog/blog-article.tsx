@@ -26,7 +26,7 @@ function renderRichText(text: string): React.ReactNode[] {
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
-    const [, label, href] = match;
+    const [, label = "", href = ""] = match;
     if (href.startsWith("/")) {
       nodes.push(
         <Link key={key++} to={href} className={linkClass}>

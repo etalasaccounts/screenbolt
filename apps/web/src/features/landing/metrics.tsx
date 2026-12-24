@@ -8,7 +8,7 @@ function MetricCounter({
 }: {
   target: number;
   suffix?: string;
-  decimals?: number;
+  decimals?: number | undefined;
 }) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const [value, setValue] = useState(0);

@@ -12,6 +12,16 @@ const PLAN_LABELS: Record<"pro" | "business", string> = {
   business: "Screenbolt Business",
 };
 
+/** Reads our order id: sb-<plan>-<user id without hyphens>-<random>. */
+function parseOrderId(orderId: string) {
+  const [, plan, uid] = orderId.split("-");
+  if (!plan || !uid) throw new Error("Unknown order id");
+  return {
+    plan: plan as "pro" | "business",
+    userId: `${uid.slice(0, 8)}-${uid.slice(8, 12)}-${uid.slice(12, 16)}-${uid.slice(16, 20)}-${uid.slice(20)}`,
+  };
+}
+
 export class BillingService {
   static getUserSubscription(
     userId: string,
@@ -68,13 +78,7 @@ export class BillingService {
     const expected = verifyWebhookSignature(order_id, status_code, gross_amount, serverKey);
     if (expected !== signature_key) return { valid: false };
 
-    // orderId format: sb-${plan}-${uuid32nohyphens}-${rand4}
-    const parts = order_id.split("-");
-    // parts[0]="sb", parts[1]=plan, parts[2]=uuid32, parts[3]=rand4
-    const plan = parts[1] as "pro" | "business";
-    const uid = parts[2]; // 32 hex chars
-    // reinsert hyphens: 8-4-4-4-12
-    const userId = `${uid.slice(0,8)}-${uid.slice(8,12)}-${uid.slice(12,16)}-${uid.slice(16,20)}-${uid.slice(20)}`;
+    const { plan, userId } = parseOrderId(order_id);
 
     if (isSuccessfulTransaction(transaction_status, fraud_status)) {
       const now = new Date();
@@ -115,11 +119,7 @@ export class BillingService {
       return { activated: false, status: transaction_status };
     }
 
-    // orderId format: sb-${plan}-${uuid32nohyphens}-${rand4}
-    const parts = orderId.split("-");
-    const plan = parts[1] as "pro" | "business";
-    const uid = parts[2];
-    const userId = `${uid.slice(0,8)}-${uid.slice(8,12)}-${uid.slice(12,16)}-${uid.slice(16,20)}-${uid.slice(20)}`;
+    const { plan, userId } = parseOrderId(orderId);
 
     // Skip upsert if webhook already activated this exact order — avoids
     // a double-write race in prod where both this endpoint and the Midtrans

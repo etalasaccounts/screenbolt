@@ -1,6 +1,7 @@
 import { desc, eq, asc } from "drizzle-orm";
 import { db } from "#/shared/db/client";
 import { videos, videoViews, comments } from "#/shared/db/schema";
+import { firstRow } from "#/shared/db/first-row";
 
 export type VideoSource = "local" | "bunny" | "drive" | "dropbox";
 
@@ -77,33 +78,37 @@ export async function getCommentsForVideo(videoId: string) {
 export async function createVideo(data: {
   title: string;
   videoUrl: string;
-  thumbnailUrl?: string | null;
-  duration?: number | null;
-  source?: VideoSource;
+  thumbnailUrl?: string | null | undefined;
+  duration?: number | null | undefined;
+  source?: VideoSource | undefined;
   userId: string;
   workspaceId: string;
 }) {
-  const [video] = await db
-    .insert(videos)
-    .values({
-      title: data.title,
-      videoUrl: data.videoUrl,
-      thumbnailUrl: data.thumbnailUrl ?? null,
-      duration: data.duration ?? null,
-      source: data.source ?? "bunny",
-      userId: data.userId,
-      workspaceId: data.workspaceId,
-    })
-    .returning();
+  const video = firstRow(
+    await db
+      .insert(videos)
+      .values({
+        title: data.title,
+        videoUrl: data.videoUrl,
+        thumbnailUrl: data.thumbnailUrl ?? null,
+        duration: data.duration ?? null,
+        source: data.source ?? "bunny",
+        userId: data.userId,
+        workspaceId: data.workspaceId,
+      })
+      .returning(),
+  );
   return video;
 }
 
 export async function updateVideoTitle(id: string, title: string) {
-  const [video] = await db
-    .update(videos)
-    .set({ title, updatedAt: new Date() })
-    .where(eq(videos.id, id))
-    .returning();
+  const video = firstRow(
+    await db
+      .update(videos)
+      .set({ title, updatedAt: new Date() })
+      .where(eq(videos.id, id))
+      .returning(),
+  );
   return video;
 }
 
@@ -111,30 +116,34 @@ export async function updateVideoPin(
   id: string,
   data: { pinEnabled: boolean; pin: string | null },
 ) {
-  const [video] = await db
-    .update(videos)
-    .set({ ...data, updatedAt: new Date() })
-    .where(eq(videos.id, id))
-    .returning();
+  const video = firstRow(
+    await db
+      .update(videos)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(videos.id, id))
+      .returning(),
+  );
   return video;
 }
 
 export async function updateVideo(
   id: string,
   data: {
-    videoUrl?: string;
-    thumbnailUrl?: string | null;
-    duration?: number | null;
-    source?: VideoSource;
-    title?: string;
-    isPublic?: boolean;
+    videoUrl?: string | undefined;
+    thumbnailUrl?: string | null | undefined;
+    duration?: number | null | undefined;
+    source?: VideoSource | undefined;
+    title?: string | undefined;
+    isPublic?: boolean | undefined;
   },
 ) {
-  const [video] = await db
-    .update(videos)
-    .set({ ...data, updatedAt: new Date() })
-    .where(eq(videos.id, id))
-    .returning();
+  const video = firstRow(
+    await db
+      .update(videos)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(videos.id, id))
+      .returning(),
+  );
   return video;
 }
 
@@ -157,8 +166,8 @@ export async function getVideoViewCount(videoId: string) {
 
 export async function recordVideoView(data: {
   videoId: string;
-  userId?: string | null;
-  sessionId?: string | null;
+  userId?: string | null | undefined;
+  sessionId?: string | null | undefined;
 }) {
   // De-duplicate: a given user/session only counts once per video.
   if (data.userId || data.sessionId) {
