@@ -1,10 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 
 import { Reveal } from "#/shared/ui/reveal";
 import { ArticleSidebar } from "./article-sidebar";
-import type { BlogContentBlock, BlogPost } from "./blog";
+import type { BlogContentBlock, BlogPost, BlogPostSummary } from "./blog";
 import { formatPostDate } from "./format-post-date";
 
 /** Stable anchor id from a heading's text — shared by the headings and the TOC. */
@@ -16,7 +15,7 @@ function slugify(text: string): string {
 }
 
 /** Renders inline markdown-style links ([label](href)) inside body text.
- *  Internal paths use next/link; external URLs open safely in a new tab. */
+ *  Internal paths use the router; external URLs open safely in a new tab. */
 function renderRichText(text: string): React.ReactNode[] {
   const linkClass =
     "font-medium text-[#090b0c] underline decoration-[#090b0c]/30 underline-offset-2 transition-colors hover:decoration-[#090b0c]";
@@ -30,7 +29,7 @@ function renderRichText(text: string): React.ReactNode[] {
     const [, label, href] = match;
     if (href.startsWith("/")) {
       nodes.push(
-        <Link key={key++} href={href} className={linkClass}>
+        <Link key={key++} to={href} className={linkClass}>
           {label}
         </Link>
       );
@@ -86,7 +85,7 @@ function ContentBlock({ block }: { block: BlogContentBlock }) {
   );
 }
 
-export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPost[] }) {
+export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPostSummary[] }) {
   const headings = post.content.flatMap((block) =>
     block.type === "heading" ? [{ id: slugify(block.text), text: block.text }] : []
   );
@@ -97,7 +96,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_248px] lg:gap-x-14">
           <article className="min-w-0">
             <Link
-              href="/blogs"
+              to="/blogs"
               className="mb-8 inline-flex items-center gap-1.5 text-[0.875rem] font-normal text-[#090b0c]/50 transition-colors hover:text-[#090b0c]"
             >
               <Icon icon="solar:arrow-left-linear" style={{ fontSize: "1rem" }} />
@@ -130,13 +129,11 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
 
             <Reveal y={30} delay={100} duration={800} className="mt-10 block">
               <figure className="relative h-[240px] w-full overflow-hidden rounded-3xl sm:h-[320px] lg:h-[380px]">
-                <Image
+                <img
                   src={post.coverImage}
                   alt={post.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 720px"
-                  className="object-cover"
-                  priority
+                  className="absolute inset-0 h-full w-full object-cover"
+                  fetchPriority="high"
                 />
               </figure>
             </Reveal>
@@ -182,7 +179,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                   Screenbolt is free to start — no download, no credit card.
                 </p>
                 <Link
-                  href="/signup"
+                  to="/signup"
                   className="mt-1 flex items-center gap-2 rounded-full bg-[#090b0c] py-2 pl-6 pr-2 text-[0.9375rem] font-normal text-white transition-opacity hover:opacity-85"
                 >
                   Start recording free
@@ -210,16 +207,15 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
               {related.map((p) => (
                 <Link
                   key={p.slug}
-                  href={`/blogs/${p.slug}`}
+                  to="/blogs/$slug" params={{ slug: p.slug }}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-black/[.06] bg-white/60"
                 >
                   <div className="relative h-40 w-full overflow-hidden">
-                    <Image
+                    <img
                       src={p.coverImage}
                       alt={p.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="absolute inset-0 z-0 object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                      className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                   <div className="p-5">

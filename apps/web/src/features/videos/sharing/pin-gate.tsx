@@ -1,6 +1,4 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 
 /** Asks for the PIN. The server then sets a cookie and renders the page with the video. */
@@ -24,7 +22,7 @@ export function PinGate({ videoId }: { videoId: string }) {
         body: JSON.stringify({ pin: value }),
       });
       if (res.ok) {
-        router.refresh();
+        await router.invalidate();
       } else {
         setError(true);
         setValue("");

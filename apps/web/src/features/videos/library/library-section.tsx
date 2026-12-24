@@ -1,6 +1,4 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Icon } from "@iconify/react";
 import { useVideos } from "./use-videos";
@@ -13,7 +11,7 @@ export function LibrarySection() {
 
   useEffect(() => {
     if (error instanceof Error && error.message === "NO_ACTIVE_WORKSPACE") {
-      router.replace("/d/settings");
+      router.navigate({ to: "/d/settings", replace: true });
     }
   }, [error, router]);
 

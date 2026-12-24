@@ -28,7 +28,7 @@ npm run build
 ## Project Layout
 
 ```
-apps/web/           Next.js app (auth, dashboard, API)
+apps/web/           TanStack Start app (auth, dashboard, API)
 apps/extension/     Chrome extension (capture, edit, upload)
 packages/editor/    Shared video editor UI (both apps use this)
 docs/               Design docs and specs
@@ -53,7 +53,7 @@ npm run db:studio    # Inspect database
 
 Two independent apps communicating over HTTP only:
 
-- `apps/web` — Next.js backend + frontend
+- `apps/web` — TanStack Start backend + frontend
 - `apps/extension` — Chrome extension
 
 Do not share code between them.

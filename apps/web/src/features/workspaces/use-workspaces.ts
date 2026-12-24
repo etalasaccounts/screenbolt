@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { accountQueryConfig } from "#/shared/http/query-config";
 
@@ -16,10 +16,12 @@ async function fetchWorkspaces(): Promise<Workspace[]> {
   return body.data.workspaces;
 }
 
+export const workspacesQuery = queryOptions({
+  queryKey: ["workspaces"],
+  queryFn: fetchWorkspaces,
+  ...accountQueryConfig,
+});
+
 export function useWorkspaces() {
-  return useQuery({
-    queryKey: ["workspaces"],
-    queryFn: fetchWorkspaces,
-    ...accountQueryConfig,
-  });
+  return useQuery(workspacesQuery);
 }

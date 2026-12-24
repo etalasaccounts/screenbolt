@@ -1,5 +1,3 @@
-"use client";
-
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -9,8 +7,7 @@ import { captureThumbnail } from "#/shared/upload/capture-thumbnail";
 import { uploadVideo } from "#/shared/upload/chunked-upload";
 
 export function UploadButton() {
-  // See the matching comment in video-card.tsx -- router.refresh() is a
-  // no-op against /home's TanStack Query data.
+  // The list is a query, not loader data. See the comment in video-card.tsx.
   const queryClient = useQueryClient();
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);

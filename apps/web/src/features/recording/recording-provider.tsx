@@ -1,12 +1,7 @@
-"use client";
-
-// Recording state + its floating UI, lifted to the (home) layout so a
+// Recording state + its floating UI, lifted to the root route so a
 // recording survives client-side navigation between pages within
-// Screenbolt (/home, /account, ...) — matching how the previous
-// Screenbolt app's RecordControls worked (see
-// /Users/riaenriala/Documents/etalas/screenbolt/components/record-button.tsx
-// and record-controls.tsx): the floating controls are portaled straight
-// into document.body from a component mounted once at the app-shell level.
+// Screenbolt (/home, /account, ...). The floating controls are portaled straight into
+// document.body from a component mounted once at the app-shell level.
 //
 // Flow now strictly mirrors the extension's actual sequence (not an invented
 // one) -- clicking "Record" opens the floating source panel FIRST, in a
@@ -85,11 +80,8 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
   recorderRef.current = recorder;
 
   // Clean up all acquired media streams and stop any active recording when
-  // the provider unmounts. This is critical for cross-layout navigation: if
-  // the user navigates from the (home) layout to the /d layout (which have
-  // separate RecordingProvider instances), the home layout's provider unmounts
-  // and must release its MediaStreams, otherwise the browser will keep the
-  // camera/screen share indicator on indefinitely.
+  // the provider unmounts. Otherwise the browser would keep the camera/screen
+  // share indicator on indefinitely.
   //
   // Empty dependency list: we want this cleanup to run exactly once on unmount.
   // The recorderRef captures the current recorder instance, so when the provider

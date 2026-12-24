@@ -18,7 +18,7 @@ vi.mock('./bunny', () => ({
   completeMultipartUpload: vi.fn(),
 }));
 
-vi.mock('#/features/videos/videos.queries', () => ({
+vi.mock('#/features/videos/videos.queries.server', () => ({
   createVideo: vi.fn(),
 }));
 
@@ -34,7 +34,7 @@ import {
   uploadPart,
   completeMultipartUpload,
 } from './bunny';
-import { createVideo } from '#/features/videos/videos.queries';
+import { createVideo } from '#/features/videos/videos.queries.server';
 import { generateVideoTitleWithTimestamp } from '#/features/videos/video';
 
 const mockIsStorageConfigured = vi.mocked(isStorageConfigured);

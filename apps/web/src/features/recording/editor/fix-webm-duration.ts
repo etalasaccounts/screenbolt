@@ -2,7 +2,7 @@
 // breaks seeking in <video> until it's patched in. Adapted from
 // apps/extension's fixWebmDurationOffThread.js, minus its worker/blob-URL
 // fallback dance — that existed to route around MV3 extension_pages CSP
-// (worker-src forbids blob:), which doesn't apply to a normal Next.js page.
+// (worker-src forbids blob:), which doesn't apply to a normal web page.
 // See docs/specs/06-web-recording.md.
 import fixWebmDuration from "fix-webm-duration";
 

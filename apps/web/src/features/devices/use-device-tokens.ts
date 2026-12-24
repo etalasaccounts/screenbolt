@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { accountQueryConfig } from "#/shared/http/query-config";
 
@@ -17,10 +17,12 @@ async function fetchDeviceTokens(): Promise<DeviceToken[]> {
   return body.data;
 }
 
+export const deviceTokensQuery = queryOptions({
+  queryKey: ["devices"],
+  queryFn: fetchDeviceTokens,
+  ...accountQueryConfig,
+});
+
 export function useDeviceTokens() {
-  return useQuery({
-    queryKey: ["devices"],
-    queryFn: fetchDeviceTokens,
-    ...accountQueryConfig,
-  });
+  return useQuery(deviceTokensQuery);
 }

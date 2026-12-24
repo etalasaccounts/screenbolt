@@ -1,5 +1,3 @@
-"use client";
-
 import { toast } from "sonner";
 import { Icon } from "@iconify/react";
 

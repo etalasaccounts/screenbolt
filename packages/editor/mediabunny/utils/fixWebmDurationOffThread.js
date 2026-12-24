@@ -1,8 +1,8 @@
 // makes a MediaRecorder WebM seekable. tries a blob-URL worker, but MV3 extension_pages CSP forbids blob: in worker-src so the Worker ctor throws in the editor host; falls back to the sync path (correct blob, on the main thread, responds before the child's 90s relay timeout)
-// "?raw" (not webpack's inline "!!raw-loader!..." syntax, which Turbopack
-// doesn't recognize) so this loads identically under both apps/extension's
-// webpack config (a resourceQuery rule, see webpack.config.js) and apps/web's
-// Turbopack config (a matching turbopack.rules entry, see next.config.ts).
+// "?raw" (not webpack's inline "!!raw-loader!..." syntax, which Vite doesn't
+// recognize) so this loads identically under both apps/extension's webpack
+// config (a resourceQuery rule, see webpack.config.js) and apps/web's Vite,
+// which supports it without configuration.
 import webmDurationLibSrc from "fix-webm-duration/fix-webm-duration.js?raw";
 import fixWebmDurationSync from "fix-webm-duration";
 

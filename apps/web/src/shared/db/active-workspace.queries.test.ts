@@ -36,7 +36,7 @@ vi.mock('./client', () => {
 
 // We need to import after mocking to get the mocked db
 import { db } from './client';
-import { ensureActiveWorkspace } from './active-workspace.queries';
+import { ensureActiveWorkspace } from './active-workspace.queries.server';
 
 // Type helpers for mocked functions
 const mockDbSelect = vi.mocked(db.select);

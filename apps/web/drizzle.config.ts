@@ -1,6 +1,6 @@
 import type { Config } from "drizzle-kit";
 
-// Load .env.local so drizzle-kit can see DATABASE_URL (Next.js convention).
+// Load .env.local so drizzle-kit can see DATABASE_URL (Vite convention).
 try {
   process.loadEnvFile(".env.local");
 } catch {

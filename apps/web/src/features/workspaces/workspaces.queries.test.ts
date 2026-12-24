@@ -12,7 +12,7 @@ vi.mock('drizzle-orm', async (importOriginal) => {
   return { ...actual, eq: vi.fn(actual.eq), desc: vi.fn(actual.desc), inArray: vi.fn(actual.inArray) };
 });
 
-vi.mock('./workspace-members.queries', () => ({
+vi.mock('./workspace-members.queries.server', () => ({
   isWorkspaceMember: vi.fn(),
 }));
 
@@ -40,12 +40,12 @@ vi.mock('#/shared/db/client', () => {
 
 // We need to import after mocking to get the mocked db
 import { db } from '#/shared/db/client';
-import { isWorkspaceMember } from './workspace-members.queries';
+import { isWorkspaceMember } from './workspace-members.queries.server';
 import {
   getWorkspacesForUser,
   createWorkspace,
   setActiveWorkspace,
-} from './workspaces.queries';
+} from './workspaces.queries.server';
 
 // Type helpers for mocked functions
 const mockDbSelect = vi.mocked(db.select);

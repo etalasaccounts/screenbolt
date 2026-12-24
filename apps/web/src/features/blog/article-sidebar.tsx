@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 
 export type ArticleHeading = { id: string; text: string };
@@ -49,7 +47,7 @@ export function ArticleSidebar({ headings }: { headings: ArticleHeading[] }) {
               const active = h.id === activeId;
               return (
                 <li key={h.id}>
-                  <Link
+                  <a
                     href={`#${h.id}`}
                     aria-current={active ? "location" : undefined}
                     className={`-ml-px block border-l-2 py-1.5 pl-4 text-[0.8125rem] leading-snug transition-colors ${
@@ -59,7 +57,7 @@ export function ArticleSidebar({ headings }: { headings: ArticleHeading[] }) {
                     }`}
                   >
                     {h.text}
-                  </Link>
+                  </a>
                 </li>
               );
             })}
@@ -78,7 +76,7 @@ export function ArticleSidebar({ headings }: { headings: ArticleHeading[] }) {
           Free to start — no download, no credit card, no watermark.
         </p>
         <Link
-          href="/signup"
+          to="/signup"
           className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#090b0c] py-2.5 text-[0.8125rem] font-normal text-white transition-opacity hover:opacity-85"
         >
           Start recording free

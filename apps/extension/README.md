@@ -4,7 +4,7 @@ Screen capture, annotation, and editing Chrome extension for **Screenbolt**.
 Licensed under **GPLv3** (see [`LICENSE`](./LICENSE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).
 
 It is the `apps/extension` half of the Screenbolt product. The other half is
-`apps/web` (the Next.js marketing site + SaaS shell). The two apps are
+`apps/web` (the TanStack Start marketing site + SaaS shell). The two apps are
 independent and only integrate over HTTP — see
 [`../../docs/architecture.md`](../../docs/architecture.md) for the split and
 the licensing boundary that depends on it.

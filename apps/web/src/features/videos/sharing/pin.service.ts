@@ -1,6 +1,6 @@
 import { randomInt } from "crypto";
 
-import { getVideo, updateVideoPin } from "#/features/videos/videos.queries";
+import { getVideo, updateVideoPin } from "#/features/videos/videos.queries.server";
 import { ApiError } from "#/shared/http/errors";
 
 function generatePin(): string {

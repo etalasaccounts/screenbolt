@@ -5,7 +5,7 @@ import { expect, it, vi } from "vitest";
 const where = vi.hoisted(() => vi.fn(() => ({ returning: () => Promise.resolve([]) })));
 vi.mock("./client", () => ({ db: { update: () => ({ set: () => ({ where }) }) } }));
 
-import { revokeDeviceToken } from "./device-tokens.queries";
+import { revokeDeviceToken } from "./device-tokens.queries.server";
 
 it("revokes a device only when it belongs to the user", async () => {
   expect(await revokeDeviceToken("device-1", "user-1")).toBeNull();

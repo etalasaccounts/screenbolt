@@ -1,13 +1,13 @@
 /** Connects and disconnects a user's Google Drive and Dropbox accounts. */
 
-import { findUserById } from '#/shared/db/users.queries';
+import { findUserById } from '#/shared/db/users.queries.server';
 import { ValidationError } from '#/shared/http/errors';
 import {
   updateGoogleTokens,
   clearGoogleTokens,
   updateDropboxTokens,
   clearDropboxTokens,
-} from './cloud-tokens.queries';
+} from './cloud-tokens.queries.server';
 import { generateDropboxAuthUrl, exchangeDropboxCode, isDropboxConfigured } from './dropbox';
 import { generateGoogleDriveAuthUrl, exchangeGoogleDriveCode, isDriveConfigured } from './google-drive';
 

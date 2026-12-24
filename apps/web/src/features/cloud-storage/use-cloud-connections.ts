@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { accountQueryConfig } from "#/shared/http/query-config";
 
@@ -14,10 +14,12 @@ async function fetchCloudConnections(): Promise<CloudConfig> {
   return body.data;
 }
 
+export const cloudConnectionsQuery = queryOptions({
+  queryKey: ["cloud-config"],
+  queryFn: fetchCloudConnections,
+  ...accountQueryConfig,
+});
+
 export function useCloudConnections() {
-  return useQuery({
-    queryKey: ["cloud-config"],
-    queryFn: fetchCloudConnections,
-    ...accountQueryConfig,
-  });
+  return useQuery(cloudConnectionsQuery);
 }

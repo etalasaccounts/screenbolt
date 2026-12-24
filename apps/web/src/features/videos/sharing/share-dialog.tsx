@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Icon } from "@iconify/react";
 
@@ -95,7 +93,7 @@ export function ShareDialog({
       await apiPut(`/api/videos/${videoId}`, { isPublic: newIsPublic });
       setIsPublic(newIsPublic);
       toast.success(newIsPublic ? "Recording is now searchable" : "Recording is no longer searchable");
-      router.refresh();
+      router.invalidate();
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not update privacy settings");
       setIsPublic(isPublic);

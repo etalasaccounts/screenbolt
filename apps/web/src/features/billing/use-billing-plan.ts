@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { accountQueryConfig } from "#/shared/http/query-config";
 
@@ -14,10 +14,12 @@ async function fetchBillingPlan(): Promise<BillingPlanData> {
   return { plan: body.data.plan, subscription: body.data.subscription ?? null };
 }
 
+export const billingPlanQuery = queryOptions({
+  queryKey: ["billing-plan"],
+  queryFn: fetchBillingPlan,
+  ...accountQueryConfig,
+});
+
 export function useBillingPlan() {
-  return useQuery({
-    queryKey: ["billing-plan"],
-    queryFn: fetchBillingPlan,
-    ...accountQueryConfig,
-  });
+  return useQuery(billingPlanQuery);
 }

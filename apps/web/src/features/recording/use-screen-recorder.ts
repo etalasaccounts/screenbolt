@@ -1,5 +1,3 @@
-"use client";
-
 // Screen recording via getDisplayMedia + getUserMedia + MediaRecorder.
 // Structure (mimeType fallback, stream validation, chunk collection,
 // pause/resume) is informed by old Screenbolt's useScreenRecording /

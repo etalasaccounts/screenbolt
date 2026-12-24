@@ -1,10 +1,8 @@
-"use client";
-
 import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
-import { signOut } from "next-auth/react";
+import { Logo } from "#/shared/ui/logo";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { useLocation, useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 import { toast } from "sonner";
 
@@ -36,6 +34,7 @@ export function Sidebar({
   activeWorkspaceMemberCount,
   plan = "free",
   onRecord,
+  onSignOut,
 }: {
   user: ShellUser | null;
   workspaces: ShellWorkspace[];
@@ -43,9 +42,11 @@ export function Sidebar({
   activeWorkspaceMemberCount: number;
   plan?: "free" | "pro" | "business";
   onRecord: () => void;
+  onSignOut: () => void;
 }) {
   const router = useRouter();
-  const pathname = usePathname();
+  const queryClient = useQueryClient();
+  const pathname = useLocation({ select: (location) => location.pathname });
   const [wsOpen, setWsOpen] = useState(false);
   const [newWsName, setNewWsName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,6 +56,11 @@ export function Sidebar({
   const activeWorkspace =
     workspaces.find((ws) => ws.id === activeWorkspaceId) ?? workspaces[0] ?? null;
 
+  /** Everything in memory belongs to the previous workspace, so load it again. */
+  async function openActiveWorkspace() {
+    await Promise.all([queryClient.resetQueries(), router.navigate({ to: "/home" })]);
+  }
+
   async function switchWorkspace(id: string) {
     if (id === activeWorkspaceId) return setWsOpen(false);
     setBusy(true);
@@ -63,8 +69,7 @@ export function Sidebar({
     } finally {
       setBusy(false);
       setWsOpen(false);
-      router.push("/home");
-      router.refresh();
+      await openActiveWorkspace();
     }
   }
 
@@ -79,8 +84,7 @@ export function Sidebar({
       setBusy(false);
       setNewWsName("");
       setWsOpen(false);
-      router.push("/home");
-      router.refresh();
+      await openActiveWorkspace();
     }
   }
 
@@ -113,11 +117,11 @@ export function Sidebar({
     }`;
     if (opts.href) {
       return (
-        // next/link, not a plain <a> -- a plain anchor triggers a full
+        // The router's Link, not a plain <a> -- a plain anchor triggers a full
         // browser navigation (full reload), which would tear down the
         // RecordingProvider mounted in this layout and kill any
         // in-progress recording's floating controls just from navigating.
-        <Link key={opts.label} href={opts.href} className={className} onClick={() => setMobileOpen(false)}>
+        <Link key={opts.label} to={opts.href} className={className} onClick={() => setMobileOpen(false)}>
           {opts.label}
         </Link>
       );
@@ -139,8 +143,8 @@ export function Sidebar({
 
   const sidebarBody = (
     <div className="flex h-full flex-col px-5 py-6">
-      <Link href={user ? "/home" : "/"} className="flex items-center">
-        <Image src="/logo.svg" alt="Screenbolt" width={613} height={93} className="h-[21px] w-auto brightness-0" priority />
+      <Link to={user ? "/home" : "/"} className="flex items-center">
+        <Logo alt="Screenbolt" className="h-[21px] w-auto brightness-0" />
       </Link>
 
       {user && (
@@ -254,7 +258,6 @@ export function Sidebar({
           <div className="flex items-center gap-2.5 border-t border-black/[.06] pt-4">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#090b0c] text-[0.75rem] font-medium text-white">
               {user.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img src={user.image} alt="" className="h-8 w-8 rounded-full object-cover" />
               ) : (
                 getUserInitials(user.name ?? user.email ?? "?")
@@ -271,7 +274,7 @@ export function Sidebar({
             </div>
             <button
               type="button"
-              onClick={() => signOut({ callbackUrl: "/" })}
+              onClick={onSignOut}
               title="Log out"
               className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#090b0c]/40 transition-colors hover:bg-black/[.05] hover:text-[#090b0c]"
             >
@@ -281,13 +284,13 @@ export function Sidebar({
         ) : (
           <div className="flex flex-col gap-2 border-t border-black/[.06] pt-4">
             <Link
-              href="/login"
+              to="/login"
               className="text-[0.875rem] text-[#090b0c]/70 transition-colors hover:text-[#090b0c]"
             >
               Log in
             </Link>
             <Link
-              href="/signup"
+              to="/signup"
               className="flex h-9 items-center justify-center rounded-full bg-[#090b0c] px-4 text-[0.875rem] text-white transition-opacity hover:opacity-85"
             >
               Sign up
@@ -307,8 +310,8 @@ export function Sidebar({
 
       {/* Mobile: slim top bar + full-screen overlay */}
       <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-black/[.06] bg-[#f5f5f2]/85 px-4 backdrop-blur-md md:hidden">
-        <Link href={user ? "/home" : "/"} className="flex items-center">
-          <Image src="/logo.svg" alt="Screenbolt" width={613} height={93} className="h-[20px] w-auto brightness-0" priority />
+        <Link to={user ? "/home" : "/"} className="flex items-center">
+          <Logo alt="Screenbolt" className="h-[20px] w-auto brightness-0" />
         </Link>
         <button
           type="button"

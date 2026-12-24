@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 
 import { accountQueryConfig } from "#/shared/http/query-config";
 
@@ -23,10 +23,12 @@ async function fetchWorkspaceMembers(): Promise<WorkspaceMembersResponse> {
   return body.data;
 }
 
+export const workspaceMembersQuery = queryOptions({
+  queryKey: ["workspace-members"],
+  queryFn: fetchWorkspaceMembers,
+  ...accountQueryConfig,
+});
+
 export function useWorkspaceMembers() {
-  return useQuery({
-    queryKey: ["workspace-members"],
-    queryFn: fetchWorkspaceMembers,
-    ...accountQueryConfig,
-  });
+  return useQuery(workspaceMembersQuery);
 }

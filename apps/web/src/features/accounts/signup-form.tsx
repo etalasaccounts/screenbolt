@@ -1,11 +1,10 @@
-"use client";
-
 import { useState } from "react";
-import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 
 import { ApiClientError, apiPost } from "#/shared/http/api-fetch";
+import { signInWithGoogle, signInWithPassword } from "./auth-client";
 
 export function SignupForm({
   googleEnabled,
@@ -15,6 +14,7 @@ export function SignupForm({
   callbackUrl?: string;
 }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -34,16 +34,17 @@ export function SignupForm({
     try {
       await apiPost("/api/auth/signup", { name, email, password });
 
-      const loginRes = await signIn("credentials", { email, password, redirect: false });
-      if (loginRes?.error) {
+      const signedIn = await signInWithPassword(email, password);
+      if (!signedIn) {
         setError("Account created — please log in.");
         setPending(false);
-        router.push(callbackUrl === "/home" ? "/login" : `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+        await router.navigate({ to: "/login", search: callbackUrl === "/home" ? {} : { callbackUrl } });
         return;
       }
       window.umami?.track("signup-completed", { method: "email" });
-      router.push(callbackUrl);
-      router.refresh();
+      // Answers from before the login belong to a visitor without an account.
+      queryClient.clear();
+      await router.navigate({ href: callbackUrl });
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : "Something went wrong. Please try again.");
       setPending(false);
@@ -56,7 +57,7 @@ export function SignupForm({
         <>
           <button
             type="button"
-            onClick={() => { window.umami?.track("signup-completed", { method: "google" }); signIn("google", { callbackUrl }); }}
+            onClick={() => { window.umami?.track("signup-completed", { method: "google" }); signInWithGoogle(callbackUrl); }}
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-black/[.12] bg-white text-[0.9375rem] transition-colors hover:bg-black/[.04]"
           >
             <Icon icon="logos:google-icon" style={{ fontSize: "1.1rem" }} />

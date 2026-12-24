@@ -5,7 +5,7 @@
 Screenbolt is a screen-recording SaaS with two independent components:
 
 - **`apps/extension`** — Chrome extension for screen/camera capture, editing, and encoding.
-- **`apps/web`** — Next.js SaaS backend and frontend: auth, workspaces, video dashboard, public sharing, cloud storage integration.
+- **`apps/web`** — TanStack Start SaaS backend and frontend: auth, workspaces, video dashboard, public sharing, cloud storage integration.
 
 The apps use independent build systems and only communicate over HTTP. They do not share code (see "Separation" below).
 
@@ -14,7 +14,7 @@ The apps use independent build systems and only communicate over HTTP. They do n
 ```
 screenbolt-new/
 ├── apps/
-│  ├── web/     Next.js app — own package.json, own node_modules
+│  ├── web/     TanStack Start app — own package.json, own node_modules
 │  └── extension/   Chrome extension — own package.json, own node_modules, own webpack build
 ├── packages/
 │  └── editor/    Shared recording-editor UI + video-processing ops (see "Shared code")
@@ -26,8 +26,8 @@ screenbolt-new/
 
 Still no Turborepo/Nx/npm-workspaces-for-installing — `packages/editor` is
 plain source with no build step or `package.json` of its own. Each app
-resolves it via a path alias in its own bundler config (tsconfig `paths`
-for Next.js/Turbopack, `resolve.alias` in `webpack.config.js`), not an
+resolves it via a path alias in its own bundler config (`resolve.alias`
+in `vite.config.ts` and in `webpack.config.js`), not an
 npm dependency. This keeps both apps' `npm install`/`node_modules` fully
 independent — only module resolution is shared.
 
@@ -49,11 +49,11 @@ The exact upload API contract is defined in the integration spec.
 
 ## Structure of apps/web
 
-Code is grouped by capability, and dependencies point one way: `src/app` → `src/features` → `src/shared`. See [its instructions](../apps/web/AGENTS.md) for the rules and the checks that enforce them.
+Code is grouped by capability, and dependencies point one way: `src/routes` → `src/features` → `src/shared`. See [its instructions](../apps/web/AGENTS.md) for the rules and the checks that enforce them.
 
 ## Tech Stack
 
-**apps/web:** Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v4, NextAuth, Drizzle ORM + PostgreSQL (Neon), Bunny CDN for storage, Google Drive/Dropbox SDKs.
+**apps/web:** TanStack Start (Vite, Nitro), React 19, TypeScript, Tailwind v4, Auth.js, Drizzle ORM + PostgreSQL (Neon), Bunny CDN for storage, Google Drive/Dropbox SDKs.
 
 **apps/extension:** Chrome Manifest V3, webpack, React 18, fabric.js (canvas), mediabunny (encoding), Radix UI.
 
@@ -64,7 +64,7 @@ The video editor (trim, crop, annotate, effects) is shared between both apps. Ea
 - **Video source:** `apps/extension` reads from IndexedDB; `apps/web` reads from blob URL
 - **Export destination:** `apps/extension` uses chrome messaging; `apps/web` calls `/api/upload`
 
-The shared code takes these as injected callbacks, so it runs unmodified in both webpack and Next.js.
+The shared code takes these as injected callbacks, so it runs unmodified in both webpack and Vite.
 
 ## Sub-projects
 

@@ -1,15 +1,13 @@
-"use client";
-
 // Renders the extension's real editor (packages/editor -- see
 // docs/architecture.md's "Shared code" section and
 // docs/specs/07-shared-editor.md) with apps/web's own adapters wired in.
-// This intentionally does *not* render inline inside a normal app/(home)
+// This intentionally does *not* render inline inside a normal
 // page: packages/editor/styles/global/_app.scss is a genuinely global
 // stylesheet (it targets bare `body`/`button` selectors, sized for owning
 // the *entire* page the way apps/extension's editor.html does) and would
 // leak onto the rest of the Screenbolt site if it were bundled into a
 // route that shares this app's root layout's document. See
-// src/app/record/editor-frame/page.tsx, which this is meant to be mounted
+// src/routes/record/editor-frame.tsx, which this is meant to be mounted
 // inside of, in its own iframe document -- the same "the editor owns its
 // whole page" model apps/extension gets for free from editor.html being a
 // separate top-level page.

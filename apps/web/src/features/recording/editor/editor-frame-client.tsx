@@ -1,18 +1,9 @@
-"use client";
+import { lazy, Suspense, useEffect, useState } from "react";
 
-import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
-
-// packages/editor pulls in plyr-react, which touches `document` at module
-// load time -- fine in apps/extension (always client-side, no SSR concept),
-// but Next.js still evaluates client-component module graphs on the server
-// for the initial render, which crashes with "document is not defined"
-// before this component ever gets a chance to render. `ssr: false` keeps
-// the whole module out of the server bundle entirely.
-const SharedEditor = dynamic(
-  () => import("./shared-editor").then((m) => m.SharedEditor),
-  { ssr: false },
-);
+// packages/editor pulls in plyr-react, which touches `document` when the module
+// loads, so it cannot be imported on the server. It renders only after the
+// parent page has handed over a recording, which never happens on the server.
+const SharedEditor = lazy(() => import("./shared-editor").then((m) => ({ default: m.SharedEditor })));
 
 // Handshake with the parent page (src/features/recording/editor/editing-view.tsx):
 // announce readiness, then wait for the parent to hand over the just-
@@ -37,6 +28,7 @@ export function EditorFrameClient() {
   if (!blob) return null;
 
   return (
+    <Suspense fallback={null}>
     <SharedEditor
       blob={blob}
       onUploaded={(video) => {
@@ -46,5 +38,6 @@ export function EditorFrameClient() {
         window.top!.location.href = `/watch/${video.id}`;
       }}
     />
+    </Suspense>
   );
 }

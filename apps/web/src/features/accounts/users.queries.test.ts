@@ -11,7 +11,7 @@ import {
   createUserWithPassword,
   updateUserProfile,
   createUserWithWorkspace,
-} from './users.queries';
+} from './users.queries.server';
 
 // Mock drizzle-orm's eq function to spy on its calls
 vi.mock('drizzle-orm', async (importOriginal) => {

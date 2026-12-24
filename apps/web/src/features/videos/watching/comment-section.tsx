@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Icon } from "@iconify/react";
 
@@ -42,7 +40,7 @@ export function CommentSection({
       setContent("");
       setReplyContent("");
       setReplyTo(null);
-      router.refresh();
+      router.invalidate();
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not post comment");
     } finally {

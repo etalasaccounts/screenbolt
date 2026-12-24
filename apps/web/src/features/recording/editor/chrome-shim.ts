@@ -159,7 +159,7 @@ function makeRuntime() {
       return "/" + String(path).replace(/^\/+/, "");
     },
     getManifest() {
-      return { version: process.env.npm_package_version || "0.0.0" };
+      return { version: "0.0.0" };
     },
     sendMessage(message: unknown, callback?: (response?: unknown) => void) {
       // "open-home" is PlayerNav's logo click and its Cancel button (real

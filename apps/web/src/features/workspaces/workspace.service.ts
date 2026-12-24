@@ -1,6 +1,6 @@
-import { getWorkspacesForUser, createWorkspace, setActiveWorkspace, getWorkspace, renameWorkspace } from "./workspaces.queries";
-import { isWorkspaceMember, addWorkspaceMember, getWorkspaceMemberRole, listWorkspaceMembers, removeWorkspaceMember } from "./workspace-members.queries";
-import { findActiveInvite, createInvite, getInviteByToken } from "./workspace-invites.queries";
+import { getWorkspacesForUser, createWorkspace, setActiveWorkspace, getWorkspace, renameWorkspace } from "./workspaces.queries.server";
+import { isWorkspaceMember, addWorkspaceMember, getWorkspaceMemberRole, listWorkspaceMembers, removeWorkspaceMember } from "./workspace-members.queries.server";
+import { findActiveInvite, createInvite, getInviteByToken } from "./workspace-invites.queries.server";
 import { ValidationError, NotFoundError, ForbiddenError } from "#/shared/http/errors";
 
 export interface WorkspaceData {

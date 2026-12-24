@@ -16,7 +16,7 @@ Open question for the owner: which visitor action counts as success?
 | Blog posts            | `src/features/blog/posts.json`            |
 | Terms and privacy     | `src/features/legal`                      |
 | Plan limits           | `src/features/billing/plans.ts`           |
-| Colors and fonts      | `src/app/globals.css`                     |
+| Colors and fonts      | `src/styles/app.css`                      |
 
 ## Design
 
@@ -31,6 +31,9 @@ The move to features kept behavior the same, so these gaps remain. Remove a line
 - Calls to vendors have no time limit.
 - The lists of videos, comments and workspaces have no limit.
 - `/home` and `/account` repeat the pages under `/d`.
-- `upgrade-modal.tsx` and `record-button.tsx` are not used, and no tool looks for unused code.
+- No tool looks for unused code or dependencies.
 - Query tests use a mocked database, and no test runs in a browser.
-- `style` attributes set icon sizes, and scripts have no `Content-Security-Policy`.
+- `style` attributes set icon sizes, and scripts have no `Content-Security-Policy`. The policy needs a nonce per request, and hashes for the pages that the build renders.
+- The build has no JavaScript budget.
+- The tools are npm, ESLint, TypeScript 5 and Node.js 22. The template uses pnpm, Biome, TypeScript 7 and Node.js 24, and file extensions in imports.
+- `nitro` is a release candidate, because version 3 has no stable release. See [0002](../decisions/0002-tanstack-start.md).

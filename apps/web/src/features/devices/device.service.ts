@@ -3,14 +3,14 @@ import {
   revokeDeviceToken,
   listDeviceTokens,
   generatePairingCode,
-} from "#/shared/db/device-tokens.queries";
+} from "#/shared/db/device-tokens.queries.server";
 import {
   createPairingRequest,
   getPairingRequest,
   approvePairingRequest,
   attachTokenToPairing,
   takePairingToken,
-} from "./pairing.queries";
+} from "./pairing.queries.server";
 
 export interface DeviceTokenData {
   id: string;
@@ -102,7 +102,7 @@ export class DeviceService {
   }
 
   /**
-   * Get a pairing request by code (used by server components).
+   * Get a pairing request by code (used by the /connect page).
    */
   static async getPairing(code: string) {
     return await getPairingRequest(code);

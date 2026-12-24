@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 
 import { apiPost } from "#/shared/http/api-fetch";

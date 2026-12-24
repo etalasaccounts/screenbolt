@@ -1,17 +1,13 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import { ApiClientError, apiPut } from "#/shared/http/api-fetch";
 
-// Click-to-rename title on /watch/[id] -- same PUT /api/videos/[id]
-// endpoint src/features/videos/library/video-card.tsx's rename menu item uses. Only
-// rendered as editable for the video's owner (see page.tsx); router.refresh()
-// is correct here since /watch/[id] is still a Server Component (unlike
-// /home, which fetches client-side via TanStack Query and needs query
-// invalidation instead -- see the matching comment in video-card.tsx).
+// Click-to-rename title on /watch/$id, editable for the video's owner only.
+// The page reads the video in its route loader, and the library in a query, so
+// a new title refreshes both.
 export function VideoTitle({
   videoId,
   title: initialTitle,
@@ -22,6 +18,7 @@ export function VideoTitle({
   editable: boolean;
 }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [renaming, setRenaming] = useState(false);
   const [title, setTitle] = useState(initialTitle);
   const [busy, setBusy] = useState(false);
@@ -37,7 +34,8 @@ export function VideoTitle({
     try {
       await apiPut(`/api/videos/${videoId}`, { title: trimmed });
       toast.success("Title updated");
-      router.refresh();
+      router.invalidate();
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not rename video");
       setTitle(initialTitle);

@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { Icon } from "@iconify/react";
 
 import { ApiClientError, apiPost } from "#/shared/http/api-fetch";
@@ -65,7 +63,7 @@ export function ConnectClient({ code }: { code: string }) {
       </button>
       <button
         type="button"
-        onClick={() => router.push("/account")}
+        onClick={() => router.navigate({ to: "/account" })}
         className="mt-2 flex h-11 w-full items-center justify-center rounded-full text-[0.9375rem] text-[#090b0c]/60 transition-colors hover:text-[#090b0c]"
       >
         Cancel

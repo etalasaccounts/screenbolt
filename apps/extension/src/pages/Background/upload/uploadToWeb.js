@@ -6,7 +6,7 @@
 // Google Drive with the same request contract.
 //
 // Uses apps/web's single-shot `POST /api/upload` (multipart `video` file +
-// `title`), matching apps/web/src/app/api/upload/route.ts. The chunked
+// `title`), matching apps/web/src/routes/api/upload/index.ts. The chunked
 // init/part/complete flow documented in docs/specs/04-integration.md is not
 // wired here -- see docs/specs/04-integration.md's status notes.
 import { base64ToUint8Array } from "../utils/base64ToUint8Array";
@@ -16,7 +16,7 @@ import { diagEvent } from "../../utils/diagnosticLog";
 import { getDeviceToken, DEVICE_TOKEN_KEY } from "../pairing/pairingClient";
 import { WEB_APP_URL } from "../webApp/config";
 
-// Single-request ceiling on apps/web's side (MAX_SIZE in src/app/api/upload/route.ts).
+// Single-request ceiling on apps/web's side (MAX_SIZE in src/routes/api/upload/index.ts).
 const MAX_SINGLE_SHOT_BYTES = 500 * 1024 * 1024;
 
 const sanitizeTitle = (raw) => {

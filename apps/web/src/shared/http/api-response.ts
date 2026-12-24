@@ -1,4 +1,3 @@
-import { NextResponse } from 'next/server';
 import { ApiError } from './errors';
 
 /**
@@ -30,31 +29,31 @@ export type ApiResponseBody<T> = ApiSuccess<T> | ApiFailure;
 
 /**
  * Build a successful API response.
- * Returns a NextResponse with { success: true, data } envelope.
+ * Returns a Response with { success: true, data } envelope.
  *
  * @param data - The response payload
  * @param status - HTTP status code (default: 200)
- * @returns NextResponse with success envelope
+ * @returns Response with success envelope
  */
-export function ok<T>(data: T, status: number = 200): NextResponse {
-  return NextResponse.json({ success: true, data }, { status });
+export function ok<T>(data: T, status: number = 200): Response {
+  return Response.json({ success: true, data }, { status });
 }
 
 /**
  * Build a failure API response.
- * Returns a NextResponse with { success: false, error: { message, code } } envelope.
+ * Returns a Response with { success: false, error: { message, code } } envelope.
  *
  * @param message - Human-readable error message
  * @param code - Machine-readable error code
  * @param status - HTTP status code
- * @returns NextResponse with failure envelope
+ * @returns Response with failure envelope
  */
 export function fail(
   message: string,
   code: string,
   status: number
-): NextResponse {
-  return NextResponse.json(
+): Response {
+  return Response.json(
     { success: false, error: { message, code } },
     { status }
   );
@@ -73,9 +72,9 @@ export function fail(
  *
  * @param error - The error to handle (ApiError or unknown)
  * @param context - Human-readable context for logging (e.g., "GET /api/videos")
- * @returns NextResponse with appropriate error envelope and status
+ * @returns Response with appropriate error envelope and status
  */
-export function handleApiError(error: unknown, context: string): NextResponse {
+export function handleApiError(error: unknown, context: string): Response {
   if (error instanceof ApiError) {
     // Known error: return its status and code without logging.
     return fail(error.message, error.code, error.status);

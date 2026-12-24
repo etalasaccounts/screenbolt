@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect } from "react";
 import { Rnd } from "react-rnd";
 import { Icon } from "@iconify/react";

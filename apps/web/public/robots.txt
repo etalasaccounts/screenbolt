@@ -1,0 +1,57 @@
+User-Agent: GPTBot
+Allow: /
+Disallow: /d
+Disallow: /d/*
+Disallow: /api
+Disallow: /api/*
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /d
+Disallow: /d/*
+Disallow: /api
+Disallow: /api/*
+
+User-Agent: ClaudeBot
+Allow: /
+Disallow: /d
+Disallow: /d/*
+Disallow: /api
+Disallow: /api/*
+
+User-Agent: anthropic-ai
+Allow: /
+Disallow: /d
+Disallow: /d/*
+Disallow: /api
+Disallow: /api/*
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /d
+Disallow: /d/*
+Disallow: /api
+Disallow: /api/*
+
+User-Agent: Google-Extended
+Allow: /
+Disallow: /d
+Disallow: /d/*
+Disallow: /api
+Disallow: /api/*
+
+User-Agent: CCBot
+Allow: /
+Disallow: /d
+Disallow: /d/*
+Disallow: /api
+Disallow: /api/*
+
+User-Agent: *
+Allow: /
+Disallow: /d
+Disallow: /d/*
+Disallow: /api
+Disallow: /api/*
+
+Sitemap: https://screenbolt.com/sitemap.xml

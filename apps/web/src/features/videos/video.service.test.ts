@@ -10,7 +10,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock the database modules
-vi.mock('./videos.queries', () => ({
+vi.mock('./videos.queries.server', () => ({
   getVideos: vi.fn(),
   getVideo: vi.fn(),
   getVideoWithComments: vi.fn(),
@@ -22,7 +22,7 @@ vi.mock('./videos.queries', () => ({
   recordVideoView: vi.fn(),
 }));
 
-vi.mock('./comments.queries', () => ({
+vi.mock('./comments.queries.server', () => ({
   createComment: vi.fn(),
 }));
 
@@ -44,8 +44,8 @@ import {
   updateVideoTitle,
   deleteVideo,
   recordVideoView,
-} from './videos.queries';
-import { createComment } from './comments.queries';
+} from './videos.queries.server';
+import { createComment } from './comments.queries.server';
 import { generateVideoTitleWithTimestamp } from './video';
 
 const mockGetVideos = vi.mocked(getVideos);

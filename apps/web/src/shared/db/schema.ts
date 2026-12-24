@@ -15,7 +15,7 @@ import { relations } from "drizzle-orm";
  * Screenbolt database schema (Drizzle + Postgres/Neon).
  *
  * The first four tables (users, accounts, sessions, verificationTokens)
- * follow the Auth.js (@auth/drizzle-adapter) contract so NextAuth can
+ * follow the Auth.js (@auth/drizzle-adapter) contract so Auth.js can
  * persist OAuth identities. The rest are Screenbolt's application tables,
  * mirroring the data model of the original Screenbolt app (users, workspaces,
  * videos, video views, comments).

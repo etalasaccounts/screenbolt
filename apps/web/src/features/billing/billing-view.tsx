@@ -1,9 +1,7 @@
-"use client";
-
 import { useState, useRef, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useBillingPlan } from "#/features/billing/use-billing-plan";
 
@@ -92,8 +90,8 @@ export function BillingView({
   const autoCheckoutFired = useRef(false);
 
   const refreshBilling = () => {
-    queryClient.invalidateQueries({ queryKey: ["billing-plan"] });
-    router.refresh();
+    queryClient.invalidateQueries();
+    router.invalidate();
   };
 
   const handleCancel = async () => {
@@ -208,13 +206,13 @@ export function BillingView({
 
       <div className="mb-6 flex gap-2">
         <Link
-          href="/d/settings"
+          to="/d/settings"
           className="rounded-full border border-black/[.08] px-4 py-1.5 text-[0.8125rem] font-medium"
         >
           Account
         </Link>
         <Link
-          href="/d/settings/billing"
+          to="/d/settings/billing"
           className="rounded-full border border-black/[.08] bg-black/[.06] px-4 py-1.5 text-[0.8125rem] font-medium"
         >
           Billing

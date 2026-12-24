@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext, useRef } from "react";
-import { CropperRef, Cropper } from "react-advanced-cropper";
+import { Cropper } from "react-advanced-cropper";
 import "react-advanced-cropper/dist/style.css";
 
 import { ContentStateContext } from "../../context/ContentState";

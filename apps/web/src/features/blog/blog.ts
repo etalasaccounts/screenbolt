@@ -12,8 +12,7 @@ export type BlogPost = {
   excerpt: string;
   coverImage: string;
   /** Descriptive alt text for the cover image (accessibility + SEO).
-   *  Social-share OG/Twitter images are generated at
-   *  app/blogs/[slug]/opengraph-image.tsx, not stored per post. */
+   *  The share image is public/blog/<slug>-og.png. */
   imageAlt: string;
   category: string;
   publishedAt: string;
@@ -37,6 +36,9 @@ export function getBlogPost(slug: string): BlogPost | undefined {
   return allPosts.find((post) => post.slug === slug);
 }
 
-export function listBlogSlugs(): string[] {
-  return allPosts.map((post) => post.slug);
+/** What a card in a list shows. */
+export type BlogPostSummary = Omit<BlogPost, "content" | "seo">;
+
+export function summarize({ content: _content, seo: _seo, ...summary }: BlogPost): BlogPostSummary {
+  return summary;
 }

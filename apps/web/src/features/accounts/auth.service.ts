@@ -1,14 +1,14 @@
 /** Signup, password verification and profile changes. */
 
 import bcrypt from 'bcryptjs';
-import { findUserById } from '#/shared/db/users.queries';
+import { findUserById } from '#/shared/db/users.queries.server';
 import { ValidationError, ConflictError } from '#/shared/http/errors';
 import {
   findUserByEmail,
   createUserWithPassword,
   createUserWithWorkspace,
   updateUserProfile,
-} from './users.queries';
+} from './users.queries.server';
 
 export interface SignupInput {
   email: string;

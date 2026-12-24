@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { ApiClientError, apiPatch } from "#/shared/http/api-fetch";
@@ -13,7 +11,7 @@ export function ProfileForm({
   initialName: string;
   email: string;
 }) {
-  const router = useRouter();
+  const queryClient = useQueryClient();
   const [name, setName] = useState(initialName);
   const [saving, setSaving] = useState(false);
 
@@ -25,7 +23,7 @@ export function ProfileForm({
     try {
       await apiPatch("/api/user/profile", { name: trimmed });
       toast.success("Profile updated");
-      router.refresh();
+      queryClient.invalidateQueries();
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not update profile");
     } finally {

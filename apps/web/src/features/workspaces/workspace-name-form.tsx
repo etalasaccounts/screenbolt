@@ -1,7 +1,4 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -14,7 +11,6 @@ export function WorkspaceNameForm({
   initialName: string;
   canEdit?: boolean;
 }) {
-  const router = useRouter();
   const queryClient = useQueryClient();
   const [name, setName] = useState(initialName);
   const [saving, setSaving] = useState(false);
@@ -27,10 +23,8 @@ export function WorkspaceNameForm({
     try {
       await apiPatch("/api/workspace", { name: trimmed });
       toast.success("Workspace renamed");
-      // Invalidate workspaces query to update sidebar
-      queryClient.invalidateQueries({ queryKey: ["workspaces"] });
-      queryClient.invalidateQueries({ queryKey: ["user"] });
-      router.refresh();
+      // The name also appears in the sidebar and on other pages.
+      queryClient.invalidateQueries();
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : "Could not rename workspace");
     } finally {

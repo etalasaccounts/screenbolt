@@ -248,7 +248,7 @@ const config = {
     // fixWebmDurationOffThread.js (packages/editor/mediabunny/utils, see
     // docs/specs/07-shared-editor.md) needs the raw source text of
     // fix-webm-duration's own bundle to run it inside a Worker. Used to
-    // be webpack's inline "!!raw-loader!..." syntax, which Turbopack
+    // be webpack's inline "!!raw-loader!..." syntax, which Vite
     // (apps/web's bundler) doesn't support -- replaced with a plain
     // "?raw" query + this resourceQuery rule so the same import works
     // under both. asset/source is webpack 5's built-in equivalent of
