@@ -14,7 +14,7 @@ async function fetchBillingPlan(): Promise<BillingPlanData> {
   return { plan: body.data.plan, subscription: body.data.subscription ?? null };
 }
 
-export const billingPlanQuery = queryOptions({
+const billingPlanQuery = queryOptions({
   queryKey: ["billing-plan"],
   queryFn: fetchBillingPlan,
   ...accountQueryConfig,

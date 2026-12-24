@@ -9,7 +9,7 @@ import * as schema from "./schema";
  * binding, so we strip it. The connection remains TLS-encrypted via
  * `sslmode=require`, which is preserved.
  */
-export function getDatabaseUrl(): string {
+function getDatabaseUrl(): string {
   const url = process.env.DATABASE_URL;
   if (!url) {
     throw new Error("DATABASE_URL is not set");
@@ -28,7 +28,7 @@ const globalForDb = globalThis as unknown as {
   sql?: ReturnType<typeof postgres>;
 };
 
-export const sql =
+const sql =
   globalForDb.sql ?? postgres(getDatabaseUrl(), { max: 5, prepare: false });
 
 if (process.env.NODE_ENV !== "production") {

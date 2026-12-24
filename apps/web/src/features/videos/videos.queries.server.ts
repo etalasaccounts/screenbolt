@@ -159,11 +159,6 @@ export async function deleteVideo(id: string) {
   await db.delete(videos).where(eq(videos.id, id));
 }
 
-export async function getVideoViewCount(videoId: string) {
-  const rows = await db.select({ id: videoViews.id }).from(videoViews).where(eq(videoViews.videoId, videoId));
-  return rows.length;
-}
-
 export async function recordVideoView(data: {
   videoId: string;
   userId?: string | null | undefined;

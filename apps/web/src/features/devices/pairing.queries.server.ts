@@ -4,9 +4,6 @@ import { pairingRequests } from "#/shared/db/schema";
 import { PAIRING_TTL_MS } from "#/shared/db/device-tokens.queries.server";
 import { firstRow } from "#/shared/db/first-row";
 
-export type PairingStatus = "pending" | "approved" | "expired";
-export type PairingRow = typeof pairingRequests.$inferSelect;
-
 /** Register a pending pairing request (called by the extension via init). */
 export async function createPairingRequest(code: string) {
   const row = firstRow(

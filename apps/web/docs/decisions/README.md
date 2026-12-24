@@ -7,6 +7,7 @@
 | [0001: Niposcript standards](0001-niposcript-standards.md)   | Accepted |
 | [0002: TanStack Start on Vercel](0002-tanstack-start.md)     | Accepted |
 | [0003: Login with Auth.js core](0003-login.md)               | Accepted |
+| [0004: JavaScript budget](0004-javascript-budget.md)         | Accepted |
 
 ## Template
 

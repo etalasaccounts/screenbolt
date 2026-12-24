@@ -1,6 +1,6 @@
 import { eq, desc, inArray } from "drizzle-orm";
 import { db } from "#/shared/db/client";
-import { workspaces, users, videos, workspaceMembers } from "#/shared/db/schema";
+import { workspaces, users, workspaceMembers } from "#/shared/db/schema";
 import { isWorkspaceMember } from "./workspace-members.queries.server";
 import { firstRow } from "#/shared/db/first-row";
 
@@ -56,11 +56,6 @@ export async function setActiveWorkspace(userId: string, workspaceId: string) {
 
   await db.update(users).set({ activeWorkspaceId: workspaceId }).where(eq(users.id, userId));
   return { id: workspaceId };
-}
-
-export async function countVideos(workspaceId: string) {
-  const rows = await db.select({ id: videos.id }).from(videos).where(eq(videos.workspaceId, workspaceId));
-  return rows.length;
 }
 
 export async function renameWorkspace(workspaceId: string, name: string) {
