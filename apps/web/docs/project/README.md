@@ -26,9 +26,7 @@ The landing page follows `docs/design.html`.
 
 The move to features kept behavior the same, so these gaps remain. Remove a line when it is fixed.
 
-- Two strict compiler settings are off: `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 - Five code files are longer than 300 lines: `use-screen-recorder.ts`, `billing-view.tsx`, `sidebar.tsx`, `share-dialog.tsx` and `chunked-upload.ts`.
-- Calls to vendors have no time limit.
 - The lists of videos, comments and workspaces have no limit.
 - `/home` and `/account` repeat the pages under `/d`.
 - No tool looks for unused code or dependencies.

@@ -118,7 +118,7 @@ describe('WorkspaceService', () => {
 
       const result = await WorkspaceService.getWorkspacesForUser('user-1');
 
-      expect(result[0].videoCount).toBe(4);
+      expect(result[0]?.videoCount).toBe(4);
     });
   });
 

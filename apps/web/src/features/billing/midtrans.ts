@@ -1,5 +1,7 @@
 import crypto from "crypto";
 
+import { VENDOR_CALL_TIMEOUT_MS } from "#/shared/http/time-limits";
+
 const IS_PRODUCTION = process.env.MIDTRANS_IS_PRODUCTION === "true";
 const BASE_URL = IS_PRODUCTION
   ? "https://app.midtrans.com/snap/v1"
@@ -47,6 +49,7 @@ export async function createSnapToken(
       Authorization: `Basic ${credentials}`,
     },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -89,6 +92,7 @@ export async function getTransactionStatus(orderId: string): Promise<Transaction
   const credentials = Buffer.from(`${serverKey}:`).toString("base64");
   const response = await fetch(`${STATUS_BASE_URL}/${orderId}/status`, {
     headers: { Authorization: `Basic ${credentials}` },
+    signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
   });
 
   if (!response.ok) {

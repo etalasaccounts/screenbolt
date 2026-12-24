@@ -10,8 +10,8 @@ import { completeMultipartUpload, abortMultipartUpload, createMultipartUpload, u
 interface RecordedCall {
   method: string;
   url: string;
-  body?: Buffer;
-  contentType?: string;
+  body: Buffer | undefined;
+  contentType: string | undefined;
 }
 
 let calls: RecordedCall[] = [];
@@ -49,6 +49,7 @@ beforeEach(() => {
   objects = new Map();
 
   vi.stubGlobal("fetch", async (url: string, init: RequestInit = {}) => {
+    if (!init.signal) throw new Error(`No time limit on ${init.method ?? "GET"} ${url}`);
     const method = init.method ?? "GET";
     const key = pathOf(url);
     const body = await readBody(init.body);

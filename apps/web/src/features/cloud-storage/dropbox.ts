@@ -1,3 +1,5 @@
+import { VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from "#/shared/http/time-limits";
+
 const APP_KEY = process.env.DROPBOX_APP_KEY;
 const APP_SECRET = process.env.DROPBOX_APP_SECRET;
 
@@ -32,6 +34,7 @@ async function tokenRequest(params: Record<string, string>): Promise<DropboxToke
       Authorization: `Basic ${Buffer.from(`${APP_KEY}:${APP_SECRET}`).toString("base64")}`,
     },
     body: new URLSearchParams(params),
+    signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
   });
   if (!res.ok) {
     throw new Error(`Dropbox token exchange failed: ${await res.text()}`);
@@ -65,6 +68,7 @@ export async function uploadFileToDropbox(options: {
       }),
     },
     body: options.body,
+    signal: AbortSignal.timeout(VIDEO_TRANSFER_TIMEOUT_MS),
   });
 
   if (!res.ok) {

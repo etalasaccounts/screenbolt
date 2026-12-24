@@ -21,10 +21,10 @@ export function ArticleSidebar({ headings }: { headings: ArticleHeading[] }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
+        const [topmost] = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) setActiveId(visible[0].target.id);
+        if (topmost) setActiveId(topmost.target.id);
       },
       // Trigger when a heading crosses the upper band, just below the sticky header.
       { rootMargin: "-88px 0px -70% 0px", threshold: 0 }

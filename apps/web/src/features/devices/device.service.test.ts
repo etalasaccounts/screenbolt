@@ -95,7 +95,7 @@ describe('DeviceService', () => {
 
       const result = await DeviceService.getDeviceTokens('user-1');
 
-      expect(result[0].revoked).toBe(true);
+      expect(result[0]?.revoked).toBe(true);
     });
 
     it('converts null lastUsedAt to null string', async () => {
@@ -111,7 +111,7 @@ describe('DeviceService', () => {
 
       const result = await DeviceService.getDeviceTokens('user-1');
 
-      expect(result[0].lastUsedAt).toBeNull();
+      expect(result[0]?.lastUsedAt).toBeNull();
     });
 
     it('converts null label to null', async () => {
@@ -127,7 +127,7 @@ describe('DeviceService', () => {
 
       const result = await DeviceService.getDeviceTokens('user-1');
 
-      expect(result[0].label).toBeNull();
+      expect(result[0]?.label).toBeNull();
     });
 
     it('returns empty array when user has no devices', async () => {

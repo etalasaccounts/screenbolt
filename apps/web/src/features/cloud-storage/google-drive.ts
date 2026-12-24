@@ -1,3 +1,5 @@
+import { VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from "#/shared/http/time-limits";
+
 const CLIENT_ID = process.env.GOOGLE_DRIVE_CLIENT_ID;
 const CLIENT_SECRET = process.env.GOOGLE_DRIVE_CLIENT_SECRET;
 
@@ -33,6 +35,7 @@ async function tokenRequest(params: Record<string, string>): Promise<TokenRespon
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ client_id: CLIENT_ID, client_secret: CLIENT_SECRET, ...params }),
+    signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
   });
   if (!res.ok) {
     const text = await res.text();
@@ -71,6 +74,7 @@ export async function uploadFileToGoogleDrive(options: {
         "X-Upload-Content-Length": String(options.body.byteLength),
       },
       body: metadata,
+      signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
     },
   );
 
@@ -85,6 +89,7 @@ export async function uploadFileToGoogleDrive(options: {
     method: "PUT",
     headers: { "Content-Type": options.mimeType },
     body: options.body,
+    signal: AbortSignal.timeout(VIDEO_TRANSFER_TIMEOUT_MS),
   });
 
   if (!uploadRes.ok) {

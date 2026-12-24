@@ -36,7 +36,7 @@ export interface InitChunkedUploadResult {
 
 /** The extension becomes part of a storage path, so only letters and digits pass. */
 function fileExtension(filename: string): string {
-  return /\.([a-z0-9]{1,5})$/i.exec(filename)?.[1].toLowerCase() ?? 'webm';
+  return /\.([a-z0-9]{1,5})$/i.exec(filename)?.[1]?.toLowerCase() ?? 'webm';
 }
 
 export class UploadService {

@@ -139,7 +139,7 @@ describe('UploadService', () => {
       await UploadService.uploadSimple(videoFile, 'user-1', 'ws-1', 'Test', 60);
 
       const firstCall = mockPutObject.mock.calls[0];
-      expect(firstCall[0]).toMatch(/\.mp4$/);
+      expect(firstCall?.[0]).toMatch(/\.mp4$/);
     });
 
     it('uses webm when the filename has no extension', async () => {
@@ -154,7 +154,7 @@ describe('UploadService', () => {
 
       // Without a dot there is no extension, so the default applies
       const firstCall = mockPutObject.mock.calls[0];
-      expect(firstCall[0]).toMatch(/\.webm$/);
+      expect(firstCall?.[0]).toMatch(/\.webm$/);
     });
 
     it('uploads thumbnail if provided', async () => {

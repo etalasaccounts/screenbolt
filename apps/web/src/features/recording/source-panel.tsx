@@ -219,8 +219,8 @@ function DeviceRow({
   enabled: boolean;
   options: DeviceOption[];
   selected: string | null;
-  onSelect?: (deviceId: string) => void;
-  onToggle?: (enabled: boolean) => void;
+  onSelect: ((deviceId: string) => void) | undefined;
+  onToggle: ((enabled: boolean) => void) | undefined;
   noneLabel: string;
 }) {
   const selectedLabel = options.find((o) => o.deviceId === selected)?.label ?? noneLabel;

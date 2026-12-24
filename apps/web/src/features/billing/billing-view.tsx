@@ -26,7 +26,7 @@ interface BillingViewProps {
   subscription: { status: string; currentPeriodEnd: string | null } | null;
   clientKey: string;
   isProduction: boolean;
-  autoCheckout?: "pro" | "business";
+  autoCheckout?: "pro" | "business" | undefined;
 }
 
 const PLAN_DETAILS: Record<

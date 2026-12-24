@@ -132,7 +132,7 @@ describe('VideoService', () => {
 
       const result = await VideoService.listVideos('ws-1');
 
-      expect(result.videos[0].views).toBe(1);
+      expect(result.videos[0]?.views).toBe(1);
     });
 
     it('correctly calculates views count as zero for video with no views', async () => {
@@ -155,7 +155,7 @@ describe('VideoService', () => {
 
       const result = await VideoService.listVideos('ws-1');
 
-      expect(result.videos[0].views).toBe(0);
+      expect(result.videos[0]?.views).toBe(0);
     });
 
     it('returns empty list and zero time saved when workspace has no videos', async () => {
@@ -206,8 +206,8 @@ describe('VideoService', () => {
       const result = await VideoService.listVideos('ws-1');
 
       expect(result.videos).toHaveLength(2);
-      expect(result.videos[0].views).toBe(1);
-      expect(result.videos[1].views).toBe(2);
+      expect(result.videos[0]?.views).toBe(1);
+      expect(result.videos[1]?.views).toBe(2);
     });
 
     it('reports time saved as video length times outside viewers', async () => {

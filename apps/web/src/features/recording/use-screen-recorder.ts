@@ -333,7 +333,7 @@ export function useScreenRecorder({ onScreenShareEnded }: UseScreenRecorderArgs 
     // The codec info isn't needed on the Blob's type for playback (it's
     // encoded in the container itself); strip to the bare MIME type the extension
     // expects.
-    const baseMimeType = mimeType.split(";")[0].trim();
+    const baseMimeType = mimeType.replace(/;.*$/, "").trim();
 
     const blob = await new Promise<Blob | null>((resolve) => {
       recorder.onstop = () => {

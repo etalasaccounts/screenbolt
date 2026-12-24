@@ -103,7 +103,8 @@ const config: AuthConfig = {
   },
 };
 // NEXTAUTH_SECRET and NEXTAUTH_URL are the names that production already uses.
-config.secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET;
+const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET;
+if (secret) config.secret = secret;
 setEnvDefaults(process.env, config, true);
 
 /** Behind a proxy the request can carry an internal address. The configured one wins. */

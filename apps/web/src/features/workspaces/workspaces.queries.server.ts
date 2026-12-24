@@ -2,6 +2,7 @@ import { eq, desc, inArray } from "drizzle-orm";
 import { db } from "#/shared/db/client";
 import { workspaces, users, videos, workspaceMembers } from "#/shared/db/schema";
 import { isWorkspaceMember } from "./workspace-members.queries.server";
+import { firstRow } from "#/shared/db/first-row";
 
 export async function getWorkspacesForUser(userId: string) {
   const memberships = await db
@@ -36,10 +37,12 @@ export async function getWorkspace(id: string) {
 
 export async function createWorkspace(userId: string, name: string) {
   return db.transaction(async (tx) => {
-    const [workspace] = await tx
-      .insert(workspaces)
-      .values({ name: name.trim() || "Untitled workspace", userId })
-      .returning();
+    const workspace = firstRow(
+      await tx
+        .insert(workspaces)
+        .values({ name: name.trim() || "Untitled workspace", userId })
+        .returning(),
+    );
 
     await tx.insert(workspaceMembers).values({ workspaceId: workspace.id, userId, role: "owner" });
 

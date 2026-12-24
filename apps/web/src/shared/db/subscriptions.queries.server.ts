@@ -2,6 +2,7 @@ import { eq, and, lt, or } from "drizzle-orm";
 import { db } from "./client";
 import { subscriptions } from "./schema";
 import type { Subscription } from "./schema";
+import { firstRow } from "./first-row";
 
 export type UpsertSubscriptionData = {
   userId: string;
@@ -24,17 +25,21 @@ export async function getUserSubscription(userId: string): Promise<Subscription 
 export async function upsertSubscription(data: UpsertSubscriptionData): Promise<Subscription> {
   const existing = await getUserSubscription(data.userId);
   if (existing) {
-    const [row] = await db
-      .update(subscriptions)
-      .set({ ...data, updatedAt: new Date() })
-      .where(eq(subscriptions.userId, data.userId))
-      .returning();
+    const row = firstRow(
+      await db
+        .update(subscriptions)
+        .set({ ...data, updatedAt: new Date() })
+        .where(eq(subscriptions.userId, data.userId))
+        .returning(),
+    );
     return row;
   }
-  const [row] = await db
-    .insert(subscriptions)
-    .values({ ...data })
-    .returning();
+  const row = firstRow(
+    await db
+      .insert(subscriptions)
+      .values({ ...data })
+      .returning(),
+  );
   return row;
 }
 
