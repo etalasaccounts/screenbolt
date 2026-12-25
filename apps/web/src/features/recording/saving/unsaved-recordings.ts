@@ -1,7 +1,7 @@
 // Keeps a recording in the browser until it is saved, so that a crash or a closed tab does not lose it.
 // Everything here is a safety net: when the browser refuses, recording goes on without it.
 
-import { fixWebmBlobDuration } from '../capture/fix-webm-duration.ts'
+import { setDuration } from '../capture/set-duration.ts'
 import type { Take } from '../recording-request.ts'
 
 export interface UnsavedRecording {
@@ -101,7 +101,7 @@ export async function readUnsaved({ id, seconds }: UnsavedRecording): Promise<Ta
     chunks.map(({ data }) => data),
     { type },
   )
-  return { blob: await fixWebmBlobDuration(blob, seconds * 1000), seconds }
+  return { blob: await setDuration(blob, seconds * 1000), seconds }
 }
 
 export async function forgetRecording(id: string): Promise<void> {

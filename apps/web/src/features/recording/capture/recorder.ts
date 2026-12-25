@@ -1,6 +1,6 @@
 import { mixAudioTracks } from './audio-mixer.ts'
-import { fixWebmBlobDuration, loadWebmFix } from './fix-webm-duration.ts'
-import { pickSupportedMimeType } from './mime-types.ts'
+import { chooseFormat } from './recording-format.ts'
+import { prepareSetDuration, setDuration } from './set-duration.ts'
 
 export interface Recorder {
   /** Milliseconds, without the pauses. */
@@ -24,7 +24,7 @@ function containerOf(mimeType: string): string {
 }
 
 function createMediaRecorder(stream: MediaStream): MediaRecorder {
-  const mimeType = pickSupportedMimeType(stream)
+  const mimeType = chooseFormat(stream)
   try {
     return new MediaRecorder(stream, mimeType ? { mimeType } : {})
   } catch {
@@ -36,7 +36,7 @@ function createMediaRecorder(stream: MediaStream): MediaRecorder {
 /** Records one video track with all sound mixed into one track. The caller stops the tracks. */
 export function startRecorder({ video, audio, onChunk }: RecorderOptions): Recorder {
   // A failure shows up again in stop(), which then keeps the recording as it is.
-  loadWebmFix().catch(() => {})
+  prepareSetDuration().catch(() => {})
 
   const mixed = mixAudioTracks(audio)
   const recorder = createMediaRecorder(new MediaStream(mixed ? [video, mixed.track] : [video]))
@@ -75,7 +75,7 @@ export function startRecorder({ video, audio, onChunk }: RecorderOptions): Recor
       mixed?.cleanup()
       if (chunks.length === 0) return null
       const blob = new Blob(chunks, { type: containerOf(recorder.mimeType) })
-      return { blob: await fixWebmBlobDuration(blob, length), seconds: length / 1000 }
+      return { blob: await setDuration(blob, length), seconds: length / 1000 }
     },
   }
 }
