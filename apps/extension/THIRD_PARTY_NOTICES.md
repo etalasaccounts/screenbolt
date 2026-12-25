@@ -2,6 +2,8 @@
 
 Screenbolt is licensed under the [GNU General Public License v3.0](./LICENSE).
 
+It is a modified version of [Screenity](https://github.com/alyssaxuu/screenity), made by Alyssa X, Copyright (c) Serial Labs Ltd. and contributors, also under GPLv3. We have changed it since August 2026. Screenity does not endorse Screenbolt.
+
 The extension bundles some third-party open source code. Each dependency keeps its own license, listed below with its full license text.
 
 This only covers code that ships in the built extension (runtime dependencies and bundled binaries). Build tooling isn't included.

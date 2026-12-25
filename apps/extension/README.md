@@ -9,6 +9,23 @@ independent and only integrate over HTTP — see
 [`../../docs/architecture.md`](../../docs/architecture.md) for the split and
 the licensing boundary that depends on it.
 
+## License and origin
+
+This is a modified version of [Screenity](https://github.com/alyssaxuu/screenity)
+by Alyssa X, Copyright (c) Serial Labs Ltd. and contributors, licensed under GPLv3. We have
+changed it since August 2026: among other things the name, icons and texts, the
+upload to Screenbolt, website feedback and the editor. The commits of this
+repository show every change. Screenity does not endorse Screenbolt.
+
+You may use, study, share and change this extension under the
+[GNU General Public License, version 3](./LICENSE). It comes without any
+warranty. This repository holds the source code. The video editor in
+[`../../packages/editor`](../../packages/editor) is part of it, and comes from
+Screenity too.
+
+Before a store release: this repository has to be public, and it needs a tag for the
+exact code of that release.
+
 ## What it does
 
 Record tab / screen / camera / custom region, with mic and system audio, an
@@ -57,10 +74,8 @@ Fork is landed and building (`npm run build:dev` produces a valid MV3
 `build/manifest.json`). Remaining work is tracked in
 [`../../docs/specs/02-extension-port.md`](../../docs/specs/02-extension-port.md).
 
-- **Logo/icons** — (`src/assets/img/icon-*.png`, `src/assets/logo*.svg`,
-  `favicon.png`). No suitable square Screenbolt icon exists in
-  `apps/web/public/logo.svg` (it's a wide wordmark), so these are left as
-  a placeholder.
+- **Logo/icons**: the mark from `src/assets/editor/logo.svg` on a cobalt square. The
+  icon is red while a recording runs (`src/assets/recording-logo.png`).
 - **Google OAuth client IDs** — the Drive "save to Drive" feature (manifest
   `oauth2.client_id` and the Edge client ID in
   `src/pages/Background/modules/signIn.js`; flagged with a `TODO(screenbolt)`
@@ -73,9 +88,8 @@ Fork is landed and building (`npm run build:dev` produces a valid MV3
   "start-pairing"})`, also reachable from the popup's "..." settings menu)
   opens `/connect?code=...` on the web app,
   polls `GET /api/extension/pair/status`, and stores the resulting bearer
-  token (`screenboltDeviceToken` in `chrome.storage.local`). The editor's
-  Save panel has an "Upload to Screenbolt" button next to "Save to Drive"
-  that POSTs the finished recording to `${SCREENBOLT_API_BASE_URL}/api/upload`
+  token (`screenboltDeviceToken` in `chrome.storage.local`). "Save to
+  Screenbolt" in the editor POSTs the finished recording to `${SCREENBOLT_API_BASE_URL}/api/upload`
   with `Authorization: Bearer <token>`. This is gated by a *new*,
   dedicated `SCREENBOLT_ENABLE_WEB_UPLOAD` flag (default on; set to `"false"`
   to disable) — deliberately not the pre-existing `SCREENBOLT_ENABLE_CLOUD_FEATURES`

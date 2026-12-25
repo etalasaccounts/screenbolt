@@ -659,10 +659,6 @@
     "message": "Готов улучшить свои записи?",
     "description": "Share modal title in sandbox editor page"
   },
-  "shareModalSandboxDescription": {
-    "message": "Облачный доступ, зум, шаблоны... и поддержка инструмента от инди-разработчицы, уважающей твою приватность ❤️",
-    "description": "Share modal description in sandbox editor page"
-  },
   "shareModalSandboxButton": {
     "message": "Узнать больше о Pro",
     "description": "Share modal email placeholder in sandbox editor page"
@@ -1161,10 +1157,6 @@
     "message": "🔓 Открыть дополнительные функции",
     "description": "Call to action button for the cloud storage feature in the welcome popup"
   },
-  "welcomePopupSupport": {
-    "message": "+ Поддержите разработку от инди-разработчицы!",
-    "description": "Message for supporting the indie maker in the welcome popup"
-  },
   "accountSettingsOption": {
     "message": "Настройки аккаунта",
     "description": "Label for the account settings option in the popup"
@@ -1264,10 +1256,6 @@
   "welcomeProButton": {
     "message": "Разблокировать редактор",
     "description": "Button to sign in to Screenbolt Pro"
-  },
-  "welcomeProSupport": {
-    "message": "Поддержите разработку от инди-разработчицы",
-    "description": "Message for supporting the indie maker in the welcome Pro popup"
   },
   "unlockMoreFeatures": {
     "message": "Открыть больше функций",

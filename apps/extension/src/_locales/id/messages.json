@@ -659,10 +659,6 @@
     "message": "Siap tingkatkan rekamanmu?",
     "description": "Share modal title in sandbox editor page"
   },
-  "shareModalSandboxDescription": {
-    "message": "Bagikan ke cloud, gunakan zoom, template... dan dukung alat ramah privasi buatan seorang developer indie! ❤️",
-    "description": "Share modal description in sandbox editor page"
-  },
   "shareModalSandboxButton": {
     "message": "Pelajari tentang Pro",
     "description": "Share modal email placeholder in sandbox editor page"
@@ -1161,10 +1157,6 @@
     "message": "🔓 Buka fitur tambahan",
     "description": "Call to action button for the cloud storage feature in the welcome popup"
   },
-  "welcomePopupSupport": {
-    "message": "+ Dukung pengembangan oleh pembuat indie tunggal!",
-    "description": "Message for supporting the indie maker in the welcome popup"
-  },
   "accountSettingsOption": {
     "message": "Pengaturan akun",
     "description": "Label for the account settings option in the popup"
@@ -1264,10 +1256,6 @@
   "welcomeProButton": {
     "message": "Buka editor",
     "description": "Button to sign in to Screenbolt Pro"
-  },
-  "welcomeProSupport": {
-    "message": "Dukung pengembangan oleh pembuat indie tunggal",
-    "description": "Message for supporting the indie maker in the welcome Pro popup"
   },
   "unlockMoreFeatures": {
     "message": "Buka lebih banyak fitur",

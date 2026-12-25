@@ -667,10 +667,6 @@
     "message": "क्या आप अपनी रिकॉर्डिंग बेहतर करना चाहते हैं?",
     "description": "Share modal title in sandbox editor page"
   },
-  "shareModalSandboxDescription": {
-    "message": "क्लाउड शेयरिंग, ज़ूम, टेम्पलेट्स पाएं... और एक प्राइवेसी-फ्रेंडली टूल को सपोर्ट करें जिसे एक इंडी डेव ने बनाया है ❤️",
-    "description": "Share modal description in sandbox editor page"
-  },
   "shareModalSandboxButton": {
     "message": "Pro के बारे में जानें",
     "description": "Share modal email placeholder in sandbox editor page"
@@ -1169,10 +1165,6 @@
     "message": "🔓 अतिरिक्त सुविधाएँ अनलॉक करें",
     "description": "Call to action button for the cloud storage feature in the welcome popup"
   },
-  "welcomePopupSupport": {
-    "message": "+ एक सोलो इंडी मेकर के विकास को सपोर्ट करें!",
-    "description": "Message for supporting the indie maker in the welcome popup"
-  },
   "accountSettingsOption": {
     "message": "अकाउंट सेटिंग्स",
     "description": "Label for the account settings option in the popup"
@@ -1272,10 +1264,6 @@
   "welcomeProButton": {
     "message": "एडिटर अनलॉक करें",
     "description": "Button to sign in to Screenbolt Pro"
-  },
-  "welcomeProSupport": {
-    "message": "एक सोलो इंडी मेकर के विकास को सपोर्ट करें",
-    "description": "Message for supporting the indie maker in the welcome Pro popup"
   },
   "unlockMoreFeatures": {
     "message": "और अधिक फीचर्स अनलॉक करें",

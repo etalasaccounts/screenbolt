@@ -1,6 +1,7 @@
 /*!
- * Screenbolt WebCodecs Recorder
+ * Screenity WebCodecs Recorder
  * Copyright (c) 2025 Serial Labs Ltd.
+ * Modified for Screenbolt since August 2026.
  *
  * Licensed under the GNU GPLv3.
  * See the LICENSE file for full details.

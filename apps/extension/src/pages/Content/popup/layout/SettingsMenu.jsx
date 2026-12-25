@@ -915,6 +915,12 @@ const SettingsMenu = (props) => {
                   "Log in or sign up"}
             </DropdownMenu.Item>
           )}
+          <DropdownMenu.Item
+            className="DropdownMenuItem"
+            onSelect={() => chrome.runtime.sendMessage({ type: "open-source" })}
+          >
+            {chrome.i18n.getMessage("sourceMenuOption")}
+          </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

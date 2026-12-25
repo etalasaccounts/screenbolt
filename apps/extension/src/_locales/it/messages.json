@@ -659,10 +659,6 @@
     "message": "Pronto a migliorare le tue registrazioni?",
     "description": "Share modal title in sandbox editor page"
   },
-  "shareModalSandboxDescription": {
-    "message": "Condividi nel cloud, usa zoom e modelli... e supporta una dev indie che rispetta la tua privacy ❤️",
-    "description": "Share modal description in sandbox editor page"
-  },
   "shareModalSandboxButton": {
     "message": "Scopri Pro",
     "description": "Share modal email placeholder in sandbox editor page"
@@ -1149,10 +1145,6 @@
     "message": "🔓 Sblocca funzioni extra",
     "description": "Call to action button for the cloud storage feature in the welcome popup"
   },
-  "welcomePopupSupport": {
-    "message": "+ Supporta lo sviluppo indipendente!",
-    "description": "Message for supporting the indie maker in the welcome popup"
-  },
   "accountSettingsOption": {
     "message": "Impostazioni account",
     "description": "Label for the account settings option in the popup"
@@ -1252,10 +1244,6 @@
   "welcomeProButton": {
     "message": "Sblocca l'editor",
     "description": "Button to sign in to Screenbolt Pro"
-  },
-  "welcomeProSupport": {
-    "message": "Supporta la sviluppatrice indipendente!",
-    "description": "Message for supporting the indie maker in the welcome Pro popup"
   },
   "unlockMoreFeatures": {
     "message": "Sblocca più funzioni",

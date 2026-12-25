@@ -11,6 +11,8 @@ const CheckWhiteIcon = `${URL}/check-white.svg`;
 const Waveform = `${URL}/waveform.svg`;
 const RecordTabActive = `${URL}/record-tab-active.svg`;
 const RecordTabInactive = `${URL}/record-tab-inactive.svg`;
+const FeedbackTabActive = `${URL}/feedback-tab-active.svg`;
+const FeedbackTabInactive = `${URL}/feedback-tab-inactive.svg`;
 const VideoTabActive = `${URL}/video-tab-active.svg`;
 const VideoTabInactive = `${URL}/video-tab-inactive.svg`;
 const ScreenTabOn = `${URL}/screen-tab-on.svg`;
@@ -21,7 +23,6 @@ const AudioTabOn = `${URL}/audio-tab-on.svg`;
 const AudioTabOff = `${URL}/audio-tab-off.svg`;
 const MockupTabOn = `${URL}/mockup-tab-on.svg`;
 const MockupTabOff = `${URL}/mockup-tab-off.svg`;
-// const TempLogo = `${URL}/temp-logo.png`;
 const TempLogo = `${URL}/new-logo.svg`;
 const TempFigma = `${URL}/temp/figma.webp`;
 const TempTwitter = `${URL}/temp/twitter.webp`;
@@ -54,6 +55,8 @@ export {
  Waveform,
  RecordTabActive,
  RecordTabInactive,
+ FeedbackTabActive,
+ FeedbackTabInactive,
  VideoTabActive,
  VideoTabInactive,
  ScreenTabOn,

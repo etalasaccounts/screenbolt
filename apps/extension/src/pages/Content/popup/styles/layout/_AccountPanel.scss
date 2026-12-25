@@ -1,0 +1,108 @@
+@use "../../../styles/_variables" as *;
+
+.account-panel {
+  box-sizing: border-box;
+  min-height: 190px;
+  padding: 24px 20px 8px;
+  display: flex;
+  flex-direction: column;
+}
+.account-title {
+  font-family: $font-bold;
+  font-size: 20px;
+  line-height: 1.25;
+  color: $color-text-primary;
+  overflow-wrap: anywhere;
+}
+.account-text {
+  margin: 8px 0 20px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: $color-text-secondary;
+  overflow-wrap: anywhere;
+}
+.account-error {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: $color-red;
+}
+.account-button {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  margin-top: auto;
+  border-radius: 30px;
+  background: #1743d1;
+  color: $color-text-contrast;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+
+  &:hover {
+    background: #1238b4;
+  }
+  &:focus-visible {
+    box-shadow: $focus-border;
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  &.quiet {
+    background: $color-light-grey;
+    color: $color-text-primary;
+  }
+}
+.workspace-switch {
+  position: relative;
+  z-index: 3;
+  padding: 8px 12px 12px;
+}
+.workspace-switch button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: $color-text-primary;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    background: $color-light-grey;
+  }
+  &:disabled {
+    background: transparent;
+    cursor: default;
+  }
+  &:focus-visible {
+    box-shadow: $focus-border;
+  }
+}
+.workspace-current {
+  color: $color-text-secondary !important;
+
+  b {
+    font-family: $font-bold;
+    font-weight: normal;
+    color: $color-text-primary;
+  }
+}
+.workspace-menu {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(100% - 4px);
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 24px;
+  background: $color-background;
+  box-shadow: 0 20px 40px -12px rgba(4, 30, 60, 0.35), 0 0 0 1px rgba(9, 11, 12, 0.06);
+}

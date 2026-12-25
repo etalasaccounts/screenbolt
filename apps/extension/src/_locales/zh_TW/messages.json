@@ -659,10 +659,6 @@
     "message": "準備好升級你的錄影了嗎？",
     "description": "Share modal title in sandbox editor page"
   },
-  "shareModalSandboxDescription": {
-    "message": "雲端分享、縮放、模板功能……支持一位重視隱私的獨立女性開發者 ❤️",
-    "description": "Share modal description in sandbox editor page"
-  },
   "shareModalSandboxButton": {
     "message": "了解 Pro 版",
     "description": "Share modal email placeholder in sandbox editor page"
@@ -1157,10 +1153,6 @@
     "message": "🔓 解鎖進階功能",
     "description": "Call to action button for the cloud storage feature in the welcome popup"
   },
-  "welcomePopupSupport": {
-    "message": "+ 支持獨立創作者的開發工作！",
-    "description": "Message for supporting the indie maker in the welcome popup"
-  },
   "accountSettingsOption": {
     "message": "帳號設定",
     "description": "Label for the account settings option in the popup"
@@ -1260,10 +1252,6 @@
   "welcomeProButton": {
     "message": "解鎖編輯器",
     "description": "Button to sign in to Screenbolt Pro"
-  },
-  "welcomeProSupport": {
-    "message": "支持獨立創作者的開發工作",
-    "description": "Message for supporting the indie maker in the welcome Pro popup"
   },
   "unlockMoreFeatures": {
     "message": "解鎖更多功能",

@@ -43,7 +43,7 @@ const Setup = () => {
       {!setupComplete && (
         <div className="setupContainer">
           <div className="setupImage">
-            <img src={chrome.runtime.getURL("assets/helper/pin.gif")} />
+            <img src={chrome.runtime.getURL("assets/helper/pin.webp")} />
           </div>
           <div className="setupText">
             <div className="setupEmoji">👋</div>

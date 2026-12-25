@@ -10,6 +10,8 @@ import * as Tabs from "@radix-ui/react-tabs";
 import {
   RecordTabActive,
   RecordTabInactive,
+  FeedbackTabActive,
+  FeedbackTabInactive,
   VideoTabActive,
   VideoTabInactive,
   TempLogo,
@@ -26,6 +28,10 @@ import {
 
 import RecordingTab from "./layout/RecordingTab";
 import VideosTab from "./layout/VideosTab";
+import WebVideosTab from "./layout/WebVideosTab";
+import FeedbackTab from "./layout/FeedbackTab";
+import { WorkspaceSwitch } from "./layout/AccountPanel";
+import { useAccount } from "./layout/useAccount";
 
 import SettingsMenu from "./layout/SettingsMenu";
 import InactiveSubscription from "./layout/InactiveSubscription";
@@ -54,6 +60,13 @@ const PopupContainer = (props) => {
   const [open, setOpen] = useState(false);
   const recordTabRef = useRef(null);
   const videoTabRef = useRef(null);
+  const feedbackTabRef = useRef(null);
+  const tabRefs = {
+    record: recordTabRef,
+    feedback: feedbackTabRef,
+    dashboard: videoTabRef,
+  };
+  const account = useAccount();
   const pillRef = useRef(null);
   const isCloudBuild = process.env.SCREENBOLT_ENABLE_CLOUD_FEATURES === "true";
   const wasCameraActiveRef = useRef(null);
@@ -159,8 +172,7 @@ const PopupContainer = (props) => {
     if (!recordTabRef.current || !videoTabRef.current || !pillRef.current)
       return;
 
-    const tabRef =
-      tab === "record" ? recordTabRef.current : videoTabRef.current;
+    const tabRef = (tabRefs[tab] || recordTabRef).current;
 
     pillRef.current.style.left = `${tabRef.offsetLeft}px`;
     pillRef.current.style.width = `${tabRef.getBoundingClientRect().width}px`;
@@ -331,10 +343,7 @@ const PopupContainer = (props) => {
 
   useEffect(() => {
     requestAnimationFrame(() => {
-      const tabRef =
-        contentState.bigTab === "record"
-          ? recordTabRef.current
-          : videoTabRef.current;
+      const tabRef = (tabRefs[contentState.bigTab] || recordTabRef).current;
 
       if (tabRef && pillRef.current) {
         pillRef.current.style.left = `${tabRef.offsetLeft}px`;
@@ -638,6 +647,23 @@ const PopupContainer = (props) => {
                   </Tabs.Trigger>
                   <Tabs.Trigger
                     className="TabsTrigger tl"
+                    value="feedback"
+                    ref={feedbackTabRef}
+                    tabIndex={0}
+                  >
+                    <div className="TabsTriggerIcon">
+                      <img
+                        src={
+                          tab === "feedback"
+                            ? FeedbackTabActive
+                            : FeedbackTabInactive
+                        }
+                      />
+                    </div>
+                    {chrome.i18n.getMessage("feedbackTab")}
+                  </Tabs.Trigger>
+                  <Tabs.Trigger
+                    className="TabsTrigger tl"
                     value="dashboard"
                     ref={videoTabRef}
                     tabIndex={0}
@@ -658,8 +684,16 @@ const PopupContainer = (props) => {
                   <RecordingTab shadowRef={props.shadowRef} />
                 </Tabs.Content>
                 <Tabs.Content className="TabsContent tl" value="dashboard">
-                  <VideosTab shadowRef={props.shadowRef} />
+                  {isCloudBuild ? (
+                    <VideosTab shadowRef={props.shadowRef} />
+                  ) : (
+                    <WebVideosTab account={account} />
+                  )}
                 </Tabs.Content>
+                <Tabs.Content className="TabsContent tl" value="feedback">
+                  <FeedbackTab account={account} />
+                </Tabs.Content>
+                <WorkspaceSwitch account={account} />
               </Tabs.Root>
             )}
           </div>
