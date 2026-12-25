@@ -51,13 +51,17 @@ for (const type of ['webm', 'gif']) {
   })
 }
 
-test('"Save to Screenbolt" uploads the recording and opens its page', async ({ page }) => {
-  await page.route('**/api/upload', (route) =>
-    route.fulfill({ json: { success: true, url: 'https://cdn.example.test/v.webm', video: { id: 'saved-video' } } }),
-  )
+test('"Save to Screenbolt" hands the recording to the page around the editor', async ({ page }) => {
   const editor = await openEditor(page)
-  const upload = page.waitForRequest('**/api/upload')
+  const saved = page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        window.addEventListener('message', ({ data }) => {
+          if (data?.type === 'screenbolt-editor-save')
+            resolve({ type: data.blob.type, seconds: Math.round(data.seconds) })
+        })
+      }),
+  )
   await editor.getByText('Save to Screenbolt').click()
-  expect((await upload).postDataBuffer()?.toString('latin1')).toContain('Content-Type: video/webm')
-  await page.waitForURL('**/watch/saved-video')
+  expect(await saved).toEqual({ type: 'video/webm', seconds: 2 })
 })

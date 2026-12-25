@@ -31,12 +31,9 @@ export function EditorFrameClient() {
     <Suspense fallback={null}>
       <SharedEditor
         blob={blob}
-        onUploaded={(video) => {
-          // Terminal action -- leave the SPA/iframe entirely rather than try
-          // to thread a client-side router navigation across the iframe
-          // boundary.
-          if (window.top) window.top.location.href = `/watch/${video.id}`
-        }}
+        onSave={(take) =>
+          window.parent.postMessage({ type: 'screenbolt-editor-save', ...take }, window.location.origin)
+        }
       />
     </Suspense>
   )

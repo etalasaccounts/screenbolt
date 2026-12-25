@@ -18,11 +18,12 @@ import ContentState from '@screenbolt/editor/context/ContentState'
 import EditorApp from '@screenbolt/editor/EditorApp'
 import { useState } from 'react'
 
+import type { Take } from '../recording-request'
 import { installChromeShim } from './chrome-shim'
 import { createWebSaveDestination } from './save-destination-adapter'
 import { createWebVideoSource } from './video-source-adapter'
 
-export function SharedEditor({ blob, onUploaded }: { blob: Blob; onUploaded: (video: { id: string }) => void }) {
+export function SharedEditor({ blob, onSave }: { blob: Blob; onSave: (take: Take) => void }) {
   // Must run before <ContentState>/<EditorApp> render (they call
   // chrome.i18n.getMessage(...) synchronously during render, not just in
   // effects) -- see chrome-shim.ts. A plain call in the render body, before
@@ -36,7 +37,7 @@ export function SharedEditor({ blob, onUploaded }: { blob: Blob; onUploaded: (vi
   // own mount-time effects, not reactively. Lazy useState (not useRef)
   // computes each exactly once without reading a ref's value during render.
   const [videoSource] = useState(() => createWebVideoSource(blob))
-  const [saveDestination] = useState(() => createWebSaveDestination({ onUploaded }))
+  const [saveDestination] = useState(() => createWebSaveDestination({ onSave }))
 
   return (
     <ContentState videoSource={videoSource} saveDestination={saveDestination}>

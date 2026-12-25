@@ -53,7 +53,6 @@
     "react": "19.2.8",
     "react-advanced-cropper": "^0.20.1",
     "react-dom": "19.2.8",
-    "react-rnd": "^10.5.3",
     "react-svg": "^19.1.4",
     "sonner": "^2.0.8",
     "wavesurfer.js": "^7.4.2",

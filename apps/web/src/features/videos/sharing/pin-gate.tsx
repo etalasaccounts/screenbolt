@@ -3,9 +3,8 @@ import { type FormEvent, useRef, useState } from 'react'
 
 import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
 import { Button } from '#/shared/ui/button'
-import { ClockIcon } from '#/shared/ui/icons'
+import { ClockIcon, PlayIcon } from '#/shared/ui/icons'
 import { Spinner } from '#/shared/ui/spinner'
-import { PlayIcon } from '../icons'
 import { Digits } from './digits'
 
 const LENGTH = 6

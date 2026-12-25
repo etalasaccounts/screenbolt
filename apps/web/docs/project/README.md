@@ -20,7 +20,7 @@ Open question for the owner: which visitor action counts as success?
 
 ## Design
 
-The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`. The recorder and the editor still have the older design.
+The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`. The editor still has the older design.
 
 The photos in `src/features/landing/images` and `src/shared/ui/images` are temporary.
 
@@ -28,10 +28,10 @@ The photos in `src/features/landing/images` and `src/shared/ui/images` are tempo
 
 The move to features kept behavior the same, so these gaps remain. Remove a line when it is fixed.
 
-- One code file is longer than 300 lines: `use-screen-recorder.ts`.
+- One code file is longer than 300 lines: `chrome-shim.ts`.
 - Someone who forgets their password cannot set a new one. That needs a service that sends email.
 - The pages show prices in dollars, and `billing.service.ts` charges rupiah.
-- The browser tests start at the editor. They do not cover the capture of a screen, uploads in parts, Google login or payments. Check those by hand.
+- The browser tests record with a pretend camera, microphone and tab. They do not cover uploads in parts, Google login or payments. Check those by hand.
 - `style` attributes set icon sizes, and the `Content-Security-Policy` for scripts only reports. See [0006](../decisions/0006-content-security-policy.md).
 - Imports leave out the file extension. The template writes it.
 - `nitro` is a release candidate, because version 3 has no stable release. See [0002](../decisions/0002-tanstack-start.md).

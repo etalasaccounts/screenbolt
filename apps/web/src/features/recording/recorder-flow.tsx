@@ -1,0 +1,253 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+import { canRecordScreen } from './capture/request-screen'
+import { EditingView } from './editor/editing-view'
+import { CameraBubble } from './live/camera-bubble'
+import { Countdown } from './live/countdown'
+import { LiveControls } from './live/live-controls'
+import { LiveVideo } from './live/live-video'
+import { NothingRecorded } from './live/nothing-recorded'
+import { StoppedNotice } from './live/stopped-notice'
+import type { RecordingRequest, RecordingUsage, Take } from './recording-request'
+import { SavingScreen } from './saving/saving-screen'
+import { forgetRecording, readUnsaved } from './saving/unsaved-recordings'
+import { rememberDevices, wantsCamera, wantsMicrophone } from './setup/remembered-devices'
+import type { SetupState } from './setup/setup-advice'
+import { SetupPanel } from './setup/setup-panel'
+import { useDevice } from './setup/use-device'
+import { type StopReason, useRecordingSession } from './use-recording-session'
+
+type Phase =
+  | { name: 'setup'; state: SetupState }
+  | { name: 'countdown' }
+  | { name: 'recording' }
+  | { name: 'stopped'; reason: 'limit' | 'unshared'; take: Take }
+  | { name: 'empty' }
+  | { name: 'editing'; take: Take }
+  | { name: 'saving'; take: Take }
+
+const setup: Phase = { name: 'setup', state: 'ready' }
+
+/** The editor needs the room of a computer. A phone goes straight to saving. */
+const canEdit = () => window.matchMedia('(min-width: 768px)').matches
+
+/** Everything between pressing Record and having a link. It is on the page while that takes. */
+export default function RecorderFlow({ request, onClose }: { request: RecordingRequest; onClose: () => void }) {
+  const [phase, setPhase] = useState<Phase | null>(request.unsaved ? null : setup)
+  const [source, setSource] = useState<'screen' | 'camera'>(() => (canRecordScreen() ? 'screen' : 'camera'))
+  const [usage, setUsage] = useState<RecordingUsage | null>(null)
+  const [isCameraHidden, setCameraHidden] = useState(false)
+  const recordingId = useRef(request.unsaved?.id ?? null)
+  const camera = useDevice('camera')
+  const microphone = useDevice('microphone')
+
+  const finish = useCallback(
+    (take: Take) => setPhase(canEdit() ? { name: 'editing', take } : { name: 'saving', take }),
+    [],
+  )
+
+  const onStopped = useCallback(
+    (take: Take | null, reason: StopReason, id: string) => {
+      recordingId.current = id
+      if (!take) setPhase({ name: 'empty' })
+      else if (reason === 'person') finish(take)
+      else setPhase({ name: 'stopped', reason, take })
+      window.umami?.track('recording-stopped', { duration_seconds: Math.round(take?.seconds ?? 0) })
+    },
+    [finish],
+  )
+  const session = useRecordingSession({ viewerId: request.viewerId, maxSeconds: usage?.maxSeconds ?? null, onStopped })
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Once, when the recorder opens.
+  useEffect(() => {
+    request.loadUsage().then(setUsage, () => {
+      // Without an answer the server still checks the plan, when it saves the video.
+      setUsage({ planName: '', maxSeconds: null, maxVideos: null, videoCount: 0 })
+    })
+    if (request.unsaved) {
+      readUnsaved(request.unsaved).then((take) => (take ? setPhase({ name: 'saving', take }) : onClose()), onClose)
+      return
+    }
+    if (source === 'camera') void camera.turnOn()
+    else if (wantsCamera()) void camera.prepare()
+    if (wantsMicrophone()) void microphone.prepare()
+  }, [])
+
+  // The camera and the microphone are not needed after the recording.
+  const { turnOff: turnCameraOff } = camera
+  const { turnOff: turnMicrophoneOff } = microphone
+  const isAfter = phase?.name === 'stopped' || phase?.name === 'editing' || phase?.name === 'saving'
+  useEffect(() => {
+    if (!isAfter) return
+    turnCameraOff()
+    turnMicrophoneOff()
+  }, [isAfter, turnCameraOff, turnMicrophoneOff])
+
+  // The browser asks before it closes a tab with a recording that is not saved.
+  const hasRecording = phase?.name === 'recording' || isAfter
+  useEffect(() => {
+    if (!hasRecording) return
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault()
+    window.addEventListener('beforeunload', ask)
+    return () => window.removeEventListener('beforeunload', ask)
+  }, [hasRecording])
+
+  function chooseSource(next: 'screen' | 'camera') {
+    setSource(next)
+    setPhase(setup)
+    if (next === 'camera' && camera.status !== 'on') void camera.turnOn()
+  }
+
+  async function start() {
+    if (source === 'screen') {
+      setPhase({ name: 'setup', state: 'picking' })
+      try {
+        if (!(await session.shareScreen())) {
+          setPhase({ name: 'setup', state: 'not-shared' })
+          return
+        }
+      } catch {
+        setPhase({ name: 'setup', state: 'failed' })
+        return
+      }
+    }
+    // Asked after the screen: the browser opens its box for the screen only right after a click.
+    // When the microphone does not work, the panel says so, and the next click goes on without it.
+    if (microphone.status === 'ask' && !(await microphone.turnOn())) {
+      setPhase(setup)
+      return
+    }
+    if (source === 'screen' && camera.status === 'ask' && !(await camera.turnOn())) {
+      setPhase(setup)
+      return
+    }
+    setPhase({ name: 'countdown' })
+  }
+
+  async function begin() {
+    // The person can stop sharing during the countdown.
+    if (source === 'screen' && !session.screen) {
+      setPhase({ name: 'setup', state: 'not-shared' })
+      return
+    }
+    try {
+      await session.begin({ screen: session.screen, camera: camera.stream, microphone: microphone.stream })
+      rememberDevices({ camera: camera.stream !== null, microphone: microphone.stream !== null })
+      setPhase({ name: 'recording' })
+      window.umami?.track('recording-started', { type: source })
+    } catch {
+      session.stopSharing()
+      setPhase({ name: 'empty' })
+    }
+  }
+
+  function close() {
+    session.stopSharing()
+    onClose()
+  }
+
+  async function forget() {
+    if (recordingId.current) await forgetRecording(recordingId.current)
+  }
+
+  async function throwAway() {
+    recordingId.current = await session.discard()
+    await forget()
+    onClose()
+  }
+
+  if (!phase) return null
+
+  if (phase.name === 'setup') {
+    return (
+      <SetupPanel
+        source={source}
+        onSource={chooseSource}
+        camera={camera}
+        microphone={microphone}
+        usage={usage}
+        state={phase.state}
+        onStart={() => void start()}
+        onClose={close}
+      />
+    )
+  }
+
+  if (phase.name === 'editing') {
+    return (
+      <EditingView
+        blob={phase.take.blob}
+        onSave={(take) => setPhase({ name: 'saving', take })}
+        onDiscard={async () => {
+          await session.discard()
+          await forget()
+          onClose()
+        }}
+      />
+    )
+  }
+
+  if (phase.name === 'saving') {
+    return (
+      <SavingScreen
+        take={phase.take}
+        usage={usage}
+        loadUsage={request.loadUsage}
+        onCut={canEdit() ? () => setPhase({ name: 'editing', take: phase.take }) : null}
+        onSaved={async (videoId) => {
+          await forget()
+          await request.onSaved(videoId)
+          onClose()
+        }}
+      />
+    )
+  }
+
+  if (phase.name === 'stopped') {
+    const text =
+      phase.reason === 'limit'
+        ? `That’s ${(usage?.maxSeconds ?? 0) / 60} minutes. We stopped and kept it all.`
+        : 'You stopped sharing, so we stopped too.'
+    return <StoppedNotice text={text} onOpen={() => finish(phase.take)} />
+  }
+
+  if (phase.name === 'empty') return <NothingRecorded onClose={close} onRetry={() => setPhase(setup)} />
+
+  const isCameraOnly = source === 'camera'
+  // On a whole screen or a window, the circle on our page could end up next to the one in the recording.
+  const isTab = session.screen?.getVideoTracks()[0]?.getSettings().displaySurface === 'browser'
+
+  return (
+    <>
+      {isCameraOnly && camera.stream && (
+        <div className="bg-ink fixed inset-0 z-50">
+          <LiveVideo stream={camera.stream} />
+        </div>
+      )}
+      {phase.name === 'countdown' && (
+        <Countdown
+          onDone={() => void begin()}
+          onCancel={() => {
+            session.stopSharing()
+            setPhase(setup)
+          }}
+        />
+      )}
+      {!isCameraOnly && isTab && camera.stream && !isCameraHidden && (
+        <CameraBubble stream={camera.stream} onMove={session.setCameraPosition} />
+      )}
+      {phase.name === 'recording' && (
+        <LiveControls
+          session={session}
+          microphone={microphone}
+          hasCameraCircle={!isCameraOnly && camera.stream !== null}
+          isOverCamera={isCameraOnly}
+          isCameraHidden={isCameraHidden}
+          onHideCamera={setCameraHidden}
+          usage={usage}
+          onThrowAway={throwAway}
+        />
+      )}
+    </>
+  )
+}

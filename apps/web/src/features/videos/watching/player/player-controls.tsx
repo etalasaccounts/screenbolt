@@ -1,7 +1,8 @@
 import type { CSSProperties, RefObject } from 'react'
 
 import { formatDuration } from '#/shared/format'
-import { FullscreenIcon, MutedIcon, PauseIcon, PlayIcon, VolumeIcon } from '../../icons'
+import { PauseIcon, PlayIcon } from '#/shared/ui/icons'
+import { FullscreenIcon, MutedIcon, VolumeIcon } from '../../icons'
 import type { Playback } from './use-playback'
 
 const SPEEDS = [1, 1.25, 1.5, 2]

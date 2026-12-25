@@ -1,52 +1,66 @@
-// Hosts the extension's real editor (app/record/editor-frame -> SharedEditor,
-// see docs/specs/07-shared-editor.md) in an iframe so its global stylesheet
-// (packages/editor/styles/global/_app.scss targets bare `body`/`button`
-// selectors, sized to own its whole page like apps/extension's editor.html
-// does) can't leak onto the rest of the Screenbolt site. This component is
-// just the host-side half of two handshakes over postMessage: handing the
-// recording to the iframe as a real Blob once it announces readiness
-// (structured-cloneable, so no cross-document blob: URL lifetime concerns),
-// and discarding back to the library when the editor's own nav asks to
-// (PlayerNav's logo/Cancel -> chrome.runtime.sendMessage("open-home") ->
-// src/features/recording/editor/chrome-shim.ts forwards it here as "screenbolt-editor-discard").
-
-import { Icon } from '@iconify/react'
 import { useEffect, useRef, useState } from 'react'
 
-export function EditingView({ blob, onDiscard }: { blob: Blob; onDiscard: () => void }) {
-  const iframeRef = useRef<HTMLIFrameElement>(null)
-  const [ready, setReady] = useState(false)
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
+import { Spinner } from '#/shared/ui/spinner'
+import type { Take } from '../recording-request'
+
+interface EditingViewProps {
+  blob: Blob
+  onSave: (take: Take) => void
+  onDiscard: () => Promise<void>
+}
+
+/**
+ * Shows the editor that the extension also uses. It stands in a frame, because its styles are made
+ * for a whole page and would change ours. The two talk with messages: see editor-frame-client.tsx.
+ */
+export function EditingView({ blob, onSave, onDiscard }: EditingViewProps) {
+  const frameRef = useRef<HTMLIFrameElement>(null)
+  const [isReady, setReady] = useState(false)
+  const [isLeaving, setLeaving] = useState(false)
 
   useEffect(() => {
-    function onMessage(event: MessageEvent) {
-      if (event.origin !== window.location.origin) return
-      if (event.data?.type === 'screenbolt-editor-ready') {
-        iframeRef.current?.contentWindow?.postMessage({ type: 'screenbolt-editor-init', blob }, window.location.origin)
+    function onMessage({ origin, source, data }: MessageEvent) {
+      if (origin !== window.location.origin || source !== frameRef.current?.contentWindow) return
+      if (data?.type === 'screenbolt-editor-ready') {
+        frameRef.current?.contentWindow?.postMessage({ type: 'screenbolt-editor-init', blob }, window.location.origin)
         setReady(true)
-        return
       }
-      // The real editor's own nav (PlayerNav's logo + Cancel button, real
-      // extension UI) sends this via chrome.runtime.sendMessage's
-      // "open-home" case -- see src/features/recording/editor/chrome-shim.ts. Replaces the
-      // floating discard button this component used to render on top of
-      // the iframe (redundant now that the editor's own nav has a working
-      // Cancel, and it visually collided with that nav's logo).
-      if (event.data?.type === 'screenbolt-editor-discard') {
-        onDiscard()
+      if (data?.type === 'screenbolt-editor-save') {
+        onSave({ blob: data.blob, seconds: data.seconds, title: data.title })
       }
+      if (data?.type === 'screenbolt-editor-discard') setLeaving(true)
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [blob, onDiscard])
+  }, [blob, onSave])
 
   return (
-    <div className="fixed inset-0 z-50 bg-white">
-      <iframe ref={iframeRef} src="/record/editor-frame" title="Video editor" className="h-full w-full border-0" />
-      {!ready && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white">
-          <Icon icon="solar:refresh-linear" className="animate-spin text-[#090b0c]/40" style={{ fontSize: '2rem' }} />
+    <div className="bg-fog fixed inset-0 z-[70]">
+      <iframe ref={frameRef} src="/record/editor-frame" title="Video editor" className="size-full border-0" />
+      {!isReady && (
+        <div
+          role="status"
+          className="bg-fog text-ink absolute inset-0 flex flex-col items-center justify-center text-center"
+        >
+          <Spinner className="border-t-cobalt size-[30px] border-[3px] border-[#d5dde2]" />
+          <p className="mt-5 text-lg leading-[1.35]">Opening your recording</p>
+          <p className="text-ash mt-1 text-base">Long ones take a moment.</p>
         </div>
       )}
+      <ConfirmDialog
+        isOpen={isLeaving}
+        onClose={() => setLeaving(false)}
+        title={
+          <>
+            Leave <em>without saving?</em>
+          </>
+        }
+        text="This recording is only on this computer. Leaving deletes it."
+        keepLabel="Stay"
+        confirmLabel="Delete it"
+        onConfirm={onDiscard}
+      />
     </div>
   )
 }

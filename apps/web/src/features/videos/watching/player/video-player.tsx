@@ -1,6 +1,6 @@
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 
-import { PlayIcon } from '../../icons'
+import { PlayIcon } from '#/shared/ui/icons'
 import { PlayerControls } from './player-controls'
 import { FailedOverlay, PlayerOverlay, WaitingOverlay } from './player-overlay'
 import { usePlayback } from './use-playback'

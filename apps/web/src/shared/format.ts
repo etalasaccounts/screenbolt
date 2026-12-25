@@ -10,11 +10,6 @@ export function formatDuration(seconds: number | null | undefined): string {
   return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`
 }
 
-export function formatDate(date: Date | string): string {
-  const d = typeof date === 'string' ? new Date(date) : date
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-}
-
 /** "Dec 23", with the year when it is another one. */
 export function formatShortDate(date: string): string {
   const day = new Date(date)

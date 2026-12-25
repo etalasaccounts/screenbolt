@@ -16,7 +16,7 @@ export function PlayerOverlay({ children }: { children: ReactNode }) {
   )
 }
 
-export function OverlayCircle({ children }: { children: ReactNode }) {
+function OverlayCircle({ children }: { children: ReactNode }) {
   return (
     <span className="flex size-[60px] items-center justify-center rounded-full bg-white shadow-[0_0_0_5px_rgb(255_255_255/.6),0_12px_28px_-8px_rgb(4_24_42/.45)]">
       {children}
@@ -24,7 +24,7 @@ export function OverlayCircle({ children }: { children: ReactNode }) {
   )
 }
 
-export function OverlayText({ children }: { children: ReactNode }) {
+function OverlayText({ children }: { children: ReactNode }) {
   return <span className="rounded-[20px] bg-white px-[18px] py-[9px] text-base leading-[1.35]">{children}</span>
 }
 

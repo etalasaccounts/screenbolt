@@ -74,6 +74,11 @@ const EXEMPT = {
     reason:
       'Public endpoint: records views on shared videos, which anonymous viewers must be able to hit. Attribution falls back to a session id when there is no user.',
   },
+  'src/routes/api/videos/$id/comments/index.ts': {
+    rules: ['auth:GET'],
+    reason:
+      'GET is public: anyone with the link reads the comments. The user is only read to let the owner past the PIN. POST requires authentication and is not exempted.',
+  },
   'src/routes/api/videos/$id/index.ts': {
     rules: ['auth:GET'],
     reason:

@@ -22,14 +22,6 @@ export function ShareIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-export function PlayIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon fill="currentColor" stroke="none" {...props}>
-      <path d="M20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L7.59662 21.6145C5.53435 22.736 3 21.2763 3 18.9671L3 5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258Z" />
-    </Icon>
-  )
-}
-
 export function VolumeIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -98,15 +90,6 @@ export function AgainIcon(props: SVGProps<SVGSVGElement>) {
         strokeLinejoin="round"
         d="M18.364 8.05026L17.6569 7.34315C14.5327 4.21896 9.46734 4.21896 6.34315 7.34315C3.21895 10.4673 3.21895 15.5327 6.34315 18.6569C9.46734 21.7811 14.5327 21.7811 17.6569 18.6569C19.4737 16.84 20.234 14.3668 19.9377 12.0005M18.364 3.80762V8.05026H14.1213"
       />
-    </Icon>
-  )
-}
-
-export function PauseIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon fill="currentColor" stroke="none" {...props}>
-      <rect x="4" y="3" width="6" height="18" rx="2" />
-      <rect x="14" y="3" width="6" height="18" rx="2" />
     </Icon>
   )
 }

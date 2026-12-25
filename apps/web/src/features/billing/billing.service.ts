@@ -46,6 +46,7 @@ export class BillingService {
       plan,
       videoCount,
       maxVideos: getPlanLimits(plan).maxVideos,
+      maxSeconds: getPlanLimits(plan).maxDurationSeconds,
       endsAt: plan === 'free' ? null : (subscription?.currentPeriodEnd?.toISOString() ?? null),
     }
   }
