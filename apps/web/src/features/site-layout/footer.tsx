@@ -1,9 +1,8 @@
 import { Logo } from '#/shared/ui/logo'
 
 const EXPLORE = [
-  { href: '#how', label: 'How it works' },
-  { href: '#analytics', label: 'Features' },
-  { href: '#pricing', label: 'Pricing' },
+  { href: '/#record', label: 'Features' },
+  { href: '/#pricing', label: 'Pricing' },
 ]
 
 const COMPANY = [

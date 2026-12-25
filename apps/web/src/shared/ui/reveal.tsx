@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Fires once when the element scrolls within 100px of the viewport. */
-export function useInView<T extends HTMLElement>(immediate = false) {
+function useInView<T extends HTMLElement>(immediate = false) {
   const ref = useRef<T | null>(null)
   const [inView, setInView] = useState(immediate)
 

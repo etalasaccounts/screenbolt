@@ -1,0 +1,73 @@
+/* Record: a strip of film runs under the glass. */
+
+.film-strip {
+  animation: film-strip 34s linear infinite;
+}
+
+.film-holes {
+  display: block;
+  height: 12px;
+  margin-block: 9px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--color-fog) 0 14px, transparent 14px 28.8px);
+}
+
+.trim-handle {
+  --slide: 9px;
+  animation: trim-handle 4.4s ease-in-out infinite;
+}
+
+@keyframes film-strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes trim-handle {
+  50% {
+    transform: translateX(var(--slide));
+  }
+}
+
+/* Record: the free videos fill up one by one. */
+
+.free-video::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: free-video 6s ease-in-out calc(var(--row, 0) * 0.8s + var(--column, 0) * 0.16s) infinite backwards;
+}
+
+.free-video:nth-child(5n + 2) {
+  --column: 1;
+}
+.free-video:nth-child(5n + 3) {
+  --column: 2;
+}
+.free-video:nth-child(5n + 4) {
+  --column: 3;
+}
+.free-video:nth-child(5n) {
+  --column: 4;
+}
+.free-video:nth-child(n + 6) {
+  --row: 1;
+}
+.free-video:nth-child(n + 11) {
+  --row: 2;
+}
+
+@keyframes free-video {
+  0%,
+  97%,
+  100% {
+    opacity: 1;
+  }
+  6%,
+  90% {
+    opacity: 0;
+  }
+}

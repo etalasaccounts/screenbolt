@@ -10,7 +10,7 @@ import { Logo } from '#/shared/ui/logo'
 
 const NAV = [
   { label: 'Product', to: '/' },
-  { label: 'Features', to: '/', hash: 'analytics' },
+  { label: 'Features', to: '/', hash: 'record' },
   { label: 'Pricing', to: '/', hash: 'pricing' },
   { label: 'Blog', to: '/blogs' },
 ]

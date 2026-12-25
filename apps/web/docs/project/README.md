@@ -20,7 +20,9 @@ Open question for the owner: which visitor action counts as success?
 
 ## Design
 
-The landing page follows `docs/design.html`.
+The landing page follows a design that the owner approved in December 2026. Its colors and fonts are in `src/styles/app.css`. The other pages still have the older design.
+
+The photos in `src/features/landing/images` are temporary.
 
 ## Below the standards
 
