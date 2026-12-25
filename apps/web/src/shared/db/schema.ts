@@ -170,12 +170,28 @@ export const subscriptions = pgTable('subscriptions', {
     .references(() => users.id, { onDelete: 'cascade' }),
   plan: planEnum('plan').default('free').notNull(),
   status: subscriptionStatusEnum('status').default('active').notNull(),
+  /** How many people a Business plan pays for, its owner included. Every other plan is for one person. */
+  seats: integer('seats').default(1).notNull(),
   midtransOrderId: text('midtrans_order_id').unique(),
   midtransTransactionId: text('midtrans_transaction_id'),
   currentPeriodStart: timestamp('current_period_start', { withTimezone: true, mode: 'date' }),
   currentPeriodEnd: timestamp('current_period_end', { withTimezone: true, mode: 'date' }),
   createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+})
+
+/** What each order buys. Written before the payment window opens, and read when the payment provider reports back. */
+export const orders = pgTable('orders', {
+  id: text('id').primaryKey(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  plan: planEnum('plan').notNull(),
+  /** For how many people. When `isAdding`, how many join the ones who are paid for. */
+  seats: integer('seats').notNull(),
+  /** Adds people to the month that runs, and does not make it longer. */
+  isAdding: boolean('is_adding').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
 })
 
 /** Every order that already gave its 30 days, so that a second report of it gives nothing. */
@@ -495,3 +511,4 @@ export const subscriptionsRelations = relations(subscriptions, ({ one }) => ({
 }))
 
 export type Subscription = typeof subscriptions.$inferSelect
+export type Order = typeof orders.$inferSelect

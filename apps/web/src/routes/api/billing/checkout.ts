@@ -7,6 +7,8 @@ import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const bodySchema = z.object({
   plan: z.enum(['pro', 'business']),
+  seats: z.int().min(1).max(100).default(1),
+  isAdding: z.boolean().default(false),
 })
 
 export const Route = createFileRoute('/api/billing/checkout')({
@@ -19,14 +21,13 @@ export const Route = createFileRoute('/api/billing/checkout')({
 
           const body = await request.json()
           const parsed = bodySchema.safeParse(body)
-          if (!parsed.success) return fail('Invalid plan', 'VALIDATION_ERROR', 400)
+          if (!parsed.success) return fail('Invalid order', 'VALIDATION_ERROR', 400)
 
-          const { plan } = parsed.data
           const { snapToken, redirectUrl, orderId } = await BillingService.createCheckoutToken(
             user.id,
             user.email ?? '',
             user.name ?? user.email ?? 'User',
-            plan,
+            parsed.data,
           )
 
           return ok({ snapToken, redirectUrl, orderId })

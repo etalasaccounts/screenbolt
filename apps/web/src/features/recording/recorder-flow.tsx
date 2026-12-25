@@ -62,7 +62,7 @@ export default function RecorderFlow({ request, onClose }: { request: RecordingR
   useEffect(() => {
     request.loadUsage().then(setUsage, () => {
       // Without an answer the server still checks the plan, when it saves the video.
-      setUsage({ planName: '', maxSeconds: null, maxVideos: null, videoCount: 0, canAddAudio: true })
+      setUsage({ planName: '', maxSeconds: null, maxVideos: null, videoCount: 0, hasFullEditing: true })
     })
     if (request.unsaved) {
       readUnsaved(request.unsaved).then((take) => (take ? setPhase({ name: 'saving', take }) : onClose()), onClose)
@@ -189,7 +189,7 @@ export default function RecorderFlow({ request, onClose }: { request: RecordingR
     return (
       <EditingView
         blob={phase.take.blob}
-        canAddAudio={usage?.canAddAudio ?? true}
+        hasFullEditing={usage?.hasFullEditing ?? true}
         onSave={(take) => setPhase({ name: 'saving', take })}
         onDiscard={async () => {
           await session.discard()

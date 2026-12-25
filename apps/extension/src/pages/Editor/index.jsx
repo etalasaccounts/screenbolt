@@ -9,8 +9,11 @@ import { createRoot } from "react-dom/client";
 // own I/O, injected into the shared UI rather than baked into it.
 import ContentState from "@screenbolt/editor/context/ContentState";
 import EditorApp from "@screenbolt/editor/EditorApp";
+import { usePlanHost } from "./usePlanHost";
 import EditorPageBridge from "./EditorPageBridge";
 import { extensionVideoSource, extensionSaveDestination } from "./editorAdapters";
+
+const Editor = () => <EditorApp host={usePlanHost()} />;
 
 // Find the container to render into
 const container = window.document.querySelector("#app-container");
@@ -22,7 +25,7 @@ if (container) {
       videoSource={extensionVideoSource}
       saveDestination={extensionSaveDestination}
     >
-      <EditorApp />
+      <Editor />
       <EditorPageBridge />
     </ContentState>
   );

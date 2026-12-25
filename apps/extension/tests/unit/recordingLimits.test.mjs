@@ -16,11 +16,11 @@ const answerWith = (status, body) => {
 
 test("keeps no limit as no limit, so Business can record on", async () => {
   answerWith(200, { success: true, data: { limits: { maxDurationSeconds: null } } });
-  assert.deepEqual(await fetchPlanLimits("sbt_x"), { maxDurationSeconds: null });
+  assert.deepEqual(await fetchPlanLimits("sbt_x"), { maxDurationSeconds: null, fullEditing: true });
 });
 
 test("uses the free limit when the browser is not connected", async () => {
-  assert.deepEqual(await fetchPlanLimits(null), { maxDurationSeconds: 300 });
+  assert.deepEqual(await fetchPlanLimits(null), { maxDurationSeconds: 300, fullEditing: false });
 });
 
 test("reports nothing when the server fails, so the last known limits stay", async () => {

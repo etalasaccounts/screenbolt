@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { ApiClientError } from '#/shared/http/api-fetch.ts'
 import { problemOf, secondsOver, timeLeft } from './saving-state.ts'
 
-const free = { planName: 'Free', maxSeconds: 300, maxVideos: 15, videoCount: 3, canAddAudio: false }
+const free = { planName: 'Free', maxSeconds: 300, maxVideos: 15, videoCount: 3, hasFullEditing: false }
 const refused = new ApiClientError('No', 'VALIDATION_ERROR', 400)
 
 it('accepts a recording that stopped at the limit', () => {

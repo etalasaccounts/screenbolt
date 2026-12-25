@@ -1,3 +1,4 @@
+import { getBusinessOfTeam } from '#/shared/db/seats.queries.server.ts'
 import { getUserSubscription } from '#/shared/db/subscriptions.queries.server.ts'
 import { ValidationError } from '#/shared/http/errors.ts'
 import { countUserVideos } from './quota.queries.server.ts'
@@ -5,7 +6,7 @@ import { countUserVideos } from './quota.queries.server.ts'
 export type PlanLimits = {
   maxVideos: number | null
   maxDurationSeconds: number | null
-  addAudio: boolean
+  /** Cropping, cutting out a part, and adding audio. Everyone can trim and mute. */
   fullEditing: boolean
 }
 
@@ -13,24 +14,40 @@ const PLAN_LIMITS: Record<'free' | 'pro' | 'business', PlanLimits> = {
   free: {
     maxVideos: 15,
     maxDurationSeconds: 300,
-    addAudio: false,
     fullEditing: false,
   },
   pro: {
     maxVideos: null,
     maxDurationSeconds: 1800,
-    addAudio: true,
     fullEditing: true,
   },
   business: {
     maxVideos: null,
     maxDurationSeconds: null,
-    addAudio: true,
     fullEditing: true,
   },
 }
 
-export async function getUserPlan(userId: string): Promise<'free' | 'pro' | 'business'> {
+export interface CurrentPlan {
+  plan: 'free' | 'pro' | 'business'
+  /** Who pays, when the plan comes with the workspace of someone else. */
+  paidBy: { ownerName: string | null; workspaceName: string } | null
+}
+
+/** The best plan that covers someone: their own, or the Business plan of a workspace that they are in. */
+export async function getCurrentPlan(userId: string): Promise<CurrentPlan> {
+  const own = await getOwnPlan(userId)
+  if (own === 'business') return { plan: own, paidBy: null }
+  const paidBy = await getBusinessOfTeam(userId)
+  return { plan: paidBy ? 'business' : own, paidBy }
+}
+
+export async function getUserPlan(userId: string): Promise<CurrentPlan['plan']> {
+  return (await getCurrentPlan(userId)).plan
+}
+
+/** The plan that someone paid for. */
+export async function getOwnPlan(userId: string): Promise<CurrentPlan['plan']> {
   const sub = await getUserSubscription(userId)
   if (!sub) return 'free'
   if (sub.currentPeriodEnd && sub.currentPeriodEnd < new Date()) return 'free'

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { giveBusiness } from './give-business.ts'
 import { signUp } from './sign-up.ts'
 
 async function addVideo(page: Page, title: string): Promise<string> {
@@ -73,8 +74,21 @@ test('people comment, answer and take a comment back', async ({ page, browser })
   await expect(viewer.getByText('No comments yet.')).toBeVisible()
 })
 
-test('a removed member no longer sees the videos of the team', async ({ page, browser }) => {
+test('inviting people comes with Business', async ({ page }) => {
   await signUp(page, 'Dana')
+  expect((await page.request.post('/api/workspace/invite', { data: {} })).status()).toBe(403)
+  await page.goto('/d/workspace')
+  await page.waitForLoadState('networkidle')
+  await page.getByRole('link', { name: 'Go Business' }).click()
+
+  const dialog = page.getByRole('alertdialog')
+  await expect(dialog.getByText('Rp460.000 a month')).toBeVisible()
+  await dialog.getByRole('button', { name: 'One more' }).click()
+  await expect(dialog.getByText('Rp920.000 a month')).toBeVisible()
+})
+
+test('a removed member no longer sees the videos of the team', async ({ page, browser }) => {
+  await giveBusiness(await signUp(page, 'Dana'), 2)
   await addVideo(page, 'Team video')
   const invite = await (await page.request.post('/api/workspace/invite', { data: {} })).json()
 
@@ -84,6 +98,15 @@ test('a removed member no longer sees the videos of the team', async ({ page, br
   await member.waitForLoadState('networkidle')
   await member.getByRole('button', { name: 'Join' }).click()
   await expect(member.getByText('Team video')).toBeVisible()
+  await member.goto('/d/settings/billing')
+  await expect(member.getByText('Dana pays for everyone in')).toBeVisible()
+
+  const third = await (await browser.newContext()).newPage()
+  await signUp(third, 'Kim')
+  await third.goto(`/invite/${invite.data.token}`)
+  await third.waitForLoadState('networkidle')
+  await third.getByRole('button', { name: 'Join' }).click()
+  await expect(third.getByRole('heading', { name: 'There’s no room yet' })).toBeVisible()
 
   await page.goto('/d/workspace')
   await page.waitForLoadState('networkidle')

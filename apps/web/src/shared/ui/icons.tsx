@@ -147,6 +147,15 @@ export function PlusIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+export function MinusIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M15 12H9" />
+    </Icon>
+  )
+}
+
 export function CardIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
