@@ -1,0 +1,68 @@
+/* AI teammates: people take turns to talk, and the notes appear. */
+
+.call-speaker {
+  opacity: 0;
+  animation: call-speaker 6s linear infinite;
+}
+
+/* Without motion, one person is talking. */
+:first-child > .call-speaker {
+  opacity: 1;
+}
+
+.call-wave {
+  width: 3px;
+  height: 11px;
+  border-radius: 9px;
+  background: #062e6f;
+  animation: call-wave 0.7s ease-in-out infinite;
+}
+
+.call-listening {
+  animation: call-listening 1.6s ease-in-out infinite;
+}
+
+.call-note {
+  animation: call-note 7s ease infinite backwards;
+}
+
+@keyframes call-speaker {
+  0%,
+  31%,
+  100% {
+    opacity: 1;
+  }
+  34%,
+  97% {
+    opacity: 0;
+  }
+}
+
+@keyframes call-wave {
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+
+@keyframes call-listening {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes call-note {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  18%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}

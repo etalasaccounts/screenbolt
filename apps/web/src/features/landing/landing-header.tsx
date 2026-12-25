@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Logo } from "#/shared/ui/logo";
+import { Glass } from "./drawings/glass";
 import { MenuIcon } from "./icons";
 import { LINK_GROUPS } from "./links";
 
@@ -12,7 +13,7 @@ export function LandingHeader() {
 
   return (
     <header className="absolute inset-x-0 top-[22px] z-10 flex justify-center px-4">
-      <div className="flex h-14 w-full items-center justify-between rounded-full bg-white pr-1.5 pl-5 md:w-auto">
+      <Glass look="frosted" bezelPx={18} className="flex h-14 w-full items-center justify-between rounded-full pr-1.5 pl-5 md:w-auto">
         <a href="#top" className="mr-4.5">
           <Logo alt="Screenbolt" className="h-5 w-auto brightness-0" />
         </a>
@@ -34,7 +35,7 @@ export function LandingHeader() {
         >
           <MenuIcon />
         </button>
-      </div>
+      </Glass>
 
       {/* A popover closes on Escape and on a click outside without any code. */}
       <nav

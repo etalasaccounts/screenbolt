@@ -1,0 +1,371 @@
+/* Point: the cursor draws a box around the button, and the comment appears. */
+
+.point-scene {
+  --box-width: 270px;
+  --box-height: 158px;
+  width: var(--box-width);
+  margin-left: calc(var(--box-width) / -2);
+}
+
+@media (width >= 48rem) {
+  .point-scene {
+    --box-width: 494px;
+    --box-height: 206px;
+  }
+}
+
+/* Scaling would stretch the dashes, so this box is the one drawing that animates its size. */
+.point-box {
+  width: var(--box-width);
+  height: var(--box-height);
+  animation: point-box 7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.point-marker {
+  transform-origin: 0 100%;
+  animation: point-marker 7s cubic-bezier(0.2, 1.5, 0.4, 1) infinite;
+}
+
+.point-cursor {
+  top: calc(var(--box-height) - 14px);
+  left: calc(var(--box-width) - 14px);
+  animation: point-cursor 7s infinite;
+}
+
+.point-message {
+  top: calc(var(--box-height) + 32px);
+  animation: point-message 7s ease infinite;
+}
+
+.point-text {
+  animation: point-text 7s steps(26) infinite;
+}
+
+@keyframes point-box {
+  0%,
+  9% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+  10% {
+    width: 8px;
+    height: 8px;
+    opacity: 1;
+  }
+  30%,
+  93% {
+    width: var(--box-width);
+    height: var(--box-height);
+    opacity: 1;
+  }
+  98% {
+    width: var(--box-width);
+    height: var(--box-height);
+    opacity: 0;
+  }
+  100% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes point-marker {
+  0%,
+  31% {
+    transform: translateY(-20px) scale(0);
+  }
+  37%,
+  93% {
+    transform: none;
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes point-cursor {
+  0% {
+    transform: translate(calc(40px - var(--box-width)), calc(150px - var(--box-height)));
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  8% {
+    transform: translate(calc(0px - var(--box-width)), calc(0px - var(--box-height)));
+    opacity: 1;
+  }
+  10% {
+    transform: translate(calc(0px - var(--box-width)), calc(0px - var(--box-height)));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  30%,
+  93% {
+    transform: none;
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes point-message {
+  0%,
+  37% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  43%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes point-text {
+  0%,
+  43% {
+    clip-path: inset(0 100% 0 0);
+  }
+  64%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+/* Send it anywhere: a light runs to one tool after another. */
+
+.send-light {
+  stroke-dasharray: 9 300;
+  stroke-dashoffset: 10;
+  filter: drop-shadow(0 0 5px rgb(255 255 255 / 0.9));
+  animation: send-light 6s ease-in infinite;
+}
+
+.send-tile {
+  animation: send-tile 6s ease infinite;
+}
+
+@keyframes send-light {
+  20%,
+  100% {
+    stroke-dashoffset: -102;
+  }
+}
+
+@keyframes send-tile {
+  0%,
+  18%,
+  46%,
+  100% {
+    transform: none;
+  }
+  26% {
+    transform: scale(1.13);
+  }
+}
+
+/* Pick up: a comment travels from New to Done. */
+
+.route-line {
+  stroke-dasharray: 100 200;
+  animation: route-line 8s ease-in-out infinite;
+}
+
+.route-comment {
+  offset-path: path("M44 44H216A54 54 0 0 1 216 152H104A54 54 0 0 0 104 260H276");
+  offset-rotate: 0deg;
+  offset-distance: 100%;
+  animation: route-comment 8s ease-in-out infinite;
+}
+
+.route-number {
+  opacity: 0;
+  animation: route-number 8s linear infinite;
+}
+
+.route-check {
+  animation: route-check 8s linear infinite;
+}
+
+.route-person {
+  animation: route-person 8s cubic-bezier(0.2, 1.4, 0.4, 1) infinite;
+}
+
+@keyframes route-line {
+  0%,
+  8% {
+    stroke-dashoffset: 100;
+  }
+  38%,
+  54% {
+    stroke-dashoffset: 50;
+  }
+  84%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes route-comment {
+  0%,
+  8% {
+    offset-distance: 0%;
+  }
+  38%,
+  54% {
+    offset-distance: 50%;
+  }
+  84%,
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes route-number {
+  0%,
+  82% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes route-check {
+  0%,
+  82% {
+    opacity: 0;
+  }
+  86%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes route-person {
+  0%,
+  36%,
+  100% {
+    transform: scale(0);
+  }
+  42%,
+  96% {
+    transform: none;
+  }
+}
+
+/* Done: the text of the button changes, and the team replies. */
+
+.done-old,
+.done-number {
+  opacity: 0;
+}
+
+.done-old {
+  animation: done-old 8s ease infinite;
+}
+
+.done-new {
+  animation: done-new 8s ease infinite;
+}
+
+.done-number {
+  animation: done-number 8s ease infinite;
+}
+
+.done-check {
+  animation: done-check 8s cubic-bezier(0.2, 1.5, 0.4, 1) infinite;
+}
+
+.done-reply {
+  animation: done-reply 8s ease infinite;
+}
+
+@keyframes done-old {
+  0%,
+  22%,
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  28%,
+  96% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes done-new {
+  0%,
+  24% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+  }
+  31%,
+  93% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@keyframes done-number {
+  0%,
+  58%,
+  100% {
+    opacity: 1;
+  }
+  60%,
+  97% {
+    opacity: 0;
+  }
+}
+
+@keyframes done-check {
+  0%,
+  58%,
+  97%,
+  100% {
+    transform: scale(0);
+  }
+  64%,
+  94% {
+    transform: none;
+  }
+}
+
+@keyframes done-reply {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  47%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}

@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Picture } from "#/shared/ui/picture";
 import chromeLogo from "./art/chrome.svg";
+import { HeroSky } from "./hero-sky";
 import { ArrowIcon, CameraLensIcon, PointerIcon, SparklesIcon } from "./icons";
-import clouds from "./images/clouds.jpg?w=828;1400;1920&format=avif;webp&as=picture";
 import { LandingHeader } from "./landing-header";
 import { ComingSoon } from "./parts";
 
@@ -12,10 +11,7 @@ const FEATURE =
 export function Hero() {
   return (
     <section id="top" className="relative h-[880px] overflow-hidden bg-[#1c6ea5] md:h-[975px]">
-      <Picture source={clouds} alt="" sizes="max(100vw, 1733px)" priority className="absolute inset-0 size-full object-cover object-[36%_50%]" />
-      <div className="absolute inset-0 bg-[radial-gradient(62%_46%_at_50%_48%,rgba(4,38,66,.5),rgba(4,38,66,0)),linear-gradient(to_bottom,rgba(4,24,42,.6),rgba(4,24,42,.18)_45%,rgba(4,24,42,0)_70%)]" />
-      <div className="hero-mist absolute inset-x-0 bottom-0 h-[460px] md:h-[430px]" />
-
+      <HeroSky />
       <LandingHeader />
 
       <div className="absolute inset-x-0 top-0 bottom-[210px] flex flex-col items-center justify-center px-5 text-center text-white md:bottom-0 md:pb-[75px]">

@@ -96,30 +96,24 @@ export function Shards({ className }: { className: string }) {
   );
 }
 
-type PhotoCardProps = {
-  photo: PictureSource;
-  sizes: string;
-  photoClassName: string;
-  /** Icon or step number in front of the title. */
-  badge: ReactNode;
-  title: string;
-  children: ReactNode;
-};
+type CardPhotoProps = { photo: PictureSource; sizes: string; className?: string };
 
-/** Fills a card of the deck with a photo, a title and a drawing of the product. */
-export function PhotoCard({ photo, sizes, photoClassName, badge, title, children }: PhotoCardProps) {
+/** The photo behind a card of the deck. */
+export function CardPhoto({ photo, sizes, className = "" }: CardPhotoProps) {
+  return <Picture source={photo} alt="" sizes={sizes} className={`absolute inset-0 size-full object-cover ${className}`} />;
+}
+
+type CardTitleProps = { step?: number; color?: "ink" | "white"; children: string };
+
+export function CardTitle({ step, color = "ink", children }: CardTitleProps) {
+  const [text, badge] = color === "ink" ? ["text-ink", "bg-ink text-white"] : ["text-white", "bg-white text-ink"];
   return (
-    <>
-      <Picture source={photo} alt="" sizes={sizes} className={`absolute inset-0 size-full object-cover ${photoClassName}`} />
-      <div className="absolute inset-0 bg-white/12" />
-      <h3 className="absolute top-4.5 left-4.5 z-10 flex items-center gap-2.5 rounded-full bg-white py-[5px] pr-4.5 pl-[5px] text-[17px] leading-[1.3]">
-        <span className="flex size-8 items-center justify-center rounded-full bg-cobalt text-[15px] text-white">{badge}</span>
-        {title}
-      </h3>
+    <h3 className={`absolute top-5.5 left-6.5 z-10 flex items-center gap-3 font-serif text-[34px] leading-[1.1] tracking-[-0.025em] ${text}`}>
+      {step && <span className={`flex size-8.5 items-center justify-center rounded-full font-sans text-[17px] tracking-normal ${badge}`}>{step}</span>}
       {children}
-    </>
+    </h3>
   );
 }
 
-/** Classes of a photo card in the deck. Wide screens show it as part of a grid. */
-export const PHOTO_CARD = "relative overflow-hidden rounded-[28px]";
+/** Classes of a card that holds a title and a drawing. Wide screens show it as part of a grid. */
+export const DRAWING_CARD = "relative overflow-hidden rounded-[28px]";

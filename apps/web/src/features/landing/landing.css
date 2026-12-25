@@ -44,7 +44,6 @@
     inset: 16px 10px auto;
     height: 454px;
     min-height: 0;
-    background-color: #fff;
     box-shadow: 0 10px 24px -16px rgb(4 24 42 / 0.5);
     transform: translate(var(--x), var(--y)) rotate(var(--rest));
     transform-origin: 50% 60%;

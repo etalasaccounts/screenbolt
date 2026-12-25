@@ -1,0 +1,20 @@
+/*
+ * Shared by the animations of the product drawings. The classes in the other files describe the
+ * finished picture, which is what people with reduced motion see.
+ */
+
+/* The browser stops the animations of a drawing while it is off screen. */
+.drawing {
+  content-visibility: auto;
+}
+
+/* The button in the hero stops all of them. */
+.landing:has([data-motion="paused"]) .drawing * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing * {
+    animation: none !important;
+  }
+}

@@ -44,3 +44,29 @@ test.describe('landing page on a phone', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   });
 });
+
+test('one button stops the video and the animated drawings', async ({ page }) => {
+  await page.goto('/');
+  const video = page.locator('video');
+  const isPaused = () => video.evaluate((element: HTMLVideoElement) => element.paused);
+  const filmStripState = () =>
+    page
+      .getByRole('img', { name: 'A strip of film' })
+      .evaluate((element) => element.getAnimations({ subtree: true })[0]?.playState);
+  await expect.poll(isPaused).toBe(false);
+
+  await page.getByRole('button', { name: 'Pause animations' }).click();
+  await expect.poll(isPaused).toBe(true);
+  await page.getByRole('img', { name: 'A strip of film' }).scrollIntoViewIfNeeded();
+  await expect.poll(filmStripState).toBe('paused');
+
+  await page.getByRole('button', { name: 'Play animations' }).click();
+  await expect.poll(isPaused).toBe(false);
+});
+
+test('the video does not start for a visitor who prefers reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible();
+  expect(await page.locator('video').evaluate((element: HTMLVideoElement) => element.currentTime)).toBe(0);
+});

@@ -25,7 +25,7 @@ export function Overview() {
           {FEATURES.map((feature) => (
             <li key={feature.href} className="last:col-span-2 md:last:col-span-1">
               <a href={feature.href} className="block hover:opacity-85">
-                <img src={feature.art} alt="" width={400} height={340} className="mx-auto w-full max-w-[132px] md:max-w-[190px]" />
+                <img src={feature.art} alt="" width={400} height={340} className="mx-auto w-full max-w-[100px] md:max-w-[146px]" />
                 <h3 className="mt-2.5 font-serif text-[26px] leading-[1.1] tracking-[-0.025em] text-balance md:mt-4.5 md:text-[32px]">
                   {feature.title}
                 </h3>
