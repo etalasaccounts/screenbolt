@@ -1,11 +1,11 @@
 import { sql } from 'drizzle-orm'
 import { beforeEach, describe, expect, it } from 'vitest'
 
+import { addAttempt, removeAttempt } from '#/shared/db/attempts.queries.server'
 import { db } from '#/shared/db/client'
 import { comments, videoViews } from '#/shared/db/schema'
 import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records'
 import { createComment, deleteOwnComment } from './comments.queries.server'
-import { addPinAttempt, removePinAttempt } from './sharing/pin-attempts.queries.server'
 import {
   countVideos,
   createVideo,
@@ -194,15 +194,15 @@ describe('PIN attempts', () => {
   const soon = new Date(Date.now() + 60_000)
 
   it('returns the attempts for one video that still count', async () => {
-    await addPinAttempt('v-1', 'visitor-a', '1', new Date(Date.now() - 1000))
-    await addPinAttempt('v-2', 'visitor-a', '2', soon)
-    await addPinAttempt('v-1', 'visitor-a', '3', soon)
-    expect((await addPinAttempt('v-1', 'visitor-b', '4', soon)).sort()).toEqual(['visitor-a', 'visitor-b'])
+    await addAttempt('v-1', 'visitor-a', '1', new Date(Date.now() - 1000))
+    await addAttempt('v-2', 'visitor-a', '2', soon)
+    await addAttempt('v-1', 'visitor-a', '3', soon)
+    expect((await addAttempt('v-1', 'visitor-b', '4', soon)).sort()).toEqual(['visitor-a', 'visitor-b'])
   })
 
   it('forgets an attempt that was right', async () => {
-    await addPinAttempt('v-1', 'visitor-a', '1', soon)
-    await removePinAttempt('v-1', 'visitor-a', '1')
-    expect(await addPinAttempt('v-1', 'visitor-a', '2', soon)).toEqual(['visitor-a'])
+    await addAttempt('v-1', 'visitor-a', '1', soon)
+    await removeAttempt('v-1', 'visitor-a', '1')
+    expect(await addAttempt('v-1', 'visitor-a', '2', soon)).toEqual(['visitor-a'])
   })
 })

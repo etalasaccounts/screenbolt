@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-/** Creates an account through the form and ends on the video library. */
-export async function signUp(page: Page, name: string) {
+/** Creates an account through the form and ends on the video library. Returns its email address. */
+export async function signUp(page: Page, name: string): Promise<string> {
   const email = `${name.toLowerCase()}-${crypto.randomUUID()}@example.test`
   await page.goto('/signup')
   // The form works only after the scripts have loaded.

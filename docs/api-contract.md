@@ -117,8 +117,12 @@ The extension also calls these with `Authorization: Bearer <device-pairing-token
 | `DELETE /api/upload/part` | `uploadId` in the query | Nothing |
 | `POST /api/upload/complete` | `uploadId`, `key`, `pathname`, `parts`, `title`, `duration` in seconds | `url`, `video` |
 | `GET /api/billing/plan` | Nothing | `limits.maxDurationSeconds`, where `null` means no limit |
+| `GET /api/extension/workspace` | Nothing | `workspaceId` (where this browser saves), `workspaces` (`id`, `name`), `websites` of all of them (`id`, `workspaceId`, `name`, `hosts`) |
+| `PUT /api/extension/workspace` | `workspaceId` | Nothing |
+| `POST /api/websites` | `address` | Nothing |
+| `POST /api/feedback-comments` | A form with `comment` (JSON, with an `id` made by the extension) and `screenshot` (JPEG of at most 3 MB) | Nothing |
 
-Consumers: `apps/extension/src/pages/Background/upload/sendVideo.js` and `apps/extension/src/pages/Background/recording/recordingLimits.js`.
+Consumers: `apps/extension/src/pages/Background/upload/sendVideo.js`, `apps/extension/src/pages/Background/feedback/feedbackClient.js` and `apps/extension/src/pages/Background/recording/recordingLimits.js`.
 
 ## Enforcement
 

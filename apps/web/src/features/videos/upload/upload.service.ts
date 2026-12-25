@@ -14,7 +14,7 @@ import {
   isStorageConfigured,
   putObject,
   uploadPart,
-} from './bunny'
+} from '#/shared/storage/bunny'
 
 /**
  * Result from completing a chunked upload.

@@ -42,6 +42,8 @@ import { Route as ApiBillingKeepRouteImport } from './routes/api/billing/keep'
 import { Route as ApiBillingPlanRouteImport } from './routes/api/billing/plan'
 import { Route as ApiBillingVerifyRouteImport } from './routes/api/billing/verify'
 import { Route as ApiBillingWebhookRouteImport } from './routes/api/billing/webhook'
+import { Route as ApiExtensionWorkspaceRouteImport } from './routes/api/extension/workspace'
+import { Route as ApiFeedbackCommentsIndexRouteImport } from './routes/api/feedback-comments/index'
 import { Route as ApiIntegrationsStatusRouteImport } from './routes/api/integrations/status'
 import { Route as ApiUploadIndexRouteImport } from './routes/api/upload/index'
 import { Route as ApiUploadCompleteRouteImport } from './routes/api/upload/complete'
@@ -51,9 +53,13 @@ import { Route as ApiUserIndexRouteImport } from './routes/api/user/index'
 import { Route as ApiUserPasswordRouteImport } from './routes/api/user/password'
 import { Route as ApiUserProfileRouteImport } from './routes/api/user/profile'
 import { Route as ApiVideosIndexRouteImport } from './routes/api/videos/index'
+import { Route as ApiWebsitesIndexRouteImport } from './routes/api/websites/index'
+import { Route as ApiWebsitesIdRouteImport } from './routes/api/websites/$id'
 import { Route as ApiWorkspaceIndexRouteImport } from './routes/api/workspace/index'
 import { Route as ApiWorkspaceInviteRouteImport } from './routes/api/workspace/invite'
 import { Route as ApiWorkspaceSwitchRouteImport } from './routes/api/workspace/switch'
+import { Route as DFeedbackIndexRouteImport } from './routes/d/feedback/index'
+import { Route as DFeedbackIdRouteImport } from './routes/d/feedback/$id'
 import { Route as DSettingsIndexRouteImport } from './routes/d/settings/index'
 import { Route as DSettingsBillingRouteImport } from './routes/d/settings/billing'
 import { Route as ApiAuthDropboxIndexRouteImport } from './routes/api/auth/dropbox/index'
@@ -66,16 +72,26 @@ import { Route as ApiExtensionDeviceRevokeRouteImport } from './routes/api/exten
 import { Route as ApiExtensionPairApproveRouteImport } from './routes/api/extension/pair/approve'
 import { Route as ApiExtensionPairInitRouteImport } from './routes/api/extension/pair/init'
 import { Route as ApiExtensionPairStatusRouteImport } from './routes/api/extension/pair/status'
+import { Route as ApiFeedbackCommentsIdIndexRouteImport } from './routes/api/feedback-comments/$id/index'
+import { Route as ApiFeedbackCommentsIdRepliesRouteImport } from './routes/api/feedback-comments/$id/replies'
+import { Route as ApiFeedbackCodeVisitRouteImport } from './routes/api/feedback/$code/visit'
 import { Route as ApiVideosIdIndexRouteImport } from './routes/api/videos/$id/index'
 import { Route as ApiVideosIdExportRouteImport } from './routes/api/videos/$id/export'
 import { Route as ApiWorkspaceWorkspaceIdIndexRouteImport } from './routes/api/workspace/$workspaceId/index'
 import { Route as ApiWorkspaceWorkspaceIdLeaveRouteImport } from './routes/api/workspace/$workspaceId/leave'
 import { Route as ApiWorkspaceMembersIndexRouteImport } from './routes/api/workspace/members/index'
 import { Route as ApiWorkspaceMembersUserIdRouteImport } from './routes/api/workspace/members/$userId'
+import { Route as DFeedbackWebsitesIndexRouteImport } from './routes/d/feedback/websites/index'
+import { Route as DFeedbackWebsitesIdRouteImport } from './routes/d/feedback/websites/$id'
+import { Route as DFeedbackWebsitesAddRouteImport } from './routes/d/feedback/websites/add'
+import { Route as ApiFeedbackCodeCommentsIndexRouteImport } from './routes/api/feedback/$code/comments/index'
 import { Route as ApiVideosIdCommentsIndexRouteImport } from './routes/api/videos/$id/comments/index'
 import { Route as ApiVideosIdCommentsCommentIdRouteImport } from './routes/api/videos/$id/comments/$commentId'
 import { Route as ApiVideosIdPinIndexRouteImport } from './routes/api/videos/$id/pin/index'
 import { Route as ApiVideosIdPinVerifyRouteImport } from './routes/api/videos/$id/pin/verify'
+import { Route as ApiFeedbackCodeCommentsIdAnswerRouteImport } from './routes/api/feedback/$code/comments/$id/answer'
+import { Route as ApiFeedbackCodeCommentsIdRepliesRouteImport } from './routes/api/feedback/$code/comments/$id/replies'
+import { Route as ApiFeedbackCodeCommentsIdSeenRouteImport } from './routes/api/feedback/$code/comments/$id/seen'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -241,6 +257,17 @@ const ApiBillingWebhookRoute = ApiBillingWebhookRouteImport.update({
   path: '/api/billing/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiExtensionWorkspaceRoute = ApiExtensionWorkspaceRouteImport.update({
+  id: '/api/extension/workspace',
+  path: '/api/extension/workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFeedbackCommentsIndexRoute =
+  ApiFeedbackCommentsIndexRouteImport.update({
+    id: '/api/feedback-comments/',
+    path: '/api/feedback-comments/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiIntegrationsStatusRoute = ApiIntegrationsStatusRouteImport.update({
   id: '/api/integrations/status',
   path: '/api/integrations/status',
@@ -286,6 +313,16 @@ const ApiVideosIndexRoute = ApiVideosIndexRouteImport.update({
   path: '/api/videos/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWebsitesIndexRoute = ApiWebsitesIndexRouteImport.update({
+  id: '/api/websites/',
+  path: '/api/websites/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWebsitesIdRoute = ApiWebsitesIdRouteImport.update({
+  id: '/api/websites/$id',
+  path: '/api/websites/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWorkspaceIndexRoute = ApiWorkspaceIndexRouteImport.update({
   id: '/api/workspace/',
   path: '/api/workspace/',
@@ -300,6 +337,16 @@ const ApiWorkspaceSwitchRoute = ApiWorkspaceSwitchRouteImport.update({
   id: '/api/workspace/switch',
   path: '/api/workspace/switch',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DFeedbackIndexRoute = DFeedbackIndexRouteImport.update({
+  id: '/feedback/',
+  path: '/feedback/',
+  getParentRoute: () => DRoute,
+} as any)
+const DFeedbackIdRoute = DFeedbackIdRouteImport.update({
+  id: '/feedback/$id',
+  path: '/feedback/$id',
+  getParentRoute: () => DRoute,
 } as any)
 const DSettingsIndexRoute = DSettingsIndexRouteImport.update({
   id: '/settings/',
@@ -363,6 +410,23 @@ const ApiExtensionPairStatusRoute = ApiExtensionPairStatusRouteImport.update({
   path: '/api/extension/pair/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFeedbackCommentsIdIndexRoute =
+  ApiFeedbackCommentsIdIndexRouteImport.update({
+    id: '/api/feedback-comments/$id/',
+    path: '/api/feedback-comments/$id/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiFeedbackCommentsIdRepliesRoute =
+  ApiFeedbackCommentsIdRepliesRouteImport.update({
+    id: '/api/feedback-comments/$id/replies',
+    path: '/api/feedback-comments/$id/replies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiFeedbackCodeVisitRoute = ApiFeedbackCodeVisitRouteImport.update({
+  id: '/api/feedback/$code/visit',
+  path: '/api/feedback/$code/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiVideosIdIndexRoute = ApiVideosIdIndexRouteImport.update({
   id: '/api/videos/$id/',
   path: '/api/videos/$id/',
@@ -397,6 +461,27 @@ const ApiWorkspaceMembersUserIdRoute =
     path: '/api/workspace/members/$userId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DFeedbackWebsitesIndexRoute = DFeedbackWebsitesIndexRouteImport.update({
+  id: '/feedback/websites/',
+  path: '/feedback/websites/',
+  getParentRoute: () => DRoute,
+} as any)
+const DFeedbackWebsitesIdRoute = DFeedbackWebsitesIdRouteImport.update({
+  id: '/feedback/websites/$id',
+  path: '/feedback/websites/$id',
+  getParentRoute: () => DRoute,
+} as any)
+const DFeedbackWebsitesAddRoute = DFeedbackWebsitesAddRouteImport.update({
+  id: '/feedback/websites/add',
+  path: '/feedback/websites/add',
+  getParentRoute: () => DRoute,
+} as any)
+const ApiFeedbackCodeCommentsIndexRoute =
+  ApiFeedbackCodeCommentsIndexRouteImport.update({
+    id: '/api/feedback/$code/comments/',
+    path: '/api/feedback/$code/comments/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiVideosIdCommentsIndexRoute =
   ApiVideosIdCommentsIndexRouteImport.update({
     id: '/api/videos/$id/comments/',
@@ -419,6 +504,24 @@ const ApiVideosIdPinVerifyRoute = ApiVideosIdPinVerifyRouteImport.update({
   path: '/api/videos/$id/pin/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFeedbackCodeCommentsIdAnswerRoute =
+  ApiFeedbackCodeCommentsIdAnswerRouteImport.update({
+    id: '/api/feedback/$code/comments/$id/answer',
+    path: '/api/feedback/$code/comments/$id/answer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiFeedbackCodeCommentsIdRepliesRoute =
+  ApiFeedbackCodeCommentsIdRepliesRouteImport.update({
+    id: '/api/feedback/$code/comments/$id/replies',
+    path: '/api/feedback/$code/comments/$id/replies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiFeedbackCodeCommentsIdSeenRoute =
+  ApiFeedbackCodeCommentsIdSeenRouteImport.update({
+    id: '/api/feedback/$code/comments/$id/seen',
+    path: '/api/feedback/$code/comments/$id/seen',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -453,19 +556,25 @@ export interface FileRoutesByFullPath {
   '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
+  '/api/extension/workspace': typeof ApiExtensionWorkspaceRoute
   '/api/integrations/status': typeof ApiIntegrationsStatusRoute
   '/api/upload/complete': typeof ApiUploadCompleteRoute
   '/api/upload/init': typeof ApiUploadInitRoute
   '/api/upload/part': typeof ApiUploadPartRoute
   '/api/user/password': typeof ApiUserPasswordRoute
   '/api/user/profile': typeof ApiUserProfileRoute
+  '/api/websites/$id': typeof ApiWebsitesIdRoute
   '/api/workspace/invite': typeof ApiWorkspaceInviteRoute
   '/api/workspace/switch': typeof ApiWorkspaceSwitchRoute
+  '/d/feedback/$id': typeof DFeedbackIdRoute
   '/d/settings/billing': typeof DSettingsBillingRoute
+  '/api/feedback-comments/': typeof ApiFeedbackCommentsIndexRoute
   '/api/upload/': typeof ApiUploadIndexRoute
   '/api/user/': typeof ApiUserIndexRoute
   '/api/videos/': typeof ApiVideosIndexRoute
+  '/api/websites/': typeof ApiWebsitesIndexRoute
   '/api/workspace/': typeof ApiWorkspaceIndexRoute
+  '/d/feedback/': typeof DFeedbackIndexRoute
   '/d/settings/': typeof DSettingsIndexRoute
   '/api/auth/dropbox/callback': typeof ApiAuthDropboxCallbackRoute
   '/api/auth/dropbox/disconnect': typeof ApiAuthDropboxDisconnectRoute
@@ -475,18 +584,28 @@ export interface FileRoutesByFullPath {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
+  '/api/feedback-comments/$id/replies': typeof ApiFeedbackCommentsIdRepliesRoute
+  '/api/feedback/$code/visit': typeof ApiFeedbackCodeVisitRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
   '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
+  '/d/feedback/websites/$id': typeof DFeedbackWebsitesIdRoute
+  '/d/feedback/websites/add': typeof DFeedbackWebsitesAddRoute
   '/api/auth/dropbox/': typeof ApiAuthDropboxIndexRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
+  '/api/feedback-comments/$id/': typeof ApiFeedbackCommentsIdIndexRoute
   '/api/videos/$id/': typeof ApiVideosIdIndexRoute
   '/api/workspace/$workspaceId/': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members/': typeof ApiWorkspaceMembersIndexRoute
+  '/d/feedback/websites/': typeof DFeedbackWebsitesIndexRoute
   '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/feedback/$code/comments/': typeof ApiFeedbackCodeCommentsIndexRoute
   '/api/videos/$id/comments/': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin/': typeof ApiVideosIdPinIndexRoute
+  '/api/feedback/$code/comments/$id/answer': typeof ApiFeedbackCodeCommentsIdAnswerRoute
+  '/api/feedback/$code/comments/$id/replies': typeof ApiFeedbackCodeCommentsIdRepliesRoute
+  '/api/feedback/$code/comments/$id/seen': typeof ApiFeedbackCodeCommentsIdSeenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -520,19 +639,25 @@ export interface FileRoutesByTo {
   '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
+  '/api/extension/workspace': typeof ApiExtensionWorkspaceRoute
   '/api/integrations/status': typeof ApiIntegrationsStatusRoute
   '/api/upload/complete': typeof ApiUploadCompleteRoute
   '/api/upload/init': typeof ApiUploadInitRoute
   '/api/upload/part': typeof ApiUploadPartRoute
   '/api/user/password': typeof ApiUserPasswordRoute
   '/api/user/profile': typeof ApiUserProfileRoute
+  '/api/websites/$id': typeof ApiWebsitesIdRoute
   '/api/workspace/invite': typeof ApiWorkspaceInviteRoute
   '/api/workspace/switch': typeof ApiWorkspaceSwitchRoute
+  '/d/feedback/$id': typeof DFeedbackIdRoute
   '/d/settings/billing': typeof DSettingsBillingRoute
+  '/api/feedback-comments': typeof ApiFeedbackCommentsIndexRoute
   '/api/upload': typeof ApiUploadIndexRoute
   '/api/user': typeof ApiUserIndexRoute
   '/api/videos': typeof ApiVideosIndexRoute
+  '/api/websites': typeof ApiWebsitesIndexRoute
   '/api/workspace': typeof ApiWorkspaceIndexRoute
+  '/d/feedback': typeof DFeedbackIndexRoute
   '/d/settings': typeof DSettingsIndexRoute
   '/api/auth/dropbox/callback': typeof ApiAuthDropboxCallbackRoute
   '/api/auth/dropbox/disconnect': typeof ApiAuthDropboxDisconnectRoute
@@ -542,18 +667,28 @@ export interface FileRoutesByTo {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
+  '/api/feedback-comments/$id/replies': typeof ApiFeedbackCommentsIdRepliesRoute
+  '/api/feedback/$code/visit': typeof ApiFeedbackCodeVisitRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
   '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
+  '/d/feedback/websites/$id': typeof DFeedbackWebsitesIdRoute
+  '/d/feedback/websites/add': typeof DFeedbackWebsitesAddRoute
   '/api/auth/dropbox': typeof ApiAuthDropboxIndexRoute
   '/api/auth/google': typeof ApiAuthGoogleIndexRoute
+  '/api/feedback-comments/$id': typeof ApiFeedbackCommentsIdIndexRoute
   '/api/videos/$id': typeof ApiVideosIdIndexRoute
   '/api/workspace/$workspaceId': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members': typeof ApiWorkspaceMembersIndexRoute
+  '/d/feedback/websites': typeof DFeedbackWebsitesIndexRoute
   '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/feedback/$code/comments': typeof ApiFeedbackCodeCommentsIndexRoute
   '/api/videos/$id/comments': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin': typeof ApiVideosIdPinIndexRoute
+  '/api/feedback/$code/comments/$id/answer': typeof ApiFeedbackCodeCommentsIdAnswerRoute
+  '/api/feedback/$code/comments/$id/replies': typeof ApiFeedbackCodeCommentsIdRepliesRoute
+  '/api/feedback/$code/comments/$id/seen': typeof ApiFeedbackCodeCommentsIdSeenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -590,19 +725,25 @@ export interface FileRoutesById {
   '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
+  '/api/extension/workspace': typeof ApiExtensionWorkspaceRoute
   '/api/integrations/status': typeof ApiIntegrationsStatusRoute
   '/api/upload/complete': typeof ApiUploadCompleteRoute
   '/api/upload/init': typeof ApiUploadInitRoute
   '/api/upload/part': typeof ApiUploadPartRoute
   '/api/user/password': typeof ApiUserPasswordRoute
   '/api/user/profile': typeof ApiUserProfileRoute
+  '/api/websites/$id': typeof ApiWebsitesIdRoute
   '/api/workspace/invite': typeof ApiWorkspaceInviteRoute
   '/api/workspace/switch': typeof ApiWorkspaceSwitchRoute
+  '/d/feedback/$id': typeof DFeedbackIdRoute
   '/d/settings/billing': typeof DSettingsBillingRoute
+  '/api/feedback-comments/': typeof ApiFeedbackCommentsIndexRoute
   '/api/upload/': typeof ApiUploadIndexRoute
   '/api/user/': typeof ApiUserIndexRoute
   '/api/videos/': typeof ApiVideosIndexRoute
+  '/api/websites/': typeof ApiWebsitesIndexRoute
   '/api/workspace/': typeof ApiWorkspaceIndexRoute
+  '/d/feedback/': typeof DFeedbackIndexRoute
   '/d/settings/': typeof DSettingsIndexRoute
   '/api/auth/dropbox/callback': typeof ApiAuthDropboxCallbackRoute
   '/api/auth/dropbox/disconnect': typeof ApiAuthDropboxDisconnectRoute
@@ -612,18 +753,28 @@ export interface FileRoutesById {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
+  '/api/feedback-comments/$id/replies': typeof ApiFeedbackCommentsIdRepliesRoute
+  '/api/feedback/$code/visit': typeof ApiFeedbackCodeVisitRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
   '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
+  '/d/feedback/websites/$id': typeof DFeedbackWebsitesIdRoute
+  '/d/feedback/websites/add': typeof DFeedbackWebsitesAddRoute
   '/api/auth/dropbox/': typeof ApiAuthDropboxIndexRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
+  '/api/feedback-comments/$id/': typeof ApiFeedbackCommentsIdIndexRoute
   '/api/videos/$id/': typeof ApiVideosIdIndexRoute
   '/api/workspace/$workspaceId/': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members/': typeof ApiWorkspaceMembersIndexRoute
+  '/d/feedback/websites/': typeof DFeedbackWebsitesIndexRoute
   '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/feedback/$code/comments/': typeof ApiFeedbackCodeCommentsIndexRoute
   '/api/videos/$id/comments/': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin/': typeof ApiVideosIdPinIndexRoute
+  '/api/feedback/$code/comments/$id/answer': typeof ApiFeedbackCodeCommentsIdAnswerRoute
+  '/api/feedback/$code/comments/$id/replies': typeof ApiFeedbackCodeCommentsIdRepliesRoute
+  '/api/feedback/$code/comments/$id/seen': typeof ApiFeedbackCodeCommentsIdSeenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -660,19 +811,25 @@ export interface FileRouteTypes {
     | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
+    | '/api/extension/workspace'
     | '/api/integrations/status'
     | '/api/upload/complete'
     | '/api/upload/init'
     | '/api/upload/part'
     | '/api/user/password'
     | '/api/user/profile'
+    | '/api/websites/$id'
     | '/api/workspace/invite'
     | '/api/workspace/switch'
+    | '/d/feedback/$id'
     | '/d/settings/billing'
+    | '/api/feedback-comments/'
     | '/api/upload/'
     | '/api/user/'
     | '/api/videos/'
+    | '/api/websites/'
     | '/api/workspace/'
+    | '/d/feedback/'
     | '/d/settings/'
     | '/api/auth/dropbox/callback'
     | '/api/auth/dropbox/disconnect'
@@ -682,18 +839,28 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
+    | '/api/feedback-comments/$id/replies'
+    | '/api/feedback/$code/visit'
     | '/api/videos/$id/export'
     | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
+    | '/d/feedback/websites/$id'
+    | '/d/feedback/websites/add'
     | '/api/auth/dropbox/'
     | '/api/auth/google/'
+    | '/api/feedback-comments/$id/'
     | '/api/videos/$id/'
     | '/api/workspace/$workspaceId/'
     | '/api/workspace/members/'
+    | '/d/feedback/websites/'
     | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/feedback/$code/comments/'
     | '/api/videos/$id/comments/'
     | '/api/videos/$id/pin/'
+    | '/api/feedback/$code/comments/$id/answer'
+    | '/api/feedback/$code/comments/$id/replies'
+    | '/api/feedback/$code/comments/$id/seen'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -727,19 +894,25 @@ export interface FileRouteTypes {
     | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
+    | '/api/extension/workspace'
     | '/api/integrations/status'
     | '/api/upload/complete'
     | '/api/upload/init'
     | '/api/upload/part'
     | '/api/user/password'
     | '/api/user/profile'
+    | '/api/websites/$id'
     | '/api/workspace/invite'
     | '/api/workspace/switch'
+    | '/d/feedback/$id'
     | '/d/settings/billing'
+    | '/api/feedback-comments'
     | '/api/upload'
     | '/api/user'
     | '/api/videos'
+    | '/api/websites'
     | '/api/workspace'
+    | '/d/feedback'
     | '/d/settings'
     | '/api/auth/dropbox/callback'
     | '/api/auth/dropbox/disconnect'
@@ -749,18 +922,28 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
+    | '/api/feedback-comments/$id/replies'
+    | '/api/feedback/$code/visit'
     | '/api/videos/$id/export'
     | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
+    | '/d/feedback/websites/$id'
+    | '/d/feedback/websites/add'
     | '/api/auth/dropbox'
     | '/api/auth/google'
+    | '/api/feedback-comments/$id'
     | '/api/videos/$id'
     | '/api/workspace/$workspaceId'
     | '/api/workspace/members'
+    | '/d/feedback/websites'
     | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/feedback/$code/comments'
     | '/api/videos/$id/comments'
     | '/api/videos/$id/pin'
+    | '/api/feedback/$code/comments/$id/answer'
+    | '/api/feedback/$code/comments/$id/replies'
+    | '/api/feedback/$code/comments/$id/seen'
   id:
     | '__root__'
     | '/'
@@ -796,19 +979,25 @@ export interface FileRouteTypes {
     | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
+    | '/api/extension/workspace'
     | '/api/integrations/status'
     | '/api/upload/complete'
     | '/api/upload/init'
     | '/api/upload/part'
     | '/api/user/password'
     | '/api/user/profile'
+    | '/api/websites/$id'
     | '/api/workspace/invite'
     | '/api/workspace/switch'
+    | '/d/feedback/$id'
     | '/d/settings/billing'
+    | '/api/feedback-comments/'
     | '/api/upload/'
     | '/api/user/'
     | '/api/videos/'
+    | '/api/websites/'
     | '/api/workspace/'
+    | '/d/feedback/'
     | '/d/settings/'
     | '/api/auth/dropbox/callback'
     | '/api/auth/dropbox/disconnect'
@@ -818,18 +1007,28 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
+    | '/api/feedback-comments/$id/replies'
+    | '/api/feedback/$code/visit'
     | '/api/videos/$id/export'
     | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
+    | '/d/feedback/websites/$id'
+    | '/d/feedback/websites/add'
     | '/api/auth/dropbox/'
     | '/api/auth/google/'
+    | '/api/feedback-comments/$id/'
     | '/api/videos/$id/'
     | '/api/workspace/$workspaceId/'
     | '/api/workspace/members/'
+    | '/d/feedback/websites/'
     | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/feedback/$code/comments/'
     | '/api/videos/$id/comments/'
     | '/api/videos/$id/pin/'
+    | '/api/feedback/$code/comments/$id/answer'
+    | '/api/feedback/$code/comments/$id/replies'
+    | '/api/feedback/$code/comments/$id/seen'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -862,17 +1061,21 @@ export interface RootRouteChildren {
   ApiBillingPlanRoute: typeof ApiBillingPlanRoute
   ApiBillingVerifyRoute: typeof ApiBillingVerifyRoute
   ApiBillingWebhookRoute: typeof ApiBillingWebhookRoute
+  ApiExtensionWorkspaceRoute: typeof ApiExtensionWorkspaceRoute
   ApiIntegrationsStatusRoute: typeof ApiIntegrationsStatusRoute
   ApiUploadCompleteRoute: typeof ApiUploadCompleteRoute
   ApiUploadInitRoute: typeof ApiUploadInitRoute
   ApiUploadPartRoute: typeof ApiUploadPartRoute
   ApiUserPasswordRoute: typeof ApiUserPasswordRoute
   ApiUserProfileRoute: typeof ApiUserProfileRoute
+  ApiWebsitesIdRoute: typeof ApiWebsitesIdRoute
   ApiWorkspaceInviteRoute: typeof ApiWorkspaceInviteRoute
   ApiWorkspaceSwitchRoute: typeof ApiWorkspaceSwitchRoute
+  ApiFeedbackCommentsIndexRoute: typeof ApiFeedbackCommentsIndexRoute
   ApiUploadIndexRoute: typeof ApiUploadIndexRoute
   ApiUserIndexRoute: typeof ApiUserIndexRoute
   ApiVideosIndexRoute: typeof ApiVideosIndexRoute
+  ApiWebsitesIndexRoute: typeof ApiWebsitesIndexRoute
   ApiWorkspaceIndexRoute: typeof ApiWorkspaceIndexRoute
   ApiAuthDropboxCallbackRoute: typeof ApiAuthDropboxCallbackRoute
   ApiAuthDropboxDisconnectRoute: typeof ApiAuthDropboxDisconnectRoute
@@ -882,18 +1085,25 @@ export interface RootRouteChildren {
   ApiExtensionPairApproveRoute: typeof ApiExtensionPairApproveRoute
   ApiExtensionPairInitRoute: typeof ApiExtensionPairInitRoute
   ApiExtensionPairStatusRoute: typeof ApiExtensionPairStatusRoute
+  ApiFeedbackCommentsIdRepliesRoute: typeof ApiFeedbackCommentsIdRepliesRoute
+  ApiFeedbackCodeVisitRoute: typeof ApiFeedbackCodeVisitRoute
   ApiVideosIdExportRoute: typeof ApiVideosIdExportRoute
   ApiWorkspaceWorkspaceIdLeaveRoute: typeof ApiWorkspaceWorkspaceIdLeaveRoute
   ApiWorkspaceMembersUserIdRoute: typeof ApiWorkspaceMembersUserIdRoute
   ApiAuthDropboxIndexRoute: typeof ApiAuthDropboxIndexRoute
   ApiAuthGoogleIndexRoute: typeof ApiAuthGoogleIndexRoute
+  ApiFeedbackCommentsIdIndexRoute: typeof ApiFeedbackCommentsIdIndexRoute
   ApiVideosIdIndexRoute: typeof ApiVideosIdIndexRoute
   ApiWorkspaceWorkspaceIdIndexRoute: typeof ApiWorkspaceWorkspaceIdIndexRoute
   ApiWorkspaceMembersIndexRoute: typeof ApiWorkspaceMembersIndexRoute
   ApiVideosIdCommentsCommentIdRoute: typeof ApiVideosIdCommentsCommentIdRoute
   ApiVideosIdPinVerifyRoute: typeof ApiVideosIdPinVerifyRoute
+  ApiFeedbackCodeCommentsIndexRoute: typeof ApiFeedbackCodeCommentsIndexRoute
   ApiVideosIdCommentsIndexRoute: typeof ApiVideosIdCommentsIndexRoute
   ApiVideosIdPinIndexRoute: typeof ApiVideosIdPinIndexRoute
+  ApiFeedbackCodeCommentsIdAnswerRoute: typeof ApiFeedbackCodeCommentsIdAnswerRoute
+  ApiFeedbackCodeCommentsIdRepliesRoute: typeof ApiFeedbackCodeCommentsIdRepliesRoute
+  ApiFeedbackCodeCommentsIdSeenRoute: typeof ApiFeedbackCodeCommentsIdSeenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1129,6 +1339,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiBillingWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/extension/workspace': {
+      id: '/api/extension/workspace'
+      path: '/api/extension/workspace'
+      fullPath: '/api/extension/workspace'
+      preLoaderRoute: typeof ApiExtensionWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/feedback-comments/': {
+      id: '/api/feedback-comments/'
+      path: '/api/feedback-comments'
+      fullPath: '/api/feedback-comments/'
+      preLoaderRoute: typeof ApiFeedbackCommentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/integrations/status': {
       id: '/api/integrations/status'
       path: '/api/integrations/status'
@@ -1192,6 +1416,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVideosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/websites/': {
+      id: '/api/websites/'
+      path: '/api/websites'
+      fullPath: '/api/websites/'
+      preLoaderRoute: typeof ApiWebsitesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/websites/$id': {
+      id: '/api/websites/$id'
+      path: '/api/websites/$id'
+      fullPath: '/api/websites/$id'
+      preLoaderRoute: typeof ApiWebsitesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/workspace/': {
       id: '/api/workspace/'
       path: '/api/workspace'
@@ -1212,6 +1450,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/workspace/switch'
       preLoaderRoute: typeof ApiWorkspaceSwitchRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/d/feedback/': {
+      id: '/d/feedback/'
+      path: '/feedback'
+      fullPath: '/d/feedback/'
+      preLoaderRoute: typeof DFeedbackIndexRouteImport
+      parentRoute: typeof DRoute
+    }
+    '/d/feedback/$id': {
+      id: '/d/feedback/$id'
+      path: '/feedback/$id'
+      fullPath: '/d/feedback/$id'
+      preLoaderRoute: typeof DFeedbackIdRouteImport
+      parentRoute: typeof DRoute
     }
     '/d/settings/': {
       id: '/d/settings/'
@@ -1297,6 +1549,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiExtensionPairStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/feedback-comments/$id/': {
+      id: '/api/feedback-comments/$id/'
+      path: '/api/feedback-comments/$id'
+      fullPath: '/api/feedback-comments/$id/'
+      preLoaderRoute: typeof ApiFeedbackCommentsIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/feedback-comments/$id/replies': {
+      id: '/api/feedback-comments/$id/replies'
+      path: '/api/feedback-comments/$id/replies'
+      fullPath: '/api/feedback-comments/$id/replies'
+      preLoaderRoute: typeof ApiFeedbackCommentsIdRepliesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/feedback/$code/visit': {
+      id: '/api/feedback/$code/visit'
+      path: '/api/feedback/$code/visit'
+      fullPath: '/api/feedback/$code/visit'
+      preLoaderRoute: typeof ApiFeedbackCodeVisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/videos/$id/': {
       id: '/api/videos/$id/'
       path: '/api/videos/$id'
@@ -1339,6 +1612,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWorkspaceMembersUserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/d/feedback/websites/': {
+      id: '/d/feedback/websites/'
+      path: '/feedback/websites'
+      fullPath: '/d/feedback/websites/'
+      preLoaderRoute: typeof DFeedbackWebsitesIndexRouteImport
+      parentRoute: typeof DRoute
+    }
+    '/d/feedback/websites/$id': {
+      id: '/d/feedback/websites/$id'
+      path: '/feedback/websites/$id'
+      fullPath: '/d/feedback/websites/$id'
+      preLoaderRoute: typeof DFeedbackWebsitesIdRouteImport
+      parentRoute: typeof DRoute
+    }
+    '/d/feedback/websites/add': {
+      id: '/d/feedback/websites/add'
+      path: '/feedback/websites/add'
+      fullPath: '/d/feedback/websites/add'
+      preLoaderRoute: typeof DFeedbackWebsitesAddRouteImport
+      parentRoute: typeof DRoute
+    }
+    '/api/feedback/$code/comments/': {
+      id: '/api/feedback/$code/comments/'
+      path: '/api/feedback/$code/comments'
+      fullPath: '/api/feedback/$code/comments/'
+      preLoaderRoute: typeof ApiFeedbackCodeCommentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/videos/$id/comments/': {
       id: '/api/videos/$id/comments/'
       path: '/api/videos/$id/comments'
@@ -1367,6 +1668,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVideosIdPinVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/feedback/$code/comments/$id/answer': {
+      id: '/api/feedback/$code/comments/$id/answer'
+      path: '/api/feedback/$code/comments/$id/answer'
+      fullPath: '/api/feedback/$code/comments/$id/answer'
+      preLoaderRoute: typeof ApiFeedbackCodeCommentsIdAnswerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/feedback/$code/comments/$id/replies': {
+      id: '/api/feedback/$code/comments/$id/replies'
+      path: '/api/feedback/$code/comments/$id/replies'
+      fullPath: '/api/feedback/$code/comments/$id/replies'
+      preLoaderRoute: typeof ApiFeedbackCodeCommentsIdRepliesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/feedback/$code/comments/$id/seen': {
+      id: '/api/feedback/$code/comments/$id/seen'
+      path: '/api/feedback/$code/comments/$id/seen'
+      fullPath: '/api/feedback/$code/comments/$id/seen'
+      preLoaderRoute: typeof ApiFeedbackCodeCommentsIdSeenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1385,15 +1707,25 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 interface DRouteChildren {
   DWorkspaceRoute: typeof DWorkspaceRoute
   DIndexRoute: typeof DIndexRoute
+  DFeedbackIdRoute: typeof DFeedbackIdRoute
   DSettingsBillingRoute: typeof DSettingsBillingRoute
+  DFeedbackIndexRoute: typeof DFeedbackIndexRoute
   DSettingsIndexRoute: typeof DSettingsIndexRoute
+  DFeedbackWebsitesIdRoute: typeof DFeedbackWebsitesIdRoute
+  DFeedbackWebsitesAddRoute: typeof DFeedbackWebsitesAddRoute
+  DFeedbackWebsitesIndexRoute: typeof DFeedbackWebsitesIndexRoute
 }
 
 const DRouteChildren: DRouteChildren = {
   DWorkspaceRoute: DWorkspaceRoute,
   DIndexRoute: DIndexRoute,
+  DFeedbackIdRoute: DFeedbackIdRoute,
   DSettingsBillingRoute: DSettingsBillingRoute,
+  DFeedbackIndexRoute: DFeedbackIndexRoute,
   DSettingsIndexRoute: DSettingsIndexRoute,
+  DFeedbackWebsitesIdRoute: DFeedbackWebsitesIdRoute,
+  DFeedbackWebsitesAddRoute: DFeedbackWebsitesAddRoute,
+  DFeedbackWebsitesIndexRoute: DFeedbackWebsitesIndexRoute,
 }
 
 const DRouteWithChildren = DRoute._addFileChildren(DRouteChildren)
@@ -1428,17 +1760,21 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBillingPlanRoute: ApiBillingPlanRoute,
   ApiBillingVerifyRoute: ApiBillingVerifyRoute,
   ApiBillingWebhookRoute: ApiBillingWebhookRoute,
+  ApiExtensionWorkspaceRoute: ApiExtensionWorkspaceRoute,
   ApiIntegrationsStatusRoute: ApiIntegrationsStatusRoute,
   ApiUploadCompleteRoute: ApiUploadCompleteRoute,
   ApiUploadInitRoute: ApiUploadInitRoute,
   ApiUploadPartRoute: ApiUploadPartRoute,
   ApiUserPasswordRoute: ApiUserPasswordRoute,
   ApiUserProfileRoute: ApiUserProfileRoute,
+  ApiWebsitesIdRoute: ApiWebsitesIdRoute,
   ApiWorkspaceInviteRoute: ApiWorkspaceInviteRoute,
   ApiWorkspaceSwitchRoute: ApiWorkspaceSwitchRoute,
+  ApiFeedbackCommentsIndexRoute: ApiFeedbackCommentsIndexRoute,
   ApiUploadIndexRoute: ApiUploadIndexRoute,
   ApiUserIndexRoute: ApiUserIndexRoute,
   ApiVideosIndexRoute: ApiVideosIndexRoute,
+  ApiWebsitesIndexRoute: ApiWebsitesIndexRoute,
   ApiWorkspaceIndexRoute: ApiWorkspaceIndexRoute,
   ApiAuthDropboxCallbackRoute: ApiAuthDropboxCallbackRoute,
   ApiAuthDropboxDisconnectRoute: ApiAuthDropboxDisconnectRoute,
@@ -1448,18 +1784,25 @@ const rootRouteChildren: RootRouteChildren = {
   ApiExtensionPairApproveRoute: ApiExtensionPairApproveRoute,
   ApiExtensionPairInitRoute: ApiExtensionPairInitRoute,
   ApiExtensionPairStatusRoute: ApiExtensionPairStatusRoute,
+  ApiFeedbackCommentsIdRepliesRoute: ApiFeedbackCommentsIdRepliesRoute,
+  ApiFeedbackCodeVisitRoute: ApiFeedbackCodeVisitRoute,
   ApiVideosIdExportRoute: ApiVideosIdExportRoute,
   ApiWorkspaceWorkspaceIdLeaveRoute: ApiWorkspaceWorkspaceIdLeaveRoute,
   ApiWorkspaceMembersUserIdRoute: ApiWorkspaceMembersUserIdRoute,
   ApiAuthDropboxIndexRoute: ApiAuthDropboxIndexRoute,
   ApiAuthGoogleIndexRoute: ApiAuthGoogleIndexRoute,
+  ApiFeedbackCommentsIdIndexRoute: ApiFeedbackCommentsIdIndexRoute,
   ApiVideosIdIndexRoute: ApiVideosIdIndexRoute,
   ApiWorkspaceWorkspaceIdIndexRoute: ApiWorkspaceWorkspaceIdIndexRoute,
   ApiWorkspaceMembersIndexRoute: ApiWorkspaceMembersIndexRoute,
   ApiVideosIdCommentsCommentIdRoute: ApiVideosIdCommentsCommentIdRoute,
   ApiVideosIdPinVerifyRoute: ApiVideosIdPinVerifyRoute,
+  ApiFeedbackCodeCommentsIndexRoute: ApiFeedbackCodeCommentsIndexRoute,
   ApiVideosIdCommentsIndexRoute: ApiVideosIdCommentsIndexRoute,
   ApiVideosIdPinIndexRoute: ApiVideosIdPinIndexRoute,
+  ApiFeedbackCodeCommentsIdAnswerRoute: ApiFeedbackCodeCommentsIdAnswerRoute,
+  ApiFeedbackCodeCommentsIdRepliesRoute: ApiFeedbackCodeCommentsIdRepliesRoute,
+  ApiFeedbackCodeCommentsIdSeenRoute: ApiFeedbackCodeCommentsIdSeenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

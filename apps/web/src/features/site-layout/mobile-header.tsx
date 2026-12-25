@@ -14,6 +14,7 @@ import { WorkspaceSwitcher } from './workspace-switcher'
 export function MobileHeader({
   user,
   usage,
+  newFeedback,
   onSignOut,
   actions,
   ...workspaces
@@ -61,17 +62,23 @@ export function MobileHeader({
             }}
           />
           <nav aria-label="Main" className="mt-3.5 flex flex-col gap-1">
-            {navigation.map(({ label, to, icon: Icon }) => (
+            {navigation.map(({ label, to, icon: Icon, hasSubpages }) => (
               <Link
                 key={to}
                 to={to}
-                activeOptions={{ exact: true }}
+                activeOptions={{ exact: !hasSubpages, includeSearch: false }}
                 onClick={() => setOpen(false)}
                 className="flex h-[60px] items-center gap-4 rounded-full px-5 text-xl"
                 activeProps={{ className: 'bg-fog' }}
               >
                 <Icon width={23} height={23} className="text-cobalt" />
                 {label}
+                {to === '/d/feedback' && newFeedback > 0 && (
+                  <span className="bg-leaf text-ink ml-auto min-w-6 rounded-full px-[7px] py-[3px] text-center text-[13px] leading-[18px]">
+                    {newFeedback}
+                    <span className="sr-only"> new</span>
+                  </span>
+                )}
               </Link>
             ))}
           </nav>

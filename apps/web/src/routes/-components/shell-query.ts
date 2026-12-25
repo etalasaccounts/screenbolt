@@ -3,6 +3,7 @@ import { createServerFn } from '@tanstack/react-start'
 
 import { getCurrentUser } from '#/features/accounts/session'
 import { BillingService } from '#/features/billing/billing.service'
+import { WebsiteService } from '#/features/website-feedback/website.service'
 import { WorkspaceService } from '#/features/workspaces/workspace.service'
 import { accountQueryConfig } from '#/shared/http/query-config'
 
@@ -13,9 +14,10 @@ const getShell = createServerFn().handler(async () => {
   const user = await getCurrentUser()
   if (!user) return null
 
-  const [workspaces, usage] = await Promise.all([
+  const [workspaces, usage, newFeedback] = await Promise.all([
     WorkspaceService.getWorkspacesForUser(user.id),
     BillingService.getUsage(user.id),
+    user.activeWorkspaceId ? WebsiteService.countNewComments(user.activeWorkspaceId) : 0,
   ])
   const active = workspaces.find((workspace) => workspace.id === user.activeWorkspaceId) ?? workspaces[0]
   return {
@@ -28,6 +30,7 @@ const getShell = createServerFn().handler(async () => {
       videoCount: active?.videoCount ?? 0,
     },
     usage,
+    newFeedback,
   }
 })
 

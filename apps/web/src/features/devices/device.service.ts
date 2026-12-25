@@ -1,9 +1,12 @@
+import { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server'
 import {
   createDeviceToken,
   generatePairingCode,
   listDeviceTokens,
+  moveDeviceToken,
   revokeDeviceToken,
 } from '#/shared/db/device-tokens.queries.server'
+import { NotFoundError } from '#/shared/http/errors'
 import {
   approvePairingRequest,
   attachTokenToPairing,
@@ -90,6 +93,12 @@ export class DeviceService {
     }
 
     return { status, token: null }
+  }
+
+  /** Changes the workspace that this browser saves to. Other browsers and the web app keep theirs. */
+  static async moveToWorkspace(token: string, userId: string, workspaceId: string): Promise<void> {
+    if (!(await isWorkspaceMember(workspaceId, userId))) throw new NotFoundError('Workspace not found')
+    if (!(await moveDeviceToken(token, userId, workspaceId))) throw new NotFoundError('Device not found')
   }
 
   /**

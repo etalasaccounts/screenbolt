@@ -140,6 +140,19 @@ export async function putObject(pathname: string, body: BodyInit, contentType?: 
   return { url: publicUrl(pathname), pathname }
 }
 
+/** Deletes an object by the public address that `putObject` returned. Ignores an address of another server. */
+export async function deleteObject(url: string): Promise<void> {
+  const prefix = publicUrl('')
+  if (!url.startsWith(prefix)) return
+  const res = await fetch(storageUrl(url.slice(prefix.length)), {
+    method: 'DELETE',
+    headers: { AccessKey: accessKey() },
+    signal: AbortSignal.timeout(VENDOR_CALL_TIMEOUT_MS),
+  })
+  await res.arrayBuffer().catch(() => undefined)
+  if (!res.ok && res.status !== 404) throw new Error(`Bunny delete failed (${res.status})`)
+}
+
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 
 /** The id comes from the client, so anything but our own format could point at another folder. */

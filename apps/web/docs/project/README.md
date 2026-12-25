@@ -18,6 +18,18 @@ Open question for the owner: which visitor action counts as success?
 | Plan limits       | `src/features/billing/plans.ts` |
 | Colors and fonts  | `src/styles/app.css`            |
 
+## Website feedback
+
+A team adds a website and pastes one line of code. Clients then click the page and type, and the comments land in `/d/feedback`. The code is in `src/features/website-feedback`:
+
+- `script` runs on the client's website. It has no framework and imports nothing from the app. See [0007](../decisions/0007-screenshots-of-client-websites.md).
+- `team` holds the screens for the team.
+- The endpoints for clients are under `/api/feedback` and need no login. The code of the website and a random token of the browser identify them. The endpoints for the team are `/api/websites` and `/api/feedback-comments`.
+
+A comment goes to GitHub, Linear or email through an address that opens a filled-in issue or message. The person sends it from their own account, so we hold no access to those services. Nothing is sent on its own.
+
+A removed website keeps its comments. A blocked visitor can still see the website, but sends nothing.
+
 ## Design
 
 The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`. The editor is shared with the extension, so its look is in `packages/editor/styles`.

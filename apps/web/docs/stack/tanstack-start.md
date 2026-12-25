@@ -6,6 +6,8 @@ The [official documentation](https://tanstack.com/start/latest/docs/framework/re
 
 `pnpm build` writes to `.output`: files for the browser in `public`, and the server. On Vercel, Nitro writes Vercel's own format instead.
 
+Before that, `pnpm build:feedback` writes the script for client websites to `public/feedback.js`. `pnpm dev` does this once at the start, so run it again after a change in `src/features/website-feedback/script`.
+
 - `/`, `/blogs`, every blog post, `/privacy` and `/terms` are rendered to HTML during the build. Everything else runs on the server.
 - The build follows links to find blog posts. A public page of another kind needs an entry in `prerender` in `vite.config.ts`.
 - `src/routeTree.gen.ts` is generated. Commit it, and never edit it.
