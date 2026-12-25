@@ -11,12 +11,14 @@ const getPlanPage = createServerFn().handler(async () => {
   const user = await getCurrentUser()
   if (!user) throw redirect({ to: '/login' })
 
-  const [usage, subscription] = await Promise.all([
+  const [usage, subscription, team] = await Promise.all([
     BillingService.getUsage(user.id),
     BillingService.getUserSubscription(user.id),
+    BillingService.getSeats(user.id),
   ])
   return {
     usage,
+    team,
     isCancelled: subscription?.status === 'cancelling',
     payment: {
       clientKey: process.env.MIDTRANS_CLIENT_KEY ?? '',

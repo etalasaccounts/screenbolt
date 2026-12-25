@@ -116,7 +116,7 @@ The extension also calls these with `Authorization: Bearer <device-pairing-token
 | `PUT /api/upload/part` | One part of at most 4 MB. `uploadId`, `key`, `pathname`, `partNumber` in the query | `part` |
 | `DELETE /api/upload/part` | `uploadId` in the query | Nothing |
 | `POST /api/upload/complete` | `uploadId`, `key`, `pathname`, `parts`, `title`, `duration` in seconds | `url`, `video` |
-| `GET /api/billing/plan` | Nothing | `limits.maxDurationSeconds`, where `null` means no limit |
+| `GET /api/billing/plan` | Nothing | `limits.maxDurationSeconds`, where `null` means no limit, and `limits.fullEditing` |
 | `GET /api/extension/workspace` | Nothing | `workspaceId` (where this browser saves), `workspaces` (`id`, `name`), `websites` of all of them (`id`, `workspaceId`, `name`, `hosts`) |
 | `PUT /api/extension/workspace` | `workspaceId` | Nothing |
 | `POST /api/websites` | `address` | Nothing |

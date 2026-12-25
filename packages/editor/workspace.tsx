@@ -10,6 +10,7 @@ import { CouldNotOpen } from './opening'
 import { AudioPanel } from './panels/audio-panel'
 import { CropPanel } from './panels/crop-panel'
 import { Notice } from './panels/notice'
+import { PlanNotice } from './panels/plan-notice'
 import { TrimPanel } from './panels/trim-panel'
 import { BusyNotice, FailedNotice } from './panels/work-notice'
 import { UploadNotice } from './saving/upload-notice'
@@ -107,17 +108,16 @@ export function Workspace() {
         </Notice>
       )
     }
-    if (mode === 'crop') return <CropPanel area={area ?? wholeArea} onReset={() => setArea(null)} edits={edits} />
-    if (mode === 'audio' && host.openPlans) {
+    if (mode !== 'player' && host.openPlans) {
       return (
-        <Notice title="Adding music comes with Pro" text="Muting and trimming are free.">
-          <Button tone="cobalt" onClick={host.openPlans}>
-            Go Pro
-          </Button>
-          <Button onClick={() => setState({ mode: 'player' })}>Not now</Button>
-        </Notice>
+        <PlanNotice
+          title={mode === 'crop' ? 'Cropping comes with Pro' : 'Adding music comes with Pro'}
+          onOpen={host.openPlans}
+          onClose={() => setState({ mode: 'player' })}
+        />
       )
     }
+    if (mode === 'crop') return <CropPanel area={area ?? wholeArea} onReset={() => setArea(null)} edits={edits} />
     if (mode === 'audio') return <AudioPanel player={player} edits={edits} />
     return <TrimPanel player={player} edits={edits} canEdit={canEdit} />
   }
@@ -154,7 +154,7 @@ export function Workspace() {
             }}
           />
           <Stage player={player}>
-            {mode === 'crop' && !isWorking && width > 0 && (
+            {mode === 'crop' && !host.openPlans && !isWorking && width > 0 && (
               <CropOverlay area={area ?? wholeArea} video={{ width, height }} onChange={setArea} />
             )}
             {isWorking && <WorkOverlay label="Progress" percent={state.processingProgress} />}

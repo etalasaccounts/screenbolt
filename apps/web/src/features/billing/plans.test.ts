@@ -5,6 +5,8 @@ vi.mock('#/shared/db/subscriptions.queries.server.ts', () => ({
   getUserSubscription: vi.fn(),
 }))
 
+vi.mock('#/shared/db/seats.queries.server.ts', () => ({ getBusinessOfTeam: vi.fn(async () => null) }))
+
 vi.mock('#/shared/db/client.ts', () => ({
   db: {
     select: vi.fn(),
@@ -12,8 +14,9 @@ vi.mock('#/shared/db/client.ts', () => ({
 }))
 
 import { db } from '#/shared/db/client.ts'
+import { getBusinessOfTeam } from '#/shared/db/seats.queries.server.ts'
 import { getUserSubscription } from '#/shared/db/subscriptions.queries.server.ts'
-import { assertDurationAllowed, assertVideoQuota, getPlanLimits, getUserPlan } from './plans.ts'
+import { assertDurationAllowed, assertVideoQuota, getCurrentPlan, getPlanLimits, getUserPlan } from './plans.ts'
 
 const mockGetUserSubscription = vi.mocked(getUserSubscription)
 const mockDb = vi.mocked(db)
@@ -43,6 +46,7 @@ describe('getUserPlan', () => {
       userId: 'user-1',
       plan: 'pro',
       status: 'expired',
+      seats: 1,
       midtransOrderId: null,
       midtransTransactionId: null,
       currentPeriodStart: null,
@@ -60,6 +64,7 @@ describe('getUserPlan', () => {
       userId: 'user-1',
       plan: 'pro',
       status: 'active',
+      seats: 1,
       midtransOrderId: null,
       midtransTransactionId: null,
       currentPeriodStart: null,
@@ -71,26 +76,36 @@ describe('getUserPlan', () => {
   })
 })
 
+describe('getCurrentPlan', () => {
+  it('gives Business to someone in the workspace of a Business owner, and says who pays', async () => {
+    const paidBy = { ownerName: 'Dana', workspaceName: 'Studio' }
+    mockGetUserSubscription.mockResolvedValue(null)
+    vi.mocked(getBusinessOfTeam).mockResolvedValueOnce(paidBy)
+    expect(await getCurrentPlan('user-1')).toEqual({ plan: 'business', paidBy })
+    expect(await getCurrentPlan('user-1')).toEqual({ plan: 'free', paidBy: null })
+  })
+})
+
 describe('getPlanLimits', () => {
   it('returns correct limits for free', () => {
     const limits = getPlanLimits('free')
     expect(limits.maxVideos).toBe(15)
     expect(limits.maxDurationSeconds).toBe(300)
-    expect(limits.addAudio).toBe(false)
+    expect(limits.fullEditing).toBe(false)
   })
 
   it('returns correct limits for pro', () => {
     const limits = getPlanLimits('pro')
     expect(limits.maxVideos).toBeNull()
     expect(limits.maxDurationSeconds).toBe(1800)
-    expect(limits.addAudio).toBe(true)
+    expect(limits.fullEditing).toBe(true)
   })
 
   it('returns correct limits for business', () => {
     const limits = getPlanLimits('business')
     expect(limits.maxVideos).toBeNull()
     expect(limits.maxDurationSeconds).toBeNull()
-    expect(limits.addAudio).toBe(true)
+    expect(limits.fullEditing).toBe(true)
   })
 })
 
@@ -114,6 +129,7 @@ describe('assertVideoQuota', () => {
       userId: 'user-1',
       plan: 'pro',
       status: 'active',
+      seats: 1,
       midtransOrderId: null,
       midtransTransactionId: null,
       currentPeriodStart: null,
@@ -144,6 +160,7 @@ describe('assertDurationAllowed', () => {
       userId: 'user-1',
       plan: 'pro',
       status: 'active',
+      seats: 1,
       midtransOrderId: null,
       midtransTransactionId: null,
       currentPeriodStart: null,
@@ -162,6 +179,7 @@ describe('assertDurationAllowed', () => {
       userId: 'user-1',
       plan: 'business',
       status: 'active',
+      seats: 1,
       midtransOrderId: null,
       midtransTransactionId: null,
       currentPeriodStart: null,
