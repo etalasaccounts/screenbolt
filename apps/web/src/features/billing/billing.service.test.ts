@@ -25,6 +25,19 @@ function notification(status: string) {
   }
 }
 
+it('charges the price of the plan in rupiah', async () => {
+  vi.stubEnv('MIDTRANS_SERVER_KEY', 'server-key')
+  const fetch = vi.fn(async (_url: string, _init: RequestInit) =>
+    Response.json({ token: 't', redirect_url: 'https://pay.example.test' }),
+  )
+  vi.stubGlobal('fetch', fetch)
+  await BillingService.createCheckoutToken(userId, 'dana@example.test', 'Dana', 'pro')
+  await BillingService.createCheckoutToken(userId, 'dana@example.test', 'Dana', 'business')
+  const charged = fetch.mock.calls.map(([, init]) => JSON.parse(String(init.body)).transaction_details.gross_amount)
+  expect(charged).toEqual([184_000, 460_000])
+  vi.unstubAllGlobals()
+})
+
 describe('handleWebhookNotification', () => {
   beforeEach(() => {
     vi.resetAllMocks()

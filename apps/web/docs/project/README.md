@@ -41,7 +41,7 @@ The photos in `src/features/landing/images` and `src/shared/ui/images` are tempo
 The move to features kept behavior the same, so these gaps remain. Remove a line when it is fixed.
 
 - Someone who forgets their password cannot set a new one. That needs a service that sends email.
-- The pages show prices in dollars, and `billing.service.ts` charges rupiah.
+- The pages show prices in dollars, and Midtrans charges rupiah at a fixed rate. Someone has to update `src/features/billing/prices.ts` when the rate moves.
 - The browser tests record with a pretend camera, microphone and tab. They do not cover uploads in parts, Google login or payments. Check those by hand.
 - `style` attributes set icon sizes, and the `Content-Security-Policy` for scripts only reports. See [0006](../decisions/0006-content-security-policy.md).
 - Imports leave out the file extension. The template writes it.
