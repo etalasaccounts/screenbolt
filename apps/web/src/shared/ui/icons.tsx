@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react'
 
 /** Drawn here instead of with Iconify, which downloads each icon after the page is shown. */
-function Icon(props: SVGProps<SVGSVGElement>) {
+export function Icon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"

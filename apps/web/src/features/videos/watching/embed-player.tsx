@@ -18,7 +18,7 @@ export function EmbedPlayer({
   if (!videoUrl) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-black text-center text-white/60">
-        <p className="px-6 text-sm">This video is still processing or no longer available.</p>
+        <p className="px-6 text-sm">This video isn’t available</p>
       </div>
     )
   }

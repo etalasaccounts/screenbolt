@@ -13,7 +13,7 @@ const commentSchema = z.object({
   parentId: z.string().optional().nullable(),
 })
 
-export const Route = createFileRoute('/api/videos/$id/comments')({
+export const Route = createFileRoute('/api/videos/$id/comments/')({
   server: {
     handlers: {
       GET: async ({ params }) => {

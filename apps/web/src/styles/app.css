@@ -86,3 +86,44 @@ body {
 .animate-countdown-pop {
   animation: countdownPop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* The line to seek in a video. `--progress` is how much was played. */
+.player-range {
+  appearance: none;
+  background: transparent;
+  border-radius: 99px;
+  outline-offset: 2px;
+}
+
+.player-range:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+}
+
+.player-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--color-cobalt) var(--progress), #c3ced6 var(--progress));
+}
+
+.player-range::-moz-range-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--color-cobalt) var(--progress), #c3ced6 var(--progress));
+}
+
+.player-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--color-cobalt);
+}
+
+.player-range::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-cobalt);
+}

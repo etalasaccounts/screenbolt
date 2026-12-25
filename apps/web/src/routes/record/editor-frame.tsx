@@ -9,7 +9,7 @@ const requireWorkspace = createServerFn().handler(async () => {
   if (!user) throw redirect({ to: '/login' })
 })
 
-// Deliberately outside the _watch layout -- this route is only ever loaded inside
+// This route is only ever loaded inside
 // the iframe rendered by src/features/recording/editor/editing-view.tsx, as a real
 // top-level page/document (not embedded in the layout's shared
 // chrome), so packages/editor's global stylesheet can own its whole

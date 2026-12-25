@@ -194,7 +194,8 @@ export async function updateVideo(
 
 export async function getPublicVideos() {
   return db.query.videos.findMany({
-    where: eq(videos.isPublic, true),
+    // A PIN keeps a video out of search engines.
+    where: and(eq(videos.isPublic, true), eq(videos.pinEnabled, false)),
     orderBy: desc(videos.updatedAt),
     limit: MAX_SITEMAP_VIDEOS,
     columns: { id: true, title: true, updatedAt: true },

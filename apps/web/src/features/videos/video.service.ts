@@ -5,7 +5,7 @@
  * Delegates database operations to videos.queries.server.ts and comments.queries.server.ts.
  */
 
-import { createComment as dbCreateComment } from './comments.queries.server'
+import { createComment as dbCreateComment, deleteOwnComment } from './comments.queries.server'
 import { formatVideoCursor, generateVideoTitleWithTimestamp, TIME_SAVED_WINDOW_DAYS } from './video'
 import {
   countVideos,
@@ -140,6 +140,10 @@ export class VideoService {
       userId,
       parentId: parentId ?? null,
     })
+  }
+
+  static async deleteComment(videoId: string, commentId: string, userId: string): Promise<boolean> {
+    return deleteOwnComment(videoId, commentId, userId)
   }
 
   /**

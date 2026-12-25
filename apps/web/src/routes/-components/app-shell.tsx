@@ -14,7 +14,14 @@ import { UploadIcon } from '#/shared/ui/icons'
 import { OfflineToast } from '#/shared/ui/offline-toast'
 import type { Shell } from './shell-query'
 
-export function AppShell({ shell, children }: { shell: Shell; children: ReactNode }) {
+interface AppShellProps {
+  shell: Shell
+  /** Stands at the top of a phone. Uploading, unless the page has something better. */
+  mobileAction?: ReactNode
+  children: ReactNode
+}
+
+export function AppShell({ shell, mobileAction, children }: AppShellProps) {
   const router = useRouter()
   const queryClient = useQueryClient()
 
@@ -54,9 +61,11 @@ export function AppShell({ shell, children }: { shell: Shell; children: ReactNod
         <MobileHeader
           {...menu}
           actions={
-            <UploadButton size="icon" aria-label="Upload a video" onPicked={() => void router.navigate({ to: '/d' })}>
-              <UploadIcon />
-            </UploadButton>
+            mobileAction ?? (
+              <UploadButton size="icon" aria-label="Upload a video" onPicked={() => void router.navigate({ to: '/d' })}>
+                <UploadIcon />
+              </UploadButton>
+            )
           }
         />
         <main className="min-w-0 flex-1 bg-white px-4 pt-2 pb-28 md:my-2.5 md:mr-2.5 md:rounded-[32px] md:px-9 md:pt-[34px] md:pb-11">

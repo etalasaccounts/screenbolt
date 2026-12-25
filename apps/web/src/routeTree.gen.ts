@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/_auth'
-import { Route as WatchRouteImport } from './routes/_watch'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as DRouteImport } from './routes/d'
@@ -33,7 +32,7 @@ import { Route as DWorkspaceRouteImport } from './routes/d/workspace'
 import { Route as EmbedIdRouteImport } from './routes/embed/$id'
 import { Route as InviteTokenRouteImport } from './routes/invite/$token'
 import { Route as RecordEditorFrameRouteImport } from './routes/record/editor-frame'
-import { Route as WatchWatchIdRouteImport } from './routes/_watch/watch.$id'
+import { Route as WatchIdRouteImport } from './routes/watch.$id'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAuthSignupRouteImport } from './routes/api/auth/signup'
 import { Route as ApiBillingCancelRouteImport } from './routes/api/billing/cancel'
@@ -67,12 +66,13 @@ import { Route as ApiExtensionPairApproveRouteImport } from './routes/api/extens
 import { Route as ApiExtensionPairInitRouteImport } from './routes/api/extension/pair/init'
 import { Route as ApiExtensionPairStatusRouteImport } from './routes/api/extension/pair/status'
 import { Route as ApiVideosIdIndexRouteImport } from './routes/api/videos/$id/index'
-import { Route as ApiVideosIdCommentsRouteImport } from './routes/api/videos/$id/comments'
 import { Route as ApiVideosIdExportRouteImport } from './routes/api/videos/$id/export'
 import { Route as ApiWorkspaceWorkspaceIdIndexRouteImport } from './routes/api/workspace/$workspaceId/index'
 import { Route as ApiWorkspaceWorkspaceIdLeaveRouteImport } from './routes/api/workspace/$workspaceId/leave'
 import { Route as ApiWorkspaceMembersIndexRouteImport } from './routes/api/workspace/members/index'
 import { Route as ApiWorkspaceMembersUserIdRouteImport } from './routes/api/workspace/members/$userId'
+import { Route as ApiVideosIdCommentsIndexRouteImport } from './routes/api/videos/$id/comments/index'
+import { Route as ApiVideosIdCommentsCommentIdRouteImport } from './routes/api/videos/$id/comments/$commentId'
 import { Route as ApiVideosIdPinIndexRouteImport } from './routes/api/videos/$id/pin/index'
 import { Route as ApiVideosIdPinVerifyRouteImport } from './routes/api/videos/$id/pin/verify'
 
@@ -83,10 +83,6 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WatchRoute = WatchRouteImport.update({
-  id: '/_watch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountRoute = AccountRouteImport.update({
@@ -194,10 +190,10 @@ const RecordEditorFrameRoute = RecordEditorFrameRouteImport.update({
   path: '/record/editor-frame',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WatchWatchIdRoute = WatchWatchIdRouteImport.update({
+const WatchIdRoute = WatchIdRouteImport.update({
   id: '/watch/$id',
   path: '/watch/$id',
-  getParentRoute: () => WatchRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -366,11 +362,6 @@ const ApiVideosIdIndexRoute = ApiVideosIdIndexRouteImport.update({
   path: '/api/videos/$id/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiVideosIdCommentsRoute = ApiVideosIdCommentsRouteImport.update({
-  id: '/api/videos/$id/comments',
-  path: '/api/videos/$id/comments',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiVideosIdExportRoute = ApiVideosIdExportRouteImport.update({
   id: '/api/videos/$id/export',
   path: '/api/videos/$id/export',
@@ -398,6 +389,18 @@ const ApiWorkspaceMembersUserIdRoute =
   ApiWorkspaceMembersUserIdRouteImport.update({
     id: '/api/workspace/members/$userId',
     path: '/api/workspace/members/$userId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiVideosIdCommentsIndexRoute =
+  ApiVideosIdCommentsIndexRouteImport.update({
+    id: '/api/videos/$id/comments/',
+    path: '/api/videos/$id/comments/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiVideosIdCommentsCommentIdRoute =
+  ApiVideosIdCommentsCommentIdRouteImport.update({
+    id: '/api/videos/$id/comments/$commentId',
+    path: '/api/videos/$id/comments/$commentId',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiVideosIdPinIndexRoute = ApiVideosIdPinIndexRouteImport.update({
@@ -432,9 +435,9 @@ export interface FileRoutesByFullPath {
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
   '/record/editor-frame': typeof RecordEditorFrameRoute
+  '/watch/$id': typeof WatchIdRoute
   '/blogs/': typeof BlogsIndexRoute
   '/d/': typeof DIndexRoute
-  '/watch/$id': typeof WatchWatchIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/billing/cancel': typeof ApiBillingCancelRoute
@@ -465,7 +468,6 @@ export interface FileRoutesByFullPath {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
-  '/api/videos/$id/comments': typeof ApiVideosIdCommentsRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
   '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
@@ -474,7 +476,9 @@ export interface FileRoutesByFullPath {
   '/api/videos/$id/': typeof ApiVideosIdIndexRoute
   '/api/workspace/$workspaceId/': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members/': typeof ApiWorkspaceMembersIndexRoute
+  '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/videos/$id/comments/': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin/': typeof ApiVideosIdPinIndexRoute
 }
 export interface FileRoutesByTo {
@@ -497,9 +501,9 @@ export interface FileRoutesByTo {
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
   '/record/editor-frame': typeof RecordEditorFrameRoute
+  '/watch/$id': typeof WatchIdRoute
   '/blogs': typeof BlogsIndexRoute
   '/d': typeof DIndexRoute
-  '/watch/$id': typeof WatchWatchIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/billing/cancel': typeof ApiBillingCancelRoute
@@ -530,7 +534,6 @@ export interface FileRoutesByTo {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
-  '/api/videos/$id/comments': typeof ApiVideosIdCommentsRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
   '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
@@ -539,14 +542,15 @@ export interface FileRoutesByTo {
   '/api/videos/$id': typeof ApiVideosIdIndexRoute
   '/api/workspace/$workspaceId': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members': typeof ApiWorkspaceMembersIndexRoute
+  '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/videos/$id/comments': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin': typeof ApiVideosIdPinIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
-  '/_watch': typeof WatchRouteWithChildren
   '/account': typeof AccountRoute
   '/connect': typeof ConnectRoute
   '/d': typeof DRouteWithChildren
@@ -566,9 +570,9 @@ export interface FileRoutesById {
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
   '/record/editor-frame': typeof RecordEditorFrameRoute
+  '/watch/$id': typeof WatchIdRoute
   '/blogs/': typeof BlogsIndexRoute
   '/d/': typeof DIndexRoute
-  '/_watch/watch/$id': typeof WatchWatchIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/billing/cancel': typeof ApiBillingCancelRoute
@@ -599,7 +603,6 @@ export interface FileRoutesById {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
-  '/api/videos/$id/comments': typeof ApiVideosIdCommentsRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
   '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
@@ -608,7 +611,9 @@ export interface FileRoutesById {
   '/api/videos/$id/': typeof ApiVideosIdIndexRoute
   '/api/workspace/$workspaceId/': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members/': typeof ApiWorkspaceMembersIndexRoute
+  '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/videos/$id/comments/': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin/': typeof ApiVideosIdPinIndexRoute
 }
 export interface FileRouteTypes {
@@ -634,9 +639,9 @@ export interface FileRouteTypes {
     | '/embed/$id'
     | '/invite/$token'
     | '/record/editor-frame'
+    | '/watch/$id'
     | '/blogs/'
     | '/d/'
-    | '/watch/$id'
     | '/api/auth/$'
     | '/api/auth/signup'
     | '/api/billing/cancel'
@@ -667,7 +672,6 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
-    | '/api/videos/$id/comments'
     | '/api/videos/$id/export'
     | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
@@ -676,7 +680,9 @@ export interface FileRouteTypes {
     | '/api/videos/$id/'
     | '/api/workspace/$workspaceId/'
     | '/api/workspace/members/'
+    | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/videos/$id/comments/'
     | '/api/videos/$id/pin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -699,9 +705,9 @@ export interface FileRouteTypes {
     | '/embed/$id'
     | '/invite/$token'
     | '/record/editor-frame'
+    | '/watch/$id'
     | '/blogs'
     | '/d'
-    | '/watch/$id'
     | '/api/auth/$'
     | '/api/auth/signup'
     | '/api/billing/cancel'
@@ -732,7 +738,6 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
-    | '/api/videos/$id/comments'
     | '/api/videos/$id/export'
     | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
@@ -741,13 +746,14 @@ export interface FileRouteTypes {
     | '/api/videos/$id'
     | '/api/workspace/$workspaceId'
     | '/api/workspace/members'
+    | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/videos/$id/comments'
     | '/api/videos/$id/pin'
   id:
     | '__root__'
     | '/'
     | '/_auth'
-    | '/_watch'
     | '/account'
     | '/connect'
     | '/d'
@@ -767,9 +773,9 @@ export interface FileRouteTypes {
     | '/embed/$id'
     | '/invite/$token'
     | '/record/editor-frame'
+    | '/watch/$id'
     | '/blogs/'
     | '/d/'
-    | '/_watch/watch/$id'
     | '/api/auth/$'
     | '/api/auth/signup'
     | '/api/billing/cancel'
@@ -800,7 +806,6 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
-    | '/api/videos/$id/comments'
     | '/api/videos/$id/export'
     | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
@@ -809,14 +814,15 @@ export interface FileRouteTypes {
     | '/api/videos/$id/'
     | '/api/workspace/$workspaceId/'
     | '/api/workspace/members/'
+    | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/videos/$id/comments/'
     | '/api/videos/$id/pin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
-  WatchRoute: typeof WatchRouteWithChildren
   AccountRoute: typeof AccountRoute
   ConnectRoute: typeof ConnectRoute
   DRoute: typeof DRouteWithChildren
@@ -833,6 +839,7 @@ export interface RootRouteChildren {
   EmbedIdRoute: typeof EmbedIdRoute
   InviteTokenRoute: typeof InviteTokenRoute
   RecordEditorFrameRoute: typeof RecordEditorFrameRoute
+  WatchIdRoute: typeof WatchIdRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAuthSignupRoute: typeof ApiAuthSignupRoute
@@ -862,7 +869,6 @@ export interface RootRouteChildren {
   ApiExtensionPairApproveRoute: typeof ApiExtensionPairApproveRoute
   ApiExtensionPairInitRoute: typeof ApiExtensionPairInitRoute
   ApiExtensionPairStatusRoute: typeof ApiExtensionPairStatusRoute
-  ApiVideosIdCommentsRoute: typeof ApiVideosIdCommentsRoute
   ApiVideosIdExportRoute: typeof ApiVideosIdExportRoute
   ApiWorkspaceWorkspaceIdLeaveRoute: typeof ApiWorkspaceWorkspaceIdLeaveRoute
   ApiWorkspaceMembersUserIdRoute: typeof ApiWorkspaceMembersUserIdRoute
@@ -871,7 +877,9 @@ export interface RootRouteChildren {
   ApiVideosIdIndexRoute: typeof ApiVideosIdIndexRoute
   ApiWorkspaceWorkspaceIdIndexRoute: typeof ApiWorkspaceWorkspaceIdIndexRoute
   ApiWorkspaceMembersIndexRoute: typeof ApiWorkspaceMembersIndexRoute
+  ApiVideosIdCommentsCommentIdRoute: typeof ApiVideosIdCommentsCommentIdRoute
   ApiVideosIdPinVerifyRoute: typeof ApiVideosIdPinVerifyRoute
+  ApiVideosIdCommentsIndexRoute: typeof ApiVideosIdCommentsIndexRoute
   ApiVideosIdPinIndexRoute: typeof ApiVideosIdPinIndexRoute
 }
 
@@ -889,13 +897,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_watch': {
-      id: '/_watch'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof WatchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account': {
@@ -1045,12 +1046,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecordEditorFrameRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_watch/watch/$id': {
-      id: '/_watch/watch/$id'
+    '/watch/$id': {
+      id: '/watch/$id'
       path: '/watch/$id'
       fullPath: '/watch/$id'
-      preLoaderRoute: typeof WatchWatchIdRouteImport
-      parentRoute: typeof WatchRoute
+      preLoaderRoute: typeof WatchIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -1283,13 +1284,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVideosIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/videos/$id/comments': {
-      id: '/api/videos/$id/comments'
-      path: '/api/videos/$id/comments'
-      fullPath: '/api/videos/$id/comments'
-      preLoaderRoute: typeof ApiVideosIdCommentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/videos/$id/export': {
       id: '/api/videos/$id/export'
       path: '/api/videos/$id/export'
@@ -1325,6 +1319,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWorkspaceMembersUserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/videos/$id/comments/': {
+      id: '/api/videos/$id/comments/'
+      path: '/api/videos/$id/comments'
+      fullPath: '/api/videos/$id/comments/'
+      preLoaderRoute: typeof ApiVideosIdCommentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/videos/$id/comments/$commentId': {
+      id: '/api/videos/$id/comments/$commentId'
+      path: '/api/videos/$id/comments/$commentId'
+      fullPath: '/api/videos/$id/comments/$commentId'
+      preLoaderRoute: typeof ApiVideosIdCommentsCommentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/videos/$id/pin/': {
       id: '/api/videos/$id/pin/'
       path: '/api/videos/$id/pin'
@@ -1354,16 +1362,6 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
-interface WatchRouteChildren {
-  WatchWatchIdRoute: typeof WatchWatchIdRoute
-}
-
-const WatchRouteChildren: WatchRouteChildren = {
-  WatchWatchIdRoute: WatchWatchIdRoute,
-}
-
-const WatchRouteWithChildren = WatchRoute._addFileChildren(WatchRouteChildren)
-
 interface DRouteChildren {
   DWorkspaceRoute: typeof DWorkspaceRoute
   DIndexRoute: typeof DIndexRoute
@@ -1383,7 +1381,6 @@ const DRouteWithChildren = DRoute._addFileChildren(DRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
-  WatchRoute: WatchRouteWithChildren,
   AccountRoute: AccountRoute,
   ConnectRoute: ConnectRoute,
   DRoute: DRouteWithChildren,
@@ -1400,6 +1397,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmbedIdRoute: EmbedIdRoute,
   InviteTokenRoute: InviteTokenRoute,
   RecordEditorFrameRoute: RecordEditorFrameRoute,
+  WatchIdRoute: WatchIdRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAuthSignupRoute: ApiAuthSignupRoute,
@@ -1429,7 +1427,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiExtensionPairApproveRoute: ApiExtensionPairApproveRoute,
   ApiExtensionPairInitRoute: ApiExtensionPairInitRoute,
   ApiExtensionPairStatusRoute: ApiExtensionPairStatusRoute,
-  ApiVideosIdCommentsRoute: ApiVideosIdCommentsRoute,
   ApiVideosIdExportRoute: ApiVideosIdExportRoute,
   ApiWorkspaceWorkspaceIdLeaveRoute: ApiWorkspaceWorkspaceIdLeaveRoute,
   ApiWorkspaceMembersUserIdRoute: ApiWorkspaceMembersUserIdRoute,
@@ -1438,7 +1435,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiVideosIdIndexRoute: ApiVideosIdIndexRoute,
   ApiWorkspaceWorkspaceIdIndexRoute: ApiWorkspaceWorkspaceIdIndexRoute,
   ApiWorkspaceMembersIndexRoute: ApiWorkspaceMembersIndexRoute,
+  ApiVideosIdCommentsCommentIdRoute: ApiVideosIdCommentsCommentIdRoute,
   ApiVideosIdPinVerifyRoute: ApiVideosIdPinVerifyRoute,
+  ApiVideosIdCommentsIndexRoute: ApiVideosIdCommentsIndexRoute,
   ApiVideosIdPinIndexRoute: ApiVideosIdPinIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,9 +1,11 @@
 export function WatchSkeleton() {
   return (
-    <div className="mx-auto max-w-4xl">
-      <div className="h-8 w-64 animate-pulse rounded bg-black/[.08]" />
-      <div className="mt-3 h-5 w-48 animate-pulse rounded bg-black/[.08]" />
-      <div className="mt-5 aspect-video w-full animate-pulse rounded-2xl bg-black/[.08]" />
+    <div className="min-h-dvh bg-white p-4 md:p-9">
+      <div className="mx-auto max-w-[1280px] animate-pulse">
+        <div className="bg-fog aspect-video w-full rounded-[20px] md:w-2/3 md:rounded-[28px]" />
+        <div className="bg-fog mt-6 h-10 w-72 max-w-full rounded-full" />
+        <div className="bg-fog mt-3 h-6 w-48 rounded-full" />
+      </div>
     </div>
   )
 }

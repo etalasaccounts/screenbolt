@@ -3,7 +3,7 @@ import { useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { ApiClientError, apiPut } from '#/shared/http/api-fetch'
+import { apiPut } from '#/shared/http/api-fetch'
 
 // Click-to-rename title on /watch/$id, editable for the video's owner only.
 // The page reads the video in its route loader, and the library in a query, so
@@ -33,11 +33,11 @@ export function VideoTitle({
     setBusy(true)
     try {
       await apiPut(`/api/videos/${videoId}`, { title: trimmed })
-      toast.success('Title updated')
+      toast.success('Renamed')
       router.invalidate()
       queryClient.invalidateQueries({ queryKey: ['videos'] })
-    } catch (err) {
-      toast.error(err instanceof ApiClientError ? err.message : 'Could not rename video')
+    } catch {
+      toast.error('Couldn’t rename that')
       setTitle(initialTitle)
     } finally {
       setBusy(false)
@@ -46,7 +46,7 @@ export function VideoTitle({
   }
 
   if (!editable) {
-    return <h1 className="text-[1.5rem] leading-tight font-normal tracking-tight md:text-[1.75rem]">{initialTitle}</h1>
+    return <h1 className="serif-title text-[36px] [overflow-wrap:anywhere] md:text-[42px]">{initialTitle}</h1>
   }
 
   if (renaming) {
@@ -65,19 +65,22 @@ export function VideoTitle({
         // biome-ignore lint/a11y/noAutofocus: The field appears because the visitor asked for it.
         autoFocus
         disabled={busy}
-        className="w-full rounded-lg border border-black/[.15] bg-white px-2 py-1 text-[1.5rem] leading-tight font-normal tracking-tight outline-none md:text-[1.75rem]"
+        aria-label="Name of the video"
+        className="serif-title bg-fog outline-cobalt -mx-3 -my-1 w-[calc(100%+24px)] rounded-[18px] px-3 py-1 text-[36px] outline-2 md:text-[42px]"
       />
     )
   }
 
   return (
-    <button
-      type="button"
-      onClick={() => setRenaming(true)}
-      title="Click to rename"
-      className="rounded-lg text-left text-[1.5rem] leading-tight font-normal tracking-tight transition-colors hover:bg-black/[.04] md:text-[1.75rem]"
-    >
-      {initialTitle}
-    </button>
+    <h1>
+      <button
+        type="button"
+        onClick={() => setRenaming(true)}
+        title="Click to rename"
+        className="serif-title hover:bg-fog focus-visible:outline-cobalt -mx-3 -my-1 cursor-text rounded-[18px] px-3 py-1 text-left text-[36px] [overflow-wrap:anywhere] transition-colors focus-visible:outline-2 md:text-[42px]"
+      >
+        {initialTitle}
+      </button>
+    </h1>
   )
 }
