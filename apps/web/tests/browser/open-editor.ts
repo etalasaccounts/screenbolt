@@ -1,13 +1,27 @@
 import { join } from 'node:path'
 import { type Download, expect, type Page } from '@playwright/test'
+import postgres from 'postgres'
 
+import { databaseUrl } from '../database-setup.ts'
 import { type Measured, measureVideo, type Sample } from './measure-video.ts'
 import { signUp } from './sign-up.ts'
 
 export const samplePath = (name: string) => join(import.meta.dirname, 'samples', name)
 
+async function giveProPlan(email: string) {
+  const database = postgres(databaseUrl, { max: 1 })
+  await database`
+    insert into subscriptions (id, user_id, plan, current_period_end)
+    select gen_random_uuid(), id, 'pro', now() + interval '30 days' from users where email = ${email}`
+  await database.end()
+}
+
 /** Records with our own recorder, in a browser that answers with a sample instead of a real recording. */
-export async function openEditor(page: Page, sample: Sample | { path: string }): Promise<void> {
+export async function openEditor(
+  page: Page,
+  sample: Sample | { path: string },
+  plan: 'free' | 'pro' = 'free',
+): Promise<void> {
   const path = typeof sample === 'string' ? samplePath(sample) : sample.path
   const type = path.endsWith('.mp4') ? 'video/mp4' : 'video/webm'
   await page.route('**/the-sample', (route) => route.fulfill({ path, contentType: type }))
@@ -28,15 +42,19 @@ export async function openEditor(page: Page, sample: Sample | { path: string }):
     }
     Object.assign(window, { MediaRecorder: SampleRecorder })
     navigator.mediaDevices.getDisplayMedia = async () => document.createElement('canvas').captureStream()
-    // Without a microphone, the recorder first asks whether to go on.
-    navigator.mediaDevices.getUserMedia = async () => new AudioContext().createMediaStreamDestination().stream
   }, type)
 
-  await signUp(page, 'Dana')
+  const email = await signUp(page, 'Dana')
+  if (plan === 'pro') await giveProPlan(email)
   await page.goto('/d?editor=new')
-  await page.waitForLoadState('networkidle')
-  await page.getByRole('button', { name: 'Record' }).first().click()
-  await page.getByRole('button', { name: 'Start recording' }).click()
+  // It has the second name in a browser without a microphone, as soon as it knows.
+  const start = page.getByRole('button', { name: /^(Start recording|Record without sound)$/ })
+  // The button works only after the scripts have loaded.
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Record' }).first().click({ timeout: 1000 })
+    await expect(start).toBeVisible({ timeout: 1000 })
+  }).toPass()
+  await start.click()
   await page.getByRole('button', { name: 'Start now' }).click()
   await page.getByRole('button', { name: 'Stop' }).click()
   await expect(page.getByRole('region', { name: 'Timeline' })).toBeVisible()

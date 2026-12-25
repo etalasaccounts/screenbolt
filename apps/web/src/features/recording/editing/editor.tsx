@@ -85,6 +85,7 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
 
   function openTool(next: Tool) {
     playback.pause()
+    done.say(null)
     setTool(next)
     setDraftCrop(next === 'crop' ? (edit.crop ?? wholePicture) : null)
   }

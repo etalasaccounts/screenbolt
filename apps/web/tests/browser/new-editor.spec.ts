@@ -34,24 +34,25 @@ async function recordAndOpenEditor(): Promise<Page> {
 
 test('someone cuts and crops a recording, and the result is what gets saved', async () => {
   const page = await recordAndOpenEditor()
-  const end = page.getByRole('slider', { name: 'End of the selection' })
+  const end = page.getByRole('slider', { name: 'End' })
   const seconds = async () => Number(await end.getAttribute('aria-valuemax'))
   const before = await seconds()
-  await page.getByRole('slider', { name: 'Start of the selection' }).press('Shift+ArrowRight')
+  const start = page.getByRole('slider', { name: 'Start' })
+  await start.press('ArrowRight')
+  await start.press('ArrowRight')
   await page.getByRole('button', { name: 'Trim video' }).click()
   await expect.poll(seconds).toBeCloseTo(before - 1, 1)
 
-  await page.getByRole('button', { name: 'Undo', exact: true }).click()
+  await page.getByRole('button', { name: 'Undo', exact: true }).first().click()
   await expect.poll(seconds).toBeCloseTo(before, 1)
   await page.getByRole('button', { name: 'Redo', exact: true }).click()
 
   await page.getByRole('button', { name: 'Crop', exact: true }).click()
-  await page.getByRole('button', { name: 'Bottom right corner' }).press('Shift+ArrowLeft')
+  await page.getByRole('button', { name: 'Move the bottom right corner' }).press('ArrowLeft')
   const crop = page.getByRole('region', { name: 'Crop' })
   const [width = 0, height = 0] = ((await crop.getByText(/^\d+ by \d+$/).textContent()) ?? '').split(' by ').map(Number)
   await crop.getByRole('button', { name: 'Crop' }).click()
 
-  // Another page cannot see the video, so the browser itself measures what is about to be sent.
   await page.route('**/api/upload**', () => {})
   const saved = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Save changes' }).click()

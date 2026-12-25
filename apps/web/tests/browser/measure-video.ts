@@ -56,6 +56,10 @@ export function measureVideo(page: Page, bytes: Buffer, type: string): Promise<M
       const seeked = until('seeked')
       video.currentTime = time
       await seeked
+      // "seeked" can come a moment before the new picture is there. The browser decodes this one itself.
+      await video.play()
+      await new Promise((resolve) => video.requestVideoFrameCallback(resolve))
+      video.pause()
       context?.drawImage(video, 0, 0)
       colours.push(colourAt(canvas.width / 4))
       rightEdge ||= colourAt(canvas.width - 4)

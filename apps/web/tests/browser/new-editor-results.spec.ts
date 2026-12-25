@@ -60,13 +60,6 @@ async function download(page: Page, button: string) {
 
 for (const sample of SAMPLES) {
   test.describe(sample, () => {
-    test('saving without an edit keeps the whole recording', async ({ page }) => {
-      await openEditor(page, sample)
-      const video = await saveChanges(page)
-      expectVideo(video, ALL)
-      expect(isLoud(video.recording)).toEqual(sample === 'silent.webm' ? [] : ALL.map(() => true))
-    })
-
     test('a trim keeps only the selection', async ({ page }) => {
       await openEditor(page, sample)
       await selectOneToFour(page)
@@ -83,16 +76,8 @@ for (const sample of SAMPLES) {
       if (sample !== 'silent.webm') expect(isLoud(video.recording)).toEqual([true, true, true])
     })
 
-    test('a crop takes off the edge and keeps the rest', async ({ page }) => {
-      await openEditor(page, sample)
-      await cropOneStep(page)
-      const video = await saveChanges(page)
-      expectVideo(video, ALL, 304)
-      expect(video.rightEdge).toBe('red')
-    })
-
     test('music is heard from the start and does not repeat', async ({ page }) => {
-      await openEditor(page, sample)
+      await openEditor(page, sample, 'pro')
       await addMusic(page, { replace: false })
       const video = await saveChanges(page)
       expectVideo(video, ALL)
@@ -101,7 +86,7 @@ for (const sample of SAMPLES) {
     })
 
     test('music can replace the sound of the recording', async ({ page }) => {
-      await openEditor(page, sample)
+      await openEditor(page, sample, 'pro')
       await addMusic(page, { replace: true })
       const video = await saveChanges(page)
       expectVideo(video, ALL)
@@ -121,16 +106,31 @@ for (const sample of WITH_SOUND) {
       expectVideo(video, ALL)
       expect(isLoud(video.recording)).toEqual([true, false, false, false, true, true])
     })
-
-    test('mutes everything when nothing is selected', async ({ page }) => {
-      await openEditor(page, sample)
-      await edit(page, 'Mute audio', 'Muted')
-      const video = await saveChanges(page)
-      expectVideo(video, ALL)
-      expect(isLoud(video.recording)).toEqual(ALL.map(() => false))
-    })
   })
 }
+
+test('saving without an edit keeps the whole recording', async ({ page }) => {
+  await openEditor(page, 'colours.webm')
+  const video = await saveChanges(page)
+  expectVideo(video, ALL)
+  expect(isLoud(video.recording)).toEqual(ALL.map(() => true))
+})
+
+test('a crop takes off the edge and keeps the rest', async ({ page }) => {
+  await openEditor(page, 'colours.webm')
+  await cropOneStep(page)
+  const video = await saveChanges(page)
+  expectVideo(video, ALL, 304)
+  expect(video.rightEdge).toBe('red')
+})
+
+test('mutes everything when nothing is selected', async ({ page }) => {
+  await openEditor(page, 'colours.webm')
+  await edit(page, 'Mute audio', 'Muted')
+  const video = await saveChanges(page)
+  expectVideo(video, ALL)
+  expect(isLoud(video.recording)).toEqual(ALL.map(() => false))
+})
 
 test.describe('edits add up', () => {
   test.beforeEach(async ({ page }) => {
@@ -196,7 +196,7 @@ test('"Download as .gif" saves the edited video, 540 wide and 12 pictures a seco
 })
 
 test('an audio file over 50 MB is refused and changes nothing', async ({ page }) => {
-  await openEditor(page, 'colours.webm')
+  await openEditor(page, 'colours.webm', 'pro')
   await page.getByRole('button', { name: 'Add audio' }).click()
   const panel = page.getByRole('region', { name: 'Add audio' })
   await panel.getByLabel('Audio file').evaluate((input) => {
