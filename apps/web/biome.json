@@ -7,15 +7,7 @@
     "root": "../.."
   },
   "files": {
-    "includes": [
-      "**",
-      "!**/*.gen.ts",
-      "!public/assets/vendor",
-      "!drizzle",
-      "!docs/design.html",
-      "!src/features/blog/posts.json",
-      "!**/*.svg"
-    ]
+    "includes": ["**", "!**/*.gen.ts", "!drizzle", "!docs/design.html", "!src/features/blog/posts.json", "!**/*.svg"]
   },
   "formatter": {
     "indentStyle": "space",

@@ -20,12 +20,11 @@ These instructions apply to people and AI agents equally.
 
 ## Where code goes
 
-| Path                    | Contains                                                               | May import          |
-| ----------------------- | ---------------------------------------------------------------------- | ------------------- |
-| `src/routes`            | One file per URL or endpoint: input, session, metadata, composition    | features, shared    |
-| `src/features`          | One folder per business capability, with its UI, data, logic and tests | own feature, shared |
-| `src/shared`            | Code that two or more features use                                     | shared              |
-| `../../packages/editor` | The video editor that this app shares with the extension               | nothing from `src`  |
+| Path           | Contains                                                               | May import          |
+| -------------- | ---------------------------------------------------------------------- | ------------------- |
+| `src/routes`   | One file per URL or endpoint: input, session, metadata, composition    | features, shared    |
+| `src/features` | One folder per business capability, with its UI, data, logic and tests | own feature, shared |
+| `src/shared`   | Code that two or more features use                                     | shared              |
 
 Features never import each other. A route combines them and passes data between them, as `src/routes/api/videos/$id/export.ts` does.
 

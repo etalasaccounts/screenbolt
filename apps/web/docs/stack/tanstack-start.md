@@ -13,7 +13,6 @@ Before that, `pnpm build:feedback` writes the script for client websites into `p
 - `src/routeTree.gen.ts` is generated. Commit it, and never edit it.
 - `vite.config.ts` sets time limits and the `frame-ancestors` header per path. `vercel.json` sets the daily job and the build command.
 - A deployment to production runs the waiting migrations after the build and before the new version is online. The old version still runs at that moment, so a migration must work with it too. See `scripts/build-on-vercel.sh`.
-- `packages/editor` has no packages of its own. Add each package that it imports to `EDITOR_PACKAGES` in `vite.config.ts`.
 
 ## Pages
 

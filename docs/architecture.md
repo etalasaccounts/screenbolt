@@ -17,7 +17,7 @@ screenbolt-new/
 │  ├── web/     TanStack Start app — own package.json, own node_modules
 │  └── extension/   Chrome extension — own package.json, own node_modules, own webpack build
 ├── packages/
-│  └── editor/    Shared recording-editor UI + video-processing ops (see "Shared code")
+│  └── editor/    Editor of the extension: UI + video-processing ops
 ├── docs/
 │  ├── architecture.md  (this file)
 │  └── roadmap.md
@@ -25,11 +25,9 @@ screenbolt-new/
 ```
 
 Still no Turborepo/Nx/npm-workspaces-for-installing — `packages/editor` is
-plain source with no build step or `package.json` of its own. Each app
-resolves it via a path alias in its own bundler config (`resolve.alias`
-in `vite.config.ts` and in `webpack.config.js`), not an
-npm dependency. This keeps both apps' installs and `node_modules` fully
-independent — only module resolution is shared.
+plain source with no build step or `package.json` of its own. The extension
+resolves it via a path alias in `webpack.config.js`, not an npm dependency.
+Both apps' installs and `node_modules` are fully independent.
 
 ## Separation
 
@@ -58,6 +56,8 @@ Code is grouped by capability, and dependencies point one way: `src/routes` → 
 **apps/extension:** Chrome Manifest V3, webpack, React 18, fabric.js (canvas), mediabunny (encoding), Radix UI.
 
 ## Shared Code: `packages/editor`
+
+**Since December 2026 only the extension uses this folder.** The web app has [its own editor](../apps/web/docs/decisions/0008-own-video-editor.md), so what this section says about the web app is history.
 
 The video editor (trim, cut, crop, mute, add audio) is shared between both apps. Each app provides its own I/O adapter:
 

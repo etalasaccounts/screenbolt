@@ -37,7 +37,7 @@ export async function openEditor(
 
   const email = await signUp(page, 'Dana')
   if (plan === 'premium') await givePremium(email, 1)
-  await page.goto('/d?editor=new')
+  await page.goto('/d')
   // It has the second name in a browser without a microphone, as soon as it knows.
   const start = page.getByRole('button', { name: /^(Start recording|Record without sound)$/ })
   // The button works only after the scripts have loaded.
