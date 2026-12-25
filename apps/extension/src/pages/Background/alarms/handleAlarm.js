@@ -21,7 +21,7 @@ import {
   PAIRING_POLL_ALARM,
 } from "./alarmConstants";
 import { runPairingAlarmBackstop } from "../pairing/pairingClient";
-import { checkDurationLimit } from "../recording/recordingLimits.js";
+import { remainingRecordingMs } from "../recording/recordingLimits.js";
 
 export { FIRST_CHUNK_WATCHDOG_ALARM, RECORDER_KEEPALIVE_ALARM };
 
@@ -88,6 +88,42 @@ const handleTabMessaging = async (tab) => {
   }
 };
 
+// Alarms fire at most every 30 seconds, so a timer covers the last stretch.
+const LIMIT_TIMER_WINDOW_MS = 60_000;
+let limitTimer = null;
+
+/** Stops a recording that reached the plan's time limit. Returns true if it did. */
+const enforceDurationLimit = async () => {
+  const state = await chrome.storage.local.get([
+    "recording",
+    "planLimits",
+    "recordingStartTime",
+    "paused",
+    "pausedAt",
+    "totalPausedMs",
+  ]);
+  if (!state.recording) return false;
+
+  const remaining = remainingRecordingMs(state, Date.now());
+  clearTimeout(limitTimer);
+  if (remaining > 0) {
+    if (remaining < LIMIT_TIMER_WINDOW_MS) {
+      limitTimer = setTimeout(enforceDurationLimit, remaining);
+    }
+    return false;
+  }
+
+  stopRecording();
+  const minutes = Math.round((state.planLimits?.maxDurationSeconds ?? 300) / 60);
+  chrome.notifications.create({
+    type: "basic",
+    iconUrl: chrome.runtime.getURL("assets/img/icon-128.png"),
+    title: chrome.i18n.getMessage("recordingLimitTitle"),
+    message: chrome.i18n.getMessage("recordingLimitMessage", [String(minutes)]),
+  });
+  return true;
+};
+
 // Coalesce stacked post-wake alarm ticks to one per 30s.
 let _lastKeepaliveTickAt = 0;
 
@@ -140,27 +176,7 @@ export const handleAlarm = async (alarm) => {
       });
     } catch {}
 
-    // Duration limit enforcement: check elapsed time against plan limits on every tick.
-    if (snap.recording) {
-      try {
-        const { planLimits, recordingStartTime } = await chrome.storage.local.get([
-          "planLimits",
-          "recordingStartTime",
-        ]);
-        const maxDuration = planLimits?.maxDurationSeconds ?? 300;
-        if (recordingStartTime && checkDurationLimit(Number(recordingStartTime), maxDuration)) {
-          stopRecording();
-          const minutes = Math.round(maxDuration / 60);
-          chrome.notifications.create({
-            type: "basic",
-            iconUrl: "assets/logo.png",
-            title: "Recording limit reached",
-            message: `Your plan allows recordings up to ${minutes} minute${minutes !== 1 ? "s" : ""}. Upgrade to record longer.`,
-          });
-          return;
-        }
-      } catch {}
-    }
+    if (snap.recording && (await enforceDurationLimit())) return;
 
     const WATCHDOG_STALE_MS = 90_000; // chunks arrive every 2s; 45x headroom
     const notReady = !snap.firstChunkAt;

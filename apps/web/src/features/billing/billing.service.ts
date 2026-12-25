@@ -7,7 +7,7 @@ import {
   upsertSubscription,
 } from '#/shared/db/subscriptions.queries.server'
 import { createSnapToken, getTransactionStatus, isSuccessfulTransaction, verifyWebhookSignature } from './midtrans'
-import { getPlanLimits, getUserPlan } from './plans'
+import { getPlanLimits, getUserPlan, type PlanLimits } from './plans'
 import { countUserVideos } from './quota.queries.server'
 
 const PLAN_PRICES: Record<'pro' | 'business', number> = {
@@ -33,6 +33,14 @@ function parseOrderId(orderId: string) {
 export class BillingService {
   static getUserSubscription(userId: string): ReturnType<typeof getUserSubscription> {
     return getUserSubscription(userId)
+  }
+
+  /** The extension asks for this before it records. */
+  static async getUserPlanWithLimits(
+    userId: string,
+  ): Promise<{ plan: 'free' | 'pro' | 'business'; limits: PlanLimits }> {
+    const plan = await getUserPlan(userId)
+    return { plan, limits: getPlanLimits(plan) }
   }
 
   /** How much of the plan is used. The app shows it on every page. */

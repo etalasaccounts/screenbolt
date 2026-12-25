@@ -1797,6 +1797,23 @@
     "message": "This recording is too large to upload directly. Try exporting and uploading it from the Screenbolt dashboard instead.",
     "description": "Modal description when a recording exceeds the single-shot upload limit"
   },
+  "uploadRejectedModalTitle": {
+    "message": "Your plan doesn't cover this one",
+    "description": "Modal title when the server refuses a recording because of a plan limit"
+  },
+  "uploadRejectedModalDescription": {
+    "message": "Shorten the recording, delete an old one, or change your plan.",
+    "description": "Modal description when the server refuses a recording and gives no reason"
+  },
+  "recordingLimitTitle": {
+    "message": "Time's up, and your recording is safe",
+    "description": "Notification title when a recording stops at the plan's time limit"
+  },
+  "recordingLimitMessage": {
+    "message": "Your plan records up to $MINUTES$ minutes at a time.",
+    "description": "Notification text when a recording stops at the plan's time limit",
+    "placeholders": { "minutes": { "content": "$1", "example": "5" } }
+  },
   "uploadAuthModalTitle": {
     "message": "Couldn't upload to Screenbolt",
     "description": "Modal title when the device's upload token was rejected or revoked"

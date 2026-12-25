@@ -112,14 +112,16 @@
     "tabCapture",
     "scripting",
     "system.display",
-    "power"
+    "power",
+    "notifications"
   ],
   "storage": {
     "managed_schema": "schema.json"
   },
   "externally_connectable": {
     "matches": [
-      "http://localhost:3000/*"
+      "http://localhost:3000/*",
+      "https://www.screenbolt.com/*"
     ]
   },
   "optional_permissions": [

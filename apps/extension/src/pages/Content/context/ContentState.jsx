@@ -1,3 +1,4 @@
+import { HELP_URL, PERMISSIONS_HELP_URL } from "../../utils/links";
 import React, {
   createContext,
   useState,
@@ -60,10 +61,10 @@ const ContentState = (props) => {
     process.env.SCREENBOLT_ENABLE_CLOUD_FEATURES === "true";
   setTimer = setTimerInternal;
   const [URL] = useState(
-    "https://help.screenbolt.app/getting-started/77KizPC8MHVGfpKpqdux9D/why-does-screenbolt-ask-for-permissions/9AAE8zJ6iiUtCAtjn4SUT1",
+    PERMISSIONS_HELP_URL,
   );
   const [URL2] = useState(
-    "https://help.screenbolt.app/troubleshooting/9Jy5RGjNrBB42hqUdREQ7W/how-to-grant-screenbolt-permission-to-record-your-camera-and-microphone/x6U69TnrbMjy5CQ96Er2E9",
+    PERMISSIONS_HELP_URL,
   );
   const startBeepRef = useRef(null);
   const stopBeepRef = useRef(null);
@@ -772,7 +773,7 @@ const ContentState = (props) => {
         let clear = null;
         let clearAction = () => {};
         const helpURL =
-          "https://help.screenbolt.app/troubleshooting/9Jy5RGjNrBB42hqUdREQ7W/what-does-%E2%80%9Cmemory-limit-reached%E2%80%9D-mean-when-recording/8WkwHbt3puuXunYqQnyPcb";
+          HELP_URL;
 
         const response = await chrome.runtime.sendMessage({
           type: "check-restore",

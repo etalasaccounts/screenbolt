@@ -4,20 +4,13 @@
 // shape (opfs-staged file preferred, base64 fallback, IndexedDB-chunks
 // recovery fallback) so the editor's "Save" panel can offer this alongside
 // Google Drive with the same request contract.
-//
-// Uses apps/web's single-shot `POST /api/upload` (multipart `video` file +
-// `title`), matching apps/web/src/routes/api/upload/index.ts. The chunked
-// init/part/complete flow documented in docs/specs/04-integration.md is not
-// wired here -- see docs/specs/04-integration.md's status notes.
 import { base64ToUint8Array } from "../utils/base64ToUint8Array";
 import { sendMessageTab } from "../tabManagement";
 import { chunksStore } from "../recording/chunkHandler";
 import { diagEvent } from "../../utils/diagnosticLog";
 import { getDeviceToken, DEVICE_TOKEN_KEY } from "../pairing/pairingClient";
 import { WEB_APP_URL } from "../webApp/config";
-
-// Single-request ceiling on apps/web's side (MAX_SIZE in src/routes/api/upload/index.ts).
-const MAX_SINGLE_SHOT_BYTES = 500 * 1024 * 1024;
+import { sendVideo } from "./sendVideo";
 
 const sanitizeTitle = (raw) => {
   let out = String(raw ?? "");
@@ -26,17 +19,19 @@ const sanitizeTitle = (raw) => {
   return out || "Screenbolt Recording";
 };
 
-const classifyUploadError = (status, message) => {
+const classifyUploadError = (status) => {
+  if (status === 0) return "upload-network";
+  if (status === 400) return "upload-rejected";
   if (status === 401 || status === 403) return "upload-auth";
   if (status === 413) return "upload-too-large";
   if (status === 503) return "upload-not-configured";
-  if (/network|failed to fetch/i.test(String(message || ""))) {
-    return "upload-network";
-  }
   return "upload-generic";
 };
 
-const uploadBlobToWeb = async (blob, fileName, title) => {
+const toSeconds = (duration) =>
+  Number.isFinite(duration) && duration > 0 ? Math.round(duration) : null;
+
+const uploadBlobToWeb = async (blob, fileName, { title, duration }) => {
   const token = await getDeviceToken();
   if (!token) {
     return {
@@ -47,69 +42,34 @@ const uploadBlobToWeb = async (blob, fileName, title) => {
     };
   }
 
-  if (blob.size > MAX_SINGLE_SHOT_BYTES) {
-    return {
-      status: "ew",
-      url: null,
-      error: "Recording too large for single-shot upload",
-      errorCode: "upload-too-large",
-    };
-  }
-
-  const formData = new FormData();
-  formData.append("video", blob, fileName);
-  formData.append("title", sanitizeTitle(title));
-
   diagEvent("web-upload-start", { blobSize: blob.size, blobType: blob.type });
 
-  let res;
   try {
-    res = await fetch(`${WEB_APP_URL}/api/upload`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      body: formData,
+    const { url, video } = await sendVideo({
+      baseUrl: WEB_APP_URL,
+      token,
+      file: blob,
+      fileName,
+      title: sanitizeTitle(title),
+      durationSeconds: toSeconds(duration),
     });
+    diagEvent("web-upload-ok", { videoId: video?.id || null });
+    return { status: "ok", url: url || null, video: video || null };
   } catch (err) {
     const message = String(err?.message || err);
-    diagEvent("web-upload-fail", { error: message.slice(0, 120), errorCode: "upload-network" });
-    return { status: "ew", url: null, error: message, errorCode: "upload-network" };
-  }
-
-  if (!res.ok) {
-    let message = `Upload failed (${res.status})`;
-    try {
-      const body = await res.json();
-      if (body?.error) message = body.error;
-    } catch {
-      // non-JSON error body; keep the generic message
-    }
-    const errorCode = classifyUploadError(res.status, message);
-    // 401/403 means the device token was revoked or expired server-side;
-    // drop it locally so the next upload attempt prompts re-pairing instead
-    // of retrying with a token that will never work again.
+    const errorCode = classifyUploadError(err?.status);
+    // The device token was revoked or expired on the server. Drop it, so the
+    // next upload asks to connect again.
     if (errorCode === "upload-auth") {
       await chrome.storage.local.remove([DEVICE_TOKEN_KEY]);
     }
-    diagEvent("web-upload-fail", { error: String(message).slice(0, 120), errorCode, status: res.status });
+    diagEvent("web-upload-fail", {
+      error: message.slice(0, 120),
+      errorCode,
+      status: err?.status ?? null,
+    });
     return { status: "ew", url: null, error: message, errorCode };
   }
-
-  let data = null;
-  try {
-    data = await res.json();
-  } catch {
-    return {
-      status: "ew",
-      url: null,
-      error: "Malformed upload response",
-      errorCode: "upload-generic",
-    };
-  }
-
-  diagEvent("web-upload-ok", { videoId: data?.video?.id || null });
-  return { status: "ok", url: data?.url || null, video: data?.video || null };
 };
 
 const uploadedToWeb = async () => {
@@ -163,7 +123,7 @@ export const handleUploadToWeb = async (request, fallback = false) => {
         };
       }
       try {
-        response = await uploadBlobToWeb(opfsFile, fileName, request.title);
+        response = await uploadBlobToWeb(opfsFile, fileName, request);
       } finally {
         await removeStagedOpfsFile(request.opfsFileName);
       }
@@ -171,7 +131,7 @@ export const handleUploadToWeb = async (request, fallback = false) => {
       const blob = base64ToUint8Array(request.base64);
       const ext = request.isWebm ? ".webm" : ".mp4";
       const fileName = (request.title || "Screenbolt Recording") + ext;
-      response = await uploadBlobToWeb(blob, fileName, request.title);
+      response = await uploadBlobToWeb(blob, fileName, request);
     } else {
       // viewer/recovery mode: rebuild blob from IndexedDB chunks, same as
       // handleSaveToDrive's fallback path.
@@ -194,7 +154,7 @@ export const handleUploadToWeb = async (request, fallback = false) => {
       );
       const blob = new Blob(parts, { type: "video/webm" });
       const fileName = (request.title || "Screenbolt Recording") + ".webm";
-      response = await uploadBlobToWeb(blob, fileName, request.title);
+      response = await uploadBlobToWeb(blob, fileName, request);
     }
 
     if (response.status === "ok") {

@@ -40,6 +40,7 @@ import { Route as ApiBillingCancelRouteImport } from './routes/api/billing/cance
 import { Route as ApiBillingCheckoutRouteImport } from './routes/api/billing/checkout'
 import { Route as ApiBillingCronRouteImport } from './routes/api/billing/cron'
 import { Route as ApiBillingKeepRouteImport } from './routes/api/billing/keep'
+import { Route as ApiBillingPlanRouteImport } from './routes/api/billing/plan'
 import { Route as ApiBillingVerifyRouteImport } from './routes/api/billing/verify'
 import { Route as ApiBillingWebhookRouteImport } from './routes/api/billing/webhook'
 import { Route as ApiIntegrationsStatusRouteImport } from './routes/api/integrations/status'
@@ -227,6 +228,11 @@ const ApiBillingCronRoute = ApiBillingCronRouteImport.update({
 const ApiBillingKeepRoute = ApiBillingKeepRouteImport.update({
   id: '/api/billing/keep',
   path: '/api/billing/keep',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBillingPlanRoute = ApiBillingPlanRouteImport.update({
+  id: '/api/billing/plan',
+  path: '/api/billing/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiBillingVerifyRoute = ApiBillingVerifyRouteImport.update({
@@ -441,6 +447,7 @@ export interface FileRoutesByFullPath {
   '/api/billing/checkout': typeof ApiBillingCheckoutRoute
   '/api/billing/cron': typeof ApiBillingCronRoute
   '/api/billing/keep': typeof ApiBillingKeepRoute
+  '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
   '/api/integrations/status': typeof ApiIntegrationsStatusRoute
@@ -506,6 +513,7 @@ export interface FileRoutesByTo {
   '/api/billing/checkout': typeof ApiBillingCheckoutRoute
   '/api/billing/cron': typeof ApiBillingCronRoute
   '/api/billing/keep': typeof ApiBillingKeepRoute
+  '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
   '/api/integrations/status': typeof ApiIntegrationsStatusRoute
@@ -575,6 +583,7 @@ export interface FileRoutesById {
   '/api/billing/checkout': typeof ApiBillingCheckoutRoute
   '/api/billing/cron': typeof ApiBillingCronRoute
   '/api/billing/keep': typeof ApiBillingKeepRoute
+  '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
   '/api/integrations/status': typeof ApiIntegrationsStatusRoute
@@ -643,6 +652,7 @@ export interface FileRouteTypes {
     | '/api/billing/checkout'
     | '/api/billing/cron'
     | '/api/billing/keep'
+    | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
     | '/api/integrations/status'
@@ -708,6 +718,7 @@ export interface FileRouteTypes {
     | '/api/billing/checkout'
     | '/api/billing/cron'
     | '/api/billing/keep'
+    | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
     | '/api/integrations/status'
@@ -776,6 +787,7 @@ export interface FileRouteTypes {
     | '/api/billing/checkout'
     | '/api/billing/cron'
     | '/api/billing/keep'
+    | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
     | '/api/integrations/status'
@@ -840,6 +852,7 @@ export interface RootRouteChildren {
   ApiBillingCheckoutRoute: typeof ApiBillingCheckoutRoute
   ApiBillingCronRoute: typeof ApiBillingCronRoute
   ApiBillingKeepRoute: typeof ApiBillingKeepRoute
+  ApiBillingPlanRoute: typeof ApiBillingPlanRoute
   ApiBillingVerifyRoute: typeof ApiBillingVerifyRoute
   ApiBillingWebhookRoute: typeof ApiBillingWebhookRoute
   ApiIntegrationsStatusRoute: typeof ApiIntegrationsStatusRoute
@@ -1092,6 +1105,13 @@ declare module '@tanstack/react-router' {
       path: '/api/billing/keep'
       fullPath: '/api/billing/keep'
       preLoaderRoute: typeof ApiBillingKeepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/billing/plan': {
+      id: '/api/billing/plan'
+      path: '/api/billing/plan'
+      fullPath: '/api/billing/plan'
+      preLoaderRoute: typeof ApiBillingPlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/billing/verify': {
@@ -1407,6 +1427,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBillingCheckoutRoute: ApiBillingCheckoutRoute,
   ApiBillingCronRoute: ApiBillingCronRoute,
   ApiBillingKeepRoute: ApiBillingKeepRoute,
+  ApiBillingPlanRoute: ApiBillingPlanRoute,
   ApiBillingVerifyRoute: ApiBillingVerifyRoute,
   ApiBillingWebhookRoute: ApiBillingWebhookRoute,
   ApiIntegrationsStatusRoute: ApiIntegrationsStatusRoute,
