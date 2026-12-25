@@ -11,6 +11,7 @@
 | [0005: Playwright](0005-playwright.md)                                         | Accepted |
 | [0006: Content-Security-Policy](0006-content-security-policy.md)               | Accepted |
 | [0007: Screenshots of client websites](0007-screenshots-of-client-websites.md) | Accepted |
+| [0008: Our own video editor for the web app](0008-own-video-editor.md)         | Accepted |
 
 ## Template
 

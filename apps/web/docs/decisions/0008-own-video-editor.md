@@ -16,11 +16,11 @@ The web app edits recordings with `packages/editor`. That code comes from Screen
 
 Measured in Chromium on 4 processor cores without a graphics card, with one minute of 1280 by 720, for an edit and saving together:
 
-| Edit | Current editor | New editor |
-| --- | --- | --- |
-| Cut out ten seconds | 12.7 to 14.9 s | 12.3 s |
-| Crop | about 20 s | 16.9 s |
-| Mute ten seconds | 11.4 to 16.0 s | 2.3 s |
+| Edit                | Current editor                              | New editor   |
+| ------------------- | ------------------------------------------- | ------------ |
+| Cut out ten seconds | 12.7 to 14.9 s                              | 12.3 s       |
+| Crop                | about 20 s                                  | 16.9 s       |
+| Mute ten seconds    | 11.4 to 16.0 s                              | 2.3 s        |
 | Trim to ten seconds | about 0.7 s, starts up to seconds too early | 3.3 s, exact |
 
 ## Rejected options
