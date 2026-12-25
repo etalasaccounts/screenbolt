@@ -2,14 +2,14 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { apiPost } from '#/shared/http/api-fetch'
+import { apiPost } from '#/shared/http/api-fetch.ts'
 import dropboxLogo from '#/shared/ui/art/dropbox.svg'
 import driveLogo from '#/shared/ui/art/google-drive.svg'
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { Notice } from '#/shared/ui/notice'
-import { Row, RowIcon } from '#/shared/ui/section'
-import { useCloudConnections } from './use-cloud-connections'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { Row, RowIcon } from '#/shared/ui/section.tsx'
+import { useCloudConnections } from './use-cloud-connections.ts'
 
 const drives = {
   drive: { name: 'Google Drive', company: 'Google', path: '/api/auth/google', logo: driveLogo },

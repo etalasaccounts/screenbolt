@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
 
-import { ApiClientError, apiFetch, apiPost, apiPut } from '#/shared/http/api-fetch'
+import { ApiClientError, apiFetch, apiPost, apiPut } from '#/shared/http/api-fetch.ts'
 
 const providers = { drive: 'Google Drive', dropbox: 'Dropbox' }
 

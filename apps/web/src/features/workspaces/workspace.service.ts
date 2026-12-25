@@ -1,12 +1,17 @@
-import { ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors'
-import { createInvite, findActiveInvite, getInviteByToken, getInvitePreview } from './workspace-invites.queries.server'
+import { ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors.ts'
+import {
+  createInvite,
+  findActiveInvite,
+  getInviteByToken,
+  getInvitePreview,
+} from './workspace-invites.queries.server.ts'
 import {
   addWorkspaceMember,
   getWorkspaceMemberRole,
   isWorkspaceMember,
   listWorkspaceMembers,
   removeWorkspaceMember,
-} from './workspace-members.queries.server'
+} from './workspace-members.queries.server.ts'
 import {
   createWorkspace,
   deleteWorkspace,
@@ -14,7 +19,7 @@ import {
   getWorkspacesForUser,
   renameWorkspace,
   setActiveWorkspace,
-} from './workspaces.queries.server'
+} from './workspaces.queries.server.ts'
 
 export interface WorkspaceData {
   id: string

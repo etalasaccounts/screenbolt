@@ -2,12 +2,12 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef } from 'react'
 
-import { CheckoutDialog } from './checkout/checkout-dialog'
-import type { PaymentSettings } from './checkout/payment-window'
-import { useCheckout } from './checkout/use-checkout'
-import { PaidPlanView } from './paid-plan'
-import { PlanList } from './plan-list'
-import { type PaidPlan, planOffers } from './plan-offers'
+import { CheckoutDialog } from './checkout/checkout-dialog.tsx'
+import type { PaymentSettings } from './checkout/payment-window.ts'
+import { useCheckout } from './checkout/use-checkout.ts'
+import { PaidPlanView } from './paid-plan.tsx'
+import { PlanList } from './plan-list.tsx'
+import { type PaidPlan, planOffers } from './plan-offers.ts'
 
 interface PlanPageProps {
   usage: { plan: 'free' | PaidPlan; videoCount: number; maxVideos: number | null; endsAt: string | null }

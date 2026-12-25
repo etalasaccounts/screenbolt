@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { InfoIcon, WarningIcon } from './icons'
+import { InfoIcon, WarningIcon } from './icons.tsx'
 
 /** A colored box with something the person must know. `error` is for what went wrong. */
 export function Notice({ tone = 'info', children }: { tone?: 'info' | 'error'; children: ReactNode }) {

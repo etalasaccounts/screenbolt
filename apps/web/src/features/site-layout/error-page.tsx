@@ -1,8 +1,8 @@
 import type { ErrorComponentProps } from '@tanstack/react-router'
 
 import crash from '#/shared/ui/art/crash.svg'
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { MessagePage } from '#/shared/ui/message-page'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { MessagePage } from '#/shared/ui/message-page.tsx'
 
 /** Shown when a page fails to load. The cause goes to the log, not to the visitor. */
 export function ErrorPage({ reset }: ErrorComponentProps) {

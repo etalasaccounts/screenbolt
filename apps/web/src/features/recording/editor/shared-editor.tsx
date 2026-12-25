@@ -14,14 +14,14 @@
 
 // packages/editor is plain JS/JSX with `allowJs` on, so these resolve and
 // type-check (loosely, as `any`) without needing `@ts-expect-error`.
-import ContentState from '@screenbolt/editor/context/ContentState'
-import EditorApp from '@screenbolt/editor/EditorApp'
+import ContentState from '@screenbolt/editor/context/ContentState.jsx'
+import EditorApp from '@screenbolt/editor/EditorApp.tsx'
 import { useState } from 'react'
 
-import type { Take } from '../recording-request'
-import { installChromeShim } from './chrome-shim'
-import { createWebSaveDestination } from './save-destination-adapter'
-import { createWebVideoSource } from './video-source-adapter'
+import type { Take } from '../recording-request.ts'
+import { installChromeShim } from './chrome-shim.ts'
+import { createWebSaveDestination } from './save-destination-adapter.ts'
+import { createWebVideoSource } from './video-source-adapter.ts'
 
 interface SharedEditorProps {
   blob: Blob

@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getCurrentUser } from '#/features/accounts/session'
-import { WorkspaceService } from '#/features/workspaces/workspace.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { WorkspaceService } from '#/features/workspaces/workspace.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 export const Route = createFileRoute('/api/workspace/members/$userId')({
   server: {

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { countOf } from './count-of'
+import { countOf } from './count-of.ts'
 
 it.each([
   [0, 'No videos'],

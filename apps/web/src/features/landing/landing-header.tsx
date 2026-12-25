@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { useRef } from 'react'
-import { Logo } from '#/shared/ui/logo'
-import { Glass } from './drawings/glass'
-import { MenuIcon } from './icons'
-import { LINK_GROUPS } from './links'
+import { Logo } from '#/shared/ui/logo.tsx'
+import { Glass } from './drawings/glass.tsx'
+import { MenuIcon } from './icons.tsx'
+import { LINK_GROUPS } from './links.ts'
 
 const LINK = 'h-11 items-center px-[13px] whitespace-nowrap hover:opacity-85'
 

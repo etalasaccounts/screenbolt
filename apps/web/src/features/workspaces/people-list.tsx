@@ -2,12 +2,12 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { apiFetch, apiPost } from '#/shared/http/api-fetch'
-import { Avatar } from '#/shared/ui/avatar'
-import { Button } from '#/shared/ui/button'
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { Row } from '#/shared/ui/section'
-import { type WorkspaceMember, workspaceMembersQuery } from './use-workspace-members'
+import { apiFetch, apiPost } from '#/shared/http/api-fetch.ts'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { Button } from '#/shared/ui/button.tsx'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { Row } from '#/shared/ui/section.tsx'
+import { type WorkspaceMember, workspaceMembersQuery } from './use-workspace-members.ts'
 
 interface PeopleListProps {
   workspace: { id: string; name: string }

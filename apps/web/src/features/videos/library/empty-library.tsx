@@ -3,10 +3,10 @@ import type { ReactNode } from 'react'
 
 import chromeLogo from '#/shared/ui/art/chrome.svg'
 import firstRecording from '#/shared/ui/art/first-recording.svg'
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { RecordIcon, UploadIcon } from '#/shared/ui/icons'
-import { Message } from '#/shared/ui/message'
-import { UploadButton } from '../upload/upload-button'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { RecordIcon, UploadIcon } from '#/shared/ui/icons.tsx'
+import { Message } from '#/shared/ui/message.tsx'
+import { UploadButton } from '../upload/upload-button.tsx'
 
 /** A phone cannot record its screen, so there the words and the buttons are different. */
 export function EmptyLibrary({ onRecord }: { onRecord: () => void }) {

@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, useMatchRoute } from '@tanstack/react-router'
 
 import hill from '#/shared/ui/images/hill.jpg?w=960;1800&format=avif;webp&as=picture'
 import woman from '#/shared/ui/images/woman.webp?w=960;1800&format=avif;webp&as=picture'
-import { PhotoPage } from '#/shared/ui/photo-page'
+import { PhotoPage } from '#/shared/ui/photo-page.tsx'
 
 export const Route = createFileRoute('/_auth')({ component: AuthLayout })
 

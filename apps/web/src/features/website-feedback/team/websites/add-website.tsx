@@ -2,11 +2,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Link, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 
-import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
+import { ApiClientError, apiPost } from '#/shared/http/api-fetch.ts'
 import drawing from '#/shared/ui/art/website-feedback.svg'
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { Message } from '#/shared/ui/message'
-import type { Website } from '../../types'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { Message } from '#/shared/ui/message.tsx'
+import type { Website } from '../../types.ts'
 
 /** The start of Website feedback, and the way to add another website. */
 export function AddWebsite() {

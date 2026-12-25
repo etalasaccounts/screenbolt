@@ -1,10 +1,10 @@
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 
-import { Button } from '#/shared/ui/button'
-import { readGithubRepository } from '../../github-repository'
-import type { Website } from '../../types'
-import { useWebsiteActions } from '../use-websites'
+import { Button } from '#/shared/ui/button.tsx'
+import { readGithubRepository } from '../../github-repository.ts'
+import type { Website } from '../../types.ts'
+import { useWebsiteActions } from '../use-websites.ts'
 
 /** The repository that "Send to GitHub" opens an issue in. An empty field removes it. */
 export function GithubForm({ website }: { website: Website }) {

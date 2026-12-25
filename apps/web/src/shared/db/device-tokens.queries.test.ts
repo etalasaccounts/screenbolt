@@ -7,8 +7,8 @@ import {
   moveDeviceToken,
   revokeDeviceToken,
   touchDeviceToken,
-} from './device-tokens.queries.server'
-import { addUser, addWorkspace, emptyDatabase } from './test-records'
+} from './device-tokens.queries.server.ts'
+import { addUser, addWorkspace, emptyDatabase } from './test-records.ts'
 
 beforeEach(emptyDatabase)
 

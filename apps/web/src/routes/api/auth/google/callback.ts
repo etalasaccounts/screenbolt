@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getCookie } from '@tanstack/react-start/server'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { CloudOAuthService } from '#/features/cloud-storage/cloud-oauth.service'
-import { validateOAuthState } from '#/features/cloud-storage/oauth-state'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
-import { redirectTo } from '#/shared/http/redirect'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { CloudOAuthService } from '#/features/cloud-storage/cloud-oauth.service.ts'
+import { validateOAuthState } from '#/features/cloud-storage/oauth-state.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
+import { redirectTo } from '#/shared/http/redirect.ts'
 
 export const Route = createFileRoute('/api/auth/google/callback')({
   server: {

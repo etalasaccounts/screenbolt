@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildVideoShareMetadata } from './video-metadata'
+import { buildVideoShareMetadata } from './video-metadata.ts'
 
 const base = {
   id: 'abc',

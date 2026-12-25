@@ -1,16 +1,16 @@
 import { Link } from '@tanstack/react-router'
 import { type ReactNode, useState } from 'react'
 
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { CursorIcon } from '#/shared/ui/icons'
-import { Spinner } from '#/shared/ui/spinner'
-import type { Website } from '../../types'
-import { formatWhen } from '../format'
-import { DoubleCheckIcon } from '../icons'
-import { useWebsites } from '../use-websites'
-import { copyText } from './copy-text'
-import { makeClientLink, makeEmbedCode, makeInstructions, makeSecurityRules } from './embed-code'
-import { UnknownHostNotice } from './website-notices'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { CursorIcon } from '#/shared/ui/icons.tsx'
+import { Spinner } from '#/shared/ui/spinner.tsx'
+import type { Website } from '../../types.ts'
+import { formatWhen } from '../format.ts'
+import { DoubleCheckIcon } from '../icons.tsx'
+import { useWebsites } from '../use-websites.ts'
+import { copyText } from './copy-text.ts'
+import { makeClientLink, makeEmbedCode, makeInstructions, makeSecurityRules } from './embed-code.ts'
+import { UnknownHostNotice } from './website-notices.tsx'
 
 /** The way from an added website to the first comment. It notices the button without a reload. */
 export function WebsiteProgress({ website }: { website: Website }) {

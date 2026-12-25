@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query'
 
-import { accountQueryConfig } from '#/shared/http/query-config'
+import { accountQueryConfig } from '#/shared/http/query-config.ts'
 
 interface CloudConfig {
   drive: { configured: boolean; connected: boolean }

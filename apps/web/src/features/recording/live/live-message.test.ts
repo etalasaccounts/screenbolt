@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { liveMessage } from './live-message'
+import { liveMessage } from './live-message.ts'
 
 const live = {
   elapsedMs: 42_000,

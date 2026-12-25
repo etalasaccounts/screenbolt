@@ -1,4 +1,4 @@
-import type { FeedbackComment } from '../../types'
+import type { FeedbackComment } from '../../types.ts'
 
 /** Servers refuse long addresses, so this is the most that the text of a comment takes in one. */
 const MAX_ENCODED_LENGTH = 4000

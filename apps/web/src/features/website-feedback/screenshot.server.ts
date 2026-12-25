@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 
-import { ValidationError } from '#/shared/http/errors'
-import { isStorageConfigured, putObject } from '#/shared/storage/bunny'
-import { readImageType } from './image-type'
+import { ValidationError } from '#/shared/http/errors.ts'
+import { isStorageConfigured, putObject } from '#/shared/storage/bunny.ts'
+import { readImageType } from './image-type.ts'
 
 /** Vercel refuses a larger request. The sender makes the picture smaller until it fits. */
 const MAX_BYTES = 3 * 1024 * 1024

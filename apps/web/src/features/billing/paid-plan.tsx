@@ -1,12 +1,12 @@
 import { type ReactNode, useState } from 'react'
 import { toast } from 'sonner'
-import { formatDay, formatDayAndYear, formatShortDate } from '#/shared/format'
-import { apiPost } from '#/shared/http/api-fetch'
-import { Button } from '#/shared/ui/button'
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { CameraIcon, ClockIcon, MusicIcon } from '#/shared/ui/icons'
-import { Row, RowIcon, Section } from '#/shared/ui/section'
-import { type PaidPlan, planOffers } from './plan-offers'
+import { formatDay, formatDayAndYear, formatShortDate } from '#/shared/format.ts'
+import { apiPost } from '#/shared/http/api-fetch.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { CameraIcon, ClockIcon, MusicIcon } from '#/shared/ui/icons.tsx'
+import { Row, RowIcon, Section } from '#/shared/ui/section.tsx'
+import { type PaidPlan, planOffers } from './plan-offers.ts'
 
 interface PaidPlanViewProps {
   plan: PaidPlan

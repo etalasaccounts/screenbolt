@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import { apiPost } from '#/shared/http/api-fetch'
+import { apiPost } from '#/shared/http/api-fetch.ts'
 
 function getSessionId(): string {
   const KEY = 'sb_session_id'

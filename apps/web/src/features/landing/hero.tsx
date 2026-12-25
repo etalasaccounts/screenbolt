@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import chromeLogo from '#/shared/ui/art/chrome.svg'
-import { HeroSky } from './hero-sky'
-import { ArrowIcon, CameraLensIcon, PointerIcon, SparklesIcon } from './icons'
-import { LandingHeader } from './landing-header'
-import { ComingSoon } from './parts'
+import { HeroSky } from './hero-sky.tsx'
+import { ArrowIcon, CameraLensIcon, PointerIcon, SparklesIcon } from './icons.tsx'
+import { LandingHeader } from './landing-header.tsx'
+import { ComingSoon } from './parts.tsx'
 
 const FEATURE =
   'flex h-[46px] items-center gap-[9px] rounded-full bg-white pl-3.5 text-base whitespace-nowrap ring-1 ring-ink/10 ring-inset hover:opacity-85'

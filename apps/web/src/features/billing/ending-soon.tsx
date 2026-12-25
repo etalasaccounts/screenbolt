@@ -1,10 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 
-import { formatDay } from '#/shared/format'
-import { buttonStyle } from '#/shared/ui/button'
-import { Notice } from '#/shared/ui/notice'
-import { type PaidPlan, planOffers } from './plan-offers'
+import { formatDay } from '#/shared/format.ts'
+import { buttonStyle } from '#/shared/ui/button.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { type PaidPlan, planOffers } from './plan-offers.ts'
 
 const SHOWN_ON = 'plan-reminder-shown-on'
 const WEEK = 7 * 24 * 60 * 60 * 1000

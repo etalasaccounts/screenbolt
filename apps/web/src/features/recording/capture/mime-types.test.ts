@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { canStartMp4Recorder, pickSupportedMimeType } from './mime-types'
+import { canStartMp4Recorder, pickSupportedMimeType } from './mime-types.ts'
 
 const MP4_MIME = 'video/mp4;codecs=avc1.42E01E,mp4a.40.2'
 const WEBM_VP9_MIME = 'video/webm;codecs=vp9,opus'

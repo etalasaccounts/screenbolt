@@ -1,4 +1,4 @@
-import { Button } from '#/shared/ui/button'
+import { Button } from '#/shared/ui/button.tsx'
 
 /** For a recording that stopped by itself. The person may be in another tab, so it waits for them. */
 export function StoppedNotice({ text, onOpen }: { text: string; onOpen: () => void }) {

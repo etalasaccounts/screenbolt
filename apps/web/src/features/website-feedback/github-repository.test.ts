@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { readGithubRepository } from './github-repository'
+import { readGithubRepository } from './github-repository.ts'
 
 it.each([
   ['acme/website', 'acme/website'],

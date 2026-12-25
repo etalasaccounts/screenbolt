@@ -1,6 +1,6 @@
 import crypto from 'node:crypto'
 
-import { VENDOR_CALL_TIMEOUT_MS } from '#/shared/http/time-limits'
+import { VENDOR_CALL_TIMEOUT_MS } from '#/shared/http/time-limits.ts'
 
 const IS_PRODUCTION = process.env.MIDTRANS_IS_PRODUCTION === 'true'
 const BASE_URL = IS_PRODUCTION ? 'https://app.midtrans.com/snap/v1' : 'https://app.sandbox.midtrans.com/snap/v1'

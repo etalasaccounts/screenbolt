@@ -1,6 +1,6 @@
-import { mixAudioTracks } from './audio-mixer'
-import { fixWebmBlobDuration, loadWebmFix } from './fix-webm-duration'
-import { pickSupportedMimeType } from './mime-types'
+import { mixAudioTracks } from './audio-mixer.ts'
+import { fixWebmBlobDuration, loadWebmFix } from './fix-webm-duration.ts'
+import { pickSupportedMimeType } from './mime-types.ts'
 
 export interface Recorder {
   /** Milliseconds, without the pauses. */

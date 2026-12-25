@@ -2,11 +2,11 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getCookie } from '@tanstack/react-start/server'
 import { z } from 'zod'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { canOpenVideo } from '#/features/videos/sharing/video-access'
-import { VideoService } from '#/features/videos/video.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { canOpenVideo } from '#/features/videos/sharing/video-access.ts'
+import { VideoService } from '#/features/videos/video.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const commentSchema = z.object({
   content: z.string().min(1).max(2000),

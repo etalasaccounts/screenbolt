@@ -1,7 +1,7 @@
-import { Button } from '#/shared/ui/button'
-import { WarningIcon } from '#/shared/ui/icons'
-import { type Upload, useUploads } from '../upload/upload-provider'
-import { VideoThumbnail } from './video-thumbnail'
+import { Button } from '#/shared/ui/button.tsx'
+import { WarningIcon } from '#/shared/ui/icons.tsx'
+import { type Upload, useUploads } from '../upload/upload-provider.tsx'
+import { VideoThumbnail } from './video-thumbnail.tsx'
 
 /** A video on its way to the library. */
 export function UploadCard({ upload }: { upload: Upload }) {

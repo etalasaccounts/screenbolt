@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { websitesQuery } from '#/features/website-feedback/team/use-websites'
-import { WebsiteSetup } from '#/features/website-feedback/team/websites/website-setup'
-import { preloadQueries } from '#/shared/http/query-config'
+import { websitesQuery } from '#/features/website-feedback/team/use-websites.ts'
+import { WebsiteSetup } from '#/features/website-feedback/team/websites/website-setup.tsx'
+import { preloadQueries } from '#/shared/http/query-config.ts'
 
 export const Route = createFileRoute('/d/feedback/websites/$id')({
   loader: ({ context: { queryClient } }) => preloadQueries(queryClient, websitesQuery),

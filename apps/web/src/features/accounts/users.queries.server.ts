@@ -1,10 +1,10 @@
 /** Queries for user accounts: lookup, creation and profile updates. */
 
 import { eq } from 'drizzle-orm'
-import { db } from '#/shared/db/client'
-import { firstRow } from '#/shared/db/first-row'
-import type { User } from '#/shared/db/schema'
-import { users, workspaceMembers, workspaces } from '#/shared/db/schema'
+import { db } from '#/shared/db/client.ts'
+import { firstRow } from '#/shared/db/first-row.ts'
+import type { User } from '#/shared/db/schema.ts'
+import { users, workspaceMembers, workspaces } from '#/shared/db/schema.ts'
 
 /**
  * Find a user by email address.

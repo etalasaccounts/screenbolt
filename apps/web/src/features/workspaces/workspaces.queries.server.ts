@@ -1,8 +1,8 @@
 import { desc, eq, inArray } from 'drizzle-orm'
-import { db } from '#/shared/db/client'
-import { firstRow } from '#/shared/db/first-row'
-import { users, videos, workspaceMembers, workspaces } from '#/shared/db/schema'
-import { isWorkspaceMember } from './workspace-members.queries.server'
+import { db } from '#/shared/db/client.ts'
+import { firstRow } from '#/shared/db/first-row.ts'
+import { users, videos, workspaceMembers, workspaces } from '#/shared/db/schema.ts'
+import { isWorkspaceMember } from './workspace-members.queries.server.ts'
 
 const MAX_WORKSPACES = 100
 

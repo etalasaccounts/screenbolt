@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 
 // packages/editor needs the browser's own video tools, so it cannot be imported on the server. It renders only after the
 // parent page has handed over a recording, which never happens on the server.
-const SharedEditor = lazy(() => import('./shared-editor').then((m) => ({ default: m.SharedEditor })))
+const SharedEditor = lazy(() => import('./shared-editor.tsx').then((m) => ({ default: m.SharedEditor })))
 
 // Handshake with the parent page (src/features/recording/editor/editing-view.tsx):
 // announce readiness, then wait for the parent to hand over the just-

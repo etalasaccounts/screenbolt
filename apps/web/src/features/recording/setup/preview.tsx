@@ -1,6 +1,6 @@
 import lake from '#/shared/ui/images/lake.jpg?w=480;960&format=avif;webp&as=picture'
-import { Picture } from '#/shared/ui/picture'
-import { LiveVideo } from '../live/live-video'
+import { Picture } from '#/shared/ui/picture.tsx'
+import { LiveVideo } from '../live/live-video.tsx'
 
 /** What the recording will look like. */
 export function Preview({ source, camera }: { source: 'screen' | 'camera'; camera: MediaStream | null }) {

@@ -1,8 +1,8 @@
 import { randomBytes } from 'node:crypto'
 
-import { ConflictError, NotFoundError, ValidationError } from '#/shared/http/errors'
-import type { Website, WebsiteChanges } from './types'
-import { isHostOf, readHost, suggestName } from './website-address'
+import { ConflictError, NotFoundError, ValidationError } from '#/shared/http/errors.ts'
+import type { Website, WebsiteChanges } from './types.ts'
+import { isHostOf, readHost, suggestName } from './website-address.ts'
 import {
   addWebsite,
   countNewComments,
@@ -12,7 +12,7 @@ import {
   listWebsitesOf,
   removeWebsite,
   updateWebsite,
-} from './websites.queries.server'
+} from './websites.queries.server.ts'
 
 /** Without letters and digits that look the same, because people read it out loud. */
 const CODE_LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789'

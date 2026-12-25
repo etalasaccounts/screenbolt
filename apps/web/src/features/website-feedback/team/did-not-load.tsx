@@ -1,6 +1,6 @@
 import didNotLoad from '#/shared/ui/art/did-not-load.svg'
-import { Button } from '#/shared/ui/button'
-import { Message } from '#/shared/ui/message'
+import { Button } from '#/shared/ui/button.tsx'
+import { Message } from '#/shared/ui/message.tsx'
 
 export function FeedbackDidNotLoad({ onRetry }: { onRetry: () => void }) {
   return (

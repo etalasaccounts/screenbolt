@@ -1,8 +1,8 @@
 import githubLogo from '#/shared/ui/art/github.svg'
 import linearLogo from '#/shared/ui/art/linear.svg'
-import { DoneIcon, MailIcon, PlusIcon } from '../icons'
-import { Glass } from './glass'
-import { Bolt, Drawing, JonasAvatar, Marker, MayaAvatar } from './pieces'
+import { DoneIcon, MailIcon, PlusIcon } from '../icons.tsx'
+import { Glass } from './glass.tsx'
+import { Bolt, Drawing, JonasAvatar, Marker, MayaAvatar } from './pieces.tsx'
 import './feedback.css'
 
 const REQUEST = 'Can we use a clearer word?'

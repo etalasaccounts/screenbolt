@@ -2,8 +2,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 
-import { apiPatch } from '#/shared/http/api-fetch'
-import { Button } from '#/shared/ui/button'
+import { apiPatch } from '#/shared/http/api-fetch.ts'
+import { Button } from '#/shared/ui/button.tsx'
 
 export function NameForm({ initialName }: { initialName: string }) {
   const queryClient = useQueryClient()

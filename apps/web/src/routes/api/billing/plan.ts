@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
-import { BillingService } from '#/features/billing/billing.service'
-import { fail, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session.ts'
+import { BillingService } from '#/features/billing/billing.service.ts'
+import { fail, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 export const Route = createFileRoute('/api/billing/plan')({
   server: {

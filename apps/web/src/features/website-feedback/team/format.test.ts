@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { firstName, formatWhen, readButtonState } from './format'
+import { firstName, formatWhen, readButtonState } from './format.ts'
 
 const NOW = new Date('2026-12-24T12:00:00Z').getTime()
 const ago = (minutes: number) => new Date(NOW - minutes * 60_000).toISOString()

@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { handleAuthRequest } from '#/features/accounts/auth'
+import { handleAuthRequest } from '#/features/accounts/auth.ts'
 
 export const Route = createFileRoute('/api/auth/$')({
   server: {

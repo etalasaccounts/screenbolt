@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { TrashIcon } from '#/shared/ui/icons'
-import { Notice } from '#/shared/ui/notice'
+import { Button } from '#/shared/ui/button.tsx'
+import { TrashIcon } from '#/shared/ui/icons.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
 
 interface DeleteCommentProps {
   /** A client can be blocked. Someone from the team can’t. */

@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
-import type { LegalSection } from './privacy-content'
+import type { LegalSection } from './privacy-content.ts'
 
 export function LegalPage({
   title,

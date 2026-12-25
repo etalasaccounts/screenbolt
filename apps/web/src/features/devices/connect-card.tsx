@@ -1,10 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { type ReactNode, useState } from 'react'
 
-import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
+import { ApiClientError, apiPost } from '#/shared/http/api-fetch.ts'
 import chromeLogo from '#/shared/ui/art/chrome.svg'
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { Logo } from '#/shared/ui/logo'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { Logo } from '#/shared/ui/logo.tsx'
 
 export type ConnectState =
   'no-code' | 'unknown' | 'pending' | 'connecting' | 'connected' | 'expired' | 'approved' | 'failed'

@@ -1,11 +1,11 @@
 import lake from '#/shared/ui/images/lake.jpg?w=800;1400&format=avif;webp&as=picture'
 import feedbackArt from './art/website-feedback.svg'
-import { CardDeck, type DeckCard } from './card-deck'
-import { DoneDrawing, PickUpDrawing, PointDrawing, SendDrawing } from './drawings/feedback'
-import { Enter } from './enter'
+import { CardDeck, type DeckCard } from './card-deck.tsx'
+import { DoneDrawing, PickUpDrawing, PointDrawing, SendDrawing } from './drawings/feedback.tsx'
+import { Enter } from './enter.tsx'
 import grass from './images/grass.webp?w=627&format=avif;webp&as=picture'
 import sky from './images/sky.webp?w=627&format=avif;webp&as=picture'
-import { CardPhoto, CardTitle, DRAWING_CARD, SectionIntro, Shards } from './parts'
+import { CardPhoto, CardTitle, DRAWING_CARD, SectionIntro, Shards } from './parts.tsx'
 
 /** The photos cover 500 px in height, so even a narrow card draws them 700 px wide. */
 const PHOTO_SIZES = '(max-width: 1023px) 100vw, 700px'

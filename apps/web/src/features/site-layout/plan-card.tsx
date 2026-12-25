@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 
-import { formatDay } from '#/shared/format'
-import { UsageDots } from '#/shared/ui/usage-dots'
+import { formatDay } from '#/shared/format.ts'
+import { UsageDots } from '#/shared/ui/usage-dots.tsx'
 
 export interface PlanUsage {
   plan: 'free' | 'pro' | 'business'

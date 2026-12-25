@@ -1,10 +1,10 @@
 import { Link } from '@tanstack/react-router'
 
-import { Avatar } from '#/shared/ui/avatar'
-import type { FeedbackComment } from '../../types'
-import { firstName, formatWhen } from '../format'
-import { CommentIcon } from '../icons'
-import { PinnedScreenshot } from '../pinned-screenshot'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import type { FeedbackComment } from '../../types.ts'
+import { firstName, formatWhen } from '../format.ts'
+import { CommentIcon } from '../icons.tsx'
+import { PinnedScreenshot } from '../pinned-screenshot.tsx'
 
 export function CommentCard({ comment }: { comment: FeedbackComment }) {
   const { id, author, body, pageTitle, pin, screen, screenshotUrl, replyCount, assignee, createdAt } = comment

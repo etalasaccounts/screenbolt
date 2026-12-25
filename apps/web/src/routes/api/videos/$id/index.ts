@@ -2,12 +2,12 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getCookie } from '@tanstack/react-start/server'
 import { z } from 'zod'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { canOpenVideo } from '#/features/videos/sharing/video-access'
-import { countExternalViewers } from '#/features/videos/video'
-import { VideoService } from '#/features/videos/video.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { canOpenVideo } from '#/features/videos/sharing/video-access.ts'
+import { VideoService } from '#/features/videos/video.service.ts'
+import { countExternalViewers } from '#/features/videos/video.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const updateSchema = z.object({
   title: z.string().min(1).max(200).optional(),

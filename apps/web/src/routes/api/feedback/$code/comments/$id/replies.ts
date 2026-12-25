@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { forOtherSites, preflight, readVisitorToken } from '#/features/website-feedback/public-endpoint'
-import { VisitorService } from '#/features/website-feedback/visitor.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { forOtherSites, preflight, readVisitorToken } from '#/features/website-feedback/public-endpoint.ts'
+import { VisitorService } from '#/features/website-feedback/visitor.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const replySchema = z.object({ body: z.string().trim().min(1).max(5000) })
 const idSchema = z.uuid()

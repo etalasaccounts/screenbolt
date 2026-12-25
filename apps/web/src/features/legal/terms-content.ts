@@ -1,4 +1,4 @@
-import type { LegalSection } from './privacy-content'
+import type { LegalSection } from './privacy-content.ts'
 
 export const termsSections: LegalSection[] = [
   {

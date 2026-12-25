@@ -1,9 +1,9 @@
 import { Icon } from '@iconify/react'
 import { Link } from '@tanstack/react-router'
 
-import { Reveal } from '#/shared/ui/reveal'
-import type { BlogPostSummary } from './blog'
-import { formatPostDate } from './format-post-date'
+import { Reveal } from '#/shared/ui/reveal.tsx'
+import type { BlogPostSummary } from './blog.ts'
+import { formatPostDate } from './format-post-date.ts'
 
 export function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
   const [featured, ...rest] = posts

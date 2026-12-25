@@ -1,15 +1,15 @@
 import { type FormEvent, type ReactNode, useState } from 'react'
 
-import { formatDuration } from '#/shared/format'
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { WarningIcon } from '#/shared/ui/icons'
-import { Spinner } from '#/shared/ui/spinner'
-import { useOnline } from '#/shared/ui/use-online'
-import { DownloadIcon, LoginLockIcon, NoInternetIcon, RoomIcon } from '../icons'
-import type { RecordingUsage, Take } from '../recording-request'
-import { SavingPicture } from './saving-picture'
-import { secondsOver } from './saving-state'
-import { useSaving } from './use-saving'
+import { formatDuration } from '#/shared/format.ts'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { WarningIcon } from '#/shared/ui/icons.tsx'
+import { Spinner } from '#/shared/ui/spinner.tsx'
+import { useOnline } from '#/shared/ui/use-online.ts'
+import { DownloadIcon, LoginLockIcon, NoInternetIcon, RoomIcon } from '../icons.tsx'
+import type { RecordingUsage, Take } from '../recording-request.ts'
+import { SavingPicture } from './saving-picture.tsx'
+import { secondsOver } from './saving-state.ts'
+import { useSaving } from './use-saving.ts'
 
 interface SavingScreenProps {
   take: Take

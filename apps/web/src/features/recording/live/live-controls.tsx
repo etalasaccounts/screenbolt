@@ -1,12 +1,12 @@
 import { useState } from 'react'
 
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { useOnline } from '#/shared/ui/use-online'
-import type { RecordingUsage } from '../recording-request'
-import type { DeviceControl } from '../setup/use-device'
-import type { RecordingSession } from '../use-recording-session'
-import { ControlBar } from './control-bar'
-import { liveMessage } from './live-message'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { useOnline } from '#/shared/ui/use-online.ts'
+import type { RecordingUsage } from '../recording-request.ts'
+import type { DeviceControl } from '../setup/use-device.ts'
+import type { RecordingSession } from '../use-recording-session.ts'
+import { ControlBar } from './control-bar.tsx'
+import { liveMessage } from './live-message.ts'
 
 type LiveControlsProps = {
   session: RecordingSession

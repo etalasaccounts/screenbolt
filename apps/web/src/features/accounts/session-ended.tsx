@@ -1,8 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
-import { ApiClientError } from '#/shared/http/api-fetch'
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
+import { ApiClientError } from '#/shared/http/api-fetch.ts'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
 
 /** Asks for a new login when the server no longer knows the session of an open page. */
 export function SessionEnded() {

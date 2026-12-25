@@ -1,8 +1,8 @@
 import { createHash, randomInt, randomUUID } from 'node:crypto'
 
-import { getVideo, updateVideoPin } from '#/features/videos/videos.queries.server'
-import { addAttempt, removeAttempt } from '#/shared/db/attempts.queries.server'
-import { ApiError, TooManyRequestsError } from '#/shared/http/errors'
+import { getVideo, updateVideoPin } from '#/features/videos/videos.queries.server.ts'
+import { addAttempt, removeAttempt } from '#/shared/db/attempts.queries.server.ts'
+import { ApiError, TooManyRequestsError } from '#/shared/http/errors.ts'
 
 const ATTEMPT_WINDOW_MS = 15 * 60 * 1000
 const MAX_ATTEMPTS_PER_VISITOR = 10

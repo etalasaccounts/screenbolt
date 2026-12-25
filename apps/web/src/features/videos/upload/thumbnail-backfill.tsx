@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import { backfillThumbnail } from './backfill-thumbnail'
+import { backfillThumbnail } from './backfill-thumbnail.ts'
 
 /**
  * Rendered on the watch page only for the owner of a video that has no

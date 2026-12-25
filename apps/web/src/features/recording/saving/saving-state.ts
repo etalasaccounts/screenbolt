@@ -1,5 +1,5 @@
-import { ApiClientError } from '#/shared/http/api-fetch'
-import type { RecordingUsage } from '../recording-request'
+import { ApiClientError } from '#/shared/http/api-fetch.ts'
+import type { RecordingUsage } from '../recording-request.ts'
 
 export type Problem = 'failed' | 'logged-out' | 'no-room' | 'too-long'
 

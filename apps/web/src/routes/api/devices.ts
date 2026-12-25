@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getCurrentUser } from '#/features/accounts/session'
-import { DeviceService } from '#/features/devices/device.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { DeviceService } from '#/features/devices/device.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 export const Route = createFileRoute('/api/devices')({
   server: {

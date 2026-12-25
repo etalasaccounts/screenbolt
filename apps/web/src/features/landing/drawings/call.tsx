@@ -1,6 +1,6 @@
-import { CallCameraIcon, DoneIcon, HandIcon, HangUpIcon, MicrophoneIcon, MoreIcon, MutedIcon } from '../icons'
-import { Glass } from './glass'
-import { Bolt, Drawing } from './pieces'
+import { CallCameraIcon, DoneIcon, HandIcon, HangUpIcon, MicrophoneIcon, MoreIcon, MutedIcon } from '../icons.tsx'
+import { Glass } from './glass.tsx'
+import { Bolt, Drawing } from './pieces.tsx'
 import './call.css'
 
 const PEOPLE = [

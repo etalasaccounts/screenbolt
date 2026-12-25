@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
-import { formatDuration } from '#/shared/format'
-import { Button } from '#/shared/ui/button'
-import { PauseIcon, PlayIcon, TrashIcon } from '#/shared/ui/icons'
-import { MicrophoneIcon, MicrophoneOffIcon, WebcamIcon } from '../icons'
+import { formatDuration } from '#/shared/format.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { PauseIcon, PlayIcon, TrashIcon } from '#/shared/ui/icons.tsx'
+import { MicrophoneIcon, MicrophoneOffIcon, WebcamIcon } from '../icons.tsx'
 
 interface ControlBarProps {
   elapsedMs: number

@@ -1,9 +1,9 @@
-import { button, make } from './dom'
-import { icon } from './icons'
-import { describeElement, findElement, placePin, readPageKey, readPageName, readView } from './page'
-import type { Marks } from './screenshot'
-import type { Area, Draft, Point } from './store'
-import { type Tool, Toolbar } from './toolbar'
+import { button, make } from './dom.ts'
+import { icon } from './icons.ts'
+import { describeElement, findElement, placePin, readPageKey, readPageName, readView } from './page.ts'
+import type { Marks } from './screenshot.ts'
+import type { Area, Draft, Point } from './store.ts'
+import { type Tool, Toolbar } from './toolbar.ts'
 
 /** What the visitor pointed at, before they wrote about it. */
 export interface Target extends Marks {

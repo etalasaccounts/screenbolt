@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react'
 
-import { Button } from '#/shared/ui/button'
+import { Button } from '#/shared/ui/button.tsx'
 
 interface RenameFormProps {
   title: string

@@ -2,11 +2,11 @@ import { useRouter } from '@tanstack/react-router'
 import type { Ref } from 'react'
 import { toast } from 'sonner'
 
-import { apiFetch, apiPost } from '#/shared/http/api-fetch'
+import { apiFetch, apiPost } from '#/shared/http/api-fetch.ts'
 import noComments from '#/shared/ui/art/no-comments.svg'
-import { buttonStyle } from '#/shared/ui/button'
-import { CommentForm } from './comment-form'
-import { CommentItem, type SerializedComment } from './comment-item'
+import { buttonStyle } from '#/shared/ui/button.tsx'
+import { CommentForm } from './comment-form.tsx'
+import { CommentItem, type SerializedComment } from './comment-item.tsx'
 
 interface CommentSectionProps {
   videoId: string

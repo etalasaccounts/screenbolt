@@ -1,18 +1,18 @@
 import { randomUUID } from 'node:crypto'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records'
+import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records.ts'
 
 const storage = vi.hoisted(() => ({
   isStorageConfigured: () => true,
   putObject: vi.fn(async (pathname: string) => ({ url: `https://cdn.example.test/${pathname}`, pathname })),
   deleteObject: vi.fn(async () => undefined),
 }))
-vi.mock('#/shared/storage/bunny', () => storage)
+vi.mock('#/shared/storage/bunny.ts', () => storage)
 
-import { CommentService } from './comment.service'
-import { type VisitorComment, VisitorService } from './visitor.service'
-import { WebsiteService } from './website.service'
+import { CommentService } from './comment.service.ts'
+import { type VisitorComment, VisitorService } from './visitor.service.ts'
+import { WebsiteService } from './website.service.ts'
 
 const MAYA = 'a'.repeat(64)
 const OWEN = 'b'.repeat(64)

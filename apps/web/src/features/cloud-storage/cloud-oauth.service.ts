@@ -1,15 +1,15 @@
 /** Connects and disconnects a user's Google Drive and Dropbox accounts. */
 
-import { findUserById } from '#/shared/db/users.queries.server'
-import { ValidationError } from '#/shared/http/errors'
+import { findUserById } from '#/shared/db/users.queries.server.ts'
+import { ValidationError } from '#/shared/http/errors.ts'
 import {
   clearDropboxTokens,
   clearGoogleTokens,
   updateDropboxTokens,
   updateGoogleTokens,
-} from './cloud-tokens.queries.server'
-import { exchangeDropboxCode, generateDropboxAuthUrl, isDropboxConfigured } from './dropbox'
-import { exchangeGoogleDriveCode, generateGoogleDriveAuthUrl, isDriveConfigured } from './google-drive'
+} from './cloud-tokens.queries.server.ts'
+import { exchangeDropboxCode, generateDropboxAuthUrl, isDropboxConfigured } from './dropbox.ts'
+import { exchangeGoogleDriveCode, generateGoogleDriveAuthUrl, isDriveConfigured } from './google-drive.ts'
 
 export class CloudOAuthService {
   /**

@@ -1,12 +1,12 @@
-import '#/shared/config/zod'
+import '#/shared/config/zod.ts'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createRouter } from '@tanstack/react-router'
 import { getGlobalStartContext } from '@tanstack/react-start'
 
-import { ErrorPage } from '#/features/site-layout/error-page'
-import { NotFoundPage } from '#/features/site-layout/not-found-page'
-import { routeTree } from './routeTree.gen'
+import { ErrorPage } from '#/features/site-layout/error-page.tsx'
+import { NotFoundPage } from '#/features/site-layout/not-found-page.tsx'
+import { routeTree } from './routeTree.gen.ts'
 
 export function getRouter() {
   // One per page load in the browser, and one per request on the server, so that

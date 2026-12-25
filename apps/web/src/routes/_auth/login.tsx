@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { LoginForm } from '#/features/accounts/login/login-form'
-import { pageHead } from '#/shared/config/page-head'
-import { authSearchSchema, getLoginOptions } from './-login-options'
+import { LoginForm } from '#/features/accounts/login/login-form.tsx'
+import { pageHead } from '#/shared/config/page-head.ts'
+import { authSearchSchema, getLoginOptions } from './-login-options.ts'
 
 export const Route = createFileRoute('/_auth/login')({
   validateSearch: authSearchSchema,

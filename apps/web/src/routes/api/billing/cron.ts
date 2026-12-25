@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { BillingService } from '#/features/billing/billing.service'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { BillingService } from '#/features/billing/billing.service.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 export const Route = createFileRoute('/api/billing/cron')({
   server: {

@@ -2,12 +2,12 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Link, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 
-import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
-import { Button } from '#/shared/ui/button'
-import { TextField } from '#/shared/ui/text-field'
-import { signInWithGoogle, signInWithPassword } from '../auth-client'
-import { MIN_PASSWORD_LENGTH, passwordProblem } from '../password'
-import { GoogleButton } from './google-button'
+import { ApiClientError, apiPost } from '#/shared/http/api-fetch.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { TextField } from '#/shared/ui/text-field.tsx'
+import { signInWithGoogle, signInWithPassword } from '../auth-client.ts'
+import { MIN_PASSWORD_LENGTH, passwordProblem } from '../password.ts'
+import { GoogleButton } from './google-button.tsx'
 
 export function SignupForm({ googleEnabled, callbackUrl }: { googleEnabled: boolean; callbackUrl: string }) {
   const router = useRouter()

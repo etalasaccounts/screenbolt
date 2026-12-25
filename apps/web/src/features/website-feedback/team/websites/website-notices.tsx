@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 
-import { formatShortDate } from '#/shared/format'
-import { Button } from '#/shared/ui/button'
-import { Notice } from '#/shared/ui/notice'
-import type { Website } from '../../types'
-import { readButtonState } from '../format'
-import { useWebsiteActions, useWebsites } from '../use-websites'
+import { formatShortDate } from '#/shared/format.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import type { Website } from '../../types.ts'
+import { readButtonState } from '../format.ts'
+import { useWebsiteActions, useWebsites } from '../use-websites.ts'
 
 function Problem({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (

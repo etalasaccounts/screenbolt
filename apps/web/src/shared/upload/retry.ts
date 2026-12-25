@@ -1,6 +1,6 @@
 /** Repeats a request of an upload until it works, is cancelled, or cannot work. */
 
-import { ApiClientError } from '#/shared/http/api-fetch'
+import { ApiClientError } from '#/shared/http/api-fetch.ts'
 
 const MAX_ATTEMPTS = 8
 const MAX_BACKOFF_MS = 30_000

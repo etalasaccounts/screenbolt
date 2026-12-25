@@ -3,7 +3,7 @@ import { useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { apiPut } from '#/shared/http/api-fetch'
+import { apiPut } from '#/shared/http/api-fetch.ts'
 
 // Click-to-rename title on /watch/$id, editable for the video's owner only.
 // The page reads the video in its route loader, and the library in a query, so

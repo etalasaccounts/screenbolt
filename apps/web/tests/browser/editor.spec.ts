@@ -1,5 +1,5 @@
 import { expect, type FrameLocator, type Page, test } from '@playwright/test'
-import { signUp } from './sign-up'
+import { signUp } from './sign-up.ts'
 
 /** Opens the editor the way the recorder does, with a two second recording of a moving square. */
 async function openEditor(page: Page): Promise<FrameLocator> {

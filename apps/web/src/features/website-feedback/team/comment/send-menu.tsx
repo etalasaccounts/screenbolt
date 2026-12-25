@@ -3,13 +3,13 @@ import type { ReactNode } from 'react'
 
 import githubLogo from '#/shared/ui/art/github.svg'
 import linearLogo from '#/shared/ui/art/linear.svg'
-import { Button } from '#/shared/ui/button'
-import { LinkIcon } from '#/shared/ui/icons'
-import { MenuItem, MenuPanel, menuItemStyle, useMenu } from '#/shared/ui/menu'
-import type { FeedbackComment } from '../../types'
-import { ChevronDownIcon, MailIcon, SendIcon } from '../icons'
-import { copyText } from '../websites/copy-text'
-import { describeComment, makeSendAddresses } from './send-targets'
+import { Button } from '#/shared/ui/button.tsx'
+import { LinkIcon } from '#/shared/ui/icons.tsx'
+import { MenuItem, MenuPanel, menuItemStyle, useMenu } from '#/shared/ui/menu.tsx'
+import type { FeedbackComment } from '../../types.ts'
+import { ChevronDownIcon, MailIcon, SendIcon } from '../icons.tsx'
+import { copyText } from '../websites/copy-text.ts'
+import { describeComment, makeSendAddresses } from './send-targets.ts'
 
 interface SendMenuProps {
   comment: FeedbackComment

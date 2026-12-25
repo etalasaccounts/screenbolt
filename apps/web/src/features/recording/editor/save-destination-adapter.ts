@@ -1,4 +1,4 @@
-import type { Take } from '../recording-request'
+import type { Take } from '../recording-request.ts'
 
 // apps/web's implementation of the shared editor's "save/export destination"
 // adapter point (docs/specs/07-shared-editor.md). apps/extension's

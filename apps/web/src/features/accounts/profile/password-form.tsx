@@ -1,10 +1,10 @@
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 
-import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
-import { Button } from '#/shared/ui/button'
-import { TextField } from '#/shared/ui/text-field'
-import { MIN_PASSWORD_LENGTH, passwordProblem } from '../password'
+import { ApiClientError, apiPost } from '#/shared/http/api-fetch.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { TextField } from '#/shared/ui/text-field.tsx'
+import { MIN_PASSWORD_LENGTH, passwordProblem } from '../password.ts'
 
 export function PasswordForm() {
   const [isOpen, setOpen] = useState(false)

@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { and, eq } from 'drizzle-orm'
-import { db } from './client'
-import { deviceTokens } from './schema'
+import { db } from './client.ts'
+import { deviceTokens } from './schema.ts'
 
 export const PAIRING_TTL_MS = 10 * 60 * 1000 // 10 minutes
 

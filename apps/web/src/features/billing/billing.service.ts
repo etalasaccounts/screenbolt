@@ -5,11 +5,11 @@ import {
   getUserSubscription,
   keepSubscription,
   upsertSubscription,
-} from '#/shared/db/subscriptions.queries.server'
-import { createSnapToken, getTransactionStatus, isSuccessfulTransaction, verifyWebhookSignature } from './midtrans'
-import { getPlanLimits, getUserPlan, type PlanLimits } from './plans'
-import { RUPIAH_PRICES } from './prices'
-import { countUserVideos } from './quota.queries.server'
+} from '#/shared/db/subscriptions.queries.server.ts'
+import { createSnapToken, getTransactionStatus, isSuccessfulTransaction, verifyWebhookSignature } from './midtrans.ts'
+import { getPlanLimits, getUserPlan, type PlanLimits } from './plans.ts'
+import { RUPIAH_PRICES } from './prices.ts'
+import { countUserVideos } from './quota.queries.server.ts'
 
 const PLAN_LABELS: Record<'pro' | 'business', string> = {
   pro: 'Screenbolt Pro',

@@ -249,7 +249,7 @@ function checkRoute(absPath) {
   // --- file-level: feature service ---
   // A route calls at least one service, and may combine services of several
   // features. The "service is actually called" check is per handler, below.
-  const serviceImports = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']#\/features\/[^"']+\.service["']/g)]
+  const serviceImports = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']#\/features\/[^"']+\.service\.ts["']/g)]
   const imported = serviceImports.flatMap((m) =>
     m[1]
       .split(',')
@@ -284,7 +284,9 @@ function checkRoute(absPath) {
   ]
   if (frozenRoutes.includes(rel)) {
     // Check 1: No import of api-response functions
-    if (/import\s*\{[^}]*(?:ok|fail|handleApiError)[^}]*\}\s*from\s*["']#\/shared\/http\/api-response["']/.test(src)) {
+    if (
+      /import\s*\{[^}]*(?:ok|fail|handleApiError)[^}]*\}\s*from\s*["']#\/shared\/http\/api-response\.ts["']/.test(src)
+    ) {
       add(
         0,
         'contract-frozen',

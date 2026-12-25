@@ -1,7 +1,7 @@
-import type { SentComment } from './api'
-import { button, countOf, make, title } from './dom'
-import { icon } from './icons'
-import type { Draft } from './store'
+import type { SentComment } from './api.ts'
+import { button, countOf, make, title } from './dom.ts'
+import { icon } from './icons.ts'
+import type { Draft } from './store.ts'
 
 const STATUS = { new: 'Sent', doing: 'They’re on it', done: 'Fixed' }
 

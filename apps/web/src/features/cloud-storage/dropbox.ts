@@ -1,4 +1,4 @@
-import { VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from '#/shared/http/time-limits'
+import { VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from '#/shared/http/time-limits.ts'
 
 const APP_KEY = process.env.DROPBOX_APP_KEY
 const APP_SECRET = process.env.DROPBOX_APP_SECRET

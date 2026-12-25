@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { apiPut } from '#/shared/http/api-fetch'
-import { captureThumbnail } from '#/shared/upload/capture-thumbnail'
-import { uploadVideo } from '#/shared/upload/chunked-upload'
-import type { RecordingUsage, Take } from '../recording-request'
-import { type Problem, problemOf, secondsOver, timeLeft } from './saving-state'
+import { apiPut } from '#/shared/http/api-fetch.ts'
+import { captureThumbnail } from '#/shared/upload/capture-thumbnail.ts'
+import { uploadVideo } from '#/shared/upload/chunked-upload.ts'
+import type { RecordingUsage, Take } from '../recording-request.ts'
+import { type Problem, problemOf, secondsOver, timeLeft } from './saving-state.ts'
 
 type Saving =
   | { name: 'uploading'; percent: number; left: string | null }

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records'
-import { countUserVideos } from './quota.queries.server'
+import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records.ts'
+import { countUserVideos } from './quota.queries.server.ts'
 
 beforeEach(emptyDatabase)
 

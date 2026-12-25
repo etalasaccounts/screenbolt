@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { withPublicUrl } from './public-request'
+import { withPublicUrl } from './public-request.ts'
 
 describe('withPublicUrl', () => {
   it('uses the address from before the proxy', () => {

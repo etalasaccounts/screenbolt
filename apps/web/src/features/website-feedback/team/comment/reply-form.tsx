@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { CameraIcon, CloseIcon } from '#/shared/ui/icons'
-import { Notice } from '#/shared/ui/notice'
-import { ArrowUpIcon } from '../icons'
+import { Button } from '#/shared/ui/button.tsx'
+import { CameraIcon, CloseIcon } from '#/shared/ui/icons.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { ArrowUpIcon } from '../icons.tsx'
 
 export interface VideoReply {
   /** A recording that waits to be sent. */

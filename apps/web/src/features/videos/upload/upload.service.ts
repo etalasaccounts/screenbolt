@@ -5,8 +5,8 @@
  * (bunny.ts) and database operations to videos.queries.server.ts.
  */
 
-import { generateVideoTitleWithTimestamp } from '#/features/videos/video'
-import { createVideo } from '#/features/videos/videos.queries.server'
+import { generateVideoTitleWithTimestamp } from '#/features/videos/video.ts'
+import { createVideo } from '#/features/videos/videos.queries.server.ts'
 import {
   abortMultipartUpload,
   completeMultipartUpload,
@@ -14,7 +14,7 @@ import {
   isStorageConfigured,
   putObject,
   uploadPart,
-} from '#/shared/storage/bunny'
+} from '#/shared/storage/bunny.ts'
 
 /**
  * Result from completing a chunked upload.

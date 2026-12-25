@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Picture } from '#/shared/ui/picture'
-import { PauseIcon, PlayIcon } from './icons'
+import { Picture } from '#/shared/ui/picture.tsx'
+import { PauseIcon, PlayIcon } from './icons.tsx'
 import clouds from './images/clouds.jpg?w=828;1400;1920&format=avif;webp&as=picture'
 import largeVideo from './images/clouds.mp4'
 import smallVideo from './images/clouds-small.mp4'

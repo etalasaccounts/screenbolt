@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { stopStream } from '../capture/request-screen'
+import { stopStream } from '../capture/request-screen.ts'
 
 type Kind = 'camera' | 'microphone'
 

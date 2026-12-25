@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { UsageDots } from '#/shared/ui/usage-dots'
-import { type PaidPlan, planOffers } from './plan-offers'
-import { formatRupiah, RUPIAH_PRICES } from './prices'
+import { Button } from '#/shared/ui/button.tsx'
+import { UsageDots } from '#/shared/ui/usage-dots.tsx'
+import { type PaidPlan, planOffers } from './plan-offers.ts'
+import { formatRupiah, RUPIAH_PRICES } from './prices.ts'
 
 interface PlanListProps {
   used: number

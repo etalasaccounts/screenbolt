@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
 
-import { Avatar } from '#/shared/ui/avatar'
-import { CardIcon, DotsIcon, LogoutIcon, UserIcon } from '#/shared/ui/icons'
-import { MenuItem, MenuPanel, menuItemStyle, useMenu } from '#/shared/ui/menu'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { CardIcon, DotsIcon, LogoutIcon, UserIcon } from '#/shared/ui/icons.tsx'
+import { MenuItem, MenuPanel, menuItemStyle, useMenu } from '#/shared/ui/menu.tsx'
 
 export function AccountMenu({
   user,

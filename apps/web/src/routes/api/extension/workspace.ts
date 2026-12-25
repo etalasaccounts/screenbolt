@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
-import { DeviceService } from '#/features/devices/device.service'
-import { WebsiteService } from '#/features/website-feedback/website.service'
-import { WorkspaceService } from '#/features/workspaces/workspace.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session.ts'
+import { DeviceService } from '#/features/devices/device.service.ts'
+import { WebsiteService } from '#/features/website-feedback/website.service.ts'
+import { WorkspaceService } from '#/features/workspaces/workspace.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const switchSchema = z.object({ workspaceId: z.string().min(1) })
 

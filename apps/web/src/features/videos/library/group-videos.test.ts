@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { groupVideos } from './group-videos'
+import { groupVideos } from './group-videos.ts'
 
 /** Without a zone, so that the test gives the same answer everywhere. */
 const at = (createdAt: string) => ({ createdAt })

@@ -1,15 +1,15 @@
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import { formatShortDate } from '#/shared/format'
-import { Button } from '#/shared/ui/button'
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { TrashIcon } from '#/shared/ui/icons'
-import { RenameForm } from './rename-form'
-import { useVideoActions } from './use-video-actions'
-import type { LibraryVideo } from './use-videos'
-import { VideoMenu } from './video-menu'
-import { VideoThumbnail } from './video-thumbnail'
+import { formatShortDate } from '#/shared/format.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { TrashIcon } from '#/shared/ui/icons.tsx'
+import { RenameForm } from './rename-form.tsx'
+import { useVideoActions } from './use-video-actions.ts'
+import type { LibraryVideo } from './use-videos.ts'
+import { VideoMenu } from './video-menu.tsx'
+import { VideoThumbnail } from './video-thumbnail.tsx'
 
 interface VideoCardProps {
   video: LibraryVideo

@@ -1,8 +1,8 @@
 import * as AlertDialog from '@radix-ui/react-alert-dialog'
 import { type ReactNode, useState } from 'react'
 
-import { Button } from './button'
-import { DialogPanel, DialogText, DialogTitle } from './dialog-panel'
+import { Button } from './button.tsx'
+import { DialogPanel, DialogText, DialogTitle } from './dialog-panel.tsx'
 
 interface ConfirmDialogProps {
   isOpen: boolean

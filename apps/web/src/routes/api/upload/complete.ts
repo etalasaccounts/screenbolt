@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
-import { assertDurationAllowed, assertVideoQuota } from '#/features/billing/plans'
-import { UploadService } from '#/features/videos/upload/upload.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session.ts'
+import { assertDurationAllowed, assertVideoQuota } from '#/features/billing/plans.ts'
+import { UploadService } from '#/features/videos/upload/upload.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const completeSchema = z.object({
   uploadId: z.string().min(1),

@@ -3,12 +3,12 @@ import { createServerFn } from '@tanstack/react-start'
 import { getCookie } from '@tanstack/react-start/server'
 import { z } from 'zod'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { canOpenVideo } from '#/features/videos/sharing/video-access'
-import { VideoService } from '#/features/videos/video.service'
-import { EmbedNotFound } from '#/features/videos/watching/embed-not-found'
-import { EmbedPlayer } from '#/features/videos/watching/embed-player'
-import { pageHead } from '#/shared/config/page-head'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { canOpenVideo } from '#/features/videos/sharing/video-access.ts'
+import { VideoService } from '#/features/videos/video.service.ts'
+import { EmbedNotFound } from '#/features/videos/watching/embed-not-found.tsx'
+import { EmbedPlayer } from '#/features/videos/watching/embed-player.tsx'
+import { pageHead } from '#/shared/config/page-head.ts'
 
 const getEmbedPage = createServerFn()
   .validator(z.object({ id: z.string() }))

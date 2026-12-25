@@ -1,12 +1,12 @@
-import { Avatar } from '#/shared/ui/avatar'
-import { Button } from '#/shared/ui/button'
-import { CheckIcon } from '#/shared/ui/icons'
-import { MenuItem, MenuPanel, useMenu } from '#/shared/ui/menu'
-import { Notice } from '#/shared/ui/notice'
-import type { FeedbackComment } from '../../types'
-import { firstName } from '../format'
-import { ChevronDownIcon, NobodyIcon } from '../icons'
-import type { TeamMember } from '../use-websites'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { Button } from '#/shared/ui/button.tsx'
+import { CheckIcon } from '#/shared/ui/icons.tsx'
+import { MenuItem, MenuPanel, useMenu } from '#/shared/ui/menu.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import type { FeedbackComment } from '../../types.ts'
+import { firstName } from '../format.ts'
+import { ChevronDownIcon, NobodyIcon } from '../icons.tsx'
+import type { TeamMember } from '../use-websites.ts'
 
 interface AssigneeMenuProps {
   assignee: FeedbackComment['assignee']

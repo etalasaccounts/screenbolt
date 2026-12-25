@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { statusOfFailure } from './use-device'
+import { statusOfFailure } from './use-device.ts'
 
 it('tells a blocked device from a missing one and from one in use', () => {
   expect(statusOfFailure(new DOMException('', 'NotAllowedError'))).toBe('blocked')

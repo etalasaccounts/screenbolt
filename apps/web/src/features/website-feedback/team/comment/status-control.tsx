@@ -1,5 +1,5 @@
-import { BellIcon, DoubleCheckIcon, HistoryIcon } from '../icons'
-import type { CommentStatus } from '../use-comments'
+import { BellIcon, DoubleCheckIcon, HistoryIcon } from '../icons.tsx'
+import type { CommentStatus } from '../use-comments.ts'
 
 const choices = [
   { value: 'new', label: 'New', icon: BellIcon },

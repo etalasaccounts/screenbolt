@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ApiClientError, apiFetch, apiFetchRaw, apiPatch, apiPost, apiPut } from './api-fetch'
+import { ApiClientError, apiFetch, apiFetchRaw, apiPatch, apiPost, apiPut } from './api-fetch.ts'
 
 describe('ApiClientError', () => {
   it('is an instance of Error', () => {

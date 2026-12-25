@@ -1,4 +1,4 @@
-import { pageHead, siteImage } from '#/shared/config/page-head'
+import { pageHead, siteImage } from '#/shared/config/page-head.ts'
 
 /**
  * Link-preview metadata for a shared recording (/watch/$id).

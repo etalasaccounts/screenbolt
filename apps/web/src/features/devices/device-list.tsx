@@ -2,12 +2,12 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { apiPost } from '#/shared/http/api-fetch'
+import { apiPost } from '#/shared/http/api-fetch.ts'
 import chromeLogo from '#/shared/ui/art/chrome.svg'
-import { Button } from '#/shared/ui/button'
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { Row, RowIcon } from '#/shared/ui/section'
-import { useDeviceTokens } from './use-device-tokens'
+import { Button } from '#/shared/ui/button.tsx'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { Row, RowIcon } from '#/shared/ui/section.tsx'
+import { useDeviceTokens } from './use-device-tokens.ts'
 
 const units = [
   { name: 'day', minutes: 24 * 60 },

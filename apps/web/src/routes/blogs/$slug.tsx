@@ -2,11 +2,11 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
-import { getBlogPost, listBlogPosts, summarize } from '#/features/blog/blog'
-import { BlogArticle } from '#/features/blog/blog-article'
-import { Footer } from '#/features/site-layout/footer'
-import { SiteHeader } from '#/features/site-layout/site-header'
-import { pageHead } from '#/shared/config/page-head'
+import { getBlogPost, listBlogPosts, summarize } from '#/features/blog/blog.ts'
+import { BlogArticle } from '#/features/blog/blog-article.tsx'
+import { Footer } from '#/features/site-layout/footer.tsx'
+import { SiteHeader } from '#/features/site-layout/site-header.tsx'
+import { pageHead } from '#/shared/config/page-head.ts'
 
 // Runs on the server, so that the browser does not download every article.
 const getPostPage = createServerFn()

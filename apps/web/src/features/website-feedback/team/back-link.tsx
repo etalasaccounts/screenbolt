@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
-import { ChevronLeftIcon } from './icons'
+import { ChevronLeftIcon } from './icons.tsx'
 
 /** Back to the board, for one website when `websiteId` is set. */
 export function BackLink({ websiteId, children }: { websiteId?: string; children: string }) {

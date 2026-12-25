@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { SearchIcon } from '#/shared/ui/icons'
+import { SearchIcon } from '#/shared/ui/icons.tsx'
 
 const TYPING_PAUSE_MS = 250
 

@@ -6,10 +6,10 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors'
-import { WorkspaceService } from './workspace.service'
+import { ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors.ts'
+import { WorkspaceService } from './workspace.service.ts'
 
-vi.mock('./workspaces.queries.server', () => ({
+vi.mock('./workspaces.queries.server.ts', () => ({
   getWorkspacesForUser: vi.fn(),
   createWorkspace: vi.fn(),
   setActiveWorkspace: vi.fn(),
@@ -18,7 +18,7 @@ vi.mock('./workspaces.queries.server', () => ({
   deleteWorkspace: vi.fn(),
 }))
 
-vi.mock('./workspace-members.queries.server', () => ({
+vi.mock('./workspace-members.queries.server.ts', () => ({
   isWorkspaceMember: vi.fn(),
   addWorkspaceMember: vi.fn(),
   getWorkspaceMemberRole: vi.fn(),
@@ -26,22 +26,22 @@ vi.mock('./workspace-members.queries.server', () => ({
   removeWorkspaceMember: vi.fn(),
 }))
 
-vi.mock('./workspace-invites.queries.server', () => ({
+vi.mock('./workspace-invites.queries.server.ts', () => ({
   findActiveInvite: vi.fn(),
   createInvite: vi.fn(),
   getInviteByToken: vi.fn(),
   getInvitePreview: vi.fn(),
 }))
 
-import { createInvite, findActiveInvite, getInviteByToken } from './workspace-invites.queries.server'
+import { createInvite, findActiveInvite, getInviteByToken } from './workspace-invites.queries.server.ts'
 import {
   addWorkspaceMember,
   getWorkspaceMemberRole,
   isWorkspaceMember,
   listWorkspaceMembers,
   removeWorkspaceMember,
-} from './workspace-members.queries.server'
-import { createWorkspace, deleteWorkspace, renameWorkspace, setActiveWorkspace } from './workspaces.queries.server'
+} from './workspace-members.queries.server.ts'
+import { createWorkspace, deleteWorkspace, renameWorkspace, setActiveWorkspace } from './workspaces.queries.server.ts'
 
 const mockCreateWorkspace = vi.mocked(createWorkspace)
 const mockSetActiveWorkspace = vi.mocked(setActiveWorkspace)

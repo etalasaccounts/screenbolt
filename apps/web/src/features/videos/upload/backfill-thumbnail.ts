@@ -2,8 +2,8 @@
 // video's thumbnail. Reuses the existing endpoints: POST /api/upload-thumbnail
 // stores the image, PUT /api/videos/[id] (owner-only) points the video at it.
 // Best-effort: returns false on any failure, never throws.
-import { apiFetch, apiPut } from '#/shared/http/api-fetch'
-import { captureThumbnail } from '#/shared/upload/capture-thumbnail'
+import { apiFetch, apiPut } from '#/shared/http/api-fetch.ts'
+import { captureThumbnail } from '#/shared/upload/capture-thumbnail.ts'
 
 export async function backfillThumbnail(videoId: string, videoUrl: string): Promise<boolean> {
   try {

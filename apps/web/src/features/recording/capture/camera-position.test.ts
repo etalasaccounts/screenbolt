@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { contain, cover, placeCamera } from './camera-position'
+import { contain, cover, placeCamera } from './camera-position.ts'
 
 it('keeps the camera inside the picture in every corner', () => {
   for (const x of [0, 1]) {

@@ -1,16 +1,16 @@
 import { eq } from 'drizzle-orm'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { db } from '#/shared/db/client'
-import { pairingRequests } from '#/shared/db/schema'
-import { addUser, addWorkspace, emptyDatabase } from '#/shared/db/test-records'
+import { db } from '#/shared/db/client.ts'
+import { pairingRequests } from '#/shared/db/schema.ts'
+import { addUser, addWorkspace, emptyDatabase } from '#/shared/db/test-records.ts'
 import {
   approvePairingRequest,
   attachTokenToPairing,
   createPairingRequest,
   getPairingRequest,
   takePairingToken,
-} from './pairing.queries.server'
+} from './pairing.queries.server.ts'
 
 beforeEach(emptyDatabase)
 

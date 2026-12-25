@@ -2,10 +2,10 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { BillingService } from '#/features/billing/billing.service'
-import { PlanPage } from '#/features/billing/plan-page'
-import { SettingsHeader } from './-components/settings-header'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { BillingService } from '#/features/billing/billing.service.ts'
+import { PlanPage } from '#/features/billing/plan-page.tsx'
+import { SettingsHeader } from './-components/settings-header.tsx'
 
 const getPlanPage = createServerFn().handler(async () => {
   const user = await getCurrentUser()

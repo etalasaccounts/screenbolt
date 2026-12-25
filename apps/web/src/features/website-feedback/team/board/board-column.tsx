@@ -1,6 +1,6 @@
-import { Button } from '#/shared/ui/button'
-import type { useComments } from '../use-comments'
-import { CommentCard } from './comment-card'
+import { Button } from '#/shared/ui/button.tsx'
+import type { useComments } from '../use-comments.ts'
+import { CommentCard } from './comment-card.tsx'
 
 interface BoardColumnProps {
   title: string

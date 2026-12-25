@@ -1,19 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ValidationError } from '#/shared/http/errors'
+import { ValidationError } from '#/shared/http/errors.ts'
 
-vi.mock('#/shared/db/subscriptions.queries.server', () => ({
+vi.mock('#/shared/db/subscriptions.queries.server.ts', () => ({
   getUserSubscription: vi.fn(),
 }))
 
-vi.mock('#/shared/db/client', () => ({
+vi.mock('#/shared/db/client.ts', () => ({
   db: {
     select: vi.fn(),
   },
 }))
 
-import { db } from '#/shared/db/client'
-import { getUserSubscription } from '#/shared/db/subscriptions.queries.server'
-import { assertDurationAllowed, assertVideoQuota, getPlanLimits, getUserPlan } from './plans'
+import { db } from '#/shared/db/client.ts'
+import { getUserSubscription } from '#/shared/db/subscriptions.queries.server.ts'
+import { assertDurationAllowed, assertVideoQuota, getPlanLimits, getUserPlan } from './plans.ts'
 
 const mockGetUserSubscription = vi.mocked(getUserSubscription)
 const mockDb = vi.mocked(db)

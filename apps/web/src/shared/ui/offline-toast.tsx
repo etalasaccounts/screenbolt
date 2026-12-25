@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { toast } from 'sonner'
 
-import { OfflineIcon } from './icons'
+import { OfflineIcon } from './icons.tsx'
 
 /** Stays for as long as the browser has no connection. */
 export function OfflineToast() {

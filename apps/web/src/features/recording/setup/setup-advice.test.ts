@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { adviceFor, startLabel } from './setup-advice'
+import { adviceFor, startLabel } from './setup-advice.ts'
 
 const ready = { source: 'screen', camera: 'off', microphone: 'on', state: 'ready', canScreen: true } as const
 

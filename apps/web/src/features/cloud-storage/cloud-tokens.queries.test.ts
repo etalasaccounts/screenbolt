@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { addUser, emptyDatabase } from '#/shared/db/test-records'
-import * as tokens from './cloud-tokens.queries.server'
+import { addUser, emptyDatabase } from '#/shared/db/test-records.ts'
+import * as tokens from './cloud-tokens.queries.server.ts'
 
 beforeEach(emptyDatabase)
 

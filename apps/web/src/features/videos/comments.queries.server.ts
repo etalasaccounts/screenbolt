@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm'
 
-import { db } from '#/shared/db/client'
-import { comments } from '#/shared/db/schema'
+import { db } from '#/shared/db/client.ts'
+import { comments } from '#/shared/db/schema.ts'
 
 export async function createComment(data: {
   content: string

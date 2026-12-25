@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 
-import { Button } from '#/shared/ui/button'
-import type { Website } from '../../types'
-import { useWebsiteActions } from '../use-websites'
+import { Button } from '#/shared/ui/button.tsx'
+import type { Website } from '../../types.ts'
+import { useWebsiteActions } from '../use-websites.ts'
 
 export function WebsiteNameForm({ website }: { website: Website }) {
   const { update } = useWebsiteActions(website.id)

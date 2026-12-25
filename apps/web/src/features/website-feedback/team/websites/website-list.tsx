@@ -1,16 +1,16 @@
 import { Link } from '@tanstack/react-router'
 
-import { formatShortDate } from '#/shared/format'
-import { buttonStyle } from '#/shared/ui/button'
-import { ChevronRightIcon, PlusIcon } from '#/shared/ui/icons'
-import { RowIcon } from '#/shared/ui/section'
-import type { Website } from '../../types'
-import { BackLink } from '../back-link'
-import { FeedbackDidNotLoad } from '../did-not-load'
-import { readButtonState } from '../format'
-import { GlobeIcon } from '../icons'
-import { useWebsites } from '../use-websites'
-import { AddWebsite } from './add-website'
+import { formatShortDate } from '#/shared/format.ts'
+import { buttonStyle } from '#/shared/ui/button.tsx'
+import { ChevronRightIcon, PlusIcon } from '#/shared/ui/icons.tsx'
+import { RowIcon } from '#/shared/ui/section.tsx'
+import type { Website } from '../../types.ts'
+import { BackLink } from '../back-link.tsx'
+import { FeedbackDidNotLoad } from '../did-not-load.tsx'
+import { readButtonState } from '../format.ts'
+import { GlobeIcon } from '../icons.tsx'
+import { useWebsites } from '../use-websites.ts'
+import { AddWebsite } from './add-website.tsx'
 
 export function WebsiteList({ workspaceName }: { workspaceName: string }) {
   const { data, isError, refetch } = useWebsites()

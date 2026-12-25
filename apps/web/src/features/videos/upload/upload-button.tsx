@@ -1,7 +1,7 @@
 import { type ComponentProps, type ReactNode, useRef } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { useUploads } from './upload-provider'
+import { Button } from '#/shared/ui/button.tsx'
+import { useUploads } from './upload-provider.tsx'
 
 /** Opens the file picker. The library shows how the upload goes. */
 export function UploadButton({

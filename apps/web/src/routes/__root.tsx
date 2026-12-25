@@ -2,8 +2,8 @@ import type { QueryClient } from '@tanstack/react-query'
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 
-import { RecordingProvider } from '#/features/recording/recording-provider'
-import { site } from '#/shared/config/site'
+import { RecordingProvider } from '#/features/recording/recording-provider.tsx'
+import { site } from '#/shared/config/site.ts'
 import stylesheet from '#/styles/app.css?url'
 
 const umamiWebsiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID

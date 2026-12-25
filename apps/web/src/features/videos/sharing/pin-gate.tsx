@@ -1,11 +1,11 @@
 import { useRouter } from '@tanstack/react-router'
 import { type FormEvent, useRef, useState } from 'react'
 
-import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
-import { Button } from '#/shared/ui/button'
-import { ClockIcon, PlayIcon } from '#/shared/ui/icons'
-import { Spinner } from '#/shared/ui/spinner'
-import { Digits } from './digits'
+import { ApiClientError, apiPost } from '#/shared/http/api-fetch.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { ClockIcon, PlayIcon } from '#/shared/ui/icons.tsx'
+import { Spinner } from '#/shared/ui/spinner.tsx'
+import { Digits } from './digits.tsx'
 
 const LENGTH = 6
 

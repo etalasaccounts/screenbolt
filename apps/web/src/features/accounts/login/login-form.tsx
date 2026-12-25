@@ -2,11 +2,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Link, useRouter } from '@tanstack/react-router'
 import { type FormEvent, useState } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { Notice } from '#/shared/ui/notice'
-import { TextField } from '#/shared/ui/text-field'
-import { signInWithGoogle, signInWithPassword } from '../auth-client'
-import { GoogleButton } from './google-button'
+import { Button } from '#/shared/ui/button.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { TextField } from '#/shared/ui/text-field.tsx'
+import { signInWithGoogle, signInWithPassword } from '../auth-client.ts'
+import { GoogleButton } from './google-button.tsx'
 
 interface LoginFormProps {
   googleEnabled: boolean

@@ -1,4 +1,4 @@
-import { Logo } from '#/shared/ui/logo'
+import { Logo } from '#/shared/ui/logo.tsx'
 
 const EXPLORE = [
   { href: '/#record', label: 'Features' },

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
-import { AppToaster } from '#/shared/ui/app-toaster'
-import { buttonStyle } from '#/shared/ui/button'
-import { Logo } from '#/shared/ui/logo'
+import { AppToaster } from '#/shared/ui/app-toaster.tsx'
+import { buttonStyle } from '#/shared/ui/button.tsx'
+import { Logo } from '#/shared/ui/logo.tsx'
 
 /** Around a page that someone opened from a link, without an account. */
 export function VisitorFrame({ children }: { children: ReactNode }) {

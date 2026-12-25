@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react'
 
-import { Icon } from '#/shared/ui/icons'
+import { Icon } from '#/shared/ui/icons.tsx'
 
 export function ScreenIcon(props: SVGProps<SVGSVGElement>) {
   return (

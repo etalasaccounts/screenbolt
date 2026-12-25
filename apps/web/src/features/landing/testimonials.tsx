@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Enter } from './enter'
-import { HeartIcon, NextIcon, PreviousIcon } from './icons'
-import { CONTAINER, Heading, Shards, StartFree, Tagline } from './parts'
+import { Enter } from './enter.tsx'
+import { HeartIcon, NextIcon, PreviousIcon } from './icons.tsx'
+import { CONTAINER, Heading, Shards, StartFree, Tagline } from './parts.tsx'
 
 const QUOTES = [
   {

@@ -1,9 +1,9 @@
 import { createFileRoute, getRouteApi } from '@tanstack/react-router'
 
-import { workspaceMembersQuery } from '#/features/workspaces/use-workspace-members'
-import { WorkspacePage } from '#/features/workspaces/workspace-page'
-import { preloadQueries } from '#/shared/http/query-config'
-import { useShell } from '../-components/shell-query'
+import { workspaceMembersQuery } from '#/features/workspaces/use-workspace-members.ts'
+import { WorkspacePage } from '#/features/workspaces/workspace-page.tsx'
+import { preloadQueries } from '#/shared/http/query-config.ts'
+import { useShell } from '../-components/shell-query.ts'
 
 const parent = getRouteApi('/d')
 

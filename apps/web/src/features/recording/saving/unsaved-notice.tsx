@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { HistoryIcon } from '../icons'
-import { findUnsaved, forgetRecording, type UnsavedRecording } from './unsaved-recordings'
+import { Button } from '#/shared/ui/button.tsx'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { HistoryIcon } from '../icons.tsx'
+import { findUnsaved, forgetRecording, type UnsavedRecording } from './unsaved-recordings.ts'
 
 interface UnsavedNoticeProps {
   viewerId: string

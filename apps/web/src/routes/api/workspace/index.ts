@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { WorkspaceService } from '#/features/workspaces/workspace.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { WorkspaceService } from '#/features/workspaces/workspace.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const createSchema = z.object({ name: z.string().min(1).max(100) })
 const renameSchema = z.object({ name: z.string().min(1).max(100) })

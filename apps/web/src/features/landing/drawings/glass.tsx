@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react'
-import { drawLensMap, type LensMap } from './lens-map'
+import { drawLensMap, type LensMap } from './lens-map.ts'
 import './glass.css'
 
 type GlassProps = {

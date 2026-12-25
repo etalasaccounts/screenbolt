@@ -1,14 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { type ReactNode, useEffect, useState } from 'react'
 
-import { Avatar } from '#/shared/ui/avatar'
-import { Button } from '#/shared/ui/button'
-import { ChevronRightIcon, CloseIcon, LogoutIcon, MenuIcon } from '#/shared/ui/icons'
-import { Logo } from '#/shared/ui/logo'
-import { navigation } from './navigation'
-import { PlanCard } from './plan-card'
-import type { SidebarProps } from './sidebar'
-import { WorkspaceSwitcher } from './workspace-switcher'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { Button } from '#/shared/ui/button.tsx'
+import { ChevronRightIcon, CloseIcon, LogoutIcon, MenuIcon } from '#/shared/ui/icons.tsx'
+import { Logo } from '#/shared/ui/logo.tsx'
+import { navigation } from './navigation.ts'
+import { PlanCard } from './plan-card.tsx'
+import type { SidebarProps } from './sidebar.tsx'
+import { WorkspaceSwitcher } from './workspace-switcher.tsx'
 
 /** The bar at the top of a phone, with a menu that covers the page. `actions` stand before the menu button. */
 export function MobileHeader({

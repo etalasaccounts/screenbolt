@@ -1,4 +1,4 @@
-import { site, siteUrl } from './site'
+import { site, siteUrl } from './site.ts'
 
 export type PageImage = { url: string; alt: string; width?: number; height?: number }
 

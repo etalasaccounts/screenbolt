@@ -10,7 +10,7 @@
 // `{ open, readBlob, close }` ChunkReaderInterface contract
 // (packages/editor/../Editor/recorderStorage/chunkReaderInterface.js on the
 // extension side) with a reader that already has the answer.
-import { stageBlobToOpfs } from './opfs-stage'
+import { stageBlobToOpfs } from './opfs-stage.ts'
 
 export interface WebVideoSource {
   chooseReader: (backendRef?: unknown) => {

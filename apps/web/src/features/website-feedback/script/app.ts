@@ -1,13 +1,13 @@
-import { Annotator, describeTarget, type Target } from './annotate'
-import { type Connection, RequestError, type SentComment } from './api'
-import { readBrowserName } from './browser-name'
-import { type Choice, dialog, hint, pinCard, placeCard, sendingDialog, tab, writeCard } from './cards'
-import { countOf } from './dom'
-import { placePin, readPageKey, readPageName } from './page'
-import { reviewPanel } from './panels'
-import { ReplyDesk } from './reply-desk'
-import { blurScreenshot, takeScreenshot } from './screenshot'
-import { type Area, type Draft, type Memory, makeId, drafts as saved } from './store'
+import { Annotator, describeTarget, type Target } from './annotate.ts'
+import { type Connection, RequestError, type SentComment } from './api.ts'
+import { readBrowserName } from './browser-name.ts'
+import { type Choice, dialog, hint, pinCard, placeCard, sendingDialog, tab, writeCard } from './cards.ts'
+import { countOf } from './dom.ts'
+import { placePin, readPageKey, readPageName } from './page.ts'
+import { reviewPanel } from './panels.ts'
+import { ReplyDesk } from './reply-desk.ts'
+import { blurScreenshot, takeScreenshot } from './screenshot.ts'
+import { type Area, type Draft, type Memory, makeId, drafts as saved } from './store.ts'
 
 interface Setup {
   /** The element on the website that holds everything we draw. */

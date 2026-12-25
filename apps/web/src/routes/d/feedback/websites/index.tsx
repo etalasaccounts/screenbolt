@@ -1,9 +1,9 @@
 import { createFileRoute, getRouteApi } from '@tanstack/react-router'
 
-import { websitesQuery } from '#/features/website-feedback/team/use-websites'
-import { WebsiteList } from '#/features/website-feedback/team/websites/website-list'
-import { preloadQueries } from '#/shared/http/query-config'
-import { useShell } from '../../../-components/shell-query'
+import { websitesQuery } from '#/features/website-feedback/team/use-websites.ts'
+import { WebsiteList } from '#/features/website-feedback/team/websites/website-list.tsx'
+import { preloadQueries } from '#/shared/http/query-config.ts'
+import { useShell } from '../../../-components/shell-query.ts'
 
 const parent = getRouteApi('/d')
 

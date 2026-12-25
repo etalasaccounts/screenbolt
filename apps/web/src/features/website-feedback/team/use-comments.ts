@@ -1,7 +1,7 @@
 import { infiniteQueryOptions, queryOptions, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { apiFetch, apiPatch, apiPost } from '#/shared/http/api-fetch'
-import type { FeedbackComment, FeedbackReply } from '../types'
+import { apiFetch, apiPatch, apiPost } from '#/shared/http/api-fetch.ts'
+import type { FeedbackComment, FeedbackReply } from '../types.ts'
 
 export type CommentStatus = FeedbackComment['status']
 

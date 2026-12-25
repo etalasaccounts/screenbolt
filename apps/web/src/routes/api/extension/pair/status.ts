@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { DeviceService } from '#/features/devices/device.service'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { DeviceService } from '#/features/devices/device.service.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const statusSchema = z.object({ code: z.string().uuid() })
 

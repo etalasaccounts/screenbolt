@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { EditorFrameClient } from '#/features/recording/editor/editor-frame-client'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { EditorFrameClient } from '#/features/recording/editor/editor-frame-client.tsx'
 
 const requireWorkspace = createServerFn().handler(async () => {
   const user = await getCurrentUser()

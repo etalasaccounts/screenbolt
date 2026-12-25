@@ -1,8 +1,8 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from '@tanstack/react-start'
 
-import { readSession } from '#/features/accounts/auth'
-import { isPublicPath } from '#/features/accounts/public-paths'
-import { contentSecurityPolicy } from '#/shared/http/content-security-policy'
+import { readSession } from '#/features/accounts/auth.ts'
+import { isPublicPath } from '#/features/accounts/public-paths.ts'
+import { contentSecurityPolicy } from '#/shared/http/content-security-policy.ts'
 
 /** Sends visitors without a session from a protected page to /login. Endpoints check the session themselves. */
 const pageLogin = createMiddleware().server(async ({ next, request, handlerType }) => {

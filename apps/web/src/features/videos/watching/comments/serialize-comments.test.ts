@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { serializeComments } from './serialize-comments'
+import { serializeComments } from './serialize-comments.ts'
 
 const user = { id: 'user-1', name: 'Dana', email: 'dana@example.test', avatarUrl: null }
 const comment = { id: 'c-1', content: 'Nice', createdAt: new Date(0), user }

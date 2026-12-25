@@ -1,4 +1,4 @@
-import type { Area, Draft, Point } from './store'
+import type { Area, Draft, Point } from './store.ts'
 
 /** The part of the page that is in view. */
 export const readView = (): Area => ({ x: scrollX, y: scrollY, width: innerWidth, height: innerHeight })

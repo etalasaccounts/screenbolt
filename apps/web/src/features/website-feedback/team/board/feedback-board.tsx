@@ -1,16 +1,16 @@
 import { Link } from '@tanstack/react-router'
 
-import { buttonStyle } from '#/shared/ui/button'
-import { PlusIcon, UserIcon } from '#/shared/ui/icons'
-import { BackLink } from '../back-link'
-import { FeedbackDidNotLoad } from '../did-not-load'
-import { GlobeIcon, SettingsIcon } from '../icons'
-import { type BoardFilter, useComments } from '../use-comments'
-import { useWebsites } from '../use-websites'
-import { AddWebsite } from '../websites/add-website'
-import { WebsiteProgress } from '../websites/website-progress'
-import { BoardColumn } from './board-column'
-import { FilterMenu } from './filter-menu'
+import { buttonStyle } from '#/shared/ui/button.tsx'
+import { PlusIcon, UserIcon } from '#/shared/ui/icons.tsx'
+import { BackLink } from '../back-link.tsx'
+import { FeedbackDidNotLoad } from '../did-not-load.tsx'
+import { GlobeIcon, SettingsIcon } from '../icons.tsx'
+import { type BoardFilter, useComments } from '../use-comments.ts'
+import { useWebsites } from '../use-websites.ts'
+import { AddWebsite } from '../websites/add-website.tsx'
+import { WebsiteProgress } from '../websites/website-progress.tsx'
+import { BoardColumn } from './board-column.tsx'
+import { FilterMenu } from './filter-menu.tsx'
 
 interface FeedbackBoardProps {
   filter: BoardFilter

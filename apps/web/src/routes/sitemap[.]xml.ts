@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { listBlogPosts } from '#/features/blog/blog'
-import { VideoService } from '#/features/videos/video.service'
-import { siteUrl } from '#/shared/config/site'
+import { listBlogPosts } from '#/features/blog/blog.ts'
+import { VideoService } from '#/features/videos/video.service.ts'
+import { siteUrl } from '#/shared/config/site.ts'
 
 type SitemapEntry = { path: string; updatedAt: Date; frequency: 'weekly' | 'monthly' | 'yearly'; priority: number }
 

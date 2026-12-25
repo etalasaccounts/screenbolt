@@ -1,8 +1,8 @@
 /** Records for the tests that use a real database. */
 import { sql } from 'drizzle-orm'
-import { db } from './client'
-import { firstRow } from './first-row'
-import { users, videos, workspaceMembers, workspaces } from './schema'
+import { db } from './client.ts'
+import { firstRow } from './first-row.ts'
+import { users, videos, workspaceMembers, workspaces } from './schema.ts'
 
 export async function emptyDatabase() {
   await db.execute(sql`truncate table users, verification_tokens, pairing_requests, paid_orders cascade`)

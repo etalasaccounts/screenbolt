@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { signUp } from './sign-up'
+import { signUp } from './sign-up.ts'
 
 async function addVideo(page: Page, title: string): Promise<string> {
   const response = await page.request.post('/api/videos', {

@@ -1,17 +1,17 @@
 import { useRouter } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 
-import { apiPut } from '#/shared/http/api-fetch'
-import { Avatar } from '#/shared/ui/avatar'
-import { Button } from '#/shared/ui/button'
-import { CloseIcon, SearchIcon } from '#/shared/ui/icons'
-import { Notice } from '#/shared/ui/notice'
-import { Switch } from '#/shared/ui/switch'
-import { CodeIcon } from '../icons'
-import { CopyButton } from './copy-button'
-import { PinRow } from './pin-row'
-import { embedCode, watchUrl } from './share-links'
-import { ShareRow } from './share-row'
+import { apiPut } from '#/shared/http/api-fetch.ts'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { Button } from '#/shared/ui/button.tsx'
+import { CloseIcon, SearchIcon } from '#/shared/ui/icons.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { Switch } from '#/shared/ui/switch.tsx'
+import { CodeIcon } from '../icons.tsx'
+import { CopyButton } from './copy-button.tsx'
+import { PinRow } from './pin-row.tsx'
+import { embedCode, watchUrl } from './share-links.ts'
+import { ShareRow } from './share-row.tsx'
 
 export interface SharedVideo {
   id: string
