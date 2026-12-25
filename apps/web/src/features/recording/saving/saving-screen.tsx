@@ -7,6 +7,7 @@ import { Spinner } from '#/shared/ui/spinner.tsx'
 import { useOnline } from '#/shared/ui/use-online.ts'
 import { DownloadIcon, LoginLockIcon, NoInternetIcon, RoomIcon } from '../icons.tsx'
 import type { RecordingUsage, Take } from '../recording-request.ts'
+import { saveToComputer } from '../save-to-computer.ts'
 import { SavingPicture } from './saving-picture.tsx'
 import { secondsOver } from './saving-state.ts'
 import { useSaving } from './use-saving.ts'
@@ -60,7 +61,7 @@ export function SavingScreen({ take, usage: firstUsage, loadUsage, onSaved, onCu
   )
 
   const download = (
-    <Button size="lg" onClick={() => saveToComputer(take)}>
+    <Button size="lg" onClick={() => saveToComputer(take.blob, take.title || 'Screenbolt recording')}>
       <DownloadIcon />
       Save to this computer
     </Button>
@@ -186,16 +187,6 @@ export function SavingScreen({ take, usage: firstUsage, loadUsage, onSaved, onCu
       </div>
     ),
   })
-}
-
-function saveToComputer({ blob, title }: Take) {
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `${title || 'Screenbolt recording'}.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`
-  link.click()
-  // The browser needs a moment to read it.
-  setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
 /** Names the video while it uploads. */

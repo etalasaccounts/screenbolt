@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { canRecordScreen } from './capture/request-screen.ts'
+import { EditorScreen } from './editing/editor-screen.tsx'
 import { EditingView } from './editor/editing-view.tsx'
 import { CameraBubble } from './live/camera-bubble.tsx'
 import { Countdown } from './live/countdown.tsx'
@@ -30,6 +31,12 @@ const setup: Phase = { name: 'setup', state: 'ready' }
 
 /** The editor needs the room of a computer. A phone goes straight to saving. */
 const canEdit = () => window.matchMedia('(min-width: 768px)').matches
+
+/**
+ * The editor in ./editing replaces the one in ./editor. Until it does everything that the old one does,
+ * it opens only for a page with ?editor=new in its address.
+ */
+const wantsNewEditor = () => new URLSearchParams(window.location.search).get('editor') === 'new'
 
 /** Everything between pressing Record and having a link. It is on the page while that takes. */
 export default function RecorderFlow({ request, onClose }: { request: RecordingRequest; onClose: () => void }) {
@@ -186,18 +193,17 @@ export default function RecorderFlow({ request, onClose }: { request: RecordingR
   }
 
   if (phase.name === 'editing') {
-    return (
-      <EditingView
-        blob={phase.take.blob}
-        hasFullEditing={usage?.hasFullEditing ?? true}
-        onSave={(take) => setPhase({ name: 'saving', take })}
-        onDiscard={async () => {
-          await session.discard()
-          await forget()
-          onClose()
-        }}
-      />
-    )
+    const props = {
+      hasFullEditing: usage?.hasFullEditing ?? true,
+      onSave: (take: Take) => setPhase({ name: 'saving', take }),
+      onDiscard: async () => {
+        await session.discard()
+        await forget()
+        onClose()
+      },
+    }
+    if (wantsNewEditor()) return <EditorScreen take={phase.take} {...props} />
+    return <EditingView blob={phase.take.blob} {...props} />
   }
 
   if (phase.name === 'saving') {
