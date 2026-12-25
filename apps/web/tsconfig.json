@@ -23,11 +23,7 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "paths": {
-      "#/*": ["./src/*"],
-      "@screenbolt/editor/*": ["../../packages/editor/*"],
-      "mediabunny": ["./node_modules/mediabunny"],
-      "react": ["./node_modules/@types/react"],
-      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime"]
+      "#/*": ["./src/*"]
     }
   },
   "include": ["src", "tests", "types", "*.config.ts", "*.config.mts"],

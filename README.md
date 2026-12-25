@@ -30,7 +30,7 @@ npm run build
 ```
 apps/web/           TanStack Start app (auth, dashboard, API)
 apps/extension/     Chrome extension (capture, edit, upload)
-packages/editor/    Shared video editor UI (both apps use this)
+packages/editor/    Video editor UI of the extension
 docs/               Design docs and specs
 ```
 

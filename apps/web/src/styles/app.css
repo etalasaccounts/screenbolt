@@ -31,11 +31,6 @@
   letter-spacing: -0.025em;
 }
 
-/* packages/editor reads this name to use the same font. */
-:root {
-  --font-inter-tight: "Inter Tight Variable";
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;

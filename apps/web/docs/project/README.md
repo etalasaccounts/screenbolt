@@ -32,7 +32,7 @@ A removed website keeps its comments. A blocked visitor can still see the websit
 
 ## Design
 
-The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`. The editor is shared with the extension, so its look is in `packages/editor/styles`.
+The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`.
 
 The photos in `src/features/landing/images` and `src/shared/ui/images` are temporary.
 
