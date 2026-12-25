@@ -2,6 +2,7 @@ import aiTeammates from './art/ai-teammates.svg'
 import etalas from './art/etalas.svg'
 import record from './art/record.svg'
 import websiteFeedback from './art/website-feedback.svg'
+import { Enter } from './enter'
 import { CONTAINER, ComingSoon, Heading } from './parts'
 
 const FEATURES = [
@@ -36,7 +37,7 @@ export function Overview() {
         <img src={etalas} alt="Etalas" width={183} height={36} className="h-7 w-auto" />
       </a>
 
-      <div className="pt-18 md:pt-24">
+      <Enter className="pt-18 md:pt-24">
         <Heading lead="Three ways to bring" emphasis="clients and teams together." breakLine="desktop" />
         <ul className="mx-auto mt-7 grid max-w-[960px] grid-cols-2 gap-2.5 md:mt-10 md:grid-cols-3 md:gap-14">
           {FEATURES.map((feature) => (
@@ -59,7 +60,7 @@ export function Overview() {
             </li>
           ))}
         </ul>
-      </div>
+      </Enter>
     </section>
   )
 }

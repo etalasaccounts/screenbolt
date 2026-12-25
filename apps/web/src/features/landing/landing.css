@@ -23,6 +23,21 @@
   );
 }
 
+/* Content that fades in when it scrolls into view. On paper and with reduced motion it is always there. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .enter {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .enter[data-waiting] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: none;
+  }
+}
+
 /*
  * On a phone, the cards of a section lie on a pile that people swipe through.
  * On wider screens these rules do not apply and the cards form a grid.

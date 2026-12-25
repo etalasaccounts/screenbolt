@@ -1,4 +1,5 @@
 import { Picture } from '#/shared/ui/picture'
+import { Enter } from './enter'
 import { PlayIcon } from './icons'
 import shore from './images/shore.jpg?w=960;1800&format=avif;webp&as=picture'
 import { Heading, StartFree, Tagline } from './parts'
@@ -14,7 +15,7 @@ export function Cta() {
           className="absolute inset-0 size-full object-cover object-[50%_35%]"
         />
         <div className="absolute inset-0 bg-linear-to-b from-white/30 to-transparent to-60%" />
-        <div className="relative">
+        <Enter className="relative">
           <Tagline icon={<PlayIcon className="size-[15px]" />} className="bg-white">
             Free to start.
           </Tagline>
@@ -28,7 +29,7 @@ export function Cta() {
             <StartFree />
             <p>3,000+ teams on Screenbolt</p>
           </div>
-        </div>
+        </Enter>
       </div>
     </section>
   )

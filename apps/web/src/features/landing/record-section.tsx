@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import recordArt from './art/record.svg'
 import { CardDeck, type DeckCard } from './card-deck'
 import { FilmStripDrawing, FreeVideosDrawing, RecordingDrawing } from './drawings/record'
+import { Enter } from './enter'
 import { LinkIcon, LockIcon } from './icons'
 import meadow from './images/meadow.jpg?w=800;1400&format=avif;webp&as=picture'
 import { CardPhoto, CardTitle, CONTAINER, DRAWING_CARD, SectionIntro } from './parts'
@@ -101,14 +102,18 @@ export function RecordSection() {
   return (
     <section id="record" className="max-md:overflow-x-clip">
       <div className={`${CONTAINER} py-20 md:pt-[104px] md:pb-24`}>
-        <SectionIntro
-          art={recordArt}
-          label="Record"
-          lead="Talk them through it."
-          emphasis="Skip the long email."
-          text="Your screen, your face and your voice, in one link they can open anywhere."
-        />
-        <CardDeck label="Record" cards={CARDS} className="mt-11" />
+        <Enter>
+          <SectionIntro
+            art={recordArt}
+            label="Record"
+            lead="Talk them through it."
+            emphasis="Skip the long email."
+            text="Your screen, your face and your voice, in one link they can open anywhere."
+          />
+        </Enter>
+        <Enter>
+          <CardDeck label="Record" cards={CARDS} className="mt-11" />
+        </Enter>
       </div>
     </section>
   )

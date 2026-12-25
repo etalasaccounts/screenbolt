@@ -1,3 +1,4 @@
+import { Enter } from './enter'
 import { ExpandIcon } from './icons'
 import { Heading } from './parts'
 
@@ -25,7 +26,7 @@ export function Faq() {
   return (
     <section id="faq" className="px-3.5 pb-3.5">
       <div className="bg-fog rounded-4xl px-3.5 pt-14 pb-15 md:px-6 md:pt-21 md:pb-23">
-        <div className="mx-auto max-w-[760px]">
+        <Enter className="mx-auto max-w-[760px]">
           <div className="mb-8 text-center">
             <Heading lead="Good" emphasis="to know." breakLine="never" />
           </div>
@@ -42,7 +43,7 @@ export function Faq() {
               </details>
             ))}
           </div>
-        </div>
+        </Enter>
       </div>
     </section>
   )

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
 test.describe('landing page on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
@@ -69,4 +69,27 @@ test('the video does not start for a visitor who prefers reduced motion', async 
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible()
   expect(await page.locator('video').evaluate((element: HTMLVideoElement) => element.currentTime)).toBe(0)
+})
+
+test.describe('content below the screen', () => {
+  const opacityOfPlans = (page: Page) =>
+    page.getByRole('heading', { name: 'Business' }).evaluate((element) => {
+      const block = element.closest('.enter')
+      if (!block) throw new Error('The plans do not fade in.')
+      return getComputedStyle(block).opacity
+    })
+
+  test('fades in when a visitor scrolls to it', async ({ page }) => {
+    await page.goto('/')
+    await expect.poll(() => opacityOfPlans(page)).toBe('0')
+    await page.getByRole('heading', { name: 'Business' }).scrollIntoViewIfNeeded()
+    await expect.poll(() => opacityOfPlans(page)).toBe('1')
+  })
+
+  test('is always there for a visitor who prefers reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await page.waitForLoadState('networkidle')
+    expect(await opacityOfPlans(page)).toBe('1')
+  })
 })

@@ -1,6 +1,7 @@
 import feedbackArt from './art/website-feedback.svg'
 import { CardDeck, type DeckCard } from './card-deck'
 import { DoneDrawing, PickUpDrawing, PointDrawing, SendDrawing } from './drawings/feedback'
+import { Enter } from './enter'
 import grass from './images/grass.webp?w=627&format=avif;webp&as=picture'
 import lake from './images/lake.jpg?w=800;1400&format=avif;webp&as=picture'
 import sky from './images/sky.webp?w=627&format=avif;webp&as=picture'
@@ -69,15 +70,19 @@ export function FeedbackSection() {
       <div className="bg-fog relative overflow-hidden rounded-4xl px-4 py-14 md:px-10 md:py-18">
         <Shards className="w-[52%]" />
         <div className="relative mx-auto max-w-[1200px]">
-          <SectionIntro
-            art={feedbackArt}
-            label="Website feedback"
-            labelClassName="bg-white"
-            lead="They point at it."
-            emphasis="You get all of it."
-            text="Clients comment right on the page. You see exactly what they mean."
-          />
-          <CardDeck label="Website feedback" cards={CARDS} className="mt-13" buttonClassName="bg-white" />
+          <Enter>
+            <SectionIntro
+              art={feedbackArt}
+              label="Website feedback"
+              labelClassName="bg-white"
+              lead="They point at it."
+              emphasis="You get all of it."
+              text="Clients comment right on the page. You see exactly what they mean."
+            />
+          </Enter>
+          <Enter>
+            <CardDeck label="Website feedback" cards={CARDS} className="mt-13" buttonClassName="bg-white" />
+          </Enter>
         </div>
       </div>
     </section>
