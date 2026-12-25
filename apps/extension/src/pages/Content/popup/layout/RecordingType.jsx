@@ -1,3 +1,4 @@
+import { HELP_URL, PERMISSIONS_HELP_URL } from "../../../utils/links";
 import React, { useEffect, useContext, useState, useRef } from "react";
 
 import Dropdown from "../components/Dropdown";
@@ -20,10 +21,10 @@ const RecordingType = (props) => {
   const [cropActive, setCropActive] = useState(false);
   const [time, setTime] = useState(0);
   const [URL] = useState(
-    "https://help.screenbolt.app/getting-started/77KizPC8MHVGfpKpqdux9D/what-are-the-technical-requirements-for-using-screenbolt/6kdB6qru6naVD8ZLFvX3m9"
+    HELP_URL
   );
   const [URL2] = useState(
-    "https://help.screenbolt.app/troubleshooting/9Jy5RGjNrBB42hqUdREQ7W/how-to-grant-screenbolt-permission-to-record-your-camera-and-microphone/x6U69TnrbMjy5CQ96Er2E9"
+    PERMISSIONS_HELP_URL
   );
 
   const buttonRef = useRef(null);

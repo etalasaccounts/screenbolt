@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
 import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
+import { assertVideoQuota } from '#/features/billing/plans'
 import { UploadService } from '#/features/videos/upload/upload.service'
 import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
@@ -37,6 +38,9 @@ export const Route = createFileRoute('/api/upload/init')({
           if (!parsed.success) {
             return fail('filename is required', 'VALIDATION_ERROR', 400)
           }
+
+          // Checked again on completion. Checking here saves an upload that would be refused.
+          await assertVideoQuota(user.id)
 
           const result = await UploadService.initChunkedUpload(parsed.data.filename, parsed.data.contentType)
 

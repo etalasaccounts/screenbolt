@@ -16,7 +16,8 @@ build/
 *.tsbuildinfo
 .cws-credentials.json
 docs/
-tests/
+tests/*
+!tests/unit/
 test-results/
 playwright-report/
 tools/diagnostics-viewer/

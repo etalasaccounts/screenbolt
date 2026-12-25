@@ -37,7 +37,7 @@ import {
 } from "./onboarding/proOnboarding";
 
 import { contentStateContext } from "../context/ContentState";
-import { supportContextQuery } from "../../utils/buildSupportContext";
+import { HELP_URL } from "../../utils/links";
 
 const PopupContainer = (props) => {
   const [contentState, setContentState] = useContext(contentStateContext);
@@ -55,7 +55,6 @@ const PopupContainer = (props) => {
   const recordTabRef = useRef(null);
   const videoTabRef = useRef(null);
   const pillRef = useRef(null);
-  const [URL, setURL] = useState("https://help.screenbolt.app/");
   const isCloudBuild = process.env.SCREENBOLT_ENABLE_CLOUD_FEATURES === "true";
   const wasCameraActiveRef = useRef(null);
 
@@ -86,25 +85,6 @@ const PopupContainer = (props) => {
     contentState.onboarding,
     contentState.showProSplash,
   ]);
-
-  useEffect(() => {
-    const buildURL = async () => {
-      let baseURL = "https://help.screenbolt.app/";
-
-      if (contentState?.isLoggedIn && contentState?.screenboltUser) {
-        const { name, email } = contentState.screenboltUser;
-        const qs = await supportContextQuery({
-          includeRecordingState: true,
-          source: "popup",
-          user: { name, email },
-        });
-        baseURL = `https://tally.so/r/310MNg?extension=true&${qs}`;
-      }
-
-      setURL(baseURL);
-    };
-    buildURL();
-  }, [contentState]);
 
   const onValueChange = (tab) => {
     setTab(tab);
@@ -487,7 +467,7 @@ const PopupContainer = (props) => {
             <div
               style={{ marginBottom: "-4px", cursor: "pointer" }}
               onClick={() => {
-                window.open(URL, "_blank");
+                window.open(HELP_URL, "_blank");
               }}
             >
               <HelpIconPopup />
@@ -687,7 +667,7 @@ const PopupContainer = (props) => {
             <div
               className="HelpSection"
               onClick={() => {
-                window.open(URL, "_blank");
+                window.open(HELP_URL, "_blank");
               }}
             >
               <span className="HelpIcon">

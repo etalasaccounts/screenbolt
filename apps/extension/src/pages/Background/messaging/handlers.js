@@ -84,7 +84,12 @@ import {
   getStorageFlags,
   diagEvent,
 } from "../../utils/diagnosticLog";
-import { supportContextQuery } from "../../utils/buildSupportContext";
+import {
+  HELP_URL,
+  HOME_URL,
+  PRICING_URL,
+  supportEmailUrl,
+} from "../../utils/links";
 
 const API_BASE = process.env.SCREENBOLT_API_BASE_URL;
 const APP_BASE = process.env.SCREENBOLT_APP_BASE;
@@ -1594,99 +1599,31 @@ export const setupHandlers = () => {
       true,
     ),
   );
-  registerMessage("pricing", (message) => {
-    const source =
-      typeof message?.source === "string" && message.source
-        ? message.source
-        : "extension";
-    return createTab(
-      `https://screenbolt.app/?ref=${encodeURIComponent(source)}`,
-      true,
-    );
-  });
-  registerMessage("open-processing-info", () =>
-    createTab(
-      "https://help.screenbolt.app/editing-and-exporting/dJRFpGq56JFKC7k8zEvsqb/why-is-there-a-5-minute-limit-for-editing/ddy4e4TpbnrFJ8VoRT37tQ",
-      true,
-    ),
-  );
-  registerMessage("upgrade-info", () =>
-    createTab(
-      "https://help.screenbolt.app/getting-started/77KizPC8MHVGfpKpqdux9D/what-are-the-technical-requirements-for-using-screenbolt/6kdB6qru6naVD8ZLFvX3m9",
-      true,
-    ),
-  );
-  registerMessage("trim-info", () =>
-    createTab(
-      "https://help.screenbolt.app/editing-and-exporting/dJRFpGq56JFKC7k8zEvsqb/how-to-cut-trim-or-mute-parts-of-your-video/svNbM7YHYY717MuSWXrKXH",
-      true,
-    ),
-  );
-  registerMessage("join-waitlist", () =>
-    createTab("https://tally.so/r/npojNV", true),
-  );
-  registerMessage("chrome-update-info", () =>
-    createTab(
-      "https://help.screenbolt.app/getting-started/77KizPC8MHVGfpKpqdux9D/what-are-the-technical-requirements-for-using-screenbolt/6kdB6qru6naVD8ZLFvX3m9",
-      true,
-    ),
-  );
+  registerMessage("pricing", () => createTab(PRICING_URL, true));
+  registerMessage("open-processing-info", () => createTab(HELP_URL, true));
+  registerMessage("upgrade-info", () => createTab(HELP_URL, true));
+  registerMessage("trim-info", () => createTab(HELP_URL, true));
+  registerMessage("join-waitlist", () => createTab(PRICING_URL, true));
+  registerMessage("chrome-update-info", () => createTab(HELP_URL, true));
   registerMessage("set-surface", (message) => setSurface(message));
   registerMessage("pip-ended", () => handlePip(false));
   registerMessage("pip-started", () => handlePip(true));
   registerMessage("sign-out-drive", (message) => handleSignOutDrive(message));
-  registerMessage("open-help", () =>
-    createTab("https://help.screenbolt.app/", true),
+  registerMessage("open-help", () => createTab(HELP_URL, true));
+  registerMessage("memory-limit-help", () => createTab(HELP_URL, true));
+  registerMessage("open-home", () => createTab(HOME_URL, true));
+  registerMessage("report-bug", async () =>
+    createTab(await supportEmailUrl("A problem with the extension"), true),
   );
-  registerMessage("memory-limit-help", () =>
+  registerMessage("report-error", async (message) =>
     createTab(
-      "https://help.screenbolt.app/troubleshooting/9Jy5RGjNrBB42hqUdREQ7W/what-does-%E2%80%9Cmemory-limit-reached%E2%80%9D-mean-when-recording/8WkwHbt3puuXunYqQnyPcb",
+      await supportEmailUrl("A problem with the extension", {
+        errorCode: message?.errorCode || null,
+        errorWhy: message?.errorWhy || null,
+      }),
       true,
     ),
   );
-  registerMessage("open-home", () =>
-    createTab("https://screenbolt.app/", true),
-  );
-  registerMessage("report-bug", async (message) => {
-    const qs = await supportContextQuery({
-      includeRecordingState: true,
-      source: "settings",
-    });
-    const zipParam = message?.zipBundled ? "&zipBundled=1" : "";
-    createTab(`https://tally.so/r/3ElpXq?${qs}${zipParam}`, true);
-  });
-  registerMessage("report-error", async (message) => {
-    const errorCode = message?.errorCode || null;
-    const errorWhy = message?.errorWhy || null;
-    const source = message?.source || "error-modal";
-
-    let user = null;
-    let isLoggedIn = false;
-    if (CLOUD_FEATURES_ENABLED) {
-      try {
-        const auth = await loginWithWebsite({ force: true });
-        if (auth.authenticated && auth.user) {
-          user = auth.user;
-          isLoggedIn = true;
-        }
-      } catch {}
-    }
-
-    const qs = await supportContextQuery({
-      includeRecordingState: true,
-      source,
-      errorCode,
-      errorWhy,
-      user: isLoggedIn ? { name: user.name, email: user.email } : undefined,
-    });
-
-    const zipParam = message?.zipBundled ? "&zipBundled=1" : "";
-    if (isLoggedIn) {
-      createTab(`https://tally.so/r/310MNg?extension=true&${qs}`, true);
-    } else {
-      createTab(`https://tally.so/r/3ElpXq?feedbackType=Bug&${qs}${zipParam}`, true);
-    }
-  });
   registerMessage("clear-recordings", () => clearAllRecordings());
   registerMessage("force-processing", (message) => forceProcessing(message));
   registerMessage("focus-this-tab", (message, sender) =>
@@ -2746,14 +2683,7 @@ export const setupHandlers = () => {
       return;
     }
 
-    const { name, email } = user;
-    const qs = await supportContextQuery({
-      includeRecordingState: true,
-      source: "settings",
-      user: { name, email },
-    });
-    const url = `https://tally.so/r/310MNg?extension=true&${qs}`;
-    createTab(url, true);
+    createTab(await supportEmailUrl("Help with my account"), true);
   });
   registerMessage("check-banner-support", async (message, sendResponse) => {
     const { bannerSupport } = await chrome.storage.local.get(["bannerSupport"]);
@@ -2792,15 +2722,9 @@ export const setupHandlers = () => {
     }
     await chrome.storage.local.set({ reviewPromptState: next });
   });
-  // Thumbs-down opens the same feedback form as "Report a bug", tagged as
-  // coming from the review prompt.
-  registerMessage("review-feedback", async () => {
-    const qs = await supportContextQuery({
-      includeRecordingState: true,
-      source: "review-prompt",
-    });
-    createTab(`https://tally.so/r/3ElpXq?${qs}`, true);
-  });
+  registerMessage("review-feedback", async () =>
+    createTab(await supportEmailUrl("Feedback on the extension"), true),
+  );
   registerMessage("clear-recording-alarm", async () => {
     await chrome.alarms.clear("recording-alarm");
   });

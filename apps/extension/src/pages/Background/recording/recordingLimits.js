@@ -1,34 +1,48 @@
 import { WEB_APP_URL } from "../webApp/config.js";
 
+const FREE_LIMITS = { maxDurationSeconds: 300 };
+
+// Stop a little before the limit. The recorder needs a moment to finish, and
+// the server refuses a video that is even one second too long.
+const STOP_EARLY_MS = 1500;
+
 /**
- * Fetches the current user's plan limits from the web app.
- * Called once when recording starts.
+ * Reads the plan limits of the person this browser is connected to.
  *
- * @param {string} appBaseUrl - e.g. "https://screenbolt.app"
- * @returns {Promise<{maxDurationSeconds: number|null}>}
+ * @param {string|null} token - the device token, or null when not connected
+ * @returns {Promise<{maxDurationSeconds: number|null}|null>} null in
+ *   maxDurationSeconds means no limit. The whole result is null when the
+ *   server could not be reached, so the caller can keep the last known limits.
  */
-export async function fetchPlanLimits(appBaseUrl = WEB_APP_URL) {
+export async function fetchPlanLimits(token, appBaseUrl = WEB_APP_URL) {
+  if (!token) return FREE_LIMITS;
   try {
     const res = await fetch(`${appBaseUrl}/api/billing/plan`, {
-      credentials: "include",
+      headers: { Authorization: `Bearer ${token}` },
     });
-    if (!res.ok) return { maxDurationSeconds: 300 };
-    const data = await res.json();
-    return { maxDurationSeconds: data?.data?.limits?.maxDurationSeconds ?? 300 };
+    if (!res.ok) return null;
+    const body = await res.json();
+    const limit = body?.data?.limits?.maxDurationSeconds;
+    if (limit !== null && typeof limit !== "number") return null;
+    return { maxDurationSeconds: limit };
   } catch {
-    return { maxDurationSeconds: 300 };
+    return null;
   }
 }
 
 /**
- * Returns true if the recording has exceeded the plan's duration limit.
- *
- * @param {number} startTimestamp - Date.now() when recording started
- * @param {number|null} maxDurationSeconds - null means unlimited
- * @returns {boolean}
+ * How long the recording may still run, in milliseconds. Paused time does not
+ * count. Infinity means no limit, or no recording that has started.
  */
-export function checkDurationLimit(startTimestamp, maxDurationSeconds) {
-  if (maxDurationSeconds === null) return false;
-  const elapsed = (Date.now() - startTimestamp) / 1000;
-  return elapsed >= maxDurationSeconds;
+export function remainingRecordingMs(
+  { planLimits, recordingStartTime, paused, pausedAt, totalPausedMs },
+  now,
+) {
+  const { maxDurationSeconds } = planLimits ?? FREE_LIMITS;
+  const startedAt = Number(recordingStartTime);
+  if (maxDurationSeconds === null || !startedAt) return Infinity;
+
+  const pausedNow = paused && pausedAt ? now - Number(pausedAt) : 0;
+  const recorded = now - startedAt - (Number(totalPausedMs) || 0) - pausedNow;
+  return maxDurationSeconds * 1000 - STOP_EARLY_MS - recorded;
 }

@@ -91,7 +91,7 @@ const RightPanel = () => {
   // background's show-toast relay only reaches the content script of the
   // active tab, so a toast raised here is never seen by someone sitting in
   // the editor. A modal also carries the recovery action for each cause.
-  const failWith = (errorCode) => {
+  const failWith = (errorCode, serverMessage) => {
    const code = errorCode || "drive-generic";
    diagForward("editor-drive-save-fail", { errorCode: code });
    const base =
@@ -117,7 +117,9 @@ const RightPanel = () => {
     }
     openModal(
      chrome.i18n.getMessage(`${base}ModalTitle`),
-     chrome.i18n.getMessage(`${base}ModalDescription`),
+     // The server says which plan limit was reached.
+     (code === "upload-rejected" && serverMessage) ||
+      chrome.i18n.getMessage(`${base}ModalDescription`),
      buttonLabel,
      chrome.i18n.getMessage("closeModalLabel"),
      action,
@@ -138,7 +140,7 @@ const RightPanel = () => {
      "[Drive] drive_save_failed:",
      response?.error || "unknown error",
     );
-    failWith(response?.errorCode);
+    failWith(response?.errorCode, response?.error);
    }
    // On success, saveDrive is reset by the "saved-to-drive" message.
   };
@@ -252,13 +254,14 @@ const RightPanel = () => {
   uploadWebInFlight.current = true;
   setUploadingWeb(true);
 
-  const failWith = (errorCode) => {
+  const failWith = (errorCode, serverMessage) => {
    const code = errorCode || "upload-generic";
    diagForward("editor-web-upload-fail", { errorCode: code });
    const base =
     {
      "not-paired": "uploadNotPaired",
      "upload-too-large": "uploadTooLarge",
+     "upload-rejected": "uploadRejected",
      "upload-auth": "uploadAuth",
      "upload-network": "uploadNetwork",
      "upload-not-configured": "uploadNotConfigured",
@@ -275,13 +278,15 @@ const RightPanel = () => {
      action = () => {
       chrome.runtime.sendMessage({ type: "start-pairing" });
      };
-    } else if (code === "upload-too-large") {
+    } else if (code === "upload-too-large" || code === "upload-rejected") {
      buttonLabel = null;
      action = () => {};
     }
     openModal(
      chrome.i18n.getMessage(`${base}ModalTitle`),
-     chrome.i18n.getMessage(`${base}ModalDescription`),
+     // The server says which plan limit was reached.
+     (code === "upload-rejected" && serverMessage) ||
+      chrome.i18n.getMessage(`${base}ModalDescription`),
      buttonLabel,
      chrome.i18n.getMessage("closeModalLabel"),
      action,
@@ -299,7 +304,7 @@ const RightPanel = () => {
      "[Upload] web_upload_failed:",
      response?.error || "unknown error",
     );
-    failWith(response?.errorCode);
+    failWith(response?.errorCode, response?.error);
     return;
    }
    setUploadingWeb(false);
@@ -325,6 +330,7 @@ const RightPanel = () => {
     .sendMessage({
      type: "upload-to-web-fallback",
      title: contentState.title,
+     duration: contentState.duration,
     })
     .then(handleUploadResponse)
     .catch(handleUploadError);
@@ -345,6 +351,7 @@ const RightPanel = () => {
      opfsFileName,
      isWebm,
      title: contentState.title,
+     duration: contentState.duration,
     })
     .then(handleUploadResponse)
     .catch(handleUploadError);
@@ -368,6 +375,7 @@ const RightPanel = () => {
      type: "upload-to-web",
      base64,
      title: contentState.title,
+     duration: contentState.duration,
      isWebm,
     })
     .then(handleUploadResponse)

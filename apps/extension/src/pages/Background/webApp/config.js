@@ -7,10 +7,16 @@
 // established env var name/convention for "the web app's origin" elsewhere
 // in this codebase) for both the /connect tab URL and the API calls.
 //
-// Defaults to http://localhost:3000 per docs/specs/04-integration.md, so a
-// dev build works against a local `apps/web` without any extra env setup.
+// A development build talks to a local web app. Every other build talks to
+// production. The address has "www" because the one without it redirects, and
+// a browser drops the Authorization header when a redirect changes the host.
+const DEFAULT_WEB_APP_URL =
+  process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : "https://www.screenbolt.com";
+
 export const WEB_APP_URL = (
-  process.env.SCREENBOLT_API_BASE_URL || "http://localhost:3000"
+  process.env.SCREENBOLT_API_BASE_URL || DEFAULT_WEB_APP_URL
 ).replace(/\/+$/, "");
 
 // Dedicated flag for this device-pairing / upload-to-apps/web feature.
