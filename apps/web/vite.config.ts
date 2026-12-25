@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import { nitro } from 'nitro/vite'
-import { defineConfig, type Plugin, transformWithOxc } from 'vite'
+import { defineConfig } from 'vite'
 import { imagetools } from 'vite-imagetools'
 
 // Vercel still has the name from before Vite. Delete this line after the setting is renamed there.
@@ -11,46 +11,14 @@ process.env.VITE_UMAMI_WEBSITE_ID ??= process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url))
 
-// packages/editor has no node_modules of its own. Its imports resolve from this app.
-const EDITOR_PACKAGES = [
-  '@radix-ui/react-alert-dialog',
-  '@radix-ui/react-toast',
-  'fix-webm-duration',
-  'gif.js',
-  'localforage',
-  'mediabunny',
-  'react',
-  'react-dom',
-  'webm-duration-fix',
-]
-
 const FOR_OTHER_SITES = { 'access-control-allow-origin': '*', 'cross-origin-resource-policy': 'cross-origin' }
-
-/** packages/editor writes JSX in .js files, which Vite reads as plain JavaScript. */
-const editorJsx: Plugin = {
-  name: 'screenbolt:editor-jsx',
-  enforce: 'pre',
-  transform: {
-    filter: { id: /\/packages\/editor\/.*\.js$/ },
-    handler: (code, id) => transformWithOxc(code, id, { lang: 'jsx', jsx: { runtime: 'automatic' } }),
-  },
-}
 
 export default defineConfig({
   resolve: {
-    alias: { '#': path('./src'), '@screenbolt/editor': path('../../packages/editor') },
-    dedupe: EDITOR_PACKAGES,
+    alias: { '#': path('./src') },
   },
-  // The extension's build sets these for packages/editor. The web app uses the defaults.
-  define: {
-    'process.env.SCREENBOLT_DEV_MODE': 'undefined',
-    'process.env.SCREENBOLT_ENABLE_CLOUD_FEATURES': 'undefined',
-    'process.env.SCREENBOLT_ENABLE_WEB_UPLOAD': 'undefined',
-  },
-  optimizeDeps: { rolldownOptions: { moduleTypes: { '.js': 'jsx' } } },
-  server: { port: 3000, fs: { allow: [path('../..')] } },
+  server: { port: 3000 },
   plugins: [
-    editorJsx,
     tailwindcss(),
     imagetools(),
     tanstackStart({

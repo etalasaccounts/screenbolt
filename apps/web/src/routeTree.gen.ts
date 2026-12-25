@@ -31,7 +31,6 @@ import { Route as DIndexRouteImport } from './routes/d/index'
 import { Route as DWorkspaceRouteImport } from './routes/d/workspace'
 import { Route as EmbedIdRouteImport } from './routes/embed/$id'
 import { Route as InviteTokenRouteImport } from './routes/invite/$token'
-import { Route as RecordEditorFrameRouteImport } from './routes/record/editor-frame'
 import { Route as WatchIdRouteImport } from './routes/watch.$id'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAuthSignupRouteImport } from './routes/api/auth/signup'
@@ -200,11 +199,6 @@ const EmbedIdRoute = EmbedIdRouteImport.update({
 const InviteTokenRoute = InviteTokenRouteImport.update({
   id: '/invite/$token',
   path: '/invite/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecordEditorFrameRoute = RecordEditorFrameRouteImport.update({
-  id: '/record/editor-frame',
-  path: '/record/editor-frame',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WatchIdRoute = WatchIdRouteImport.update({
@@ -543,7 +537,6 @@ export interface FileRoutesByFullPath {
   '/d/workspace': typeof DWorkspaceRoute
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
-  '/record/editor-frame': typeof RecordEditorFrameRoute
   '/watch/$id': typeof WatchIdRoute
   '/blogs/': typeof BlogsIndexRoute
   '/d/': typeof DIndexRoute
@@ -626,7 +619,6 @@ export interface FileRoutesByTo {
   '/d/workspace': typeof DWorkspaceRoute
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
-  '/record/editor-frame': typeof RecordEditorFrameRoute
   '/watch/$id': typeof WatchIdRoute
   '/blogs': typeof BlogsIndexRoute
   '/d': typeof DIndexRoute
@@ -712,7 +704,6 @@ export interface FileRoutesById {
   '/d/workspace': typeof DWorkspaceRoute
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
-  '/record/editor-frame': typeof RecordEditorFrameRoute
   '/watch/$id': typeof WatchIdRoute
   '/blogs/': typeof BlogsIndexRoute
   '/d/': typeof DIndexRoute
@@ -798,7 +789,6 @@ export interface FileRouteTypes {
     | '/d/workspace'
     | '/embed/$id'
     | '/invite/$token'
-    | '/record/editor-frame'
     | '/watch/$id'
     | '/blogs/'
     | '/d/'
@@ -881,7 +871,6 @@ export interface FileRouteTypes {
     | '/d/workspace'
     | '/embed/$id'
     | '/invite/$token'
-    | '/record/editor-frame'
     | '/watch/$id'
     | '/blogs'
     | '/d'
@@ -966,7 +955,6 @@ export interface FileRouteTypes {
     | '/d/workspace'
     | '/embed/$id'
     | '/invite/$token'
-    | '/record/editor-frame'
     | '/watch/$id'
     | '/blogs/'
     | '/d/'
@@ -1049,7 +1037,6 @@ export interface RootRouteChildren {
   BlogsSlugRoute: typeof BlogsSlugRoute
   EmbedIdRoute: typeof EmbedIdRoute
   InviteTokenRoute: typeof InviteTokenRoute
-  RecordEditorFrameRoute: typeof RecordEditorFrameRoute
   WatchIdRoute: typeof WatchIdRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -1260,13 +1247,6 @@ declare module '@tanstack/react-router' {
       path: '/invite/$token'
       fullPath: '/invite/$token'
       preLoaderRoute: typeof InviteTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/record/editor-frame': {
-      id: '/record/editor-frame'
-      path: '/record/editor-frame'
-      fullPath: '/record/editor-frame'
-      preLoaderRoute: typeof RecordEditorFrameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/watch/$id': {
@@ -1748,7 +1728,6 @@ const rootRouteChildren: RootRouteChildren = {
   BlogsSlugRoute: BlogsSlugRoute,
   EmbedIdRoute: EmbedIdRoute,
   InviteTokenRoute: InviteTokenRoute,
-  RecordEditorFrameRoute: RecordEditorFrameRoute,
   WatchIdRoute: WatchIdRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

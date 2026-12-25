@@ -14,15 +14,8 @@ describe('isPublicPath', () => {
     '/invite/token',
   ])('opens %s without an account', (path) => expect(isPublicPath(path)).toBe(true))
 
-  it.each([
-    '/home',
-    '/home/',
-    '/d',
-    '/d/settings/billing',
-    '/account',
-    '/connect',
-    '/record/editor-frame',
-    '/loginx',
-    '/watch',
-  ])('protects %s', (path) => expect(isPublicPath(path)).toBe(false))
+  it.each(['/home', '/home/', '/d', '/d/settings/billing', '/account', '/connect', '/loginx', '/watch'])(
+    'protects %s',
+    (path) => expect(isPublicPath(path)).toBe(false),
+  )
 })

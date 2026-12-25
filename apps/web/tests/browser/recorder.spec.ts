@@ -45,13 +45,15 @@ async function catchUpload(page: Page): Promise<{ sent: () => string }> {
   return { sent: () => sent }
 }
 
-/** Whether the video that the editor hands over has the white ring of the camera, left and right at the bottom. */
+/** Whether the video that gets uploaded has the white ring of the camera, left and right at the bottom. */
 function ringInSavedVideo(page: Page): Promise<{ left: boolean; right: boolean }> {
   return page.evaluate(async () => {
     const blob = await new Promise<Blob>((resolve) => {
-      window.addEventListener('message', ({ data }) => {
-        if (data?.type === 'screenbolt-editor-save') resolve(data.blob)
-      })
+      const append = FormData.prototype.append
+      FormData.prototype.append = function (name: string, value: string | Blob) {
+        if (value instanceof Blob && value.type.startsWith('video/')) resolve(value)
+        return Reflect.apply(append, this, [name, value])
+      }
     })
     const video = document.createElement('video')
     video.muted = true
@@ -90,7 +92,7 @@ test('someone records a tab with their camera on it, and gets a link', async () 
 
   const { sent } = await catchUpload(page)
   const ring = ringInSavedVideo(page)
-  await page.frameLocator('iframe[title="Video editor"]').getByText('Save changes').click()
+  await page.getByRole('button', { name: 'Save changes' }).click()
   expect(await ring).toEqual({ left: true, right: false })
 
   await page.waitForURL('**/watch/saved-video')
@@ -159,6 +161,6 @@ test('a recording stops at the end of the plan, and nothing is lost', async () =
   await page.clock.fastForward(30_000)
   await expect(page.getByText('That’s 5 minutes. We stopped and kept it all.')).toBeVisible()
   await page.getByRole('button', { name: 'Open it' }).click()
-  await expect(page.frameLocator('iframe[title="Video editor"]').getByText('Save changes')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Save changes' })).toBeVisible()
   await context.browser()?.close()
 })
