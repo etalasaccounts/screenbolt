@@ -1,37 +1,37 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { getCookie } from "@tanstack/react-start/server";
-import { z } from "zod";
+import { createFileRoute, notFound } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import { getCookie } from '@tanstack/react-start/server'
+import { z } from 'zod'
 
-import { getCurrentUser } from "#/features/accounts/session";
-import { CopyLinkButton } from "#/features/videos/sharing/copy-link-button";
-import { PinGate } from "#/features/videos/sharing/pin-gate";
-import { ShareDialog } from "#/features/videos/sharing/share-dialog";
-import { canOpenVideo } from "#/features/videos/sharing/video-access";
-import { buildVideoShareMetadata } from "#/features/videos/sharing/video-metadata";
-import { ThumbnailBackfill } from "#/features/videos/upload/thumbnail-backfill";
-import { countExternalViewers } from "#/features/videos/video";
-import { VideoService } from "#/features/videos/video.service";
-import { CommentSection } from "#/features/videos/watching/comment-section";
-import { serializeComments } from "#/features/videos/watching/serialize-comments";
-import { WatchEvent } from "#/features/videos/watching/watch-event";
-import { WatchSkeleton } from "#/features/videos/watching/watch-skeleton";
-import { VideoPlayer } from "#/features/videos/watching/video-player";
-import { VideoTitle } from "#/features/videos/watching/video-title";
-import { ViewTracker } from "#/features/videos/watching/view-tracker";
-import { formatDate, formatDuration, getUserInitials } from "#/shared/format";
+import { getCurrentUser } from '#/features/accounts/session'
+import { CopyLinkButton } from '#/features/videos/sharing/copy-link-button'
+import { PinGate } from '#/features/videos/sharing/pin-gate'
+import { ShareDialog } from '#/features/videos/sharing/share-dialog'
+import { canOpenVideo } from '#/features/videos/sharing/video-access'
+import { buildVideoShareMetadata } from '#/features/videos/sharing/video-metadata'
+import { ThumbnailBackfill } from '#/features/videos/upload/thumbnail-backfill'
+import { countExternalViewers } from '#/features/videos/video'
+import { VideoService } from '#/features/videos/video.service'
+import { CommentSection } from '#/features/videos/watching/comment-section'
+import { serializeComments } from '#/features/videos/watching/serialize-comments'
+import { VideoPlayer } from '#/features/videos/watching/video-player'
+import { VideoTitle } from '#/features/videos/watching/video-title'
+import { ViewTracker } from '#/features/videos/watching/view-tracker'
+import { WatchEvent } from '#/features/videos/watching/watch-event'
+import { WatchSkeleton } from '#/features/videos/watching/watch-skeleton'
+import { formatDate, formatDuration, getUserInitials } from '#/shared/format'
 
 /** Everything returned here reaches the browser, so it lists each field instead of passing the row on. */
 const getWatchPage = createServerFn()
   .validator(z.object({ id: z.string() }))
   .handler(async ({ data: { id } }) => {
-    const [video, user] = await Promise.all([VideoService.getVideoWithComments(id), getCurrentUser()]);
-    if (!video) throw notFound();
+    const [video, user] = await Promise.all([VideoService.getVideoWithComments(id), getCurrentUser()])
+    if (!video) throw notFound()
 
     // Until a visitor enters the PIN, nothing about the video may reach the browser.
-    if (!canOpenVideo(video, user?.id, getCookie)) return { isLocked: true as const, id: video.id };
+    if (!canOpenVideo(video, user?.id, getCookie)) return { isLocked: true as const, id: video.id }
 
-    const isOwner = user?.id === video.user.id;
+    const isOwner = user?.id === video.user.id
     return {
       isLocked: false as const,
       video: {
@@ -51,23 +51,24 @@ const getWatchPage = createServerFn()
       viewerCount: countExternalViewers(video.videoViews, video.user.id),
       isOwner,
       isAuthenticated: user !== null,
-    };
-  });
+    }
+  })
 
-export const Route = createFileRoute("/_home/watch/$id")({
+export const Route = createFileRoute('/_home/watch/$id')({
   loader: ({ params }) => getWatchPage({ data: params }),
-  head: ({ loaderData }) => buildVideoShareMetadata(loaderData?.isLocked ? lockedVideo(loaderData.id) : loaderData?.video),
+  head: ({ loaderData }) =>
+    buildVideoShareMetadata(loaderData?.isLocked ? lockedVideo(loaderData.id) : loaderData?.video),
   pendingComponent: WatchSkeleton,
   component: WatchPage,
-});
+})
 
 /** The preview card of a video with a PIN shows none of its details. */
 function lockedVideo(id: string) {
-  return { id, title: "", thumbnailUrl: null, isPublic: false, pinEnabled: true };
+  return { id, title: '', thumbnailUrl: null, isPublic: false, pinEnabled: true }
 }
 
 function WatchPage() {
-  const page = Route.useLoaderData();
+  const page = Route.useLoaderData()
   if (page.isLocked) {
     return (
       <div className="mx-auto max-w-4xl">
@@ -75,10 +76,10 @@ function WatchPage() {
         <WatchEvent hasPin />
         <PinGate videoId={page.id} />
       </div>
-    );
+    )
   }
 
-  const { video, comments, viewerCount, isOwner, isAuthenticated } = page;
+  const { video, comments, viewerCount, isOwner, isAuthenticated } = page
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -101,9 +102,9 @@ function WatchPage() {
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.875rem] text-[#090b0c]/50">
             <span className="flex items-center gap-1.5">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#090b0c] text-[0.5625rem] font-medium text-white">
-                {getUserInitials(video.user.name ?? video.user.email ?? "?")}
+                {getUserInitials(video.user.name ?? video.user.email ?? '?')}
               </span>
-              {video.user.name ?? video.user.email ?? "Unknown"}
+              {video.user.name ?? video.user.email ?? 'Unknown'}
             </span>
             <span>·</span>
             <span>{formatDate(video.createdAt)}</span>
@@ -115,7 +116,7 @@ function WatchPage() {
             ) : null}
             <span>·</span>
             <span>
-              {viewerCount} {viewerCount === 1 ? "view" : "views"}
+              {viewerCount} {viewerCount === 1 ? 'view' : 'views'}
             </span>
           </div>
         </div>
@@ -144,5 +145,5 @@ function WatchPage() {
 
       <CommentSection videoId={video.id} comments={comments} isAuthenticated={isAuthenticated} />
     </div>
-  );
+  )
 }

@@ -29,12 +29,12 @@ cd "$WEB_DIR"
 
 status=0
 
-echo "pre-commit: checking import rules on staged files..."
+echo "pre-commit: checking format and import rules on staged files..."
 # shellcheck disable=SC2086
 # Block on errors only. Warnings still print, but failing a commit over a
 # pre-existing warning in a file you merely touched trains people to reach for
 # `git commit -n`, which costs more than the warning does.
-if ! printf '%s\n' "$web_relative" | xargs pnpm exec eslint; then
+if ! printf '%s\n' "$web_relative" | xargs pnpm exec biome check --no-errors-on-unmatched; then
   status=1
 fi
 

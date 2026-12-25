@@ -1,7 +1,7 @@
 export function generateOAuthState(): string {
-  return crypto.randomUUID();
+  return crypto.randomUUID()
 }
 
 export function validateOAuthState(received: string | null, stored: string | null): boolean {
-  return !!received && !!stored && received === stored;
+  return !!received && !!stored && received === stored
 }

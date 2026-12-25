@@ -10,13 +10,13 @@ Open question for the owner: which visitor action counts as success?
 
 ## Where to change content
 
-| Content               | File                                      |
-| --------------------- | ----------------------------------------- |
-| Landing page          | `src/features/landing`                    |
-| Blog posts            | `src/features/blog/posts.json`            |
-| Terms and privacy     | `src/features/legal`                      |
-| Plan limits           | `src/features/billing/plans.ts`           |
-| Colors and fonts      | `src/styles/app.css`                      |
+| Content           | File                            |
+| ----------------- | ------------------------------- |
+| Landing page      | `src/features/landing`          |
+| Blog posts        | `src/features/blog/posts.json`  |
+| Terms and privacy | `src/features/legal`            |
+| Plan limits       | `src/features/billing/plans.ts` |
+| Colors and fonts  | `src/styles/app.css`            |
 
 ## Design
 
@@ -33,5 +33,5 @@ The move to features kept behavior the same, so these gaps remain. Remove a line
 - `/home` and `/account` repeat the pages under `/d`.
 - The browser tests do not cover recording, uploads, Google login or payments. Check those by hand.
 - `style` attributes set icon sizes, and the `Content-Security-Policy` for scripts only reports. See [0006](../decisions/0006-content-security-policy.md).
-- The tools are ESLint and TypeScript 5. The template uses Biome and TypeScript 7, and file extensions in imports.
+- Imports leave out the file extension. The template writes it.
 - `nitro` is a release candidate, because version 3 has no stable release. See [0002](../decisions/0002-tanstack-start.md).

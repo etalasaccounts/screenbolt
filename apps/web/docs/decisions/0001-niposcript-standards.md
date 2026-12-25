@@ -11,7 +11,7 @@ The web app grouped code by technical type: seven layers, each in its own folder
 Follow the [Niposcript standards](../standards/README.md). Code is grouped by capability in `src/features`, and dependencies point from `src/routes` to features to `src/shared`.
 
 - `docs/standards`, `tests/architecture.test.ts` and `tests/docs.test.ts` are copies of the template, without changes.
-- Queries, services and browser code stay separate inside a feature. File names mark the role, and ESLint enforces it.
+- Queries, services and browser code stay separate inside a feature. File names mark the role, and Biome enforces it.
 - A route may combine services of several features. This replaces the rule that a route calls exactly one service.
 - Queries that two features need live in `src/shared/db`, together with the schema.
 

@@ -1,4 +1,3 @@
-
 /**
  * Client-side API error.
  *
@@ -7,14 +6,15 @@
  * responses. The status is always set.
  */
 export class ApiClientError extends Error {
-  constructor(
-    message: string,
-    public code: string,
-    public status: number
-  ) {
-    super(message);
-    this.name = 'ApiClientError';
-    Object.setPrototypeOf(this, ApiClientError.prototype);
+  readonly code: string
+  readonly status: number
+
+  constructor(message: string, code: string, status: number) {
+    super(message)
+    this.code = code
+    this.status = status
+    this.name = 'ApiClientError'
+    Object.setPrototypeOf(this, ApiClientError.prototype)
   }
 }
 
@@ -25,11 +25,11 @@ export class ApiClientError extends Error {
  * SyntaxError on malformed responses (e.g., HTML error pages from proxies).
  */
 function parseJsonSafely(body: string): Record<string, unknown> | null {
-  if (!body.trim()) return null;
+  if (!body.trim()) return null
   try {
-    return JSON.parse(body);
+    return JSON.parse(body)
   } catch {
-    return null;
+    return null
   }
 }
 
@@ -46,39 +46,38 @@ function parseJsonSafely(body: string): Record<string, unknown> | null {
  * @param body - The parsed JSON body (or null if not valid JSON)
  * @throws ApiClientError on any error pattern
  */
-function throwForErrorResponse(
-  res: Response,
-  body: Record<string, unknown> | null
-): never {
+function throwForErrorResponse(res: Response, body: Record<string, unknown> | null): never {
   // Pattern 1: Standard failure envelope
-  if (
-    body?.success === false &&
-    typeof body?.error === 'object' &&
-    body?.error !== null
-  ) {
-    const error = body.error as Record<string, unknown>;
+  if (body?.success === false && typeof body?.error === 'object' && body?.error !== null) {
+    const error = body.error as Record<string, unknown>
     if (typeof error.message === 'string' && typeof error.code === 'string') {
-      throw new ApiClientError(error.message, error.code, res.status);
+      throw new ApiClientError(error.message, error.code, res.status)
     }
   }
 
   // Pattern 2: Frozen-contract top-level { error: "..." } shape
   // (used by extension pairing and upload routes)
   if (typeof body?.error === 'string') {
-    throw new ApiClientError(body.error, 'API_ERROR', res.status);
+    throw new ApiClientError(body.error, 'API_ERROR', res.status)
   }
 
   // Pattern 3: No recognizable envelope; use HTTP status as fallback
   const statusMessage =
-    res.status === 401 ? 'Unauthorized' :
-    res.status === 403 ? 'Forbidden' :
-    res.status === 404 ? 'Not found' :
-    res.status === 409 ? 'Conflict' :
-    res.status === 413 ? 'Payload too large' :
-    res.status === 500 ? 'Internal server error' :
-    `HTTP ${res.status}`;
+    res.status === 401
+      ? 'Unauthorized'
+      : res.status === 403
+        ? 'Forbidden'
+        : res.status === 404
+          ? 'Not found'
+          : res.status === 409
+            ? 'Conflict'
+            : res.status === 413
+              ? 'Payload too large'
+              : res.status === 500
+                ? 'Internal server error'
+                : `HTTP ${res.status}`
 
-  throw new ApiClientError(statusMessage, 'HTTP_ERROR', res.status);
+  throw new ApiClientError(statusMessage, 'HTTP_ERROR', res.status)
 }
 
 /**
@@ -101,51 +100,36 @@ function throwForErrorResponse(
  * @returns Promise resolving to the unwrapped data, typed as T
  * @throws ApiClientError on HTTP error, failed validation, or missing envelope
  */
-export async function apiFetch<T>(
-  path: string,
-  options?: RequestInit
-): Promise<T> {
-  let res: Response;
+export async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
+  let res: Response
   try {
-    res = await fetch(path, options);
+    res = await fetch(path, options)
   } catch (error) {
-    throw new ApiClientError(
-      error instanceof Error ? error.message : 'Network request failed',
-      'NETWORK_ERROR',
-      0
-    );
+    throw new ApiClientError(error instanceof Error ? error.message : 'Network request failed', 'NETWORK_ERROR', 0)
   }
 
-  const text = await res.text();
-  const json = parseJsonSafely(text);
+  const text = await res.text()
+  const json = parseJsonSafely(text)
 
   // On success (2xx), expect and validate the standard envelope
   if (res.ok) {
-    const body = json as Record<string, unknown> | null;
+    const body = json as Record<string, unknown> | null
 
     // Validate that we got the standard envelope
     if (body?.success !== true) {
-      throw new ApiClientError(
-        'Invalid server response: missing success envelope',
-        'INVALID_RESPONSE',
-        res.status
-      );
+      throw new ApiClientError('Invalid server response: missing success envelope', 'INVALID_RESPONSE', res.status)
     }
 
     if (body.data === undefined) {
-      throw new ApiClientError(
-        'Invalid server response: missing data field',
-        'INVALID_RESPONSE',
-        res.status
-      );
+      throw new ApiClientError('Invalid server response: missing data field', 'INVALID_RESPONSE', res.status)
     }
 
-    return body.data as T;
+    return body.data as T
   }
 
   // On error (non-2xx), try three fallback patterns in order
-  const body = json as Record<string, unknown> | null;
-  throwForErrorResponse(res, body);
+  const body = json as Record<string, unknown> | null
+  throwForErrorResponse(res, body)
 }
 
 /**
@@ -171,40 +155,29 @@ export async function apiFetch<T>(
  * @returns Promise resolving to the raw top-level body, typed as T (no unwrapping)
  * @throws ApiClientError on HTTP error or failed JSON parsing
  */
-export async function apiFetchRaw<T>(
-  path: string,
-  options?: RequestInit
-): Promise<T> {
-  let res: Response;
+export async function apiFetchRaw<T>(path: string, options?: RequestInit): Promise<T> {
+  let res: Response
   try {
-    res = await fetch(path, options);
+    res = await fetch(path, options)
   } catch (error) {
-    throw new ApiClientError(
-      error instanceof Error ? error.message : 'Network request failed',
-      'NETWORK_ERROR',
-      0
-    );
+    throw new ApiClientError(error instanceof Error ? error.message : 'Network request failed', 'NETWORK_ERROR', 0)
   }
 
-  const text = await res.text();
-  const json = parseJsonSafely(text);
+  const text = await res.text()
+  const json = parseJsonSafely(text)
 
   // On success (2xx), return the raw top-level body as T (no envelope unwrapping)
   if (res.ok) {
-    const body = json as Record<string, unknown> | null;
+    const body = json as Record<string, unknown> | null
     if (!body) {
-      throw new ApiClientError(
-        'Invalid server response: empty or malformed JSON',
-        'INVALID_RESPONSE',
-        res.status
-      );
+      throw new ApiClientError('Invalid server response: empty or malformed JSON', 'INVALID_RESPONSE', res.status)
     }
-    return body as T;
+    return body as T
   }
 
   // On error (non-2xx), try three fallback patterns in order (same as apiFetch)
-  const body = json as Record<string, unknown> | null;
-  throwForErrorResponse(res, body);
+  const body = json as Record<string, unknown> | null
+  throwForErrorResponse(res, body)
 }
 
 /**
@@ -224,7 +197,7 @@ async function apiJsonMethod<T>(
   method: 'POST' | 'PUT' | 'PATCH',
   path: string,
   body: unknown,
-  options?: Omit<RequestInit, 'method' | 'body'>
+  options?: Omit<RequestInit, 'method' | 'body'>,
 ): Promise<T> {
   return apiFetch<T>(path, {
     ...options,
@@ -234,7 +207,7 @@ async function apiJsonMethod<T>(
       ...options?.headers,
     },
     body: JSON.stringify(body),
-  });
+  })
 }
 
 /**
@@ -252,9 +225,9 @@ async function apiJsonMethod<T>(
 export async function apiPost<T>(
   path: string,
   body: unknown,
-  options?: Omit<RequestInit, 'method' | 'body'>
+  options?: Omit<RequestInit, 'method' | 'body'>,
 ): Promise<T> {
-  return apiJsonMethod<T>('POST', path, body, options);
+  return apiJsonMethod<T>('POST', path, body, options)
 }
 
 /**
@@ -272,9 +245,9 @@ export async function apiPost<T>(
 export async function apiPut<T>(
   path: string,
   body: unknown,
-  options?: Omit<RequestInit, 'method' | 'body'>
+  options?: Omit<RequestInit, 'method' | 'body'>,
 ): Promise<T> {
-  return apiJsonMethod<T>('PUT', path, body, options);
+  return apiJsonMethod<T>('PUT', path, body, options)
 }
 
 /**
@@ -292,7 +265,7 @@ export async function apiPut<T>(
 export async function apiPatch<T>(
   path: string,
   body: unknown,
-  options?: Omit<RequestInit, 'method' | 'body'>
+  options?: Omit<RequestInit, 'method' | 'body'>,
 ): Promise<T> {
-  return apiJsonMethod<T>('PATCH', path, body, options);
+  return apiJsonMethod<T>('PATCH', path, body, options)
 }

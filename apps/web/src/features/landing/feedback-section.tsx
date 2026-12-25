@@ -1,17 +1,17 @@
-import feedbackArt from "./art/website-feedback.svg";
-import { CardDeck, type DeckCard } from "./card-deck";
-import { DoneDrawing, PickUpDrawing, PointDrawing, SendDrawing } from "./drawings/feedback";
-import grass from "./images/grass.webp?w=627&format=avif;webp&as=picture";
-import lake from "./images/lake.jpg?w=800;1400&format=avif;webp&as=picture";
-import sky from "./images/sky.webp?w=627&format=avif;webp&as=picture";
-import { CardPhoto, CardTitle, DRAWING_CARD, SectionIntro, Shards } from "./parts";
+import feedbackArt from './art/website-feedback.svg'
+import { CardDeck, type DeckCard } from './card-deck'
+import { DoneDrawing, PickUpDrawing, PointDrawing, SendDrawing } from './drawings/feedback'
+import grass from './images/grass.webp?w=627&format=avif;webp&as=picture'
+import lake from './images/lake.jpg?w=800;1400&format=avif;webp&as=picture'
+import sky from './images/sky.webp?w=627&format=avif;webp&as=picture'
+import { CardPhoto, CardTitle, DRAWING_CARD, SectionIntro, Shards } from './parts'
 
 /** The photos cover 500 px in height, so even a narrow card draws them 700 px wide. */
-const PHOTO_SIZES = "(max-width: 1023px) 100vw, 700px";
+const PHOTO_SIZES = '(max-width: 1023px) 100vw, 700px'
 
 const CARDS: DeckCard[] = [
   {
-    id: "point",
+    id: 'point',
     className: `${DRAWING_CARD} h-[500px] bg-[#cfe6f8] [--rest:5.5deg] [--tilt:1.8deg] [--x:-7px] [--y:6px] lg:col-span-7`,
     content: (
       <>
@@ -22,7 +22,7 @@ const CARDS: DeckCard[] = [
     ),
   },
   {
-    id: "send-it-anywhere",
+    id: 'send-it-anywhere',
     className: `${DRAWING_CARD} h-[500px] bg-[#2f6478] [--rest:-6deg] [--tilt:-2.2deg] [--x:-6px] [--y:3px] lg:col-span-5`,
     content: (
       <>
@@ -36,7 +36,7 @@ const CARDS: DeckCard[] = [
     ),
   },
   {
-    id: "pick-up",
+    id: 'pick-up',
     className: `${DRAWING_CARD} h-[500px] bg-cobalt [--rest:7.5deg] [--tilt:1.4deg] [--x:6px] [--y:12px] lg:col-span-5`,
     content: (
       <>
@@ -48,7 +48,7 @@ const CARDS: DeckCard[] = [
     ),
   },
   {
-    id: "done",
+    id: 'done',
     className: `${DRAWING_CARD} h-[500px] bg-[#5d8a4e] [--rest:-4deg] [--tilt:-1.8deg] [--x:-10px] [--y:14px] lg:col-span-7`,
     content: (
       <>
@@ -61,12 +61,12 @@ const CARDS: DeckCard[] = [
       </>
     ),
   },
-];
+]
 
 export function FeedbackSection() {
   return (
     <section id="website-feedback" className="px-3.5">
-      <div className="relative overflow-hidden rounded-4xl bg-fog px-4 py-14 md:px-10 md:py-18">
+      <div className="bg-fog relative overflow-hidden rounded-4xl px-4 py-14 md:px-10 md:py-18">
         <Shards className="w-[52%]" />
         <div className="relative mx-auto max-w-[1200px]">
           <SectionIntro
@@ -81,5 +81,5 @@ export function FeedbackSection() {
         </div>
       </div>
     </section>
-  );
+  )
 }

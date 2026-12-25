@@ -1,0 +1,5 @@
+# Commits that only change the layout of the code. GitHub skips them in blame.
+# Locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# The web app formatted with Biome
+ce2156c5d6eaeadad3b4a942f1db4e258d44f8f8

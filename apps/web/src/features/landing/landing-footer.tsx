@@ -1,5 +1,5 @@
-import { LINK_GROUPS } from "./links";
-import { CONTAINER } from "./parts";
+import { LINK_GROUPS } from './links'
+import { CONTAINER } from './parts'
 
 export function LandingFooter() {
   return (
@@ -10,7 +10,7 @@ export function LandingFooter() {
         </p>
         {LINK_GROUPS.map((group) => (
           <nav key={group.title} aria-label={group.title}>
-            <p className="mb-2.5 text-sm text-ash">{group.title}</p>
+            <p className="text-ash mb-2.5 text-sm">{group.title}</p>
             {group.links.map(({ label, href }) => (
               <a key={label} href={href} className="flex min-h-9 items-center text-base hover:opacity-85">
                 {label}
@@ -26,5 +26,5 @@ export function LandingFooter() {
         Screenbolt
       </p>
     </footer>
-  );
+  )
 }

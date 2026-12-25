@@ -1,4 +1,4 @@
-import type { ErrorComponentProps } from "@tanstack/react-router";
+import type { ErrorComponentProps } from '@tanstack/react-router'
 
 /** Shown when a page fails to load. The cause goes to the log, not to the visitor. */
 export function ErrorPage({ reset }: ErrorComponentProps) {
@@ -10,5 +10,5 @@ export function ErrorPage({ reset }: ErrorComponentProps) {
         Try again
       </button>
     </main>
-  );
+  )
 }

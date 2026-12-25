@@ -1,17 +1,17 @@
-import { useState } from "react";
-import { useRouter } from "@tanstack/react-router";
-import { toast } from "sonner";
-import { Icon } from "@iconify/react";
+import { Icon } from '@iconify/react'
+import { useRouter } from '@tanstack/react-router'
+import { useState } from 'react'
+import { toast } from 'sonner'
 
-import { getUserInitials, formatDate } from "#/shared/format";
-import { ApiClientError, apiPost } from "#/shared/http/api-fetch";
+import { formatDate, getUserInitials } from '#/shared/format'
+import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
 
 export interface SerializedComment {
-  id: string;
-  content: string;
-  createdAt: string;
-  user: { id: string; name: string | null; email: string | null; avatarUrl: string | null };
-  replies: SerializedComment[];
+  id: string
+  content: string
+  createdAt: string
+  user: { id: string; name: string | null; email: string | null; avatarUrl: string | null }
+  replies: SerializedComment[]
 }
 
 export function CommentSection({
@@ -19,32 +19,32 @@ export function CommentSection({
   comments,
   isAuthenticated,
 }: {
-  videoId: string;
-  comments: SerializedComment[];
-  isAuthenticated: boolean;
+  videoId: string
+  comments: SerializedComment[]
+  isAuthenticated: boolean
 }) {
-  const router = useRouter();
-  const [content, setContent] = useState("");
-  const [replyTo, setReplyTo] = useState<string | null>(null);
-  const [replyContent, setReplyContent] = useState("");
-  const [busy, setBusy] = useState(false);
+  const router = useRouter()
+  const [content, setContent] = useState('')
+  const [replyTo, setReplyTo] = useState<string | null>(null)
+  const [replyContent, setReplyContent] = useState('')
+  const [busy, setBusy] = useState(false)
 
   async function postComment(parentId?: string) {
-    const text = (parentId ? replyContent : content).trim();
-    if (!text || busy) return;
+    const text = (parentId ? replyContent : content).trim()
+    if (!text || busy) return
 
-    setBusy(true);
+    setBusy(true)
     try {
-      await apiPost(`/api/videos/${videoId}/comments`, parentId ? { content: text, parentId } : { content: text });
-      toast.success(parentId ? "Reply added" : "Comment added");
-      setContent("");
-      setReplyContent("");
-      setReplyTo(null);
-      router.invalidate();
+      await apiPost(`/api/videos/${videoId}/comments`, parentId ? { content: text, parentId } : { content: text })
+      toast.success(parentId ? 'Reply added' : 'Comment added')
+      setContent('')
+      setReplyContent('')
+      setReplyTo(null)
+      router.invalidate()
     } catch (err) {
-      toast.error(err instanceof ApiClientError ? err.message : "Could not post comment");
+      toast.error(err instanceof ApiClientError ? err.message : 'Could not post comment')
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
   }
 
@@ -67,7 +67,7 @@ export function CommentSection({
             type="button"
             onClick={() => postComment()}
             disabled={!content.trim() || busy}
-            className="self-end flex h-11 items-center rounded-full bg-[#090b0c] px-5 text-[0.875rem] text-white transition-opacity hover:opacity-85 disabled:opacity-40"
+            className="flex h-11 items-center self-end rounded-full bg-[#090b0c] px-5 text-[0.875rem] text-white transition-opacity hover:opacity-85 disabled:opacity-40"
           >
             Post
           </button>
@@ -76,7 +76,7 @@ export function CommentSection({
         <div className="mb-8 rounded-2xl border border-black/[.08] bg-white px-5 py-4 text-[0.9375rem] text-[#090b0c]/60">
           <a href="/login" className="font-medium text-[#090b0c] underline underline-offset-2">
             Log in
-          </a>{" "}
+          </a>{' '}
           to join the conversation.
         </div>
       )}
@@ -88,21 +88,21 @@ export function CommentSection({
           {comments.map((comment) => (
             <li key={comment.id} className="flex gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/[.06] text-[0.75rem] font-medium">
-                {getUserInitials(comment.user.name ?? comment.user.email ?? "?")}
+                {getUserInitials(comment.user.name ?? comment.user.email ?? '?')}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-[0.875rem] font-medium">{comment.user.name ?? "Anonymous"}</span>
+                  <span className="text-[0.875rem] font-medium">{comment.user.name ?? 'Anonymous'}</span>
                   <span className="text-[0.75rem] text-[#090b0c]/40">{formatDate(comment.createdAt)}</span>
                 </div>
-                <p className="mt-1 whitespace-pre-wrap text-[0.9375rem] text-[#090b0c]/80">{comment.content}</p>
+                <p className="mt-1 text-[0.9375rem] whitespace-pre-wrap text-[#090b0c]/80">{comment.content}</p>
 
                 {isAuthenticated && (
                   <button
                     type="button"
                     onClick={() => {
-                      setReplyTo(replyTo === comment.id ? null : comment.id);
-                      setReplyContent("");
+                      setReplyTo(replyTo === comment.id ? null : comment.id)
+                      setReplyContent('')
                     }}
                     className="mt-1.5 text-[0.8125rem] font-medium text-[#090b0c]/50 hover:text-[#090b0c]"
                   >
@@ -115,14 +115,16 @@ export function CommentSection({
                     {comment.replies.map((reply) => (
                       <li key={reply.id} className="flex gap-3">
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[.06] text-[0.6875rem] font-medium">
-                          {getUserInitials(reply.user.name ?? reply.user.email ?? "?")}
+                          {getUserInitials(reply.user.name ?? reply.user.email ?? '?')}
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-baseline gap-2">
-                            <span className="text-[0.8125rem] font-medium">{reply.user.name ?? "Anonymous"}</span>
+                            <span className="text-[0.8125rem] font-medium">{reply.user.name ?? 'Anonymous'}</span>
                             <span className="text-[0.75rem] text-[#090b0c]/40">{formatDate(reply.createdAt)}</span>
                           </div>
-                          <p className="mt-0.5 whitespace-pre-wrap text-[0.875rem] text-[#090b0c]/80">{reply.content}</p>
+                          <p className="mt-0.5 text-[0.875rem] whitespace-pre-wrap text-[#090b0c]/80">
+                            {reply.content}
+                          </p>
                         </div>
                       </li>
                     ))}
@@ -134,8 +136,9 @@ export function CommentSection({
                     <input
                       value={replyContent}
                       onChange={(e) => setReplyContent(e.target.value)}
-                      onKeyDown={(e) => e.key === "Enter" && postComment(comment.id)}
+                      onKeyDown={(e) => e.key === 'Enter' && postComment(comment.id)}
                       placeholder="Write a reply…"
+                      // biome-ignore lint/a11y/noAutofocus: The field appears because the visitor asked for it.
                       autoFocus
                       className="h-10 flex-1 rounded-xl border border-black/[.12] bg-white px-3 text-[0.875rem] outline-none focus:border-black/30"
                     />
@@ -155,5 +158,5 @@ export function CommentSection({
         </ul>
       )}
     </section>
-  );
+  )
 }

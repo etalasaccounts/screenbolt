@@ -1,40 +1,40 @@
-import { Link } from "@tanstack/react-router";
-import { ProfileForm } from "#/features/accounts/profile-form";
-import { CloudConnections } from "#/features/cloud-storage/cloud-connections";
-import { DeviceList } from "#/features/devices/device-list";
-import { getUserInitials, formatDate } from "#/shared/format";
+import { Link } from '@tanstack/react-router'
+import { ProfileForm } from '#/features/accounts/profile-form'
+import { CloudConnections } from '#/features/cloud-storage/cloud-connections'
+import { DeviceList } from '#/features/devices/device-list'
+import { formatDate, getUserInitials } from '#/shared/format'
 
 interface User {
-  id: string;
-  name: string | null;
-  email: string | null;
-  createdAt: Date;
+  id: string
+  name: string | null
+  email: string | null
+  createdAt: Date
 }
 
 interface Workspace {
-  id: string;
-  name: string;
-  videos: { id: string }[];
+  id: string
+  name: string
+  videos: { id: string }[]
 }
 
 interface DeviceToken {
-  id: string;
-  label: string;
-  createdAt: string;
-  lastUsedAt: string | null;
-  revoked: boolean;
+  id: string
+  label: string
+  createdAt: string
+  lastUsedAt: string | null
+  revoked: boolean
 }
 
 interface CloudConfig {
-  drive: { configured: boolean; connected: boolean };
-  dropbox: { configured: boolean; connected: boolean };
+  drive: { configured: boolean; connected: boolean }
+  dropbox: { configured: boolean; connected: boolean }
 }
 
 interface SettingsViewProps {
-  user: User;
-  workspaces: Workspace[];
-  devices: DeviceToken[];
-  cloudConfig: CloudConfig;
+  user: User
+  workspaces: Workspace[]
+  devices: DeviceToken[]
+  cloudConfig: CloudConfig
 }
 
 export function SettingsView({ user, workspaces, devices, cloudConfig }: SettingsViewProps) {
@@ -43,11 +43,9 @@ export function SettingsView({ user, workspaces, devices, cloudConfig }: Setting
       <div className="mb-9 border-b border-black/[.07] pb-8">
         <div className="mb-3 flex items-center gap-2">
           <span className="h-px w-4 bg-[#090b0c]/40" />
-          <p className="text-[0.6875rem] font-normal uppercase tracking-[0.14rem] text-[#090b0c]/45">
-            Settings
-          </p>
+          <p className="text-[0.6875rem] font-normal tracking-[0.14rem] text-[#090b0c]/45 uppercase">Settings</p>
         </div>
-        <h1 className="text-[2.25rem] font-normal leading-[0.98] tracking-tight text-[#090b0c] md:text-[2.75rem]">
+        <h1 className="text-[2.25rem] leading-[0.98] font-normal tracking-tight text-[#090b0c] md:text-[2.75rem]">
           Your <span className="font-serif-italic">account</span>
         </h1>
       </div>
@@ -70,14 +68,14 @@ export function SettingsView({ user, workspaces, devices, cloudConfig }: Setting
       <section className="mb-6 rounded-3xl border border-black/[.08] bg-white p-6 sm:p-7">
         <div className="mb-6 flex items-center gap-4">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#090b0c] text-lg font-medium text-white">
-            {getUserInitials(user.name ?? user.email ?? "?")}
+            {getUserInitials(user.name ?? user.email ?? '?')}
           </div>
           <div>
-            <h2 className="text-lg font-medium tracking-tight">{user.name ?? "Account"}</h2>
+            <h2 className="text-lg font-medium tracking-tight">{user.name ?? 'Account'}</h2>
             <p className="text-[0.875rem] text-[#090b0c]/50">Member since {formatDate(user.createdAt)}</p>
           </div>
         </div>
-        <ProfileForm initialName={user.name ?? ""} email={user.email ?? ""} />
+        <ProfileForm initialName={user.name ?? ''} email={user.email ?? ''} />
       </section>
 
       <section className="mb-6">
@@ -104,19 +102,17 @@ export function SettingsView({ user, workspaces, devices, cloudConfig }: Setting
                 <div>
                   <p className="text-[0.9375rem] font-medium">{ws.name}</p>
                   <p className="text-[0.8125rem] text-[#090b0c]/45">
-                    {ws.videos.length} {ws.videos.length === 1 ? "video" : "videos"}
+                    {ws.videos.length} {ws.videos.length === 1 ? 'video' : 'videos'}
                   </p>
                 </div>
               </div>
               {ws.id === user.id && (
-                <span className="rounded-full bg-black/[.06] px-2.5 py-1 text-[0.75rem] text-[#090b0c]/60">
-                  Active
-                </span>
+                <span className="rounded-full bg-black/[.06] px-2.5 py-1 text-[0.75rem] text-[#090b0c]/60">Active</span>
               )}
             </li>
           ))}
         </ul>
       </section>
     </div>
-  );
+  )
 }

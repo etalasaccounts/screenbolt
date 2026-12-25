@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router'
 
 export function NotFoundPage() {
   return (
@@ -9,5 +9,5 @@ export function NotFoundPage() {
         Go to the home page
       </Link>
     </main>
-  );
+  )
 }

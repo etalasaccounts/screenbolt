@@ -1,31 +1,31 @@
-import { ApiError } from './errors';
+import { ApiError } from './errors'
 
 /**
  * Success response type.
  * Wraps the API response data in a typed envelope.
  */
 export type ApiSuccess<T> = {
-  success: true;
-  data: T;
-};
+  success: true
+  data: T
+}
 
 /**
  * Failure response type.
  * Wraps API error information in a consistent shape.
  */
 export type ApiFailure = {
-  success: false;
+  success: false
   error: {
-    message: string;
-    code: string;
-  };
-};
+    message: string
+    code: string
+  }
+}
 
 /**
  * Union of success and failure response types.
  * Represents any API response body.
  */
-export type ApiResponseBody<T> = ApiSuccess<T> | ApiFailure;
+export type ApiResponseBody<T> = ApiSuccess<T> | ApiFailure
 
 /**
  * Build a successful API response.
@@ -36,7 +36,7 @@ export type ApiResponseBody<T> = ApiSuccess<T> | ApiFailure;
  * @returns Response with success envelope
  */
 export function ok<T>(data: T, status: number = 200): Response {
-  return Response.json({ success: true, data }, { status });
+  return Response.json({ success: true, data }, { status })
 }
 
 /**
@@ -48,15 +48,8 @@ export function ok<T>(data: T, status: number = 200): Response {
  * @param status - HTTP status code
  * @returns Response with failure envelope
  */
-export function fail(
-  message: string,
-  code: string,
-  status: number
-): Response {
-  return Response.json(
-    { success: false, error: { message, code } },
-    { status }
-  );
+export function fail(message: string, code: string, status: number): Response {
+  return Response.json({ success: false, error: { message, code } }, { status })
 }
 
 /**
@@ -77,14 +70,10 @@ export function fail(
 export function handleApiError(error: unknown, context: string): Response {
   if (error instanceof ApiError) {
     // Known error: return its status and code without logging.
-    return fail(error.message, error.code, error.status);
+    return fail(error.message, error.code, error.status)
   }
 
   // Unknown error: log the real error server-side and return generic 500.
-  console.error(`[${context}] Unexpected error:`, error);
-  return fail(
-    'An unexpected error occurred',
-    'INTERNAL_SERVER_ERROR',
-    500
-  );
+  console.error(`[${context}] Unexpected error:`, error)
+  return fail('An unexpected error occurred', 'INTERNAL_SERVER_ERROR', 500)
 }

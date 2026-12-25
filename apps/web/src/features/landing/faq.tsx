@@ -1,30 +1,30 @@
-import { ExpandIcon } from "./icons";
-import { Heading } from "./parts";
+import { ExpandIcon } from './icons'
+import { Heading } from './parts'
 
 const QUESTIONS = [
   {
-    question: "Do my clients need an account?",
-    answer: "No. They open your link and watch, or click on the website and comment.",
+    question: 'Do my clients need an account?',
+    answer: 'No. They open your link and watch, or click on the website and comment.',
   },
   {
-    question: "Is this still a screen recorder?",
+    question: 'Is this still a screen recorder?',
     answer:
-      "Yes. Recording works the way it always has. It’s now one of the ways to explain something, next to commenting on the page itself.",
+      'Yes. Recording works the way it always has. It’s now one of the ways to explain something, next to commenting on the page itself.',
   },
   {
-    question: "Who can see what a client sends?",
-    answer: "Your workspace. Links can also be locked with a PIN.",
+    question: 'Who can see what a client sends?',
+    answer: 'Your workspace. Links can also be locked with a PIN.',
   },
   {
-    question: "What’s in the free plan?",
-    answer: "Up to 15 videos of 5 minutes each, with screen, camera and voice.",
+    question: 'What’s in the free plan?',
+    answer: 'Up to 15 videos of 5 minutes each, with screen, camera and voice.',
   },
-];
+]
 
 export function Faq() {
   return (
     <section id="faq" className="px-3.5 pb-3.5">
-      <div className="rounded-4xl bg-fog px-3.5 pt-14 pb-15 md:px-6 md:pt-21 md:pb-23">
+      <div className="bg-fog rounded-4xl px-3.5 pt-14 pb-15 md:px-6 md:pt-21 md:pb-23">
         <div className="mx-auto max-w-[760px]">
           <div className="mb-8 text-center">
             <Heading lead="Good" emphasis="to know." breakLine="never" />
@@ -36,12 +36,14 @@ export function Faq() {
                   {question}
                   <ExpandIcon className="size-6 transition-transform group-open:rotate-45 motion-reduce:transition-none" />
                 </summary>
-                <p className="max-w-[calc(56ch+52px)] px-4.5 pb-5 text-base leading-normal text-ash md:px-[26px] md:pb-6">{answer}</p>
+                <p className="text-ash max-w-[calc(56ch+52px)] px-4.5 pb-5 text-base leading-normal md:px-[26px] md:pb-6">
+                  {answer}
+                </p>
               </details>
             ))}
           </div>
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -11,42 +11,36 @@
 // inside of, in its own iframe document -- the same "the editor owns its
 // whole page" model apps/extension gets for free from editor.html being a
 // separate top-level page.
-import { useState } from "react";
 
 // packages/editor is plain JS/JSX with `allowJs` on, so these resolve and
 // type-check (loosely, as `any`) without needing `@ts-expect-error`.
-import ContentState from "@screenbolt/editor/context/ContentState";
-import EditorApp from "@screenbolt/editor/EditorApp";
+import ContentState from '@screenbolt/editor/context/ContentState'
+import EditorApp from '@screenbolt/editor/EditorApp'
+import { useState } from 'react'
 
-import { installChromeShim } from "./chrome-shim";
-import { createWebVideoSource } from "./video-source-adapter";
-import { createWebSaveDestination } from "./save-destination-adapter";
+import { installChromeShim } from './chrome-shim'
+import { createWebSaveDestination } from './save-destination-adapter'
+import { createWebVideoSource } from './video-source-adapter'
 
-export function SharedEditor({
-  blob,
-  onUploaded,
-}: {
-  blob: Blob;
-  onUploaded: (video: { id: string }) => void;
-}) {
+export function SharedEditor({ blob, onUploaded }: { blob: Blob; onUploaded: (video: { id: string }) => void }) {
   // Must run before <ContentState>/<EditorApp> render (they call
   // chrome.i18n.getMessage(...) synchronously during render, not just in
   // effects) -- see chrome-shim.ts. A plain call in the render body, before
   // returning JSX, is early enough: React doesn't invoke a child
   // component's function until this component's own function has already
   // returned.
-  installChromeShim();
+  installChromeShim()
 
   // Adapters must stay referentially stable across re-renders --
   // ContentState reads props.videoSource/saveDestination once during its
   // own mount-time effects, not reactively. Lazy useState (not useRef)
   // computes each exactly once without reading a ref's value during render.
-  const [videoSource] = useState(() => createWebVideoSource(blob));
-  const [saveDestination] = useState(() => createWebSaveDestination({ onUploaded }));
+  const [videoSource] = useState(() => createWebVideoSource(blob))
+  const [saveDestination] = useState(() => createWebSaveDestination({ onUploaded }))
 
   return (
     <ContentState videoSource={videoSource} saveDestination={saveDestination}>
       <EditorApp />
     </ContentState>
-  );
+  )
 }

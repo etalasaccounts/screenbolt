@@ -15,6 +15,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .drawing * {
+    /* biome-ignore lint/complexity/noImportantStyles: It has to win from every animation, wherever it is set. */
     animation: none !important;
   }
 }

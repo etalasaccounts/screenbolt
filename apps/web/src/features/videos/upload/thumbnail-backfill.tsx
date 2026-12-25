@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from 'react'
 
-import { backfillThumbnail } from "./backfill-thumbnail";
+import { backfillThumbnail } from './backfill-thumbnail'
 
 /**
  * Rendered on the watch page only for the owner of a video that has no
@@ -8,13 +8,13 @@ import { backfillThumbnail } from "./backfill-thumbnail";
  * link's preview (og:image / twitter:image) shows the recording itself.
  */
 export function ThumbnailBackfill({ videoId, videoUrl }: { videoId: string; videoUrl: string }) {
-  const fired = useRef(false);
+  const fired = useRef(false)
 
   useEffect(() => {
-    if (fired.current) return;
-    fired.current = true;
-    void backfillThumbnail(videoId, videoUrl);
-  }, [videoId, videoUrl]);
+    if (fired.current) return
+    fired.current = true
+    void backfillThumbnail(videoId, videoUrl)
+  }, [videoId, videoUrl])
 
-  return null;
+  return null
 }

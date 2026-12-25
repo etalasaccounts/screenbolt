@@ -1,12 +1,12 @@
-import { Link } from "@tanstack/react-router";
-import chromeLogo from "./art/chrome.svg";
-import { HeroSky } from "./hero-sky";
-import { ArrowIcon, CameraLensIcon, PointerIcon, SparklesIcon } from "./icons";
-import { LandingHeader } from "./landing-header";
-import { ComingSoon } from "./parts";
+import { Link } from '@tanstack/react-router'
+import chromeLogo from './art/chrome.svg'
+import { HeroSky } from './hero-sky'
+import { ArrowIcon, CameraLensIcon, PointerIcon, SparklesIcon } from './icons'
+import { LandingHeader } from './landing-header'
+import { ComingSoon } from './parts'
 
 const FEATURE =
-  "flex h-[46px] items-center gap-[9px] rounded-full bg-white pl-3.5 text-base whitespace-nowrap ring-1 ring-ink/10 ring-inset hover:opacity-85";
+  'flex h-[46px] items-center gap-[9px] rounded-full bg-white pl-3.5 text-base whitespace-nowrap ring-1 ring-ink/10 ring-inset hover:opacity-85'
 
 export function Hero() {
   return (
@@ -26,10 +26,10 @@ export function Hero() {
         </p>
         <Link
           to="/signup"
-          className="mt-7 flex h-13 items-center gap-3 rounded-full bg-white pr-2 pl-[26px] text-[17px] leading-none text-ink [--focus-ring:#fff] hover:opacity-85"
+          className="text-ink mt-7 flex h-13 items-center gap-3 rounded-full bg-white pr-2 pl-[26px] text-[17px] leading-none [--focus-ring:#fff] hover:opacity-85"
         >
           Start free
-          <span className="flex size-9 items-center justify-center rounded-full bg-cobalt text-white">
+          <span className="bg-cobalt flex size-9 items-center justify-center rounded-full text-white">
             <ArrowIcon className="size-4.5" />
           </span>
         </Link>
@@ -48,20 +48,20 @@ export function Hero() {
         </div>
         <nav aria-label="Features" className="flex flex-wrap justify-center gap-2 md:justify-end">
           <a href="#record" className={`${FEATURE} pr-4.5`}>
-            <CameraLensIcon className="size-5 text-cobalt" />
+            <CameraLensIcon className="text-cobalt size-5" />
             Record
           </a>
           <a href="#website-feedback" className={`${FEATURE} pr-4.5`}>
-            <PointerIcon className="size-5 text-cobalt" />
+            <PointerIcon className="text-cobalt size-5" />
             Website feedback
           </a>
           <a href="#ai-teammates" className={`${FEATURE} pr-2.5`}>
-            <SparklesIcon className="size-5 text-cobalt" />
+            <SparklesIcon className="text-cobalt size-5" />
             AI teammates
             <ComingSoon />
           </a>
         </nav>
       </div>
     </section>
-  );
+  )
 }

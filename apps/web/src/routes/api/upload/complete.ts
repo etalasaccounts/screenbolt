@@ -1,11 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
+import { createFileRoute } from '@tanstack/react-router'
+import { z } from 'zod'
 
-import { getCurrentUser, getCurrentUserOrToken } from "#/features/accounts/session";
-import { assertVideoQuota, assertDurationAllowed } from "#/features/billing/plans";
-import { UploadService } from "#/features/videos/upload/upload.service";
-import { ok, handleApiError, fail } from "#/shared/http/api-response";
-import { methodNotAllowed } from "#/shared/http/method-not-allowed";
+import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
+import { assertDurationAllowed, assertVideoQuota } from '#/features/billing/plans'
+import { UploadService } from '#/features/videos/upload/upload.service'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const completeSchema = z.object({
   uploadId: z.string().min(1),
@@ -15,9 +15,9 @@ const completeSchema = z.object({
   title: z.string().max(200).optional(),
   duration: z.number().nonnegative().optional().nullable(),
   thumbnailUrl: z.string().url().optional().nullable(),
-});
+})
 
-export const Route = createFileRoute("/api/upload/complete")({
+export const Route = createFileRoute('/api/upload/complete')({
   server: {
     handlers: {
       /**
@@ -29,31 +29,35 @@ export const Route = createFileRoute("/api/upload/complete")({
         // is otherwise completely invisible: no line, no error, and a client stuck
         // at the last percentage it saw. These markers make the stalling step
         // identifiable from the log alone.
-        const startedAt = Date.now();
-        const since = () => `${Date.now() - startedAt}ms`;
-        console.log("[POST /api/upload/complete] received");
+        const startedAt = Date.now()
+        const since = () => `${Date.now() - startedAt}ms`
+        console.info('[POST /api/upload/complete] received')
 
         try {
-          let user = await getCurrentUser();
-          if (!user) user = await getCurrentUserOrToken(request);
-          console.log(`[POST /api/upload/complete] authenticated after ${since()}`);
-          if (!user) return fail("Unauthorized", "UNAUTHORIZED", 401);
-          if (!user.activeWorkspaceId) return fail("No active workspace", "VALIDATION_ERROR", 400);
+          let user = await getCurrentUser()
+          if (!user) user = await getCurrentUserOrToken(request)
+          console.info(`[POST /api/upload/complete] authenticated after ${since()}`)
+          if (!user) return fail('Unauthorized', 'UNAUTHORIZED', 401)
+          if (!user.activeWorkspaceId) return fail('No active workspace', 'VALIDATION_ERROR', 400)
 
           if (!UploadService.checkStorageConfiguration()) {
-            return fail("Storage is not configured (BUNNY_STORAGE_ZONE/BUNNY_STORAGE_ACCESS_KEY/BUNNY_PULL_ZONE_HOST missing)", "SERVICE_UNAVAILABLE", 503);
+            return fail(
+              'Storage is not configured (BUNNY_STORAGE_ZONE/BUNNY_STORAGE_ACCESS_KEY/BUNNY_PULL_ZONE_HOST missing)',
+              'SERVICE_UNAVAILABLE',
+              503,
+            )
           }
 
-          await assertVideoQuota(user.id);
+          await assertVideoQuota(user.id)
 
-          const body = await request.json();
-          const parsed = completeSchema.safeParse(body);
+          const body = await request.json()
+          const parsed = completeSchema.safeParse(body)
           if (!parsed.success) {
-            return fail("Validation error", "VALIDATION_ERROR", 400);
+            return fail('Validation error', 'VALIDATION_ERROR', 400)
           }
 
           if (parsed.data.duration != null) {
-            await assertDurationAllowed(user.id, parsed.data.duration);
+            await assertDurationAllowed(user.id, parsed.data.duration)
           }
 
           const result = await UploadService.completeChunkedUpload(
@@ -65,16 +69,16 @@ export const Route = createFileRoute("/api/upload/complete")({
             parsed.data.title,
             parsed.data.duration ?? null,
             parsed.data.thumbnailUrl ?? null,
-          );
+          )
 
-          console.log(`[POST /api/upload/complete] assembled and recorded after ${since()}`);
+          console.info(`[POST /api/upload/complete] assembled and recorded after ${since()}`)
 
-          return ok({ url: result.url, video: result.video, service: "bunny" });
+          return ok({ url: result.url, video: result.video, service: 'bunny' })
         } catch (error) {
-          return handleApiError(error, "POST /api/upload/complete");
+          return handleApiError(error, 'POST /api/upload/complete')
         }
       },
       ANY: methodNotAllowed,
     },
   },
-});
+})

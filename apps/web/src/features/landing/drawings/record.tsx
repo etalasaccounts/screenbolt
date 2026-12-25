@@ -1,25 +1,25 @@
-import { Picture } from "#/shared/ui/picture";
-import { ScissorsIcon } from "../icons";
-import daisy from "../images/daisy.webp?w=132;264&format=avif;webp&as=picture";
-import hill from "../images/hill.jpg?w=200;400&format=avif;webp&as=picture";
-import paperPlanes from "../images/paper-plan.webp?w=132;264&format=avif;webp&as=picture";
-import sea from "../images/sea.jpg?w=200;400&format=avif;webp&as=picture";
-import sky from "../images/sky.webp?w=132;264&format=avif;webp&as=picture";
-import womanPhoto from "../images/woman.webp?w=280;560&format=avif;webp&as=picture";
-import { Glass } from "./glass";
-import { Drawing } from "./pieces";
-import "./record.css";
+import { Picture } from '#/shared/ui/picture'
+import { ScissorsIcon } from '../icons'
+import daisy from '../images/daisy.webp?w=132;264&format=avif;webp&as=picture'
+import hill from '../images/hill.jpg?w=200;400&format=avif;webp&as=picture'
+import paperPlanes from '../images/paper-plan.webp?w=132;264&format=avif;webp&as=picture'
+import sea from '../images/sea.jpg?w=200;400&format=avif;webp&as=picture'
+import sky from '../images/sky.webp?w=132;264&format=avif;webp&as=picture'
+import womanPhoto from '../images/woman.webp?w=280;560&format=avif;webp&as=picture'
+import { Glass } from './glass'
+import { Drawing } from './pieces'
+import './record.css'
 
 const FRAMES = [
-  { id: "daisies-top", photo: daisy, position: "object-[50%_20%]" },
-  { id: "daisies-middle", photo: daisy, position: "object-[50%_55%]" },
-  { id: "daisies-bottom", photo: daisy, position: "object-[50%_92%]" },
-  { id: "sea", photo: sea, position: "object-[50%_60%]" },
-  { id: "sky", photo: sky, position: "object-[30%_40%]" },
-  { id: "hill", photo: hill, position: "object-[40%_60%]" },
-  { id: "planes-top", photo: paperPlanes, position: "object-[50%_30%]" },
-  { id: "planes-bottom", photo: paperPlanes, position: "object-[50%_60%]" },
-];
+  { id: 'daisies-top', photo: daisy, position: 'object-[50%_20%]' },
+  { id: 'daisies-middle', photo: daisy, position: 'object-[50%_55%]' },
+  { id: 'daisies-bottom', photo: daisy, position: 'object-[50%_92%]' },
+  { id: 'sea', photo: sea, position: 'object-[50%_60%]' },
+  { id: 'sky', photo: sky, position: 'object-[30%_40%]' },
+  { id: 'hill', photo: hill, position: 'object-[40%_60%]' },
+  { id: 'planes-top', photo: paperPlanes, position: 'object-[50%_30%]' },
+  { id: 'planes-bottom', photo: paperPlanes, position: 'object-[50%_60%]' },
+]
 
 export function RecordingDrawing() {
   return (
@@ -35,38 +35,45 @@ export function RecordingDrawing() {
           <span className="mt-[9px] h-3 w-[30%] rounded-full bg-[#dde3e7]" />
         </div>
         <span className="absolute -bottom-7.5 -left-2.5 size-[104px] overflow-hidden rounded-full bg-[#bfe0f7] shadow-[0_0_0_5px_#fff,0_18px_36px_-10px_rgba(4,24,42,.4)] md:-bottom-6.5 md:-left-6.5 md:size-[138px]">
-          <Picture source={womanPhoto} alt="" sizes="262px" className="absolute top-[-6%] left-[-62%] w-[190%] max-w-none" />
+          <Picture
+            source={womanPhoto}
+            alt=""
+            sizes="262px"
+            className="absolute top-[-6%] left-[-62%] w-[190%] max-w-none"
+          />
         </span>
         <div className="absolute right-1 -bottom-7 flex h-14 items-center gap-3.5 rounded-full bg-white pr-[9px] pl-[22px] text-lg shadow-[0_22px_50px_-18px_rgba(6,40,70,.4)] md:right-auto md:left-1/2 md:-translate-x-1/2">
           <span className="size-[9px] rounded-full bg-[#ff3b30]" />
           <span className="tabular-nums">0:42</span>
-          <span className="flex h-9.5 items-center rounded-full bg-cobalt px-4.5 text-[15px] text-white">Stop</span>
+          <span className="bg-cobalt flex h-9.5 items-center rounded-full px-4.5 text-[15px] text-white">Stop</span>
         </div>
       </div>
     </Drawing>
-  );
+  )
 }
 
 export function FreeVideosDrawing({ count }: { count: number }) {
   return (
     <div aria-hidden="true" className="drawing grid grid-cols-5 gap-3.5 md:max-w-[200px] md:gap-[7px]">
       {Array.from({ length: count }, (_, index) => (
-        <span key={index} className="free-video relative aspect-square overflow-hidden rounded-full bg-cobalt" />
+        // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
+        <span key={index} className="free-video bg-cobalt relative aspect-square overflow-hidden rounded-full" />
       ))}
     </div>
-  );
+  )
 }
 
 export function FilmStripDrawing() {
-  const handle = "trim-handle absolute top-1/2 -mt-[46px] flex h-[92px] w-6 items-center justify-center rounded-full bg-cobalt";
+  const handle =
+    'trim-handle absolute top-1/2 -mt-[46px] flex h-[92px] w-6 items-center justify-center rounded-full bg-cobalt'
   return (
     <Drawing label="A strip of film with one part picked out by two handles">
-      <div className="absolute inset-x-[-60px] top-32 h-[198px] -rotate-7 overflow-hidden bg-ink md:top-28">
+      <div className="bg-ink absolute inset-x-[-60px] top-32 h-[198px] -rotate-7 overflow-hidden md:top-28">
         {/* The strip holds every frame twice, so it can start again unseen. */}
         <div className="film-strip w-max">
           <span className="film-holes" />
           <div className="flex">
-            {["first", "second"].map((copy) =>
+            {['first', 'second'].map((copy) =>
               FRAMES.map((frame) => (
                 <Picture
                   key={`${copy}-${frame.id}`}
@@ -98,5 +105,5 @@ export function FilmStripDrawing() {
         Keep 0:20
       </p>
     </Drawing>
-  );
+  )
 }

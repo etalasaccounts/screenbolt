@@ -1,7 +1,7 @@
-import { configDefaults, defineConfig } from 'vitest/config';
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from 'node:url'
+import { configDefaults, defineConfig } from 'vitest/config'
 
-const root = fileURLToPath(new URL('.', import.meta.url));
+const root = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({
   test: {
@@ -11,8 +11,6 @@ export default defineConfig({
     exclude: [...configDefaults.exclude, 'src/**/*.queries.test.ts'],
   },
   resolve: {
-    alias: [
-      { find: /^#\//, replacement: `${root}src/` },
-    ],
+    alias: [{ find: /^#\//, replacement: `${root}src/` }],
   },
-});
+})

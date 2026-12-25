@@ -4,14 +4,14 @@
  */
 
 export function generateVideoTitleWithTimestamp(userTimestamp?: string): string {
-  const now = userTimestamp ? new Date(userTimestamp) : new Date();
-  const timestamp = now.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-  return `Recording — ${timestamp}`;
+  const now = userTimestamp ? new Date(userTimestamp) : new Date()
+  const timestamp = now.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  return `Recording — ${timestamp}`
 }
 
 /**
@@ -37,62 +37,58 @@ export function generateVideoTitleWithTimestamp(userTimestamp?: string): string 
  * padding for scheduling overhead or meeting small talk. Always surface it
  * labelled as an estimate.
  */
-export const TIME_SAVED_WINDOW_DAYS = 90;
+export const TIME_SAVED_WINDOW_DAYS = 90
 
 export interface TimeSavedView {
-  userId: string | null;
-  viewedAt: Date | string;
+  userId: string | null
+  viewedAt: Date | string
 }
 
 export interface TimeSavedVideo {
-  duration: number | null;
-  userId: string;
-  videoViews: TimeSavedView[];
+  duration: number | null
+  userId: string
+  videoViews: TimeSavedView[]
 }
 
 export interface TimeSaved {
   /** Kept in seconds: rounding to whole minutes here threw away short clips
    *  entirely, and a 40-second recording someone actually watched is a real
    *  saving. The display layer decides how to phrase it. */
-  seconds: number;
-  videoCount: number;
-  windowDays: number;
+  seconds: number
+  videoCount: number
+  windowDays: number
 }
 
 /**
  * How many people other than the owner have watched. Anonymous viewers (no
  * userId, identified only by session) are external by definition.
  */
-export function countExternalViewers(
-  views: TimeSavedView[],
-  ownerId: string,
-  since?: Date,
-): number {
+export function countExternalViewers(views: TimeSavedView[], ownerId: string, since?: Date): number {
   return views.filter((view) => {
-    if (view.userId === ownerId) return false;
-    if (!since) return true;
-    const viewedAt = view.viewedAt instanceof Date ? view.viewedAt : new Date(view.viewedAt);
-    return viewedAt.getTime() >= since.getTime();
-  }).length;
+    if (view.userId === ownerId) return false
+    if (!since) return true
+    const viewedAt = view.viewedAt instanceof Date ? view.viewedAt : new Date(view.viewedAt)
+    return viewedAt.getTime() >= since.getTime()
+  }).length
 }
 
 export function calculateTimeSaved(videos: TimeSavedVideo[], now: Date = new Date()): TimeSaved {
-  const since = new Date(now.getTime() - TIME_SAVED_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+  const since = new Date(now.getTime() - TIME_SAVED_WINDOW_DAYS * 24 * 60 * 60 * 1000)
 
-  let seconds = 0;
-  let videoCount = 0;
+  let seconds = 0
+  let videoCount = 0
 
   for (const video of videos) {
     // A video whose duration was never recorded can't be turned into minutes, so
     // it sits the metric out rather than contributing a silent zero.
-    if (!video.duration) continue;
+    if (!video.duration) continue
 
-    const viewers = countExternalViewers(video.videoViews, video.userId, since);
-    if (viewers === 0) continue;
+    const viewers = countExternalViewers(video.videoViews, video.userId, since)
+    if (viewers === 0) continue
 
-    seconds += video.duration * viewers;
-    videoCount += 1;
+    seconds += video.duration * viewers
+    videoCount += 1
   }
 
-  return { seconds, videoCount, windowDays: TIME_SAVED_WINDOW_DAYS };
+  return { seconds, videoCount, windowDays: TIME_SAVED_WINDOW_DAYS }
 }

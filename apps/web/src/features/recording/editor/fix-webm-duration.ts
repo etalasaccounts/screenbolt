@@ -4,15 +4,15 @@
 // fallback dance — that existed to route around MV3 extension_pages CSP
 // (worker-src forbids blob:), which doesn't apply to a normal web page.
 // See docs/specs/06-web-recording.md.
-import fixWebmDuration from "fix-webm-duration";
+import fixWebmDuration from 'fix-webm-duration'
 
 export function fixWebmBlobDuration(blob: Blob, durationMs: number): Promise<Blob> {
-  if (blob.type && !blob.type.includes("webm")) return Promise.resolve(blob);
+  if (blob.type && !blob.type.includes('webm')) return Promise.resolve(blob)
   return new Promise((resolve) => {
     try {
-      fixWebmDuration(blob, durationMs, (fixed: Blob) => resolve(fixed), { logger: false });
+      fixWebmDuration(blob, durationMs, (fixed: Blob) => resolve(fixed), { logger: false })
     } catch {
-      resolve(blob); // unfixed (plays from start; seek metadata may be off)
+      resolve(blob) // unfixed (plays from start; seek metadata may be off)
     }
-  });
+  })
 }

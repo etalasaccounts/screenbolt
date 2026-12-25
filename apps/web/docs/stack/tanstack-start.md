@@ -27,23 +27,23 @@ Use `createServerFn` to load data for our own pages, with a `.validator()`. Its 
 Use an endpoint in `src/routes/api` for the extension, for vendors and for browser code that changes data. An endpoint checks the session, validates input, calls services and returns an envelope. `scripts/check-pattern.mjs` enforces this for every handler, and lists each exempt route with its reason.
 
 ```ts
-export const Route = createFileRoute("/api/user/")({
+export const Route = createFileRoute('/api/user/')({
   server: {
     handlers: {
       GET: async () => {
         try {
-          const user = await getCurrentUser();
-          if (!user) return fail("Unauthorized", "UNAUTHORIZED", 401);
+          const user = await getCurrentUser()
+          if (!user) return fail('Unauthorized', 'UNAUTHORIZED', 401)
 
-          return ok(await UserService.getCurrentUser(user.id));
+          return ok(await UserService.getCurrentUser(user.id))
         } catch (error) {
-          return handleApiError(error, "GET /api/user");
+          return handleApiError(error, 'GET /api/user')
         }
       },
       ANY: methodNotAllowed,
     },
   },
-});
+})
 ```
 
 - `ANY: methodNotAllowed` answers 405. Without it, an unsupported method gets a page with status 200.

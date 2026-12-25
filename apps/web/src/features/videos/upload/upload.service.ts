@@ -5,30 +5,37 @@
  * (bunny.ts) and database operations to videos.queries.server.ts.
  */
 
-import { isStorageConfigured, putObject, createMultipartUpload, uploadPart, completeMultipartUpload, abortMultipartUpload } from './bunny';
-import { createVideo } from '#/features/videos/videos.queries.server';
-import { generateVideoTitleWithTimestamp } from '#/features/videos/video';
+import { generateVideoTitleWithTimestamp } from '#/features/videos/video'
+import { createVideo } from '#/features/videos/videos.queries.server'
+import {
+  abortMultipartUpload,
+  completeMultipartUpload,
+  createMultipartUpload,
+  isStorageConfigured,
+  putObject,
+  uploadPart,
+} from './bunny'
 
 /**
  * Result from completing a chunked upload.
  */
 export interface ChunkedUploadCompletion {
-  url: string;
-  video: Awaited<ReturnType<typeof createVideo>>;
+  url: string
+  video: Awaited<ReturnType<typeof createVideo>>
 }
 
 /**
  * Result from initiating a chunked upload.
  */
 export interface InitChunkedUploadResult {
-  uploadId: string;
-  key: string;
-  pathname: string;
+  uploadId: string
+  key: string
+  pathname: string
 }
 
 /** The extension becomes part of a storage path, so only letters and digits pass. */
 function fileExtension(filename: string): string {
-  return /\.([a-z0-9]{1,5})$/i.exec(filename)?.[1]?.toLowerCase() ?? 'webm';
+  return /\.([a-z0-9]{1,5})$/i.exec(filename)?.[1]?.toLowerCase() ?? 'webm'
 }
 
 export class UploadService {
@@ -36,7 +43,7 @@ export class UploadService {
    * Check if Bunny storage is properly configured.
    */
   static checkStorageConfiguration(): boolean {
-    return isStorageConfigured();
+    return isStorageConfigured()
   }
 
   /**
@@ -52,19 +59,15 @@ export class UploadService {
     thumbnail?: File | null,
   ): Promise<{ url: string; video: Awaited<ReturnType<typeof createVideo>> }> {
     // Upload video to Bunny
-    const filename = video.name || `recording-${Date.now()}.webm`;
-    const ext = fileExtension(filename);
-    const uploaded = await putObject(`videos/${crypto.randomUUID()}.${ext}`, video, video.type || undefined);
+    const filename = video.name || `recording-${Date.now()}.webm`
+    const ext = fileExtension(filename)
+    const uploaded = await putObject(`videos/${crypto.randomUUID()}.${ext}`, video, video.type || undefined)
 
     // Optional thumbnail upload
-    let thumbnailUrl: string | null = null;
-    if (thumbnail && thumbnail.type.startsWith('image/')) {
-      const thumbUploaded = await putObject(
-        `thumbnails/${crypto.randomUUID()}.jpg`,
-        thumbnail,
-        thumbnail.type,
-      );
-      thumbnailUrl = thumbUploaded.url;
+    let thumbnailUrl: string | null = null
+    if (thumbnail?.type.startsWith('image/')) {
+      const thumbUploaded = await putObject(`thumbnails/${crypto.randomUUID()}.jpg`, thumbnail, thumbnail.type)
+      thumbnailUrl = thumbUploaded.url
     }
 
     // Create video record
@@ -72,32 +75,26 @@ export class UploadService {
       title: title || generateVideoTitleWithTimestamp(),
       videoUrl: uploaded.url,
       thumbnailUrl,
-      duration: duration && !isNaN(duration) ? duration : null,
+      duration: duration && !Number.isNaN(duration) ? duration : null,
       source: 'bunny',
       userId,
       workspaceId,
-    });
+    })
 
-    return { url: uploaded.url, video: record };
+    return { url: uploaded.url, video: record }
   }
 
   /**
    * Chunked upload step 1: Initialize a multipart upload session.
    * Returns uploadId, key (pathname), and pathname for the client to use in subsequent steps.
    */
-  static async initChunkedUpload(
-    filename: string,
-    contentType?: string,
-  ): Promise<InitChunkedUploadResult> {
-    const ext = fileExtension(filename);
-    const pathname = `videos/${crypto.randomUUID()}.${ext}`;
+  static async initChunkedUpload(filename: string, contentType?: string): Promise<InitChunkedUploadResult> {
+    const ext = fileExtension(filename)
+    const pathname = `videos/${crypto.randomUUID()}.${ext}`
 
-    const { key, uploadId } = await createMultipartUpload(
-      pathname,
-      contentType ?? 'application/octet-stream',
-    );
+    const { key, uploadId } = await createMultipartUpload(pathname, contentType ?? 'application/octet-stream')
 
-    return { uploadId, key, pathname };
+    return { uploadId, key, pathname }
   }
 
   /**
@@ -109,8 +106,8 @@ export class UploadService {
     partNumber: number,
     body: ArrayBuffer,
   ): Promise<{ etag: string; partNumber: number }> {
-    const part = await uploadPart(body, { uploadId, partNumber });
-    return part;
+    const part = await uploadPart(body, { uploadId, partNumber })
+    return part
   }
 
   /**
@@ -127,7 +124,7 @@ export class UploadService {
     thumbnailUrl?: string | null,
   ): Promise<ChunkedUploadCompletion> {
     // Finalize in storage (assemble parts)
-    const uploaded = await completeMultipartUpload(pathname, parts, { uploadId });
+    const uploaded = await completeMultipartUpload(pathname, parts, { uploadId })
 
     // Create video record
     const record = await createVideo({
@@ -138,9 +135,9 @@ export class UploadService {
       source: 'bunny',
       userId,
       workspaceId,
-    });
+    })
 
-    return { url: uploaded.url, video: record };
+    return { url: uploaded.url, video: record }
   }
 
   /**
@@ -149,18 +146,14 @@ export class UploadService {
    * -upload) just leaves parts behind under the temp prefix.
    */
   static async abortChunkedUpload(uploadId: string): Promise<void> {
-    await abortMultipartUpload(uploadId);
+    await abortMultipartUpload(uploadId)
   }
 
   /**
    * Upload a thumbnail image to Bunny.
    */
   static async uploadThumbnail(thumbnail: File): Promise<{ url: string }> {
-    const uploaded = await putObject(
-      `thumbnails/${crypto.randomUUID()}.jpg`,
-      thumbnail,
-      thumbnail.type,
-    );
-    return { url: uploaded.url };
+    const uploaded = await putObject(`thumbnails/${crypto.randomUUID()}.jpg`, thumbnail, thumbnail.type)
+    return { url: uploaded.url }
   }
 }
