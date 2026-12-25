@@ -6,7 +6,7 @@ import { pageHead } from '#/shared/config/page-head'
 export const Route = createFileRoute('/privacy')({
   head: () =>
     pageHead({
-      title: 'Privacy Policy — Screenbolt',
+      title: 'Privacy Policy',
       description:
         'Learn how Screenbolt collects, uses, and protects your personal data. Read our complete privacy policy to understand how we handle your information.',
       path: '/privacy',

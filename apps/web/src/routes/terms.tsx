@@ -6,7 +6,7 @@ import { pageHead } from '#/shared/config/page-head'
 export const Route = createFileRoute('/terms')({
   head: () =>
     pageHead({
-      title: 'Terms of Service — Screenbolt',
+      title: 'Terms of Service',
       description:
         "Review the terms and conditions for using Screenbolt's screen recording and video sharing service. Understand your rights and responsibilities.",
       path: '/terms',
