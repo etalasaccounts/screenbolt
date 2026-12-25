@@ -5,8 +5,15 @@ import { signUp } from './sign-up.ts'
 
 /** Records another tab for a few seconds, and ends in the editor. */
 async function recordAndOpenEditor(): Promise<Page> {
-  const browser = await chromium.launch({ args: ['--auto-select-tab-capture-source-by-title=Shared tab'] })
+  const browser = await chromium.launch({
+    args: [
+      '--use-fake-device-for-media-stream',
+      '--use-fake-ui-for-media-stream',
+      '--auto-select-tab-capture-source-by-title=Shared tab',
+    ],
+  })
   const context = await browser.newContext({ baseURL: test.info().project.use.baseURL ?? '' })
+  await context.grantPermissions(['camera', 'microphone'])
   const page = await context.newPage()
   await signUp(page, 'Dana')
   const tab = await context.newPage()
