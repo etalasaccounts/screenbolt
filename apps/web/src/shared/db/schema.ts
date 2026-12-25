@@ -3,6 +3,7 @@ import {
   type AnyPgColumn,
   boolean,
   doublePrecision,
+  index,
   integer,
   pgEnum,
   pgTable,
@@ -119,7 +120,10 @@ export const workspaceMembers = pgTable(
     role: workspaceRoleEnum('role').default('member').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
   },
-  (table) => [primaryKey({ columns: [table.workspaceId, table.userId] })],
+  (table) => [
+    primaryKey({ columns: [table.workspaceId, table.userId] }),
+    index('workspace_members_user_index').on(table.userId),
+  ],
 )
 
 export const inviteStatusEnum = pgEnum('invite_status', ['active', 'revoked'])
@@ -129,21 +133,25 @@ export const inviteStatusEnum = pgEnum('invite_status', ['active', 'revoked'])
  * anyone with the link joins the workspace while it's active and unexpired.
  * No email is sent — the owner copies the link and shares it manually.
  */
-export const workspaceInvites = pgTable('workspace_invites', {
-  id: text('id')
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  token: text('token').notNull().unique(),
-  workspaceId: text('workspace_id')
-    .notNull()
-    .references(() => workspaces.id, { onDelete: 'cascade' }),
-  invitedByUserId: text('invited_by_user_id')
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  status: inviteStatusEnum('status').default('active').notNull(),
-  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
-  expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull(),
-})
+export const workspaceInvites = pgTable(
+  'workspace_invites',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    token: text('token').notNull().unique(),
+    workspaceId: text('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    invitedByUserId: text('invited_by_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    status: inviteStatusEnum('status').default('active').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull(),
+  },
+  (table) => [index('workspace_invites_workspace_index').on(table.workspaceId)],
+)
 
 export const sourceEnum = pgEnum('source', ['local', 'bunny', 'drive', 'dropbox'])
 
@@ -170,55 +178,70 @@ export const subscriptions = pgTable('subscriptions', {
 
 export const pairingStatusEnum = pgEnum('pairing_status', ['pending', 'approved', 'expired'])
 
-export const videos = pgTable('videos', {
-  id: text('id')
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  title: text('title').notNull(),
-  videoUrl: text('video_url').notNull().default(''),
-  thumbnailUrl: text('thumbnail_url'),
-  duration: doublePrecision('duration'), // duration in seconds
-  source: sourceEnum('source').default('bunny').notNull(),
-  isPublic: boolean('is_public').default(false).notNull(),
-  pinEnabled: boolean('pin_enabled').default(false).notNull(),
-  pin: text('pin'),
-  userId: text('user_id')
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  workspaceId: text('workspace_id')
-    .notNull()
-    .references(() => workspaces.id, { onDelete: 'cascade' }),
-  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
-  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
-})
+export const videos = pgTable(
+  'videos',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    title: text('title').notNull(),
+    videoUrl: text('video_url').notNull().default(''),
+    thumbnailUrl: text('thumbnail_url'),
+    duration: doublePrecision('duration'), // duration in seconds
+    source: sourceEnum('source').default('bunny').notNull(),
+    isPublic: boolean('is_public').default(false).notNull(),
+    pinEnabled: boolean('pin_enabled').default(false).notNull(),
+    pin: text('pin'),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    workspaceId: text('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('videos_workspace_newest_index').on(table.workspaceId, table.createdAt, table.id),
+    index('videos_user_index').on(table.userId),
+  ],
+)
 
-export const videoViews = pgTable('video_views', {
-  id: text('id')
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  videoId: text('video_id')
-    .notNull()
-    .references(() => videos.id, { onDelete: 'cascade' }),
-  userId: text('user_id').references(() => users.id, { onDelete: 'set null' }),
-  sessionId: text('session_id'),
-  viewedAt: timestamp('viewed_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
-})
+export const videoViews = pgTable(
+  'video_views',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    videoId: text('video_id')
+      .notNull()
+      .references(() => videos.id, { onDelete: 'cascade' }),
+    userId: text('user_id').references(() => users.id, { onDelete: 'set null' }),
+    sessionId: text('session_id'),
+    viewedAt: timestamp('viewed_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+  },
+  (table) => [index('video_views_video_index').on(table.videoId)],
+)
 
-export const comments = pgTable('comments', {
-  id: text('id')
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  content: text('content').notNull(),
-  userId: text('user_id')
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  videoId: text('video_id')
-    .notNull()
-    .references(() => videos.id, { onDelete: 'cascade' }),
-  parentId: text('parent_id').references((): AnyPgColumn => comments.id, { onDelete: 'cascade' }),
-  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
-  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
-})
+export const comments = pgTable(
+  'comments',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    content: text('content').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    videoId: text('video_id')
+      .notNull()
+      .references(() => videos.id, { onDelete: 'cascade' }),
+    parentId: text('parent_id').references((): AnyPgColumn => comments.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+  },
+  (table) => [index('comments_video_newest_index').on(table.videoId, table.createdAt)],
+)
 
 // ---------------------------------------------------------------------------
 // Extension device pairing (sub-project 4)
@@ -229,22 +252,26 @@ export const comments = pgTable('comments', {
  * only the sha256 of the token (never the plaintext), scoped to a user +
  * workspace at pairing time.
  */
-export const deviceTokens = pgTable('device_tokens', {
-  id: text('id')
-    .primaryKey()
-    .$defaultFn(() => crypto.randomUUID()),
-  userId: text('user_id')
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  workspaceId: text('workspace_id')
-    .notNull()
-    .references(() => workspaces.id, { onDelete: 'cascade' }),
-  tokenHash: text('token_hash').notNull().unique(),
-  label: text('label'),
-  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
-  lastUsedAt: timestamp('last_used_at', { withTimezone: true, mode: 'date' }),
-  revokedAt: timestamp('revoked_at', { withTimezone: true, mode: 'date' }),
-})
+export const deviceTokens = pgTable(
+  'device_tokens',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    workspaceId: text('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').notNull().unique(),
+    label: text('label'),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+    lastUsedAt: timestamp('last_used_at', { withTimezone: true, mode: 'date' }),
+    revokedAt: timestamp('revoked_at', { withTimezone: true, mode: 'date' }),
+  },
+  (table) => [index('device_tokens_user_index').on(table.userId)],
+)
 
 /**
  * Short-lived pairing handoff records. `id` is the pairing code the

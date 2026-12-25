@@ -64,6 +64,13 @@
       "when": 1789029970511,
       "tag": "0008_illegal_black_widow",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798172518208,
+      "tag": "0009_list_indexes",
+      "breakpoints": true
     }
   ]
 }
