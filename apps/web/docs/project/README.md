@@ -31,7 +31,7 @@ The move to features kept behavior the same, so these gaps remain. Remove a line
 - Four code files are longer than 300 lines: `use-screen-recorder.ts`, `billing-view.tsx`, `sidebar.tsx` and `share-dialog.tsx`.
 - The library asks for every page of videos at once. It needs a button for more.
 - `/home` and `/account` repeat the pages under `/d`.
-- The browser tests do not cover recording, uploads, Google login or payments. Check those by hand.
+- The browser tests start at the editor. They do not cover the capture of a screen, uploads in parts, Google login or payments. Check those by hand.
 - `style` attributes set icon sizes, and the `Content-Security-Policy` for scripts only reports. See [0006](../decisions/0006-content-security-policy.md).
 - Imports leave out the file extension. The template writes it.
 - `nitro` is a release candidate, because version 3 has no stable release. See [0002](../decisions/0002-tanstack-start.md).

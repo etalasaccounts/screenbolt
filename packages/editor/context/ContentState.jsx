@@ -2298,7 +2298,7 @@ const ContentState = (props) => {
       const base64 = event.data.base64;
       const blob = base64ToUint8Array(base64);
       const url = URL.createObjectURL(blob);
-      await requestDownload(url, ".gif");
+      await requestDownload(url, ".gif", { asFile: true });
       setContentState((prevContentState) => ({
         ...prevContentState,
         saved: true,
@@ -2428,7 +2428,7 @@ const ContentState = (props) => {
       const blob = base64ToUint8Array(base64);
 
       const url = URL.createObjectURL(blob);
-      await requestDownload(url, ".webm");
+      await requestDownload(url, ".webm", { asFile: true });
 
       setContentState((prevState) => ({
         ...prevState,
@@ -2854,7 +2854,8 @@ const ContentState = (props) => {
   // default implementation is the exact original chrome.downloads +
   // Brave-base64-fallback + timeout body, moved as-is into
   // apps/extension/src/pages/Editor/editorAdapters.js.
-  const requestDownload = async (url, ext) => {
+  // `asFile`: the person asked for a file, so it must not go to a library.
+  const requestDownload = async (url, ext, { asFile = false } = {}) => {
     // rapid double-click would otherwise create two downloads + double-revoke
     if (contentStateRef.current?.downloadInProgress) {
       console.warn("[Screenbolt] download already in progress, ignoring");
@@ -2885,6 +2886,7 @@ const ContentState = (props) => {
 
     try {
       await saveDestination.deliver(url, filename, {
+        asFile,
         revoke,
         setContentState,
         contentStateRef,
@@ -3445,7 +3447,7 @@ const ContentState = (props) => {
 
     if (!hasFFmpeg || isAlreadyWebm) {
       const url = URL.createObjectURL(sourceBlob);
-      await requestDownload(url, ".webm");
+      await requestDownload(url, ".webm", { asFile: true });
 
       setContentState((prevState) => ({
         ...prevState,
@@ -3458,7 +3460,7 @@ const ContentState = (props) => {
 
     if (!contentState.hasBeenEdited && contentState.webm) {
       const url = URL.createObjectURL(contentState.webm);
-      await requestDownload(url, ".webm");
+      await requestDownload(url, ".webm", { asFile: true });
 
       setContentState((prev) => ({
         ...prev,
@@ -3524,7 +3526,7 @@ const ContentState = (props) => {
       const ext = blobToSave.type === "video/webm" ? ".webm" : ".mp4";
       try {
         const url = URL.createObjectURL(blobToSave);
-        await requestDownload(url, ext);
+        await requestDownload(url, ext, { asFile: true });
         URL.revokeObjectURL(url);
       } catch (err) {
         console.error("[Screenbolt] webm download failed", err);
@@ -3585,7 +3587,7 @@ const ContentState = (props) => {
       const ext = sourceBlob.type === "video/webm" ? ".webm" : ".mp4";
       try {
         const url = URL.createObjectURL(sourceBlob);
-        await requestDownload(url, ext);
+        await requestDownload(url, ext, { asFile: true });
         URL.revokeObjectURL(url);
       } catch (err) {
         console.error("[Screenbolt] webm fallback download failed", err);

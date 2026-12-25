@@ -5,21 +5,22 @@ import { uploadVideo } from '#/shared/upload/chunked-upload'
 // adapter point (docs/specs/07-shared-editor.md). apps/extension's
 // implementation (apps/extension/src/pages/Editor/editorAdapters.js) hands
 // the export off to chrome.downloads (save-as-file, with a Brave/base64
-// fallback). apps/web has no such concept -- the whole point of the web
+// fallback). In apps/web, the whole point of the web
 // recorder is that the finished video lands in the user's Screenbolt
-// library, not their downloads folder -- so this uploads to /api/upload
-// instead, mirroring what apps/web's previous (now-removed) bare-bones
-// editor did directly in record-flow.tsx's handleSave.
+// library -- so saving uploads to /api/upload instead.
 //
 // ContentState.jsx's `requestDownload` calls `deliver(url, filename,
-// helpers)` for every export path (Save/Export button, GIF export, WEBM
-// export, etc.) with `url` a blob: URL for the finished video and
-// `filename` already including its extension (e.g. "My Recording.mp4").
+// helpers)` for every export path with `url` a blob: URL for the finished
+// video and `filename` already including its extension (e.g. "My
+// Recording.mp4"). `helpers.asFile` is true for the "Download as" buttons:
+// those save a file on the computer, because the library cannot play a GIF.
 // Matching the extension's original behavior, this never throws -- failures
 // are reported via the toast/error state helpers instead of an unhandled
 // rejection, since ContentState's call sites don't all wrap
 // `await requestDownload(...)` in their own try/catch.
 export interface SaveDestinationHelpers {
+  /** True for the "Download as" buttons, false for "Save to Screenbolt". */
+  asFile: boolean
   revoke: () => void
   setContentState: (updater: (prev: Record<string, unknown>) => Record<string, unknown>) => void
   contentStateRef: { current: Record<string, unknown> }
@@ -40,6 +41,16 @@ export function createWebSaveDestination(opts: { onUploaded: (video: { id: strin
   return {
     async deliver(url, filename, helpers) {
       const { setContentState, contentStateRef, showEditorToast } = helpers
+      if (helpers.asFile) {
+        const link = document.createElement('a')
+        link.href = url
+        link.download = filename
+        link.click()
+        // The editor frees the address as soon as this returns, and the browser needs a moment to read it.
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        return
+      }
+
       try {
         const [resp, thumbnailBlob] = await Promise.all([fetch(url), captureThumbnail(url)])
         const blob = await resp.blob()
