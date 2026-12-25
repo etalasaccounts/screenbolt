@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
 import { assertDurationAllowed, assertVideoQuota } from '#/features/billing/plans'
 import { UploadService } from '#/features/videos/upload/upload.service'
+import { ApiError } from '#/shared/http/errors'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 import { VENDOR_CALL_TIMEOUT_MS } from '#/shared/http/time-limits'
 
@@ -104,6 +105,9 @@ export const Route = createFileRoute('/api/upload/')({
             { status: 201 },
           )
         } catch (error) {
+          if (error instanceof ApiError) {
+            return Response.json({ success: false, error: error.message, details: null }, { status: error.status })
+          }
           console.error('POST /api/upload', error)
           return Response.json({ success: false, error: 'Internal server error', details: null }, { status: 500 })
         }

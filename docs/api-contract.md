@@ -1,4 +1,8 @@
-# External API Contracts — Frozen Endpoints
+# External API Contracts
+
+The extension ships through the Chrome Web Store on its own schedule, so it can be older than the web app. It depends on two groups of endpoints: three with a frozen shape, and [the endpoints with the standard envelope](#endpoints-with-the-standard-envelope).
+
+## Frozen endpoints
 
 These three routes have a **frozen external contract** with the Chrome extension. They are never wrapped in the standard success/failure envelope because the extension reads their top-level keys directly and ships through the Chrome Web Store independently of `apps/web`. Enveloping them breaks silently — pairing polls forever, upload reports a bogus URL.
 
@@ -71,7 +75,7 @@ Content-Type: multipart/form-data
 
 video: <binary file>      # required
 title: "My Recording"     # optional
-duration: 1234         # optional (milliseconds)
+duration: 1234         # optional (seconds)
 thumbnail: <binary image>   # optional, must be image/*
 ```
 
@@ -92,15 +96,29 @@ thumbnail: <binary image>   # optional, must be image/*
 ```
 
 **Failure Responses:**
-- **400:** `{ "error": "..." }` (no video file, or validation error)
+- **400:** `{ "error": "..." }` (no video file, or a plan limit was reached; the extension shows this text)
 - **401:** `{ "error": "Unauthorized" }` (missing or invalid auth token)
 - **413:** `{ "error": "File too large (...MB). Use the chunked upload API." }`
 - **503:** `{ "error": "Storage is not configured (BUNNY_STORAGE_ZONE/...)" }`
 - **500:** `{ "error": "Upload failed", "details": "..." }`
 
-**Extension Consumer:** `apps/extension/src/pages/Background/upload/uploadToWeb.js:84` — reads `body.error` to populate error messages.
+**Extension Consumer:** `apps/extension/src/pages/Background/upload/sendVideo.js`, for videos up to 4 MB.
 
 **Web Client Consumer:** `apps/web/src/shared/upload/chunked-upload.ts` — can upload from both web and extension clients; unchanged by the frozen contract (frozen means response shape stays fixed, not that clients can't call it).
+
+## Endpoints with the standard envelope
+
+The extension also calls these with `Authorization: Bearer <device-pairing-token>`. They answer `{ "success": true, "data": ... }` or `{ "success": false, "error": { "message", "code" } }`. Add fields freely, but do not rename or remove the ones listed here.
+
+| Endpoint | Sends | Reads from `data` |
+| --- | --- | --- |
+| `POST /api/upload/init` | `filename`, `contentType` | `uploadId`, `key`, `pathname` |
+| `PUT /api/upload/part` | One part of at most 4 MB. `uploadId`, `key`, `pathname`, `partNumber` in the query | `part` |
+| `DELETE /api/upload/part` | `uploadId` in the query | Nothing |
+| `POST /api/upload/complete` | `uploadId`, `key`, `pathname`, `parts`, `title`, `duration` in seconds | `url`, `video` |
+| `GET /api/billing/plan` | Nothing | `limits.maxDurationSeconds`, where `null` means no limit |
+
+Consumers: `apps/extension/src/pages/Background/upload/sendVideo.js` and `apps/extension/src/pages/Background/recording/recordingLimits.js`.
 
 ## Enforcement
 

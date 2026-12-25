@@ -66,12 +66,12 @@ Fork is landed and building (`npm run build:dev` produces a valid MV3
   `src/pages/Background/modules/signIn.js`; flagged with a `TODO(screenbolt)`
   there). Replace with Screenbolt's own client before any store release. Drive
   save is a cloud feature and effectively dormant for now anyway.
-- **Help/support URLs** — Point these at real Screenbolt help/support
-  pages when they exist.
+- **Help pages** — there are none of our own yet, so help opens the questions on
+  the landing page, and support opens an email (`src/pages/utils/links.js`).
 - **Upload API** — sub-project 4 (`docs/specs/04-integration.md`) is landed
   on this side: device pairing (`chrome.runtime.sendMessage({type:
   "start-pairing"})`, also reachable from the popup's "..." settings menu)
-  opens `${SCREENBOLT_API_BASE_URL || "http://localhost:3000"}/connect?code=...`,
+  opens `/connect?code=...` on the web app,
   polls `GET /api/extension/pair/status`, and stores the resulting bearer
   token (`screenboltDeviceToken` in `chrome.storage.local`). The editor's
   Save panel has an "Upload to Screenbolt" button next to "Save to Drive"
@@ -79,8 +79,9 @@ Fork is landed and building (`npm run build:dev` produces a valid MV3
   with `Authorization: Bearer <token>`. This is gated by a *new*,
   dedicated `SCREENBOLT_ENABLE_WEB_UPLOAD` flag (default on; set to `"false"`
   to disable) — deliberately not the pre-existing `SCREENBOLT_ENABLE_CLOUD_FEATURES`
-  flag. See `docs/specs/04-integration.md`'s status notes for what's wired vs.
-  left for later (chunked upload for large files, live browser-driven verification).
+  flag. Videos over 4 MB go up in
+  parts. A development build talks to `http://localhost:3000`, and every other build
+  to production, unless `SCREENBOLT_API_BASE_URL` says otherwise.
 - **Localization** — the English (`_locales/en`) strings are rebranded to Screenbolt.
 - **Chrome Web Store packaging** — the `release:cws*` / `build:cws` /
   `preflight:cws` scripts are inherited but out of scope; local unpacked dev

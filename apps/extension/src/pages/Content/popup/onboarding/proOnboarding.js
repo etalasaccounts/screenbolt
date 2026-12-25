@@ -1,3 +1,4 @@
+import { HELP_URL } from "../../../utils/links";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 import { hasSeenOnboarding, markOnboardingSeen } from "./storage";
@@ -7,7 +8,7 @@ const CAMERA_KEY = "proCameraInfo";
 const POPOVER_CLASS = "ScreenboltOnboardingPopover onboarding-popover";
 const DRIVER_STYLE_ID = "screenbolt-driver-onboarding-style";
 const TOOLBAR_HELP_URL =
- "https://help.screenbolt.app/recording/how-to-hide-the-toolbar";
+ HELP_URL;
 const IDLE_START_DELAY_MS = 420;
 
 const STEP_IDS = {

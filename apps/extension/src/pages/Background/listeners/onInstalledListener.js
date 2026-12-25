@@ -1,5 +1,4 @@
 import { executeScripts } from "../utils/executeScripts";
-import { supportContextQuery } from "../../utils/buildSupportContext";
 import { tryResumePendingUploads } from "../recording/resumePendingUploads";
 
 const cloudFeaturesEnabled =
@@ -12,9 +11,6 @@ export const onInstalledListener = () => {
     if (details.reason === "install") {
       chrome.storage.local.clear();
 
-      const installQs = await supportContextQuery({ source: "uninstall" });
-      const installUrl = `https://tally.so/r/w8Zro5?${installQs}`;
-      chrome.runtime.setUninstallURL(installUrl);
 
       chrome.storage.local.set({
         firstTime: true,
@@ -62,9 +58,8 @@ export const onInstalledListener = () => {
         chrome.storage.local.set({ extensionInstalledAt: 0 });
       }
 
-      const updateQs = await supportContextQuery({ source: "uninstall" });
-      const updateUrl = `https://tally.so/r/3Ex6kX?${updateQs}`;
-      chrome.runtime.setUninstallURL(updateUrl);
+      // Older versions opened a form here that is not ours.
+      chrome.runtime.setUninstallURL("");
     }
 
     if (details.reason === "install") {
