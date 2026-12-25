@@ -72,23 +72,23 @@
     "description": "Toast description shown when the current page's Permissions-Policy blocks the extension's camera and microphone"
   },
   "opfsLoadErrorTitle": {
-    "message": "Can't load your recording",
+    "message": "We couldn’t open this one",
     "description": "Modal title shown when the editor cannot read the recording file from the device's storage"
   },
   "opfsLoadErrorDescription": {
-    "message": "Looks like Screenbolt couldn't load the recording from your device's storage. It may have been cleared or moved. If this keeps happening, please contact us at support@screenbolt.app.",
+    "message": "Your recording may still be on this computer. Try to get it back.",
     "description": "Modal description shown when the editor cannot read the recording file from the device's storage"
   },
   "editorStuckTitle": {
-    "message": "Still preparing your recording…",
+    "message": "This takes longer than usual",
     "description": "Modal title shown when the editor has been waiting on the post-stop pipeline for too long"
   },
   "editorStuckDescription": {
-    "message": "Screenbolt is taking longer than usual to load your recording. Your data may still be on this device. Try recovering it, or get in touch if it doesn't come back.",
+    "message": "Your recording may still be on this computer. Try to get it back.",
     "description": "Modal description for the editor-stuck modal, offering recovery and help"
   },
   "editorStuckTryRecover": {
-    "message": "Try to recover",
+    "message": "Try to get it back",
     "description": "Primary button on the editor-stuck modal — runs the restore-recording flow"
   },
   "editorStuckGetHelp": {
@@ -96,11 +96,11 @@
     "description": "Secondary button on the editor-stuck modal — opens the support form"
   },
   "editorRecoveryFailedTitle": {
-    "message": "Couldn't open your recording",
+    "message": "We couldn’t open this one",
     "description": "Modal title shown when the post-stop editor pipeline failed (tab load timeout, message delivery failure)"
   },
   "editorRecoveryFailedDescription": {
-    "message": "Something went wrong while loading your recording into the editor. Your recording may still be saved on your device. You can try to recover it now.",
+    "message": "Your recording may still be on this computer. Try to get it back.",
     "description": "Modal description shown when the post-stop editor pipeline failed; offers recovery"
   },
   "recordingWriterFailedToast": {
@@ -980,7 +980,7 @@
     "description": "Raw recording modal description"
   },
   "rawRecordingModalButton": {
-    "message": "Download",
+    "message": "Save the raw file",
     "description": "Raw recording modal button"
   },
   "troubleshootModalTitle": {
@@ -1426,11 +1426,11 @@
     "description": "Review prompt negative sentiment button label / tooltip"
   },
   "reviewThanksTitle": {
-    "message": "You just made my day!",
+    "message": "Good to hear",
     "description": "Review prompt happy-branch title in the editor"
   },
   "reviewThanksDescription": {
-    "message": "We're a small team building Screenbolt, and we're actively maintaining the free extension.\n\nIf Screenbolt has helped you, leaving a quick review is one of the best ways to support it ❤️",
+    "message": "A short review helps other people find Screenbolt.",
     "description": "Review prompt happy-branch description (team voice) in the editor. Paragraphs separated by a blank line."
   },
   "reviewThanksButton": {
@@ -1442,11 +1442,11 @@
     "description": "Review prompt snooze button on the happy branch"
   },
   "reviewSorryTitle": {
-    "message": "Sorry to hear that",
+    "message": "Tell us what went wrong",
     "description": "Review prompt unhappy-branch title in the editor"
   },
   "reviewSorryDescription": {
-    "message": "We're a small team building Screenbolt, and we read every message ourselves. Tell us what went wrong and we'll do our best to fix it.",
+    "message": "We read every message, and we’ll do our best to fix it.",
     "description": "Review prompt unhappy-branch description in the editor"
   },
   "reviewSorryButton": {

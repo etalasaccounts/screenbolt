@@ -62,7 +62,7 @@ export default function RecorderFlow({ request, onClose }: { request: RecordingR
   useEffect(() => {
     request.loadUsage().then(setUsage, () => {
       // Without an answer the server still checks the plan, when it saves the video.
-      setUsage({ planName: '', maxSeconds: null, maxVideos: null, videoCount: 0 })
+      setUsage({ planName: '', maxSeconds: null, maxVideos: null, videoCount: 0, canAddAudio: true })
     })
     if (request.unsaved) {
       readUnsaved(request.unsaved).then((take) => (take ? setPhase({ name: 'saving', take }) : onClose()), onClose)
@@ -91,6 +91,18 @@ export default function RecorderFlow({ request, onClose }: { request: RecordingR
     window.addEventListener('beforeunload', ask)
     return () => window.removeEventListener('beforeunload', ask)
   }, [hasRecording])
+
+  // The plan can change in another tab, which the editor opens for someone who wants to add audio.
+  const isEditing = phase?.name === 'editing'
+  const { loadUsage } = request
+  useEffect(() => {
+    if (!isEditing) return
+    const reload = () => {
+      if (document.visibilityState === 'visible') loadUsage().then(setUsage, () => {})
+    }
+    document.addEventListener('visibilitychange', reload)
+    return () => document.removeEventListener('visibilitychange', reload)
+  }, [isEditing, loadUsage])
 
   function chooseSource(next: 'screen' | 'camera') {
     setSource(next)
@@ -177,6 +189,7 @@ export default function RecorderFlow({ request, onClose }: { request: RecordingR
     return (
       <EditingView
         blob={phase.take.blob}
+        canAddAudio={usage?.canAddAudio ?? true}
         onSave={(take) => setPhase({ name: 'saving', take })}
         onDiscard={async () => {
           await session.discard()

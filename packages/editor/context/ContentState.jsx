@@ -3669,7 +3669,7 @@ const ContentState = (props) => {
   contentState.clearBackup = clearBackup;
   contentState.cancelEditOp = cancelEditOp;
   // Video-source adapter methods used directly by layout components (e.g.
-  // RightPanel's OPFS-recovery download action) rather than by ContentState
+  // the raw file download in tools.tsx) rather than by ContentState
   // itself — exposed on contentState so those components don't need their
   // own prop-drilling path back to the host-supplied adapter.
   contentState.downloadResolvedRecording = videoSource.downloadResolvedRecording;

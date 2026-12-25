@@ -6,6 +6,7 @@ import type { Take } from '../recording-request'
 
 interface EditingViewProps {
   blob: Blob
+  canAddAudio: boolean
   onSave: (take: Take) => void
   onDiscard: () => Promise<void>
 }
@@ -14,7 +15,7 @@ interface EditingViewProps {
  * Shows the editor that the extension also uses. It stands in a frame, because its styles are made
  * for a whole page and would change ours. The two talk with messages: see editor-frame-client.tsx.
  */
-export function EditingView({ blob, onSave, onDiscard }: EditingViewProps) {
+export function EditingView({ blob, canAddAudio, onSave, onDiscard }: EditingViewProps) {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const [isReady, setReady] = useState(false)
   const [isLeaving, setLeaving] = useState(false)
@@ -34,6 +35,12 @@ export function EditingView({ blob, onSave, onDiscard }: EditingViewProps) {
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
   }, [blob, onSave])
+
+  useEffect(() => {
+    if (!isReady) return
+    const message = { type: 'screenbolt-editor-plan', canAddAudio }
+    frameRef.current?.contentWindow?.postMessage(message, window.location.origin)
+  }, [isReady, canAddAudio])
 
   return (
     <div className="bg-fog fixed inset-0 z-[70]">

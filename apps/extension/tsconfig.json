@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es2022",
     "lib": [
       "dom",
       "dom.iterable",
@@ -21,16 +21,18 @@
     "types": [
       "node"
     ],
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "isolatedModules": true
   },
   "include": [
     "src",
-    "../../packages/editor/mediabunny/lib/**/*.ts"
+    "../../packages/editor/**/*.ts",
+    "../../packages/editor/**/*.tsx"
   ],
   "exclude": [
     "build",
-    "node_modules"
+    "node_modules",
+    "../../packages/editor/**/*.test.ts"
   ]
 }

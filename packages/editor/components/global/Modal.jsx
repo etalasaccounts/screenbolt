@@ -15,7 +15,6 @@ const Modal = (props) => {
   const [image, setImage] = useState(null);
   const [learnmore, setLearnMore] = useState(null);
   const [learnMoreLink, setLearnMoreLink] = useState(() => {});
-  const [colorSafe, setColorSafe] = useState(false);
   const [sideButton, setSideButton] = useState(false);
   const [sideButtonAction, setSideButtonAction] = useState(() => {});
 
@@ -30,7 +29,8 @@ const Modal = (props) => {
       image = null,
       learnMore = null,
       learnMoreLink = null,
-      colorSafe = false,
+      // Callers still pass whether the button is safe. Every button has the same color now.
+      _colorSafe = false,
       sideButton = false,
       sideButtonAction = () => {}
     ) => {
@@ -41,7 +41,7 @@ const Modal = (props) => {
             type: "diag-forward",
             event: "sandbox-modal-open",
             data: {
-              title: String(title || "").slice(0, 120),
+              title: typeof title === "string" ? title.slice(0, 120) : null,
               description: String(description || "").slice(0, 240),
             },
           })
@@ -57,7 +57,6 @@ const Modal = (props) => {
       setImage(image);
       setLearnMore(learnMore);
       setLearnMoreLink(() => learnMoreLink);
-      setColorSafe(colorSafe);
       setSideButton(sideButton);
       setSideButtonAction(() => sideButtonAction);
     }
@@ -86,12 +85,12 @@ const Modal = (props) => {
     >
       <AlertDialog.Trigger asChild />
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="AlertDialogOverlay" />
-        <AlertDialog.Content className="AlertDialogContent">
-          <AlertDialog.Title className="AlertDialogTitle">
+        <AlertDialog.Overlay className="ed-dialog-back" />
+        <AlertDialog.Content className="ed-dialog">
+          <AlertDialog.Title>
             {title}
           </AlertDialog.Title>
-          <AlertDialog.Description className="AlertDialogDescription">
+          <AlertDialog.Description>
             {description}
             {learnmore && " "}
             {learnmore && (
@@ -108,21 +107,10 @@ const Modal = (props) => {
               </a>
             )}
           </AlertDialog.Description>
-          {image && (
-            <img
-              src={image}
-              style={{
-                width: "100%",
-                marginBottom: 15,
-                marginTop: 5,
-                borderRadius: "15px",
-              }}
-            />
-          )}
-          <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
+          <div className="ed-row ed-dialog-buttons">
             {sideButton && (
               <button
-                className="SideButtonModal"
+                className="ed-button ed-button--plain"
                 onClick={() => {
                   sideButtonAction();
                   setShowModal(false);
@@ -133,7 +121,7 @@ const Modal = (props) => {
             )}
             {button2 && (
               <AlertDialog.Cancel asChild>
-                <button className="Button grey" onClick={() => trigger2()}>
+                <button className="ed-button ed-button--fog" onClick={() => trigger2()}>
                   {button2}
                 </button>
               </AlertDialog.Cancel>
@@ -141,7 +129,7 @@ const Modal = (props) => {
             {button1 && (
               <AlertDialog.Action asChild>
                 <button
-                  className={!colorSafe ? "Button red" : "Button blue"}
+                  className="ed-button ed-button--ink"
                   onClick={() => trigger()}
                 >
                   {button1}

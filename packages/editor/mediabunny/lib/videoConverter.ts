@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { audioCodecForMp4 } from "./audioCodec";
 import {
   Input,
   Output,
@@ -122,7 +123,7 @@ export class VideoConverter {
       else this.cachedWebMCodec = videoCodec;
     }
 
-    const finalAudioCodec = audioCodec || (targetFormat === "mp4" ? "aac" : "opus");
+    const finalAudioCodec = audioCodec || (targetFormat === "mp4" ? await audioCodecForMp4() : "opus");
 
     const input = new Input({
       formats: ALL_FORMATS,

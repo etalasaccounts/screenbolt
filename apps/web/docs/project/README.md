@@ -20,7 +20,7 @@ Open question for the owner: which visitor action counts as success?
 
 ## Design
 
-The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`. The editor still has the older design.
+The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`. The editor is shared with the extension, so its look is in `packages/editor/styles`.
 
 The photos in `src/features/landing/images` and `src/shared/ui/images` are temporary.
 
@@ -28,7 +28,6 @@ The photos in `src/features/landing/images` and `src/shared/ui/images` are tempo
 
 The move to features kept behavior the same, so these gaps remain. Remove a line when it is fixed.
 
-- One code file is longer than 300 lines: `chrome-shim.ts`.
 - Someone who forgets their password cannot set a new one. That needs a service that sends email.
 - The pages show prices in dollars, and `billing.service.ts` charges rupiah.
 - The browser tests record with a pretend camera, microphone and tab. They do not cover uploads in parts, Google login or payments. Check those by hand.

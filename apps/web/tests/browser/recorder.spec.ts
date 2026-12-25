@@ -90,7 +90,7 @@ test('someone records a tab with their camera on it, and gets a link', async () 
 
   const { sent } = await catchUpload(page)
   const ring = ringInSavedVideo(page)
-  await page.frameLocator('iframe[title="Video editor"]').getByText('Save to Screenbolt').click()
+  await page.frameLocator('iframe[title="Video editor"]').getByText('Save changes').click()
   expect(await ring).toEqual({ left: true, right: false })
 
   await page.waitForURL('**/watch/saved-video')
@@ -159,6 +159,6 @@ test('a recording stops at the end of the plan, and nothing is lost', async () =
   await page.clock.fastForward(30_000)
   await expect(page.getByText('That’s 5 minutes. We stopped and kept it all.')).toBeVisible()
   await page.getByRole('button', { name: 'Open it' }).click()
-  await expect(page.frameLocator('iframe[title="Video editor"]').getByText('Save to Screenbolt')).toBeVisible()
+  await expect(page.frameLocator('iframe[title="Video editor"]').getByText('Save changes')).toBeVisible()
   await context.browser()?.close()
 })

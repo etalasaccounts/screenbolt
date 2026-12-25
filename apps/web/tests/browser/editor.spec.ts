@@ -51,7 +51,7 @@ for (const type of ['webm', 'gif']) {
   })
 }
 
-test('"Save to Screenbolt" hands the recording to the page around the editor', async ({ page }) => {
+test('"Save changes" hands the recording to the page around the editor', async ({ page }) => {
   const editor = await openEditor(page)
   const saved = page.evaluate(
     () =>
@@ -62,6 +62,47 @@ test('"Save to Screenbolt" hands the recording to the page around the editor', a
         })
       }),
   )
-  await editor.getByText('Save to Screenbolt').click()
+  await editor.getByText('Save changes').click()
   expect(await saved).toEqual({ type: 'video/webm', seconds: 2 })
+})
+
+test('someone crops, undoes it, and gets the original back', async ({ page }) => {
+  const editor = await openEditor(page)
+  const shape = () =>
+    editor
+      .locator('video')
+      .evaluate((video) => video instanceof HTMLVideoElement && [video.videoWidth, video.videoHeight])
+  await expect.poll(shape).toEqual([320, 180])
+
+  await editor.getByRole('button', { name: 'Crop' }).click()
+  await editor.getByRole('button', { name: 'Move the bottom right corner' }).press('ArrowLeft')
+  await expect(editor.getByText('304 by 180')).toBeVisible()
+  await editor.getByRole('region', { name: 'Crop' }).getByRole('button', { name: 'Crop' }).click()
+  await expect.poll(shape).toEqual([304, 180])
+
+  await editor.getByRole('button', { name: 'Undo', exact: true }).first().click()
+  await expect.poll(shape).toEqual([320, 180])
+  await editor.getByRole('button', { name: 'Redo' }).click()
+  await expect.poll(shape).toEqual([304, 180])
+
+  await editor.getByRole('button', { name: 'Revert to original' }).click()
+  await expect(editor.getByText('Your crop goes away.')).toBeVisible()
+  await editor.getByRole('button', { name: 'Undo them all' }).click()
+  await expect.poll(shape).toEqual([320, 180])
+})
+
+test('adding audio asks for Pro on the free plan, and trimming does not', async ({ page }) => {
+  const editor = await openEditor(page)
+  await expect(editor.getByRole('button', { name: 'Add audio' })).toBeEnabled()
+  await page.locator('iframe').evaluate((frame) => {
+    if (!(frame instanceof HTMLIFrameElement)) return
+    frame.contentWindow?.postMessage({ type: 'screenbolt-editor-plan', canAddAudio: false }, location.origin)
+  })
+  await editor.getByRole('button', { name: 'Add audio' }).click()
+  await expect(editor.getByText('Adding music comes with Pro')).toBeVisible()
+  await editor.getByRole('button', { name: 'Not now' }).click()
+
+  await editor.getByRole('slider', { name: 'Start' }).press('ArrowRight')
+  await editor.getByRole('button', { name: 'Trim video' }).click()
+  await expect(editor.getByText('Trimmed')).toBeVisible()
 })

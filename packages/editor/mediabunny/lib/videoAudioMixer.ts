@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { audioCodecForMp4 } from "./audioCodec";
 import {
   Input,
   BlobSource,
@@ -56,7 +57,7 @@ export class VideoAudioMixer {
       !!videoAudioTrack && (await videoAudioTrack.canDecode().catch(() => false));
 
     const audioSource = new AudioSampleSource({
-      codec: "aac",
+      codec: await audioCodecForMp4(),
       bitrate: 128000,
     });
     output.addAudioTrack(audioSource);

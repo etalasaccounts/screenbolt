@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { ContentStateContext } from "../../context/ContentState";
 
-const ReviewBanner = () => {
+export const ReviewBanner = () => {
   const [contentState, setContentState] = useContext(ContentStateContext);
 
   const previewParam = new URLSearchParams(window.location.search).get(
@@ -84,7 +84,7 @@ const ReviewBanner = () => {
         </div>
         <div className="review-toast-actions">
           <button
-            className="review-toast-btn review-toast-btn--ghost"
+            className="ed-button ed-button--fog"
             onClick={() => {
               send({ type: "review-prompt-action", action: "later" });
               close();
@@ -93,7 +93,7 @@ const ReviewBanner = () => {
             {t("reviewThanksLater", "Maybe later")}
           </button>
           <button
-            className="review-toast-btn review-toast-btn--primary"
+            className="ed-button ed-button--ink"
             onClick={() => {
               send({ type: "review-prompt-action", action: "reviewed" });
               send({ type: "review-webstore" });
@@ -122,7 +122,7 @@ const ReviewBanner = () => {
       </div>
       <div className="review-toast-actions">
         <button
-          className="review-toast-btn review-toast-btn--ghost"
+          className="ed-button ed-button--fog"
           onClick={() => {
             send({ type: "review-prompt-action", action: "dismiss" });
             close();
@@ -131,7 +131,7 @@ const ReviewBanner = () => {
           {t("reviewSorryDismiss", "No thanks")}
         </button>
         <button
-          className="review-toast-btn review-toast-btn--primary"
+          className="ed-button ed-button--ink"
           onClick={() => {
             send({ type: "review-prompt-action", action: "feedback" });
             send({ type: "review-feedback" });
@@ -144,5 +144,3 @@ const ReviewBanner = () => {
     </div>
   );
 };
-
-export default ReviewBanner;

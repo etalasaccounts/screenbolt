@@ -1,0 +1,801 @@
+// The editor owns its whole page: its own page in the extension, and a frame in the web app.
+// The colors are those of apps/web/src/styles/app.css.
+
+// Only the extension downloads these. The web app has the same fonts under the first name in each list.
+@font-face {
+  font-family: "Inter-Tight";
+  src: url("/assets/fonts/InterTight-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+}
+@font-face {
+  font-family: "Instrument-Serif";
+  src: url("/assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument-Serif";
+  src: url("/assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-style: italic;
+}
+
+$ink: #090b0c;
+$ash: #5f6162;
+$fog: #f4f5f5;
+$mist: #e6ebec;
+$sky: #cfe6f8;
+$cobalt: #1743d1;
+$leaf: #a8e07c;
+$sans: "Inter Tight Variable", "Inter-Tight", system-ui, sans-serif;
+$serif: "Instrument Serif", "Instrument-Serif", Georgia, serif;
+$narrow: "(max-width: 900px)";
+
+@mixin title {
+  margin: 0;
+  font-family: $serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: $ink;
+}
+
+@mixin text {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: $ash;
+}
+
+body {
+  margin: 0;
+  background: $fog;
+  color: $ink;
+  font-family: $sans;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ed-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100vh;
+  min-height: 640px;
+  padding: 16px 18px 18px;
+
+  @media #{$narrow} {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+.ed-page,
+.ed-message,
+.ed-dialog,
+.ToastRoot {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid $cobalt;
+    outline-offset: 2px;
+  }
+}
+
+.ed-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+// Buttons
+
+.ed-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  max-width: 100%;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 99px;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+.ed-page,
+.ed-message,
+.ed-dialog {
+  .ed-button--cobalt {
+    background: $cobalt;
+    color: #fff;
+  }
+  .ed-button--ink {
+    background: $ink;
+    color: #fff;
+  }
+  .ed-button--white {
+    background: #fff;
+  }
+  .ed-button--fog {
+    background: $fog;
+  }
+  .ed-button--plain {
+    background: transparent;
+  }
+  .ed-button--round {
+    width: 44px;
+    padding: 0;
+  }
+}
+.ed-mirrored {
+  transform: scaleX(-1);
+}
+
+.ed-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+// Header
+
+.ed-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ed-logo {
+  height: 20px;
+  margin: 0 auto 0 10px;
+  // The file is white, for a dark background.
+  filter: brightness(0);
+}
+.ed-title {
+  flex: 0 1 360px;
+  min-width: 120px;
+  height: 44px;
+  margin-right: auto;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  text-align: center;
+  text-overflow: ellipsis;
+
+  &:hover,
+  &:focus {
+    background: #fff;
+  }
+}
+
+// Tools and the video
+
+.ed-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.ed-middle {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+
+  @media #{$narrow} {
+    flex-direction: column;
+  }
+}
+
+.ed-tools {
+  display: flex;
+  flex: 0 0 200px;
+  flex-direction: column;
+  padding-top: 4px;
+  overflow-y: auto;
+
+  @media #{$narrow} {
+    flex: none;
+    flex-flow: row wrap;
+    gap: 4px;
+  }
+}
+.ed-page .ed-tool,
+.ed-page .ed-copy {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: $ash;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: $ink;
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  @media #{$narrow} {
+    width: auto;
+  }
+}
+.ed-page .ed-tool[aria-pressed="true"] {
+  background: #fff;
+  color: $ink;
+
+  svg {
+    color: $cobalt;
+  }
+}
+.ed-copies {
+  margin-top: auto;
+  padding: 12px 0 4px;
+
+  @media #{$narrow} {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+.ed-page .ed-copy {
+  height: 40px;
+  font-size: 14px;
+}
+
+.ed-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+
+  @media #{$narrow} {
+    flex: none;
+    height: 60vw;
+  }
+}
+.ed-frame {
+  position: relative;
+  // As large as the stage allows, in the shape of the video.
+  width: min(900px, 100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 28px;
+  background: $sky;
+
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+}
+
+.ed-crop {
+  position: absolute;
+  inset: 0;
+}
+.ed-crop-area {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 0 0 9999px rgb(4 24 42 / 45%);
+  cursor: move;
+  touch-action: none;
+}
+.ed-crop-corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+
+  &::after {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(4 24 42 / 45%);
+    content: "";
+  }
+  &--top-left,
+  &--bottom-right {
+    cursor: nwse-resize;
+  }
+  &--top-right,
+  &--bottom-left {
+    cursor: nesw-resize;
+  }
+  &--top-left,
+  &--top-right {
+    top: 0;
+
+    &::after {
+      top: 6px;
+    }
+  }
+  &--bottom-left,
+  &--bottom-right {
+    bottom: 0;
+
+    &::after {
+      bottom: 6px;
+    }
+  }
+  &--top-left,
+  &--bottom-left {
+    left: 0;
+
+    &::after {
+      left: 6px;
+    }
+  }
+  &--top-right,
+  &--bottom-right {
+    right: 0;
+
+    &::after {
+      right: 6px;
+    }
+  }
+}
+
+.ed-work {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 255 255 / 55%);
+}
+.ed-work-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 60%),
+    0 12px 28px -8px rgb(4 24 42 / 45%);
+  font-variant-numeric: tabular-nums;
+}
+.ed-work-bar {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: $sky;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    background: $cobalt;
+    transition: width 0.3s;
+  }
+}
+.ed-spinner {
+  display: block;
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  border: 3px solid #d5dde2;
+  border-top-color: $cobalt;
+  border-radius: 50%;
+  animation: ed-turn 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 4s;
+  }
+}
+@keyframes ed-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+// The panel under the video
+
+.ed-panel {
+  flex: none;
+  // The panels are equally high, so the video keeps its size when another one opens.
+  min-height: 240px;
+  padding: 20px 24px 22px;
+  border-radius: 28px;
+  background: #fff;
+}
+.ed-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+}
+.ed-notice-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+
+  span {
+    display: block;
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: $ash;
+  }
+}
+.ed-time {
+  margin: 0 auto 0 6px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+
+  span {
+    color: $ash;
+  }
+}
+
+.ed-strip {
+  position: relative;
+  height: 84px;
+  margin-top: 16px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.ed-pictures {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+  border-radius: 16px;
+
+  span {
+    flex: 1;
+    background: $sky center / cover;
+  }
+}
+.ed-outside {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgb(255 255 255 / 72%);
+}
+.ed-selection {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  min-width: 40px;
+  border: solid $cobalt;
+  border-width: 4px 18px;
+  border-radius: 16px;
+}
+.ed-handle {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 18px;
+  border-radius: 16px;
+  cursor: ew-resize;
+  touch-action: none;
+
+  &::after {
+    position: absolute;
+    top: 50%;
+    left: 7px;
+    width: 4px;
+    height: 24px;
+    margin-top: -12px;
+    border-radius: 4px;
+    background: #fff;
+    content: "";
+  }
+  &--start {
+    left: -18px;
+  }
+  &--end {
+    right: -18px;
+  }
+}
+.ed-playhead {
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: $leaf;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+}
+.ed-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 36px;
+  margin-top: 18px;
+
+  span {
+    flex: 1;
+    border-radius: 4px;
+    background: #cdd5da;
+  }
+  .ed-bar--inside {
+    background: $cobalt;
+  }
+}
+
+.ed-file span {
+  overflow: hidden;
+  max-width: 260px;
+  // Room for letters like g, which the height of the line would cut off.
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+.ed-audio-settings {
+  gap: 16px 40px;
+  margin-top: 40px;
+}
+.ed-volume,
+.ed-switch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 16px;
+}
+.ed-volume {
+  input {
+    width: 220px;
+    accent-color: $cobalt;
+  }
+  output {
+    min-width: 48px;
+    color: $ash;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.ed-switch {
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 46px;
+    height: 26px;
+    margin: 0;
+    padding: 3px;
+    border-radius: 99px;
+    background: #8b9197;
+    appearance: none;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &::before {
+      display: block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.15s;
+      content: "";
+    }
+    &:checked {
+      background: $cobalt;
+
+      &::before {
+        transform: translateX(20px);
+      }
+    }
+  }
+}
+
+// Instead of the editor: opening, and a recording that will not open
+
+.ed-message {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+
+  h1 {
+    @include title;
+  }
+  h1 + p {
+    @include text;
+    margin: -10px 0 0;
+  }
+}
+
+// Questions and small messages
+
+.ed-dialog-back {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  background: rgb(9 11 12 / 45%);
+}
+.ed-dialog {
+  position: fixed;
+  z-index: 11;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(440px, 100vw - 32px);
+  max-height: 85vh;
+  padding: 28px;
+  overflow: auto;
+  border-radius: 28px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+
+  &:focus {
+    outline: none;
+  }
+  h2 {
+    @include title;
+  }
+  p {
+    @include text;
+  }
+  a {
+    color: $cobalt;
+  }
+}
+.ed-dialog-buttons {
+  gap: 8px;
+  margin-top: 22px;
+
+  .ed-button {
+    flex: 1 0 auto;
+  }
+}
+
+.ToastViewport {
+  position: fixed;
+  z-index: 12;
+  right: 0;
+  // Over the video, because the timeline under it is what someone needs next.
+  bottom: 278px;
+  left: 0;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  margin: auto;
+  padding: 0;
+  list-style: none;
+  outline: none;
+}
+.ToastRoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 8px 6px 20px;
+  border-radius: 28px;
+  background: $ink;
+  color: #fff;
+
+  &[data-state="open"] {
+    animation: ed-rise 0.2s ease-out;
+  }
+}
+.ToastTitle {
+  padding-right: 12px;
+}
+.ToastRoot .ToastEscButton {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 16%);
+  cursor: pointer;
+}
+@keyframes ed-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.review-toast {
+  position: fixed;
+  z-index: 9;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 48px);
+  padding: 8px 10px 8px 20px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 20px 50px -20px rgb(4 24 42 / 45%);
+  animation: ed-rise 0.2s ease-out;
+}
+.review-toast-divider {
+  display: none;
+}
+.ed-page .review-toast-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: $fog;
+  cursor: pointer;
+
+  & + & {
+    margin-left: 6px;
+  }
+}
+.review-toast--card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  width: 360px;
+  padding: 24px;
+}
+.review-toast-title {
+  @include title;
+}
+.review-toast-paragraph {
+  @include text;
+}
+.review-toast-actions {
+  display: flex;
+  gap: 8px;
+}

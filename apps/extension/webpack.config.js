@@ -297,7 +297,8 @@ const config = {
     loader: "ts-loader",
     exclude: /node_modules/,
     options: {
-     transpileOnly: isDev,
+     // packages/editor is checked by the web app's `pnpm typecheck`.
+     transpileOnly: true,
      // Without this, ts-loader walks up from each file's own directory
      // looking for a tsconfig.json — which breaks for packages/editor
      // (a sibling of apps/extension, not a subdirectory), since walking

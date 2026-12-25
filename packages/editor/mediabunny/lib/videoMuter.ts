@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { audioCodecForMp4 } from "./audioCodec";
 import {
   Input,
   BlobSource,
@@ -58,7 +59,7 @@ export class VideoMuter {
     if (audioTrack && audioDecodable) {
       audioSink = new AudioSampleSink(audioTrack);
       audioSource = new AudioSampleSource({
-        codec: "aac",
+        codec: await audioCodecForMp4(),
         bitrate: 128000,
       });
       output.addAudioTrack(audioSource);
