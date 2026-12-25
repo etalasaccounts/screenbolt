@@ -58,7 +58,7 @@ function LibraryPage() {
   const { plan, endsAt, maxVideos, videoCount } = shell.usage
   return (
     <>
-      {plan !== 'free' && endsAt && <EndingSoon plan={plan} endsAt={endsAt} />}
+      {plan !== 'free' && endsAt && <EndingSoon endsAt={endsAt} />}
       <UnsavedNotice viewerId={viewerId} isRecording={isOpen} onKeep={(unsaved) => open({ ...request, unsaved })} />
       <Library
         viewerId={viewerId}

@@ -44,11 +44,11 @@ export interface WorkspaceInviteData {
   expiresAt: string
 }
 
-/** Whether someone new can join: yes, no because each paid seat is taken, or no because the owner is not on Business. */
-export type Room = 'open' | 'full' | 'needs-business'
+/** Whether someone new can join: yes, no because each paid seat is taken, or no because the owner is not on Premium. */
+export type Room = 'open' | 'full' | 'needs-premium'
 
 function roomIn(seats: Seats | null): Room {
-  if (!seats?.hasBusiness) return 'needs-business'
+  if (!seats?.hasPremium) return 'needs-premium'
   return seats.people < seats.seats ? 'open' : 'full'
 }
 
@@ -97,7 +97,7 @@ export class WorkspaceService {
 
     const room = roomIn(await getSeatsOfWorkspace(workspaceId))
     if (room !== 'open') {
-      throw new ForbiddenError(room === 'full' ? 'Every seat is taken' : 'Inviting people comes with Business')
+      throw new ForbiddenError(room === 'full' ? 'Every seat is taken' : 'Inviting people comes with Premium')
     }
 
     const existing = await findActiveInvite(workspaceId)

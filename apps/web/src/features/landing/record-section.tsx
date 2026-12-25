@@ -10,7 +10,7 @@ import { CardPhoto, CardTitle, CONTAINER, DRAWING_CARD, SectionIntro } from './p
 const SMALL_CARD = 'flex h-[250px] flex-col justify-between gap-4 overflow-hidden rounded-[28px] p-8 md:p-6.5'
 const CHIP = 'flex h-[42px] items-center rounded-full bg-white text-[15px] whitespace-nowrap max-md:text-base'
 
-const FREE_VIDEOS = 15
+const FREE_VIDEOS = 25
 
 const CARDS: DeckCard[] = [
   {

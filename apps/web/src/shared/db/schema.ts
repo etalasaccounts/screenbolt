@@ -157,7 +157,6 @@ export const workspaceInvites = pgTable(
 
 export const sourceEnum = pgEnum('source', ['local', 'bunny', 'drive', 'dropbox'])
 
-export const planEnum = pgEnum('plan', ['free', 'pro', 'business'])
 export const subscriptionStatusEnum = pgEnum('subscription_status', ['active', 'cancelling', 'expired', 'cancelled'])
 
 export const subscriptions = pgTable('subscriptions', {
@@ -168,9 +167,11 @@ export const subscriptions = pgTable('subscriptions', {
     .notNull()
     .unique()
     .references(() => users.id, { onDelete: 'cascade' }),
-  plan: planEnum('plan').default('free').notNull(),
+  plan: text('plan', { enum: ['free', 'premium'] })
+    .default('free')
+    .notNull(),
   status: subscriptionStatusEnum('status').default('active').notNull(),
-  /** How many people a Business plan pays for, its owner included. Every other plan is for one person. */
+  /** How many people Premium is paid for, its owner included. */
   seats: integer('seats').default(1).notNull(),
   midtransOrderId: text('midtrans_order_id').unique(),
   midtransTransactionId: text('midtrans_transaction_id'),
@@ -186,15 +187,19 @@ export const orders = pgTable('orders', {
   userId: text('user_id')
     .notNull()
     .references(() => users.id, { onDelete: 'cascade' }),
-  plan: planEnum('plan').notNull(),
+  plan: text('plan', { enum: ['premium'] })
+    .default('premium')
+    .notNull(),
   /** For how many people. When `isAdding`, how many join the ones who are paid for. */
   seats: integer('seats').notNull(),
-  /** Adds people to the month that runs, and does not make it longer. */
+  /** Adds people to the time that is paid for, and does not make it longer. */
   isAdding: boolean('is_adding').notNull(),
+  /** 1 or 12. Without a meaning when `isAdding`. */
+  months: integer('months').default(1).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
 })
 
-/** Every order that already gave its 30 days, so that a second report of it gives nothing. */
+/** Every order that already gave its time, so that a second report of it gives nothing. */
 export const paidOrders = pgTable('paid_orders', {
   orderId: text('order_id').primaryKey(),
   createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),

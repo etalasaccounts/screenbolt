@@ -131,14 +131,14 @@ describe('WorkspaceService', () => {
   })
 
   describe('createInvite', () => {
-    const seats = { hasBusiness: true, seats: 3, people: 2 }
+    const seats = { hasPremium: true, seats: 3, people: 2 }
     beforeEach(() => {
       vi.mocked(getSeatsOfWorkspace).mockResolvedValue(seats)
     })
 
     it.each([
       ['every seat is taken', { ...seats, people: 3 }],
-      ['the owner is not on Business', { hasBusiness: false, seats: 1, people: 1 }],
+      ['the owner is not on Premium', { hasPremium: false, seats: 1, people: 1 }],
     ])('makes no invite when %s', async (_, taken) => {
       mockIsWorkspaceMember.mockResolvedValueOnce(true)
       vi.mocked(getSeatsOfWorkspace).mockResolvedValue(taken)
@@ -346,7 +346,7 @@ describe('WorkspaceService', () => {
 
       expect(result.members).toHaveLength(3)
       expect(result.viewerRole).toBe('owner')
-      expect(result.room).toBe('needs-business')
+      expect(result.room).toBe('needs-premium')
       // Owner first
       expect(result.members[0]).toEqual({
         userId: 'user-1',

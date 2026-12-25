@@ -96,7 +96,7 @@ export function useSaving({ take, usage, loadUsage, onSaved }: SavingOptions) {
     }
   }, [take])
 
-  // They log in, delete a video or go Pro in another tab, and come back to this one.
+  // They log in, delete a video or go Premium in another tab, and come back to this one.
   const problem = saving.name === 'problem' ? saving.problem : null
   useEffect(() => {
     if (!problem) return

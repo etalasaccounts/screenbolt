@@ -1,4 +1,5 @@
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { formatLength } from '#/shared/format.ts'
 
 import { Button, buttonStyle } from '#/shared/ui/button.tsx'
 import { CloseIcon } from '#/shared/ui/icons.tsx'
@@ -101,7 +102,7 @@ export function SetupPanel(props: SetupPanelProps) {
                 )}
                 <p className="text-ash mt-3 min-h-5 text-center text-sm leading-[1.4]">
                   {microphone.status === 'on' && isHeard && 'We can hear you. '}
-                  {usage?.maxSeconds && `Up to ${usage.maxSeconds / 60} minutes on ${usage.planName}`}
+                  {usage?.maxSeconds && `Up to ${formatLength(usage.maxSeconds)} on ${usage.planName}`}
                 </p>
               </div>
             </>
@@ -141,11 +142,11 @@ function NoVideosLeft({ used, total }: { used: number; total: number }) {
         All {total} <em>are used</em>
       </h3>
       <p className="text-ash mt-2.5 text-base leading-[1.45]">
-        Delete one you don’t need, or go Pro for as many as you like.
+        Delete one you don’t need, or go Premium for as many as you like.
       </p>
       <div className="mt-auto flex flex-col gap-2 pt-6">
         <a href="/d/settings/billing" className={buttonStyle({ tone: 'cobalt', size: 'lg' })}>
-          Go Pro
+          Go Premium
         </a>
         <a href="/d" className={buttonStyle({ size: 'lg' })}>
           Choose one to delete

@@ -18,7 +18,7 @@ import { useWorkspaceMembers } from './use-workspace-members.ts'
 const ROOM_TEXTS = {
   open: 'Anyone with the invite link can join.',
   full: 'Every place is taken. Add one for each person who joins.',
-  'needs-business': 'Everyone here stays. Inviting more people comes with Business.',
+  'needs-premium': 'Everyone here stays. Inviting more people comes with Premium.',
 }
 
 interface WorkspacePageProps {
@@ -87,7 +87,7 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
           text={
             room === 'full'
               ? 'You pay for yourself now. Add a place for each person who joins you.'
-              : 'A workspace with your team comes with Business. Everyone in it gets Business too.'
+              : 'A workspace with your team comes with Premium. Everyone in it gets Premium too.'
           }
         >
           <MakeRoom room={room} size="lg" />
@@ -166,14 +166,14 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
 }
 
 /** Leads the owner to the plan that lets more people in. */
-function MakeRoom({ room, size = 'md' }: { room: 'full' | 'needs-business'; size?: 'md' | 'lg' }) {
+function MakeRoom({ room, size = 'md' }: { room: 'full' | 'needs-premium'; size?: 'md' | 'lg' }) {
   return (
     <Link
       to="/d/settings/billing"
-      search={room === 'full' ? {} : { plan: 'business' }}
+      search={room === 'full' ? {} : { plan: 'premium' }}
       className={buttonStyle({ tone: 'cobalt', size })}
     >
-      {room === 'full' ? 'Add people' : 'Go Business'}
+      {room === 'full' ? 'Add people' : 'Go Premium'}
     </Link>
   )
 }

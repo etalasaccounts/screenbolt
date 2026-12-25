@@ -15,7 +15,7 @@ interface WorkspaceMembersResponse {
   members: WorkspaceMember[]
   viewerRole: 'owner' | 'member'
   /** Whether someone new can join, or what stands in the way. */
-  room: 'open' | 'full' | 'needs-business'
+  room: 'open' | 'full' | 'needs-premium'
 }
 
 async function fetchWorkspaceMembers(): Promise<WorkspaceMembersResponse> {

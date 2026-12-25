@@ -20,7 +20,7 @@ export function TrimPanel({ player, edits, canEdit }: { player: Player; edits: E
 
   if (isCutRefused && openPlans) {
     return (
-      <PlanNotice title="Cutting out a part comes with Pro" onOpen={openPlans} onClose={() => setCutRefused(false)} />
+      <PlanNotice title="Cutting out a part comes with Premium" onOpen={openPlans} onClose={() => setCutRefused(false)} />
     )
   }
 

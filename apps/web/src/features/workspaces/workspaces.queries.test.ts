@@ -103,7 +103,7 @@ describe('workspace members', () => {
   it('keeps the role of someone who joins again', async () => {
     const owner = await addUser()
     const workspace = await addWorkspace(owner.id)
-    await upsertSubscription({ userId: owner.id, plan: 'business', status: 'active' })
+    await upsertSubscription({ userId: owner.id, plan: 'premium', status: 'active' })
     expect(await takeSeat(workspace.id, owner.id)).toBe(true)
     expect(await getWorkspaceMemberRole(workspace.id, owner.id)).toBe('owner')
     expect(await listWorkspaceMembers(workspace.id)).toHaveLength(1)
@@ -125,7 +125,7 @@ describe('workspace members', () => {
 })
 
 describe('seats', () => {
-  async function addTeam(plan: 'pro' | 'business', seats: number) {
+  async function addTeam(plan: 'premium', seats: number) {
     const owner = await addUser()
     const workspace = await addWorkspace(owner.id)
     await upsertSubscription({ userId: owner.id, plan, status: 'active', seats })
@@ -133,7 +133,7 @@ describe('seats', () => {
   }
 
   it('lets people in until every seat is taken', async () => {
-    const { workspace } = await addTeam('business', 2)
+    const { workspace } = await addTeam('premium', 2)
     const [first, second] = [await addUser(), await addUser()]
     expect(await takeSeat(workspace.id, first.id)).toBe(true)
     expect(await takeSeat(workspace.id, second.id)).toBe(false)
@@ -142,23 +142,23 @@ describe('seats', () => {
   })
 
   it('gives the last seat to one person when two join together', async () => {
-    const { workspace } = await addTeam('business', 2)
+    const { workspace } = await addTeam('premium', 2)
     const people = [await addUser(), await addUser()]
     const joined = await Promise.all(people.map((person) => takeSeat(workspace.id, person.id)))
     expect(joined.filter(Boolean)).toHaveLength(1)
   })
 
   it('counts someone in two workspaces of the owner once', async () => {
-    const { owner, workspace } = await addTeam('business', 2)
+    const { owner, workspace } = await addTeam('premium', 2)
     const second = await addWorkspace(owner.id)
     const member = await addUser()
     await takeSeat(workspace.id, member.id)
     expect(await takeSeat(second.id, member.id)).toBe(true)
-    expect(await getSeatsOfWorkspace(second.id)).toEqual({ hasBusiness: true, seats: 2, people: 2 })
+    expect(await getSeatsOfWorkspace(second.id)).toEqual({ hasPremium: true, seats: 2, people: 2 })
   })
 
-  it('lets nobody new in without Business, and keeps the people who are there', async () => {
-    const { workspace } = await addTeam('pro', 1)
+  it('lets nobody new in without Premium, and keeps the people who are there', async () => {
+    const { workspace } = await addTeam('premium', 1)
     const member = await addUser()
     await addMember(workspace.id, member.id)
     expect(await takeSeat(workspace.id, (await addUser()).id)).toBe(false)

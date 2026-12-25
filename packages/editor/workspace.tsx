@@ -111,7 +111,7 @@ export function Workspace() {
     if (mode !== 'player' && host.openPlans) {
       return (
         <PlanNotice
-          title={mode === 'crop' ? 'Cropping comes with Pro' : 'Adding music comes with Pro'}
+          title={mode === 'crop' ? 'Cropping comes with Premium' : 'Adding music comes with Premium'}
           onOpen={host.openPlans}
           onClose={() => setState({ mode: 'player' })}
         />

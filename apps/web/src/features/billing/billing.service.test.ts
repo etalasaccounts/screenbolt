@@ -9,7 +9,7 @@ vi.mock('#/shared/db/subscriptions.queries.server.ts', () => ({
 }))
 vi.mock('#/shared/db/seats.queries.server.ts', () => ({
   getSeats: vi.fn(),
-  getBusinessOfTeam: vi.fn(async () => null),
+  getPremiumOfTeam: vi.fn(async () => null),
 }))
 vi.mock('./quota.queries.server.ts', () => ({ countUserVideos: vi.fn() }))
 
@@ -54,47 +54,47 @@ describe('createCheckoutToken', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  function onBusiness(seats: number, people: number) {
-    vi.mocked(getSeats).mockResolvedValue({ hasBusiness: true, seats, people })
+  function onPremium(seats: number, people: number) {
+    vi.mocked(getSeats).mockResolvedValue({ hasPremium: true, seats, people })
     vi.mocked(getUserSubscription).mockResolvedValue({
-      plan: 'business',
+      plan: 'premium',
       status: 'active',
       currentPeriodEnd: new Date(Date.now() + 15 * day - 1000),
     } as any)
   }
   const buy = (purchase: Purchase) => BillingService.createCheckoutToken(userId, 'dana@example.test', 'Dana', purchase)
 
-  it('charges one price for Pro, and Business for each person', async () => {
-    vi.mocked(getSeats).mockResolvedValue({ hasBusiness: false, seats: 1, people: 2 })
-    await buy({ plan: 'pro', seats: 5, isAdding: false })
-    expect(charge).toHaveBeenLastCalledWith(184_000)
-    const { orderId } = await buy({ plan: 'business', seats: 3, isAdding: false })
-    expect(charge).toHaveBeenLastCalledWith(1_380_000)
-    expect(addOrder).toHaveBeenLastCalledWith({ id: orderId, userId, plan: 'business', seats: 3, isAdding: false })
+  it('charges for each person, for a month or a year', async () => {
+    vi.mocked(getSeats).mockResolvedValue({ hasPremium: false, seats: 1, people: 2 })
+    const { orderId } = await buy({ seats: 3, months: 1, isAdding: false })
+    expect(charge).toHaveBeenLastCalledWith(297_000)
+    expect(orderId.length).toBeLessThanOrEqual(50)
+    expect(addOrder).toHaveBeenLastCalledWith({ id: orderId, userId, seats: 3, months: 1, isAdding: false })
+    await buy({ seats: 2, months: 12, isAdding: false })
+    expect(charge).toHaveBeenLastCalledWith(1_980_000)
   })
 
-  it('does not sell Business for fewer people than there are', async () => {
-    vi.mocked(getSeats).mockResolvedValue({ hasBusiness: false, seats: 1, people: 3 })
-    await expect(buy({ plan: 'business', seats: 2, isAdding: false })).rejects.toThrow(ValidationError)
+  it('does not sell Premium for fewer people than there are', async () => {
+    vi.mocked(getSeats).mockResolvedValue({ hasPremium: false, seats: 1, people: 3 })
+    await expect(buy({ seats: 2, months: 1, isAdding: false })).rejects.toThrow(ValidationError)
     expect(charge).not.toHaveBeenCalled()
   })
 
-  it('charges the next month for the same people, whatever the browser asks', async () => {
-    onBusiness(4, 2)
-    await buy({ plan: 'business', seats: 1, isAdding: false })
-    expect(charge).toHaveBeenLastCalledWith(1_840_000)
+  it('charges more time for the same people, whatever the browser asks', async () => {
+    onPremium(4, 2)
+    await buy({ seats: 1, months: 1, isAdding: false })
+    expect(charge).toHaveBeenLastCalledWith(396_000)
   })
 
   it('charges added people for the days that are left', async () => {
-    onBusiness(2, 2)
-    await buy({ plan: 'business', seats: 2, isAdding: true })
-    expect(charge).toHaveBeenLastCalledWith(460_000)
+    onPremium(2, 2)
+    await buy({ seats: 2, months: 1, isAdding: true })
+    expect(charge).toHaveBeenLastCalledWith(99_000)
   })
 
-  it('adds people only to a Business plan that runs', async () => {
-    vi.mocked(getSeats).mockResolvedValue({ hasBusiness: false, seats: 1, people: 1 })
-    await expect(buy({ plan: 'business', seats: 1, isAdding: true })).rejects.toThrow(ValidationError)
-    await expect(buy({ plan: 'pro', seats: 1, isAdding: true })).rejects.toThrow(ValidationError)
+  it('adds people only to a plan that runs', async () => {
+    vi.mocked(getSeats).mockResolvedValue({ hasPremium: false, seats: 1, people: 1 })
+    await expect(buy({ seats: 1, months: 1, isAdding: true })).rejects.toThrow(ValidationError)
   })
 })
 
@@ -107,9 +107,9 @@ describe('handleWebhookNotification', () => {
   it('turns the plan on when an order is paid', async () => {
     expect(await BillingService.handleWebhookNotification(notification('settlement'))).toEqual({ valid: true })
     expect(activatePaidOrder).toHaveBeenCalledWith({
-      plan: 'pro',
       userId,
       seats: 1,
+      months: 1,
       isAdding: false,
       orderId,
       transactionId: 't-1',
@@ -120,14 +120,12 @@ describe('handleWebhookNotification', () => {
     vi.mocked(getOrder).mockResolvedValueOnce({
       id: orderId,
       userId,
-      plan: 'business',
       seats: 3,
+      months: 12,
       isAdding: true,
     } as any)
     await BillingService.handleWebhookNotification(notification('settlement'))
-    expect(activatePaidOrder).toHaveBeenCalledWith(
-      expect.objectContaining({ plan: 'business', seats: 3, isAdding: true }),
-    )
+    expect(activatePaidOrder).toHaveBeenCalledWith(expect.objectContaining({ seats: 3, months: 12, isAdding: true }))
   })
 
   it('refuses a notification with a wrong signature', async () => {

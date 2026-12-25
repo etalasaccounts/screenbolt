@@ -6,7 +6,7 @@ export function PlanNotice({ title, onOpen, onClose }: { title: string; onOpen: 
   return (
     <Notice title={title} text="Trimming and muting are free.">
       <Button tone="cobalt" onClick={onOpen}>
-        Go Pro
+        Go Premium
       </Button>
       <Button onClick={onClose}>Not now</Button>
     </Notice>

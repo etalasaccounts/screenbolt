@@ -41,7 +41,7 @@ function BillingPage() {
   return (
     <div className={`mx-auto ${loaded.usage.plan === 'free' ? 'max-w-[980px]' : 'max-w-[860px]'}`}>
       <SettingsHeader page="plan" />
-      <PlanPage {...loaded} startWith={plan === 'pro' || plan === 'business' ? plan : null} />
+      <PlanPage {...loaded} isBuying={plan !== undefined} />
     </div>
   )
 }

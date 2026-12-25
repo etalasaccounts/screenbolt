@@ -73,7 +73,7 @@ test('the video does not start for a visitor who prefers reduced motion', async 
 
 test.describe('content below the screen', () => {
   const opacityOfPlans = (page: Page) =>
-    page.getByRole('heading', { name: 'Business' }).evaluate((element) => {
+    page.getByRole('heading', { name: 'Premium' }).evaluate((element) => {
       const block = element.closest('.enter')
       if (!block) throw new Error('The plans do not fade in.')
       return getComputedStyle(block).opacity
@@ -82,7 +82,7 @@ test.describe('content below the screen', () => {
   test('fades in when a visitor scrolls to it', async ({ page }) => {
     await page.goto('/')
     await expect.poll(() => opacityOfPlans(page)).toBe('0')
-    await page.getByRole('heading', { name: 'Business' }).scrollIntoViewIfNeeded()
+    await page.getByRole('heading', { name: 'Premium' }).scrollIntoViewIfNeeded()
     await expect.poll(() => opacityOfPlans(page)).toBe('1')
   })
 

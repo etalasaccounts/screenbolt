@@ -6,24 +6,23 @@ import { Button } from '#/shared/ui/button.tsx'
 import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
 import { Section } from '#/shared/ui/section.tsx'
 import { PlanBenefits } from './plan-benefits.tsx'
-import { type PaidPlan, planOffers } from './plan-offers.ts'
+import { planOffers } from './plan-offers.ts'
 
 interface PaidPlanViewProps {
-  plan: PaidPlan
   endsAt: string | null
   isCancelled: boolean
   /** How many people the plan pays for, and how many there are. */
   team: { seats: number; people: number }
-  onChoose: (plan: PaidPlan) => void
+  onAddTime: () => void
   onAddPeople: () => void
   onChange: () => Promise<void>
 }
 
 /** The plan page of someone who paid. */
-export function PaidPlanView({ plan, endsAt, isCancelled, team, onChoose, onAddPeople, onChange }: PaidPlanViewProps) {
+export function PaidPlanView({ endsAt, isCancelled, team, onAddTime, onAddPeople, onChange }: PaidPlanViewProps) {
   const [isAsking, setAsking] = useState(false)
   const [isKeeping, setKeeping] = useState(false)
-  const { name, art } = planOffers[plan]
+  const { name, art } = planOffers.premium
 
   async function cancel() {
     try {
@@ -75,43 +74,25 @@ export function PaidPlanView({ plan, endsAt, isCancelled, team, onChoose, onAddP
             Keep {name}
           </Button>
         ) : (
-          <Button tone="cobalt" size="lg" onClick={() => onChoose(plan)}>
-            Add a month
+          <Button tone="cobalt" size="lg" onClick={onAddTime}>
+            Add time
           </Button>
         )}
       </section>
 
-      <PlanBenefits plan={plan} />
+      <PlanBenefits />
 
-      {plan === 'business' && (
-        <Section title="People" text={peopleText(team)}>
-          <Button size="lg" onClick={onAddPeople}>
-            Add people
+      <Section title="People" text={peopleText(team)}>
+        <Button size="lg" onClick={onAddPeople}>
+          Add people
+        </Button>
+      </Section>
+
+      {!isCancelled && (
+        <Section title="Had enough?" text={`You keep ${name} until the time you paid for is over.`}>
+          <Button tone="danger-plain" size="lg" onClick={() => setAsking(true)}>
+            Cancel {name}
           </Button>
-        </Section>
-      )}
-
-      {(plan === 'pro' || !isCancelled) && (
-        <Section
-          title={plan === 'pro' ? 'Need more?' : 'Had enough?'}
-          text={
-            plan === 'pro'
-              ? 'Business has no time limit, and brings your team.'
-              : 'You keep Business until the month you paid for is over.'
-          }
-        >
-          <div className="flex flex-wrap gap-2">
-            {plan === 'pro' && (
-              <Button size="lg" onClick={() => onChoose('business')}>
-                Go Business
-              </Button>
-            )}
-            {!isCancelled && (
-              <Button tone="danger-plain" size="lg" onClick={() => setAsking(true)}>
-                Cancel {name}
-              </Button>
-            )}
-          </div>
         </Section>
       )}
 
