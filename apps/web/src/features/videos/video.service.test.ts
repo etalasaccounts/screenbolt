@@ -87,8 +87,8 @@ describe('VideoService', () => {
       mockGetVideos.mockResolvedValueOnce({ videos: [video], hasMore: true } as any)
       const after = { createdAtMicros: '1800000000000000', id: 'v-0' }
 
-      expect((await VideoService.listVideos('ws-1', after)).nextCursor).toBe('1700000000000001_v-1')
-      expect(mockGetVideos).toHaveBeenCalledWith('ws-1', { limit: 60, after })
+      expect((await VideoService.listVideos('ws-1', { after, search: 'demo' })).nextCursor).toBe('1700000000000001_v-1')
+      expect(mockGetVideos).toHaveBeenCalledWith('ws-1', { limit: 60, after, search: 'demo' })
     })
   })
 

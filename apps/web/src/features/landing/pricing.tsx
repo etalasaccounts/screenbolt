@@ -1,6 +1,6 @@
-import businessArt from './art/plan-business.svg'
-import freeArt from './art/plan-free.svg'
-import proArt from './art/plan-pro.svg'
+import businessArt from '#/shared/ui/art/plan-business.svg'
+import freeArt from '#/shared/ui/art/plan-free.svg'
+import proArt from '#/shared/ui/art/plan-pro.svg'
 import { Enter } from './enter'
 import { CONTAINER, Heading } from './parts'
 

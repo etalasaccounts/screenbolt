@@ -1,20 +1,19 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, getRouteApi } from '@tanstack/react-router'
 
-import { currentUserQuery } from '#/features/accounts/use-current-user'
 import { workspaceMembersQuery } from '#/features/workspaces/use-workspace-members'
-import { workspacesQuery } from '#/features/workspaces/use-workspaces'
+import { WorkspacePage } from '#/features/workspaces/workspace-page'
 import { preloadQueries } from '#/shared/http/query-config'
-import { WorkspaceContainer } from './-components/workspace-container'
+import { useShell } from '../-components/shell-query'
+
+const parent = getRouteApi('/d')
 
 export const Route = createFileRoute('/d/workspace')({
-  loader: ({ context: { queryClient } }) => {
-    preloadQueries(queryClient, currentUserQuery)
-    preloadQueries(queryClient, workspacesQuery)
-    preloadQueries(queryClient, workspaceMembersQuery)
-  },
-  component: WorkspacePage,
+  loader: ({ context: { queryClient } }) => preloadQueries(queryClient, workspaceMembersQuery),
+  component: WorkspaceRoute,
 })
 
-function WorkspacePage() {
-  return <WorkspaceContainer />
+function WorkspaceRoute() {
+  const shell = useShell(parent.useLoaderData())
+  if (!shell) return null
+  return <WorkspacePage workspace={shell.activeWorkspace} viewerId={shell.user.id} />
 }

@@ -1,6 +1,6 @@
 // Recording state + its floating UI, lifted to the root route so a
 // recording survives client-side navigation between pages within
-// Screenbolt (/home, /account, ...). The floating controls are portaled straight into
+// Screenbolt (the library, the account, ...). The floating controls are portaled straight into
 // document.body from a component mounted once at the app-shell level.
 //
 // Flow now strictly mirrors the extension's actual sequence (not an invented

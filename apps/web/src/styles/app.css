@@ -8,13 +8,27 @@
   --font-sans: "Inter Tight Variable", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
 
-  /* The landing page uses these. The app still has its colors in the components. */
   --color-ink: #090b0c;
   --color-ash: #5f6162;
   --color-fog: #f4f5f5;
   --color-cobalt: #1743d1;
   --color-leaf: #a8e07c;
   --color-ember: #d63f0c;
+  /* A gray one step darker than fog, for something on top of fog. */
+  --color-mist: #e6ebec;
+  --color-sky: #cfe6f8;
+  /* Red text, a red button, and the background of a red message. */
+  --color-danger: #a3231b;
+  --color-danger-strong: #b3261e;
+  --color-blush: #fdecea;
+}
+
+/* The large serif headings. Put the words to stress in <em>. */
+@utility serif-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
 }
 
 /* packages/editor reads this name to use the same font. */

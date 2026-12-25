@@ -1,24 +1,13 @@
 export function LibrarySkeleton() {
   return (
-    <div>
-      <div className="mb-9 flex flex-col gap-6 border-b border-black/[.07] pb-8 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="mb-3 flex items-center gap-2">
-            <span className="h-px w-4 bg-[#090b0c]/40" />
-            <p className="text-[0.6875rem] font-normal tracking-[0.14rem] text-[#090b0c]/45 uppercase">Library</p>
+    <div role="status" aria-label="Loading your videos" className="mt-7 animate-pulse">
+      <div className="mt-9 grid grid-cols-[repeat(auto-fill,minmax(min(290px,100%),1fr))] gap-x-[18px] gap-y-[30px]">
+        {['a', 'b', 'c', 'd', 'e', 'f'].map((key) => (
+          <div key={key}>
+            <div className="bg-mist aspect-[16/9.6] rounded-3xl" />
+            <div className="bg-mist mt-4 ml-1 h-4 w-[68%] rounded-lg" />
+            <div className="bg-mist mt-2.5 ml-1 h-[13px] w-2/5 rounded-lg" />
           </div>
-          <div className="mb-3 h-10 w-64 animate-pulse rounded bg-black/[.08]" />
-          <div className="h-5 w-48 animate-pulse rounded bg-black/[.08]" />
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="h-10 w-32 animate-pulse rounded-full bg-black/[.08]" />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 6 }).map((_, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
-          <div key={i} className="h-64 animate-pulse rounded-3xl bg-black/[.06]" />
         ))}
       </div>
     </div>

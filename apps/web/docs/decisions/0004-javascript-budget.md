@@ -8,7 +8,7 @@ The [quality standards](../standards/quality.md) ask for a limit on the JavaScri
 
 | Page                        | Size          |
 | --------------------------- | ------------- |
-| Library (`/d`, `/home`)     | 203 kB        |
+| Library (`/d`)              | 203 kB        |
 | Landing page                | 194 kB        |
 | Shared video (`/watch/$id`) | 188 kB        |
 | Every other page            | 182 to 187 kB |

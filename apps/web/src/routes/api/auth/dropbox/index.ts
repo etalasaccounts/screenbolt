@@ -16,7 +16,7 @@ export const Route = createFileRoute('/api/auth/dropbox/')({
           if (!user) return redirectTo(new URL('/login', request.url))
 
           if (!CloudOAuthService.isDropboxConfigured()) {
-            return redirectTo(new URL('/account?error=dropbox-not-configured', request.url))
+            return redirectTo(new URL('/d/settings?error=dropbox-not-configured', request.url))
           }
 
           const state = generateOAuthState()
@@ -35,7 +35,7 @@ export const Route = createFileRoute('/api/auth/dropbox/')({
           return redirectTo(authUrl)
         } catch (error) {
           console.error('GET /api/auth/dropbox error:', error)
-          return redirectTo(new URL('/account?error=dropbox-oauth', new URL(request.url).origin))
+          return redirectTo(new URL('/d/settings?error=dropbox-oauth', new URL(request.url).origin))
         }
       },
       ANY: methodNotAllowed,

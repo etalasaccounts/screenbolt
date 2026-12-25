@@ -1,11 +1,12 @@
 import { eq } from 'drizzle-orm'
 import { beforeEach, describe, expect, it } from 'vitest'
 
+import { ensureActiveWorkspace } from '#/shared/db/active-workspace.queries.server'
 import { db } from '#/shared/db/client'
-import { workspaceInvites } from '#/shared/db/schema'
+import { videos, workspaceInvites } from '#/shared/db/schema'
 import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records'
 import { findUserById } from '#/shared/db/users.queries.server'
-import { createInvite, findActiveInvite, getInviteByToken } from './workspace-invites.queries.server'
+import { createInvite, findActiveInvite, getInviteByToken, getInvitePreview } from './workspace-invites.queries.server'
 import {
   addWorkspaceMember,
   getWorkspaceMemberRole,
@@ -15,6 +16,7 @@ import {
 } from './workspace-members.queries.server'
 import {
   createWorkspace,
+  deleteWorkspace,
   getWorkspace,
   getWorkspacesForUser,
   renameWorkspace,
@@ -52,6 +54,33 @@ describe('workspaces', () => {
     expect((await findUserById(outsider.id))?.activeWorkspaceId).toBeNull()
     expect(await setActiveWorkspace(owner.id, workspace.id)).toEqual({ id: workspace.id })
     expect((await findUserById(owner.id))?.activeWorkspaceId).toBe(workspace.id)
+  })
+
+  it('deletes a workspace with its videos, and opens another one for the people who had it open', async () => {
+    const user = await addUser()
+    const workspace = await addWorkspace(user.id)
+    await addVideo(user.id, workspace.id)
+    await setActiveWorkspace(user.id, workspace.id)
+
+    await deleteWorkspace(workspace.id)
+    expect(await getWorkspace(workspace.id)).toBeNull()
+    expect(await db.select().from(videos)).toEqual([])
+    const next = await ensureActiveWorkspace(user.id)
+    expect(next).not.toBe(workspace.id)
+    expect(await getWorkspace(next ?? '')).not.toBeNull()
+  })
+
+  it('shows who invites into which workspace until the link stops working', async () => {
+    const user = await addUser()
+    const workspace = await addWorkspace(user.id)
+    const { token } = await createInvite(workspace.id, user.id)
+    expect(await getInvitePreview(token)).toMatchObject({ workspaceId: workspace.id, workspaceName: 'Team' })
+
+    await db
+      .update(workspaceInvites)
+      .set({ expiresAt: new Date(0) })
+      .where(eq(workspaceInvites.token, token))
+    expect(await getInvitePreview(token)).toBeNull()
   })
 
   it('renames a workspace that exists', async () => {

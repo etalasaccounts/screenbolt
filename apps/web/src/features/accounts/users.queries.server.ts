@@ -51,10 +51,14 @@ export async function createUserWithPassword(
 /**
  * Update user profile information.
  */
-export async function updateUserProfile(userId: string, data: { name?: string; email?: string }): Promise<User> {
+export async function updateUserProfile(
+  userId: string,
+  data: { name?: string; email?: string; avatarUrl?: string | null },
+): Promise<User> {
   const updateData: Record<string, unknown> = {}
   if (data.name !== undefined) updateData.name = data.name.trim()
   if (data.email !== undefined) updateData.email = data.email.toLowerCase()
+  if (data.avatarUrl !== undefined) updateData.avatarUrl = data.avatarUrl
 
   const user = firstRow(await db.update(users).set(updateData).where(eq(users.id, userId)).returning())
 
@@ -160,4 +164,8 @@ export async function createUserWithWorkspace(
   })
 
   return result
+}
+
+export async function updateUserPassword(userId: string, hashedPassword: string): Promise<void> {
+  await db.update(users).set({ password: hashedPassword }).where(eq(users.id, userId))
 }

@@ -15,6 +15,7 @@ vi.mock('./workspaces.queries.server', () => ({
   setActiveWorkspace: vi.fn(),
   getWorkspace: vi.fn(),
   renameWorkspace: vi.fn(),
+  deleteWorkspace: vi.fn(),
 }))
 
 vi.mock('./workspace-members.queries.server', () => ({
@@ -29,6 +30,7 @@ vi.mock('./workspace-invites.queries.server', () => ({
   findActiveInvite: vi.fn(),
   createInvite: vi.fn(),
   getInviteByToken: vi.fn(),
+  getInvitePreview: vi.fn(),
 }))
 
 import { createInvite, findActiveInvite, getInviteByToken } from './workspace-invites.queries.server'
@@ -39,7 +41,7 @@ import {
   listWorkspaceMembers,
   removeWorkspaceMember,
 } from './workspace-members.queries.server'
-import { createWorkspace, renameWorkspace, setActiveWorkspace } from './workspaces.queries.server'
+import { createWorkspace, deleteWorkspace, renameWorkspace, setActiveWorkspace } from './workspaces.queries.server'
 
 const mockCreateWorkspace = vi.mocked(createWorkspace)
 const mockSetActiveWorkspace = vi.mocked(setActiveWorkspace)
@@ -397,6 +399,37 @@ describe('WorkspaceService', () => {
         expect((error as ValidationError).message).toBe('You cannot remove yourself')
       }
       expect.assertions(2)
+    })
+  })
+
+  describe('leaveWorkspace', () => {
+    it('lets a member leave', async () => {
+      mockGetWorkspaceMemberRole.mockResolvedValueOnce('member')
+      await WorkspaceService.leaveWorkspace('user-1', 'ws-1')
+      expect(mockRemoveWorkspaceMember).toHaveBeenCalledWith('ws-1', 'user-1')
+    })
+
+    it('keeps the owner, who would leave a workspace that nobody looks after', async () => {
+      mockGetWorkspaceMemberRole.mockResolvedValueOnce('owner')
+      await expect(WorkspaceService.leaveWorkspace('user-1', 'ws-1')).rejects.toThrow(ForbiddenError)
+      expect(mockRemoveWorkspaceMember).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('deleteWorkspace', () => {
+    it('lets the owner delete it', async () => {
+      mockGetWorkspaceMemberRole.mockResolvedValueOnce('owner')
+      await WorkspaceService.deleteWorkspace('user-1', 'ws-1')
+      expect(deleteWorkspace).toHaveBeenCalledWith('ws-1')
+    })
+
+    it.each([
+      ['a member', 'member' as const, ForbiddenError],
+      ['a stranger', null, NotFoundError],
+    ])('refuses %s', async (_, role, error) => {
+      mockGetWorkspaceMemberRole.mockResolvedValueOnce(role)
+      await expect(WorkspaceService.deleteWorkspace('user-1', 'ws-1')).rejects.toThrow(error)
+      expect(deleteWorkspace).not.toHaveBeenCalled()
     })
   })
 })

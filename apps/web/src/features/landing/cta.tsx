@@ -1,7 +1,7 @@
+import shore from '#/shared/ui/images/shore.jpg?w=960;1800&format=avif;webp&as=picture'
 import { Picture } from '#/shared/ui/picture'
 import { Enter } from './enter'
 import { PlayIcon } from './icons'
-import shore from './images/shore.jpg?w=960;1800&format=avif;webp&as=picture'
 import { Heading, StartFree, Tagline } from './parts'
 
 export function Cta() {

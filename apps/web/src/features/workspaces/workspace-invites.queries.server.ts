@@ -10,7 +10,7 @@ import { and, desc, eq, gt } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
 import { firstRow } from '#/shared/db/first-row'
 import type { WorkspaceInvite } from '#/shared/db/schema'
-import { workspaceInvites } from '#/shared/db/schema'
+import { users, workspaceInvites, workspaces } from '#/shared/db/schema'
 
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
@@ -52,4 +52,27 @@ export async function createInvite(workspaceId: string, invitedByUserId: string)
 export async function getInviteByToken(token: string): Promise<WorkspaceInvite | null> {
   const [invite] = await db.select().from(workspaceInvites).where(eq(workspaceInvites.token, token)).limit(1)
   return invite ?? null
+}
+
+/** What someone sees before they join. Null when the link stopped working. */
+export async function getInvitePreview(token: string) {
+  const [preview] = await db
+    .select({
+      workspaceId: workspaces.id,
+      workspaceName: workspaces.name,
+      inviterName: users.name,
+      inviterImage: users.avatarUrl,
+    })
+    .from(workspaceInvites)
+    .innerJoin(workspaces, eq(workspaces.id, workspaceInvites.workspaceId))
+    .innerJoin(users, eq(users.id, workspaceInvites.invitedByUserId))
+    .where(
+      and(
+        eq(workspaceInvites.token, token),
+        eq(workspaceInvites.status, 'active'),
+        gt(workspaceInvites.expiresAt, new Date()),
+      ),
+    )
+    .limit(1)
+  return preview ?? null
 }

@@ -1,9 +1,9 @@
+import meadow from '#/shared/ui/images/meadow.jpg?w=800;1400&format=avif;webp&as=picture'
 import aiArt from './art/ai-teammates.svg'
 import { CardDeck, type DeckCard } from './card-deck'
 import { CallDrawing, NotesDrawing } from './drawings/call'
 import { Enter } from './enter'
 import daisy from './images/daisy.webp?w=480;736&format=avif;webp&as=picture'
-import meadow from './images/meadow.jpg?w=800;1400&format=avif;webp&as=picture'
 import { CardPhoto, CardTitle, CONTAINER, DRAWING_CARD, SectionIntro } from './parts'
 
 const CARDS: DeckCard[] = [

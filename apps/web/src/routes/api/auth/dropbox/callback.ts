@@ -23,17 +23,17 @@ export const Route = createFileRoute('/api/auth/dropbox/callback')({
           const storedState = getCookie('dropbox_oauth_state') ?? null
 
           if (!code || !validateOAuthState(state, storedState)) {
-            return redirectTo(new URL('/account?error=dropbox-oauth', request.url))
+            return redirectTo(new URL('/d/settings?error=dropbox-oauth', request.url))
           }
 
           const redirectUri = `${origin}/api/auth/dropbox/callback`
 
           await CloudOAuthService.connectDropbox(user.id, code, redirectUri)
 
-          return redirectTo(new URL('/account?connected=dropbox', request.url))
+          return redirectTo(new URL('/d/settings?connected=dropbox', request.url))
         } catch (error) {
           console.error('Dropbox callback error:', error)
-          return redirectTo(new URL('/account?error=dropbox-oauth', request.url))
+          return redirectTo(new URL('/d/settings?error=dropbox-oauth', request.url))
         }
       },
       ANY: methodNotAllowed,

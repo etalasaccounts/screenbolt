@@ -62,9 +62,9 @@ export const Route = createFileRoute('/api/user/')({
 ## Data in the browser
 
 - Browser code calls the API with `src/shared/http/api-fetch.ts`. It unwraps the envelope and throws `ApiClientError`. Use `apiFetchRaw` only for the three endpoints above.
-- Pages under `/d`, `/home` and `/account` read data with TanStack Query. After a change, invalidate every query that shows it. The queries stay in memory between pages.
+- Pages under `/d` read data with TanStack Query. After a change, invalidate every query that shows it. The queries stay in memory between pages.
 - A route loader starts the queries of its page with `preloadQueries`, so the data is on its way when someone hovers the link.
-- The sidebar reads `shellQuery` in `src/routes/-components/app-shell.tsx`. It loads once for all pages.
+- The sidebar reads `shellQuery` in `src/routes/-components/shell-query.ts`. It loads once for all pages.
 - After a login or a switch of workspace, empty the memory, because it holds the data of someone or something else.
 - `/watch` gets its data from the route loader. After a change, call `router.invalidate()`.
 

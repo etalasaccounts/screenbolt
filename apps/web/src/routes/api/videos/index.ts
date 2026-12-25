@@ -28,11 +28,13 @@ export const Route = createFileRoute('/api/videos/')({
           }
 
           // `cursor` is the `nextCursor` of the page before.
-          const cursor = new URL(request.url).searchParams.get('cursor')
+          const { searchParams } = new URL(request.url)
+          const cursor = searchParams.get('cursor')
           const after = cursor ? parseVideoCursor(cursor) : undefined
           if (after === null) return fail('Invalid cursor', 'VALIDATION_ERROR', 400)
 
-          return ok(await VideoService.listVideos(user.activeWorkspaceId, after))
+          const search = searchParams.get('q')?.trim().slice(0, 200) || undefined
+          return ok(await VideoService.listVideos(user.activeWorkspaceId, { after, search }))
         } catch (error) {
           return handleApiError(error, 'GET /api/videos')
         }

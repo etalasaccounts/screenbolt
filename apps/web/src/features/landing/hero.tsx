@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import chromeLogo from './art/chrome.svg'
+import chromeLogo from '#/shared/ui/art/chrome.svg'
 import { HeroSky } from './hero-sky'
 import { ArrowIcon, CameraLensIcon, PointerIcon, SparklesIcon } from './icons'
 import { LandingHeader } from './landing-header'

@@ -34,6 +34,7 @@ describe('UserService', () => {
         name: 'Test User',
         email: 'test@example.com',
         createdAt: new Date('2024-01-01'),
+        password: 'hash',
       }
       mockFindUserById.mockResolvedValueOnce(mockUser as any)
 
@@ -44,6 +45,7 @@ describe('UserService', () => {
         name: 'Test User',
         email: 'test@example.com',
         createdAt: new Date('2024-01-01'),
+        hasPassword: true,
       })
     })
 

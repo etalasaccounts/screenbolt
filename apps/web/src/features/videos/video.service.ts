@@ -29,11 +29,15 @@ export class VideoService {
   /**
    * One page of the videos in a workspace, newest first, with the number of
    * videos and the time saved in the whole workspace (see video.ts for the formula).
+   * `search` looks in the titles and the names of the owners.
    */
-  static async listVideos(workspaceId: string, after?: VideoCursor) {
+  static async listVideos(
+    workspaceId: string,
+    { after, search }: { after?: VideoCursor | undefined; search?: string | undefined } = {},
+  ) {
     const since = new Date(Date.now() - TIME_SAVED_WINDOW_DAYS * 24 * 60 * 60 * 1000)
     const [page, total, timeSaved] = await Promise.all([
-      getVideos(workspaceId, { limit: VIDEOS_PER_PAGE, after }),
+      getVideos(workspaceId, { limit: VIDEOS_PER_PAGE, after, search }),
       countVideos(workspaceId),
       getTimeSaved(workspaceId, since),
     ])

@@ -20,17 +20,17 @@ Open question for the owner: which visitor action counts as success?
 
 ## Design
 
-The landing page follows a design that the owner approved in December 2026. Its colors and fonts are in `src/styles/app.css`. The other pages still have the older design.
+The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`. The pages to watch and share a video, the recorder and the editor still have the older design.
 
-The photos in `src/features/landing/images` are temporary.
+The photos in `src/features/landing/images` and `src/shared/ui/images` are temporary.
 
 ## Below the standards
 
 The move to features kept behavior the same, so these gaps remain. Remove a line when it is fixed.
 
-- Four code files are longer than 300 lines: `use-screen-recorder.ts`, `billing-view.tsx`, `sidebar.tsx` and `share-dialog.tsx`.
-- The library asks for every page of videos at once. It needs a button for more.
-- `/home` and `/account` repeat the pages under `/d`.
+- Two code files are longer than 300 lines: `use-screen-recorder.ts` and `share-dialog.tsx`.
+- Someone who forgets their password cannot set a new one. That needs a service that sends email.
+- The pages show prices in dollars, and `billing.service.ts` charges rupiah.
 - The browser tests do not cover recording, uploads, Google login or payments. Check those by hand.
 - `style` attributes set icon sizes, and the `Content-Security-Policy` for scripts only reports. See [0006](../decisions/0006-content-security-policy.md).
 - Imports leave out the file extension. The template writes it.

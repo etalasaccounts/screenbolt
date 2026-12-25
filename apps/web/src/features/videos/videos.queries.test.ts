@@ -64,6 +64,19 @@ describe('videos', () => {
     expect(new Set(seen).size).toBe(5)
   })
 
+  it('finds videos by a part of the title or of the name of the maker', async () => {
+    const { user, workspace } = await addOwnedVideo()
+    const found = await addVideo(user.id, workspace.id, { title: 'Quarterly 100% plan' })
+    const ids = async (search: string) =>
+      (await getVideos(workspace.id, { limit: 10, search })).videos.map(({ id }) => id)
+
+    expect(await ids('quarter')).toEqual([found.id])
+    expect(await ids('100%')).toEqual([found.id])
+    expect(await ids('%')).toEqual([found.id])
+    expect(await ids('nothing like this')).toEqual([])
+    expect(await ids(user.name ?? '')).toHaveLength(2)
+  })
+
   it('counts the views of other people, and the time that they saved', async () => {
     const { user, workspace, video } = await addOwnedVideo()
     const viewer = await addUser()

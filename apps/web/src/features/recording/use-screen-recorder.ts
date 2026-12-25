@@ -6,7 +6,7 @@
 // permissions) and the actual MediaRecorder start are separate steps —
 // the caller runs a countdown in between.
 import { useCallback, useRef, useState } from 'react'
-import { fixWebmBlobDuration } from '#/features/recording/editor/fix-webm-duration'
+import { fixWebmBlobDuration, loadWebmFix } from '#/features/recording/editor/fix-webm-duration'
 import { mixAudioTracks } from './audio-mixer'
 import { pickSupportedMimeType } from './mime-types'
 
@@ -265,6 +265,8 @@ export function useScreenRecorder({ onScreenShareEnded }: UseScreenRecorderArgs 
       setError(recordingSourceRef.current === 'screen' ? 'No active screen stream' : 'No active camera stream')
       return false
     }
+    // A failure shows up again in stop(), which then keeps the recording as it is.
+    loadWebmFix().catch(() => {})
 
     const audioTracks = [...videoSourceStream.getAudioTracks(), ...(micStreamRef.current?.getAudioTracks() ?? [])]
     const mixed = mixAudioTracks(audioTracks)

@@ -5,7 +5,13 @@ import { z } from 'zod'
 import { getSession } from '#/features/accounts/auth'
 import { safeCallbackUrl } from '#/features/accounts/callback-url'
 
-export const authSearchSchema = z.object({ callbackUrl: z.string().optional() })
+export const authSearchSchema = z.object({
+  callbackUrl: z.string().optional(),
+  /** Set when Google sent the visitor back without an account. */
+  error: z.string().optional(),
+  /** Set when the session ended while a page was open. */
+  ended: z.string().optional(),
+})
 
 /** What the login and signup pages show. A visitor with a session goes straight to the app. */
 export const getLoginOptions = createServerFn()

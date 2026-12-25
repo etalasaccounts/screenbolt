@@ -12,7 +12,7 @@ const pageLogin = createMiddleware().server(async ({ next, request, handlerType 
 
   const { session, cookies } = await readSession()
   if (!session?.user && !isPublicPath(url.pathname)) {
-    const location = `/login?${new URLSearchParams({ callbackUrl: url.href })}`
+    const location = `/login?${new URLSearchParams({ callbackUrl: url.pathname + url.search })}`
     return new Response(null, { status: 307, headers: { location } })
   }
 

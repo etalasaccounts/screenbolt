@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { LoginForm } from '#/features/accounts/login-form'
+import { LoginForm } from '#/features/accounts/login/login-form'
 import { pageHead } from '#/shared/config/page-head'
 import { authSearchSchema, getLoginOptions } from './-login-options'
 
@@ -20,13 +20,18 @@ export const Route = createFileRoute('/_auth/login')({
 
 function LoginPage() {
   const { googleEnabled, callbackUrl } = Route.useLoaderData()
+  const { error, ended } = Route.useSearch()
 
   return (
-    <div className="w-full max-w-sm">
-      <h1 className="mb-8 text-center text-[2rem] leading-tight font-normal tracking-tight">
-        Straight back to <span className="font-serif-italic">recording</span>
+    <>
+      <h1 className="serif-title text-center text-[50px]">
+        Welcome <em>back</em>
       </h1>
-      <LoginForm googleEnabled={googleEnabled} callbackUrl={callbackUrl} />
-    </div>
+      <LoginForm
+        googleEnabled={googleEnabled}
+        callbackUrl={callbackUrl}
+        reason={error ? 'google-failed' : ended ? 'session-ended' : null}
+      />
+    </>
   )
 }

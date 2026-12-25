@@ -168,6 +168,12 @@ export const subscriptions = pgTable('subscriptions', {
   updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
 })
 
+/** Every order that already gave its 30 days, so that a second report of it gives nothing. */
+export const paidOrders = pgTable('paid_orders', {
+  orderId: text('order_id').primaryKey(),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+})
+
 export const pairingStatusEnum = pgEnum('pairing_status', ['pending', 'approved', 'expired'])
 
 export const videos = pgTable('videos', {

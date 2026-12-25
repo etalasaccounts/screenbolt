@@ -55,6 +55,11 @@ export async function setActiveWorkspace(userId: string, workspaceId: string) {
   return { id: workspaceId }
 }
 
+/** The database removes the videos, members, invites and devices with it. */
+export async function deleteWorkspace(workspaceId: string): Promise<void> {
+  await db.delete(workspaces).where(eq(workspaces.id, workspaceId))
+}
+
 export async function renameWorkspace(workspaceId: string, name: string) {
   const [workspace] = await db
     .update(workspaces)

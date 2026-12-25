@@ -15,6 +15,23 @@ export function formatDate(date: Date | string): string {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
+/** "Dec 23", with the year when it is another one. */
+export function formatShortDate(date: string): string {
+  const day = new Date(date)
+  const isThisYear = day.getFullYear() === new Date().getFullYear()
+  return day.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(!isThisYear && { year: 'numeric' }) })
+}
+
+/** "January 23". In UTC, so that the server and the browser write the same day. */
+export function formatDay(date: string): string {
+  return new Date(date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
+}
+
+/** "January 23, 2027" */
+export function formatDayAndYear(date: string): string {
+  return new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+}
+
 export function getUserInitials(name: string | null | undefined): string {
   if (!name) return '?'
   return name
