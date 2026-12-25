@@ -35,7 +35,7 @@ export class BillingService {
     return getUserSubscription(userId)
   }
 
-  /** How much of the plan is used. The app shows it on every page. */
+  /** The extension asks for this before it records. */
   static async getUserPlanWithLimits(
     userId: string,
   ): Promise<{ plan: 'free' | 'pro' | 'business'; limits: PlanLimits }> {
@@ -43,6 +43,7 @@ export class BillingService {
     return { plan, limits: getPlanLimits(plan) }
   }
 
+  /** How much of the plan is used. The app shows it on every page. */
   static async getUsage(userId: string) {
     const [plan, videoCount, subscription] = await Promise.all([
       getUserPlan(userId),
