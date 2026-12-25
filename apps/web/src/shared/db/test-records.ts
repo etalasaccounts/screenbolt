@@ -23,6 +23,10 @@ export async function addWorkspace(ownerId: string, name = 'Team') {
   return workspace
 }
 
+export async function addMember(workspaceId: string, userId: string) {
+  await db.insert(workspaceMembers).values({ workspaceId, userId })
+}
+
 export async function addVideo(userId: string, workspaceId: string, values: Partial<typeof videos.$inferInsert> = {}) {
   return firstRow(
     await db

@@ -1,23 +1,26 @@
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import { toast } from 'sonner'
 import { formatDay, formatDayAndYear, formatShortDate } from '#/shared/format.ts'
 import { apiPost } from '#/shared/http/api-fetch.ts'
 import { Button } from '#/shared/ui/button.tsx'
 import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
-import { CameraIcon, ClockIcon, MusicIcon } from '#/shared/ui/icons.tsx'
-import { Row, RowIcon, Section } from '#/shared/ui/section.tsx'
+import { Section } from '#/shared/ui/section.tsx'
+import { PlanBenefits } from './plan-benefits.tsx'
 import { type PaidPlan, planOffers } from './plan-offers.ts'
 
 interface PaidPlanViewProps {
   plan: PaidPlan
   endsAt: string | null
   isCancelled: boolean
+  /** How many people the plan pays for, and how many there are. */
+  team: { seats: number; people: number }
   onChoose: (plan: PaidPlan) => void
+  onAddPeople: () => void
   onChange: () => Promise<void>
 }
 
 /** The plan page of someone who paid. */
-export function PaidPlanView({ plan, endsAt, isCancelled, onChoose, onChange }: PaidPlanViewProps) {
+export function PaidPlanView({ plan, endsAt, isCancelled, team, onChoose, onAddPeople, onChange }: PaidPlanViewProps) {
   const [isAsking, setAsking] = useState(false)
   const [isKeeping, setKeeping] = useState(false)
   const { name, art } = planOffers[plan]
@@ -78,27 +81,23 @@ export function PaidPlanView({ plan, endsAt, isCancelled, onChoose, onChange }: 
         )}
       </section>
 
-      <Section title="What you get" text="It’s yours, whichever workspace you’re in.">
-        <ul className="grid gap-2">
-          <Benefit
-            icon={<CameraIcon width={22} height={22} />}
-            title="As many videos as you like"
-            text="Free stops at 15"
-          />
-          <Benefit
-            icon={<ClockIcon width={22} height={22} />}
-            title={plan === 'pro' ? 'Up to 30 minutes each' : 'As long as you like'}
-            text="Free stops at 5 minutes"
-          />
-          <Benefit icon={<MusicIcon width={22} height={22} />} title="Your own audio in the editor" />
-        </ul>
-      </Section>
+      <PlanBenefits plan={plan} />
+
+      {plan === 'business' && (
+        <Section title="People" text={peopleText(team)}>
+          <Button size="lg" onClick={onAddPeople}>
+            Add people
+          </Button>
+        </Section>
+      )}
 
       {(plan === 'pro' || !isCancelled) && (
         <Section
           title={plan === 'pro' ? 'Need more?' : 'Had enough?'}
           text={
-            plan === 'pro' ? 'Business has no time limit.' : 'You keep Business until the month you paid for is over.'
+            plan === 'pro'
+              ? 'Business has no time limit, and brings your team.'
+              : 'You keep Business until the month you paid for is over.'
           }
         >
           <div className="flex flex-wrap gap-2">
@@ -133,16 +132,9 @@ export function PaidPlanView({ plan, endsAt, isCancelled, onChoose, onChange }: 
   )
 }
 
-function Benefit({ icon, title, text }: { icon: ReactNode; title: string; text?: string }) {
-  return (
-    <Row
-      media={
-        <RowIcon>
-          <span className="text-cobalt">{icon}</span>
-        </RowIcon>
-      }
-      title={title}
-      {...(text && { text })}
-    />
-  )
+function peopleText({ people, seats }: { people: number; seats: number }): string {
+  const free = seats - people
+  if (free <= 0)
+    return seats === 1 ? 'You pay for yourself. Add a place to invite someone.' : `All ${seats} places are taken.`
+  return `${people} of ${seats} places are taken. Send your invite link to fill the ${free === 1 ? 'last one' : 'rest'}.`
 }

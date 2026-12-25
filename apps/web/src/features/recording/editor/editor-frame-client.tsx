@@ -11,7 +11,7 @@ const SharedEditor = lazy(() => import('./shared-editor.tsx').then((m) => ({ def
 // ways since this is a same-origin-only handoff.
 export function EditorFrameClient() {
   const [blob, setBlob] = useState<Blob | null>(null)
-  const [canAddAudio, setCanAddAudio] = useState(true)
+  const [hasFullEditing, setCanAddAudio] = useState(true)
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
@@ -19,7 +19,7 @@ export function EditorFrameClient() {
       if (event.data?.type === 'screenbolt-editor-init' && event.data.blob instanceof Blob) {
         setBlob(event.data.blob)
       }
-      if (event.data?.type === 'screenbolt-editor-plan') setCanAddAudio(event.data.canAddAudio === true)
+      if (event.data?.type === 'screenbolt-editor-plan') setCanAddAudio(event.data.hasFullEditing === true)
     }
     window.addEventListener('message', onMessage)
     window.parent.postMessage({ type: 'screenbolt-editor-ready' }, window.location.origin)
@@ -32,7 +32,7 @@ export function EditorFrameClient() {
     <Suspense fallback={null}>
       <SharedEditor
         blob={blob}
-        canAddAudio={canAddAudio}
+        hasFullEditing={hasFullEditing}
         onSave={(take) =>
           window.parent.postMessage({ type: 'screenbolt-editor-save', ...take }, window.location.origin)
         }

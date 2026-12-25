@@ -8,7 +8,7 @@ import { signUp } from './sign-up.ts'
 
 export const samplePath = (name: string) => join(import.meta.dirname, 'samples', name)
 
-async function giveProPlan(email: string) {
+export async function giveProPlan(email: string) {
   const database = postgres(databaseUrl, { max: 1 })
   await database`
     insert into subscriptions (id, user_id, plan, current_period_end)
@@ -20,7 +20,7 @@ async function giveProPlan(email: string) {
 export async function openEditor(
   page: Page,
   sample: Sample | { path: string },
-  plan: 'free' | 'pro' = 'free',
+  plan: 'free' | 'pro' = 'pro',
 ): Promise<void> {
   const path = typeof sample === 'string' ? samplePath(sample) : sample.path
   const type = path.endsWith('.mp4') ? 'video/mp4' : 'video/webm'

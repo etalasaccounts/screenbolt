@@ -1,10 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useRouter } from '@tanstack/react-router'
+import { Link, useRouter } from '@tanstack/react-router'
 import { formatDay } from '#/shared/format.ts'
 import didNotLoad from '#/shared/ui/art/did-not-load.svg'
 import justYou from '#/shared/ui/art/just-you.svg'
 import house from '#/shared/ui/art/workspace.svg'
-import { Button } from '#/shared/ui/button.tsx'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
 import { LinkIcon } from '#/shared/ui/icons.tsx'
 import { Message } from '#/shared/ui/message.tsx'
 import { Section } from '#/shared/ui/section.tsx'
@@ -15,6 +15,12 @@ import { displayName, PeopleList } from './people-list.tsx'
 import { useInviteLink } from './use-invite-link.ts'
 import { useWorkspaceMembers } from './use-workspace-members.ts'
 
+const ROOM_TEXTS = {
+  open: 'Anyone with the invite link can join.',
+  full: 'Every place is taken. Add one for each person who joins.',
+  'needs-business': 'Everyone here stays. Inviting more people comes with Business.',
+}
+
 interface WorkspacePageProps {
   workspace: { id: string; name: string; memberCount: number; videoCount: number }
   viewerId: string
@@ -24,7 +30,7 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { data, isError, refetch } = useWorkspaceMembers()
-  const { invite, copy } = useInviteLink(workspace.id)
+  const { invite, copy } = useInviteLink(workspace.id, data?.room === 'open')
 
   /** Everything in memory belongs to a workspace that the person can no longer open. */
   async function openNextWorkspace() {
@@ -60,7 +66,7 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
     )
   }
 
-  const { members } = data
+  const { members, room } = data
   const isOwner = data.viewerRole === 'owner'
   const isAlone = isOwner && members.length === 1
   const owner = members.find((member) => member.role === 'owner')
@@ -70,7 +76,24 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
 
   return (
     <div className="mx-auto max-w-[860px]">
-      {isAlone ? (
+      {isAlone && room !== 'open' && (
+        <Message
+          art={justYou}
+          title={
+            <>
+              Just you <em>so far</em>
+            </>
+          }
+          text={
+            room === 'full'
+              ? 'You pay for yourself now. Add a place for each person who joins you.'
+              : 'A workspace with your team comes with Business. Everyone in it gets Business too.'
+          }
+        >
+          <MakeRoom room={room} size="lg" />
+        </Message>
+      )}
+      {isAlone && room === 'open' && (
         <Message
           art={justYou}
           title={
@@ -93,7 +116,8 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
             </Button>
           </div>
         </Message>
-      ) : (
+      )}
+      {!isAlone && (
         <>
           <header className="flex flex-wrap items-center gap-x-[18px] gap-y-4 pt-2.5">
             <img src={house} alt="" className="w-16" />
@@ -105,15 +129,15 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
                 {countOf(members.length, 'person', 'people')}, {countOf(workspace.videoCount, 'video').toLowerCase()}
               </p>
             </div>
-            <Button tone="cobalt" disabled={!invite} onClick={() => void copy()}>
-              <LinkIcon />
-              Copy invite link
-            </Button>
+            {room === 'open' && (
+              <Button tone="cobalt" disabled={!invite} onClick={() => void copy()}>
+                <LinkIcon />
+                Copy invite link
+              </Button>
+            )}
+            {room !== 'open' && isOwner && <MakeRoom room={room} />}
           </header>
-          <Section
-            title="People"
-            text={isOwner ? 'Anyone with the invite link can join.' : `${ownerName} looks after this workspace.`}
-          >
+          <Section title="People" text={isOwner ? ROOM_TEXTS[room] : `${ownerName} looks after this workspace.`}>
             <PeopleList
               workspace={workspace}
               members={members}
@@ -138,5 +162,18 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
         </Section>
       )}
     </div>
+  )
+}
+
+/** Leads the owner to the plan that lets more people in. */
+function MakeRoom({ room, size = 'md' }: { room: 'full' | 'needs-business'; size?: 'md' | 'lg' }) {
+  return (
+    <Link
+      to="/d/settings/billing"
+      search={room === 'full' ? {} : { plan: 'business' }}
+      className={buttonStyle({ tone: 'cobalt', size })}
+    >
+      {room === 'full' ? 'Add people' : 'Go Business'}
+    </Link>
   )
 }

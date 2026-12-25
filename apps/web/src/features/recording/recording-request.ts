@@ -6,7 +6,7 @@ export interface RecordingUsage {
   maxSeconds: number | null
   maxVideos: number | null
   videoCount: number
-  canAddAudio: boolean
+  hasFullEditing: boolean
 }
 
 /** What a page hands to the recorder. */

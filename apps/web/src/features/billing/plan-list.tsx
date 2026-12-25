@@ -43,7 +43,7 @@ export function PlanList({ used, total, onChoose }: PlanListProps) {
       </div>
       <p className="text-ash mt-10 text-center text-[15px] leading-[1.45]">
         You pay in rupiah: {formatRupiah(RUPIAH_PRICES.pro)} a month for Pro, or {formatRupiah(RUPIAH_PRICES.business)}{' '}
-        for Business.
+        for each person on Business.
       </p>
     </>
   )

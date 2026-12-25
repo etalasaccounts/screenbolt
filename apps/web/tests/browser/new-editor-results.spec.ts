@@ -77,7 +77,7 @@ for (const sample of SAMPLES) {
     })
 
     test('music is heard from the start and does not repeat', async ({ page }) => {
-      await openEditor(page, sample, 'pro')
+      await openEditor(page, sample)
       await addMusic(page, { replace: false })
       const video = await saveChanges(page)
       expectVideo(video, ALL)
@@ -86,7 +86,7 @@ for (const sample of SAMPLES) {
     })
 
     test('music can replace the sound of the recording', async ({ page }) => {
-      await openEditor(page, sample, 'pro')
+      await openEditor(page, sample)
       await addMusic(page, { replace: true })
       const video = await saveChanges(page)
       expectVideo(video, ALL)
@@ -196,7 +196,7 @@ test('"Download as .gif" saves the edited video, 540 wide and 12 pictures a seco
 })
 
 test('an audio file over 50 MB is refused and changes nothing', async ({ page }) => {
-  await openEditor(page, 'colours.webm', 'pro')
+  await openEditor(page, 'colours.webm')
   await page.getByRole('button', { name: 'Add audio' }).click()
   const panel = page.getByRole('region', { name: 'Add audio' })
   await panel.getByLabel('Audio file').evaluate((input) => {

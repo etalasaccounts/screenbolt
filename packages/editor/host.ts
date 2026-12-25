@@ -7,7 +7,7 @@ export interface EditorHost {
    * The extension has no page for that, so there the editor uploads and shows the link.
    */
   takeOver: ((take: { blob: Blob; seconds: number; title: string }) => void) | null
-  /** Opens the plans when the person's plan cannot add audio. Null when it can. */
+  /** Opens the plans when the person's plan only trims and mutes. Null when it can also crop, cut and add audio. */
   openPlans: (() => void) | null
 }
 

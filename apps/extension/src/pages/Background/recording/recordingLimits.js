@@ -1,6 +1,6 @@
 import { WEB_APP_URL } from "../webApp/config.js";
 
-const FREE_LIMITS = { maxDurationSeconds: 300 };
+const FREE_LIMITS = { maxDurationSeconds: 300, fullEditing: false };
 
 // Stop a little before the limit. The recorder needs a moment to finish, and
 // the server refuses a video that is even one second too long.
@@ -10,7 +10,7 @@ const STOP_EARLY_MS = 1500;
  * Reads the plan limits of the person this browser is connected to.
  *
  * @param {string|null} token - the device token, or null when not connected
- * @returns {Promise<{maxDurationSeconds: number|null}|null>} null in
+ * @returns {Promise<{maxDurationSeconds: number|null, fullEditing: boolean}|null>} null in
  *   maxDurationSeconds means no limit. The whole result is null when the
  *   server could not be reached, so the caller can keep the last known limits.
  */
@@ -22,9 +22,10 @@ export async function fetchPlanLimits(token, appBaseUrl = WEB_APP_URL) {
     });
     if (!res.ok) return null;
     const body = await res.json();
-    const limit = body?.data?.limits?.maxDurationSeconds;
+    const limits = body?.data?.limits;
+    const limit = limits?.maxDurationSeconds;
     if (limit !== null && typeof limit !== "number") return null;
-    return { maxDurationSeconds: limit };
+    return { maxDurationSeconds: limit, fullEditing: limits.fullEditing !== false };
   } catch {
     return null;
   }

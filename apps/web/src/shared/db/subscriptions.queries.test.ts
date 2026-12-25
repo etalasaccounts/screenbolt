@@ -2,8 +2,10 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
   activatePaidOrder,
+  addOrder,
   cancelSubscriptionAtPeriodEnd,
   expireSubscriptions,
+  getOrder,
   getUserSubscription,
   upsertSubscription,
 } from './subscriptions.queries.server.ts'
@@ -25,7 +27,7 @@ describe('subscriptions', () => {
 
   it('gives 30 days for an order once, and adds the next month to the end', async () => {
     const user = await addUser()
-    const order = { userId: user.id, plan: 'pro' as const, transactionId: 't' }
+    const order = { userId: user.id, plan: 'pro' as const, seats: 1, isAdding: false, transactionId: 't' }
     const daysLeft = async () => {
       const end = (await getUserSubscription(user.id))?.currentPeriodEnd?.getTime() ?? 0
       return Math.round((end - Date.now()) / (24 * 60 * 60 * 1000))
@@ -38,6 +40,28 @@ describe('subscriptions', () => {
     await activatePaidOrder({ ...order, orderId: 'second' })
     await activatePaidOrder({ ...order, orderId: 'first' })
     expect(await daysLeft()).toBe(60)
+  })
+
+  it('adds people to the month that runs, and starts a month when it is over', async () => {
+    const user = await addUser()
+    const order = { userId: user.id, plan: 'business' as const, transactionId: 't' }
+    await activatePaidOrder({ ...order, orderId: 'month', seats: 3, isAdding: false })
+    const before = await getUserSubscription(user.id)
+    await activatePaidOrder({ ...order, orderId: 'more', seats: 2, isAdding: true })
+    expect(await getUserSubscription(user.id)).toMatchObject({ seats: 5, currentPeriodEnd: before?.currentPeriodEnd })
+
+    await upsertSubscription({ userId: user.id, plan: 'free', status: 'expired', currentPeriodEnd: yesterday })
+    await activatePaidOrder({ ...order, orderId: 'late', seats: 2, isAdding: true })
+    const after = await getUserSubscription(user.id)
+    expect(after).toMatchObject({ plan: 'business', status: 'active', seats: 2 })
+    expect(after?.currentPeriodEnd?.getTime()).toBeGreaterThan(Date.now())
+  })
+
+  it('remembers what an order buys', async () => {
+    const user = await addUser()
+    await addOrder({ id: 'o', userId: user.id, plan: 'business', seats: 4, isAdding: false })
+    expect(await getOrder('o')).toMatchObject({ userId: user.id, seats: 4, isAdding: false })
+    expect(await getOrder('unknown')).toBeNull()
   })
 
   it('ends only the paid periods that are over', async () => {

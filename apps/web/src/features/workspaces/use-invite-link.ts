@@ -5,7 +5,7 @@ import { formatDay } from '#/shared/format.ts'
 import { apiPost } from '#/shared/http/api-fetch.ts'
 
 /** The link that lets anyone join the workspace. Loaded with the page, because a browser only copies right after a click. */
-export function useInviteLink(workspaceId: string) {
+export function useInviteLink(workspaceId: string, isEnabled: boolean) {
   const { data, isError, refetch } = useQuery({
     queryKey: ['workspace-invite', workspaceId],
     queryFn: async () => {
@@ -13,6 +13,7 @@ export function useInviteLink(workspaceId: string) {
       return { url: `${window.location.origin}/invite/${token}`, expiresAt }
     },
     staleTime: 60_000,
+    enabled: isEnabled,
   })
 
   async function copy() {

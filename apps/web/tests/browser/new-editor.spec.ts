@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { chromium, expect, type Page, test } from '@playwright/test'
 
+import { giveProPlan, openEditor } from './open-editor.ts'
 import { signUp } from './sign-up.ts'
 
 /** Records another tab for a few seconds, and ends in the editor. */
@@ -15,7 +16,7 @@ async function recordAndOpenEditor(): Promise<Page> {
   const context = await browser.newContext({ baseURL: test.info().project.use.baseURL ?? '' })
   await context.grantPermissions(['camera', 'microphone'])
   const page = await context.newPage()
-  await signUp(page, 'Dana')
+  await giveProPlan(await signUp(page, 'Dana'))
   const tab = await context.newPage()
   await tab.setContent(`<title>Shared tab</title><p id="n"></p>
     <script>setInterval(() => { n.textContent = Date.now() }, 50)</script>`)
@@ -83,4 +84,28 @@ test('leaving asks first, because the recording is nowhere else', async () => {
   await page.getByRole('button', { name: 'Delete it' }).click()
   await expect(page.getByRole('button', { name: 'Save changes' })).toBeHidden()
   await page.context().browser()?.close()
+})
+
+test('cropping, cutting and adding audio ask for Pro on the free plan, and trimming does not', async ({ page }) => {
+  await openEditor(page, 'colours.webm', 'free')
+  await page.getByRole('button', { name: 'Add audio' }).click()
+  await expect(page.getByText('Adding music comes with Pro')).toBeVisible()
+  await expect(page.getByLabel('Audio file')).toBeHidden()
+  await page.getByRole('button', { name: 'Not now' }).click()
+
+  await page.getByRole('button', { name: 'Crop', exact: true }).click()
+  await expect(page.getByText('Cropping comes with Pro')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Move the bottom right corner' })).toBeHidden()
+  await page.getByRole('button', { name: 'Not now' }).click()
+
+  const end = page.getByRole('slider', { name: 'End' })
+  const before = Number(await end.getAttribute('aria-valuemax'))
+  await page.getByRole('slider', { name: 'Start' }).press('ArrowRight')
+  await page.getByRole('button', { name: 'Cut section' }).click()
+  await expect(page.getByText('Cutting out a part comes with Pro')).toBeVisible()
+  await expect(end).toHaveAttribute('aria-valuemax', String(before))
+
+  await page.getByRole('button', { name: 'Trim video' }).click()
+  await expect(page.getByText('Trimmed', { exact: true })).toBeVisible()
+  await expect(page.getByText('Cutting out a part comes with Pro')).toBeHidden()
 })

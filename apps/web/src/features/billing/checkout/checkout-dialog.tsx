@@ -11,16 +11,16 @@ interface CheckoutDialogProps {
   checkout: Checkout | null
   /** The name of the plan that stays when nothing is paid. */
   currentPlan: string
-  onPay: (plan: Checkout['plan']) => Promise<void>
-  onVerify: (plan: Checkout['plan'], orderId: string) => Promise<void>
+  onPay: (purchase: Checkout['purchase']) => Promise<void>
+  onVerify: (purchase: Checkout['purchase'], orderId: string) => Promise<void>
   onClose: () => void
 }
 
 /** Says how the payment goes. It steps aside while the payment window is open. */
 export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose }: CheckoutDialogProps) {
   if (!checkout || checkout.status === 'paying') return null
-  const { plan, orderId, status } = checkout
-  const { name, art, welcome } = planOffers[plan]
+  const { purchase, orderId, status } = checkout
+  const { name, art, welcome } = planOffers[purchase.plan]
 
   return (
     <AlertDialog.Root open onOpenChange={(open) => !open && status !== 'opening' && onClose()}>
@@ -41,7 +41,7 @@ export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose
             </DialogTitle>
             <DialogText>You weren’t charged. You’re still on {currentPlan}.</DialogText>
             <div className="grid gap-2">
-              <Button tone="cobalt" size="lg" onClick={() => void onPay(plan)}>
+              <Button tone="cobalt" size="lg" onClick={() => void onPay(purchase)}>
                 Open it again
               </Button>
               <Button size="lg" onClick={onClose}>
@@ -57,7 +57,7 @@ export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose
             </DialogTitle>
             <DialogText>Nothing was taken. Try another card, or another way to pay.</DialogText>
             <div className="grid gap-2">
-              <Button tone="cobalt" size="lg" onClick={() => void onPay(plan)}>
+              <Button tone="cobalt" size="lg" onClick={() => void onPay(purchase)}>
                 Try again
               </Button>
               <Button size="lg" onClick={onClose}>
@@ -71,10 +71,13 @@ export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose
             <DialogTitle>
               Almost <em>there</em>
             </DialogTitle>
-            <DialogText>Your bank is still confirming. {name} turns on by itself, you can carry on.</DialogText>
+            <DialogText>
+              Your bank is still confirming. {purchase.isAdding ? 'The new places appear' : `${name} turns on`} without
+              you, so you can carry on.
+            </DialogText>
             <div className="grid gap-2">
               {orderId && (
-                <Button size="lg" onClick={() => void onVerify(plan, orderId)}>
+                <Button size="lg" onClick={() => void onVerify(purchase, orderId)}>
                   Check again
                 </Button>
               )}
@@ -84,7 +87,18 @@ export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose
             </div>
           </>
         )}
-        {status === 'paid' && (
+        {status === 'paid' && purchase.isAdding && (
+          <div className="text-center">
+            <DialogTitle>
+              There’s <em>room now</em>
+            </DialogTitle>
+            <DialogText>Send your invite link to whoever joins you.</DialogText>
+            <Link to="/d/workspace" className={buttonStyle({ tone: 'cobalt', size: 'lg', className: 'w-full' })}>
+              Get the link
+            </Link>
+          </div>
+        )}
+        {status === 'paid' && !purchase.isAdding && (
           <div className="text-center">
             <img src={art} alt="" width={400} height={330} className="mx-auto w-[170px]" />
             <DialogTitle>

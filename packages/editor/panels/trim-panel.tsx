@@ -1,16 +1,28 @@
+import { useState } from 'react'
+
 import { Button } from '../button'
+import { useHost } from '../host'
 import { CutIcon, MuteIcon, UndoIcon } from '../icons'
 import type { Player } from '../stage/use-player'
 import { useEditorState } from '../state/editor-state'
 import type { Edits } from '../state/use-edits'
+import { PlanNotice } from './plan-notice'
 import { PlayRow } from './play-row'
 import { Timeline } from './timeline'
 
 export function TrimPanel({ player, edits, canEdit }: { player: Player; edits: Edits; canEdit: boolean }) {
   const [state] = useEditorState()
+  const { openPlans } = useHost()
+  const [isCutRefused, setCutRefused] = useState(false)
   const { start, end, duration } = state
   const seconds = (end - start) * duration
   const isWhole = start === 0 && end === 1
+
+  if (isCutRefused && openPlans) {
+    return (
+      <PlanNotice title="Cutting out a part comes with Pro" onOpen={openPlans} onClose={() => setCutRefused(false)} />
+    )
+  }
 
   return (
     <section aria-label="Timeline" className="ed-panel">
@@ -36,7 +48,7 @@ export function TrimPanel({ player, edits, canEdit }: { player: Player; edits: E
         </Button>
         <Button
           disabled={!canEdit || isWhole}
-          onClick={() => edits.start('cut', seconds, () => state.handleTrim(true))}
+          onClick={() => (openPlans ? setCutRefused(true) : edits.start('cut', seconds, () => state.handleTrim(true)))}
         >
           <CutIcon />
           Cut section

@@ -29,6 +29,7 @@ import { LONGEST_GIF_SECONDS } from './make-gif.ts'
 import { soundRate } from './mix-result.ts'
 import { MusicPanel } from './music-panel.tsx'
 import type { OpenRecording } from './open-recording.ts'
+import { ProOffer } from './panel.tsx'
 import { Preview } from './preview.tsx'
 import { SaveDialog } from './save-dialog.tsx'
 import { Timeline } from './timeline.tsx'
@@ -41,15 +42,16 @@ import { useShortcuts } from './use-shortcuts.ts'
 interface EditorProps {
   take: Take
   recording: OpenRecording
-  canAddAudio: boolean
+  hasFullEditing: boolean
   onSave: (take: Take) => void
   onDiscard: () => Promise<void>
 }
 
-export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: EditorProps) {
+export function Editor({ take, recording, hasFullEditing, onSave, onDiscard }: EditorProps) {
   const { changes: edit, canUndo, canRedo, change, undo, redo, reset } = useEditHistory()
   const { music } = edit
   const [tool, setTool] = useState<Tool>('cut')
+  const [offer, setOffer] = useState<Tool | null>(null)
   const [asking, setAsking] = useState<'revert' | 'leave' | null>(null)
   const parts = useMemo(() => keptParts(edit.cuts, recording.seconds), [edit.cuts, recording.seconds])
   const total = lengthOf(parts)
@@ -74,6 +76,7 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
     if (!next) return
     change(next)
     setTool('cut')
+    setOffer(null)
     setDraftCrop(null)
     done.say(text)
   }
@@ -87,7 +90,9 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
     playback.pause()
     done.say(null)
     setTool(next)
-    setDraftCrop(next === 'crop' ? (edit.crop ?? wholePicture) : null)
+    const isOffer = next !== 'cut' && !hasFullEditing
+    setOffer(isOffer ? next : null)
+    setDraftCrop(next === 'crop' && !isOffer ? (edit.crop ?? wholePicture) : null)
   }
 
   function crop() {
@@ -151,9 +156,9 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
             {draftCrop && (
               <CropPanel size={fitBox(draftCrop, recording)} onCrop={crop} onReset={() => setDraftCrop(wholePicture)} />
             )}
-            {tool === 'music' && (
+            {offer && <ProOffer tool={offer} onClose={() => openTool('cut')} />}
+            {tool === 'music' && !offer && (
               <MusicPanel
-                canAddAudio={canAddAudio}
                 music={music}
                 onAdd={(next) => apply({ music: next }, 'Audio added')}
                 onRemove={() => apply({ music: null }, 'Audio removed')}
@@ -203,7 +208,11 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
             )}
             <Button
               disabled={isAllSelected}
-              onClick={() => apply(cutOut(edit, selected, recording.seconds), 'Cut out')}
+              onClick={() => {
+                if (hasFullEditing) return apply(cutOut(edit, selected, recording.seconds), 'Cut out')
+                openTool('cut')
+                setOffer('cut')
+              }}
             >
               <ScissorsIcon />
               Cut section
@@ -248,9 +257,7 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
         tone="ink"
         onConfirm={async () => {
           reset()
-          done.say(null)
-          setTool('cut')
-          setDraftCrop(null)
+          openTool('cut')
         }}
       />
       <ConfirmDialog

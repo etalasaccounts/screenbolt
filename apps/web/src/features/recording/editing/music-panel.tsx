@@ -1,14 +1,14 @@
-import { type CSSProperties, type ReactNode, useId, useState } from 'react'
+import { type CSSProperties, useId, useState } from 'react'
 
 import { Button, buttonStyle } from '#/shared/ui/button.tsx'
 import { Switch } from '#/shared/ui/switch.tsx'
 import type { Music } from './mix-result.ts'
+import { Panel } from './panel.tsx'
 
 /** The whole file is opened in memory. */
 const LARGEST_BYTES = 50_000_000
 
 interface MusicPanelProps {
-  canAddAudio: boolean
   /** What was added before. */
   music: Music | null
   onAdd: (music: Music) => void
@@ -18,33 +18,18 @@ interface MusicPanelProps {
   onClose: () => void
 }
 
-export function MusicPanel({ canAddAudio, music, onAdd, onRemove, sampleRate, onClose }: MusicPanelProps) {
+export function MusicPanel({ music, onAdd, onRemove, sampleRate, onClose }: MusicPanelProps) {
   const [file, setFile] = useState<File | null>(null)
   const [volume, setVolume] = useState(music?.volume ?? 1)
   const [isAlone, setAlone] = useState(music?.isAlone ?? false)
   const [state, setState] = useState<'choosing' | 'opening' | 'too-big' | 'unreadable'>('choosing')
   const volumeId = useId()
 
-  if (!canAddAudio) {
-    return (
-      <Panel title="Adding music comes with Pro" text="Muting and trimming are free.">
-        <a
-          href="/d/settings/billing"
-          target="_blank"
-          rel="noopener"
-          className={buttonStyle({ tone: 'cobalt', className: 'flex-1' })}
-        >
-          Go Pro
-        </a>
-        <Button onClick={onClose}>Not now</Button>
-      </Panel>
-    )
-  }
-
   if (state === 'too-big' || state === 'unreadable') {
     const isTooBig = state === 'too-big'
     return (
       <Panel
+        label="Add audio"
         title={isTooBig ? 'That audio file is too big' : 'That file didn’t open'}
         text={isTooBig ? 'Try a shorter one, up to 50 MB.' : 'Nothing changed. Try an MP3.'}
       >
@@ -85,7 +70,7 @@ export function MusicPanel({ canAddAudio, music, onAdd, onRemove, sampleRate, on
   const volumeStyle: CSSProperties & { '--progress': string } = { '--progress': `${volume * 100}%` }
 
   return (
-    <Panel title={name ?? 'Music or a voice'} text="Plays once, from the start.">
+    <Panel label="Add audio" title={name ?? 'Music or a voice'} text="Plays once, from the start.">
       <label
         className={buttonStyle({
           tone: name ? 'fog' : 'ink',
@@ -125,17 +110,5 @@ export function MusicPanel({ canAddAudio, music, onAdd, onRemove, sampleRate, on
       </Button>
       {music && <Button onClick={onRemove}>Remove</Button>}
     </Panel>
-  )
-}
-
-function Panel({ title, text, children }: { title: string; text: string; children: ReactNode }) {
-  return (
-    <section aria-label="Add audio" className="mt-3 rounded-[28px] bg-white p-5">
-      <h2 className="text-lg leading-[1.35] [overflow-wrap:anywhere]">{title}</h2>
-      <p role="status" className="text-ash mt-1 mb-4 text-base leading-[1.45]">
-        {text}
-      </p>
-      <div className="flex flex-wrap gap-2">{children}</div>
-    </section>
   )
 }

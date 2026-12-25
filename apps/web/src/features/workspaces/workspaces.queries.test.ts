@@ -4,7 +4,8 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { ensureActiveWorkspace } from '#/shared/db/active-workspace.queries.server.ts'
 import { db } from '#/shared/db/client.ts'
 import { videos, workspaceInvites } from '#/shared/db/schema.ts'
-import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records.ts'
+import { upsertSubscription } from '#/shared/db/subscriptions.queries.server.ts'
+import { addMember, addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records.ts'
 import { findUserById } from '#/shared/db/users.queries.server.ts'
 import {
   createInvite,
@@ -13,11 +14,12 @@ import {
   getInvitePreview,
 } from './workspace-invites.queries.server.ts'
 import {
-  addWorkspaceMember,
+  getSeatsOfWorkspace,
   getWorkspaceMemberRole,
   isWorkspaceMember,
   listWorkspaceMembers,
   removeWorkspaceMember,
+  takeSeat,
 } from './workspace-members.queries.server.ts'
 import {
   createWorkspace,
@@ -101,7 +103,8 @@ describe('workspace members', () => {
   it('keeps the role of someone who joins again', async () => {
     const owner = await addUser()
     const workspace = await addWorkspace(owner.id)
-    await addWorkspaceMember(workspace.id, owner.id, 'member')
+    await upsertSubscription({ userId: owner.id, plan: 'business', status: 'active' })
+    expect(await takeSeat(workspace.id, owner.id)).toBe(true)
     expect(await getWorkspaceMemberRole(workspace.id, owner.id)).toBe('owner')
     expect(await listWorkspaceMembers(workspace.id)).toHaveLength(1)
   })
@@ -110,14 +113,56 @@ describe('workspace members', () => {
     const owner = await addUser()
     const member = await addUser()
     const [first, second] = [await addWorkspace(owner.id), await addWorkspace(owner.id)]
-    await addWorkspaceMember(first.id, member.id, 'member')
-    await addWorkspaceMember(second.id, member.id, 'member')
+    await addMember(first.id, member.id)
+    await addMember(second.id, member.id)
     await removeWorkspaceMember(first.id, member.id)
 
     expect(await isWorkspaceMember(first.id, member.id)).toBe(false)
     expect(await getWorkspaceMemberRole(first.id, member.id)).toBeNull()
     expect(await isWorkspaceMember(second.id, member.id)).toBe(true)
     expect(await isWorkspaceMember(first.id, owner.id)).toBe(true)
+  })
+})
+
+describe('seats', () => {
+  async function addTeam(plan: 'pro' | 'business', seats: number) {
+    const owner = await addUser()
+    const workspace = await addWorkspace(owner.id)
+    await upsertSubscription({ userId: owner.id, plan, status: 'active', seats })
+    return { owner, workspace }
+  }
+
+  it('lets people in until every seat is taken', async () => {
+    const { workspace } = await addTeam('business', 2)
+    const [first, second] = [await addUser(), await addUser()]
+    expect(await takeSeat(workspace.id, first.id)).toBe(true)
+    expect(await takeSeat(workspace.id, second.id)).toBe(false)
+    await removeWorkspaceMember(workspace.id, first.id)
+    expect(await takeSeat(workspace.id, second.id)).toBe(true)
+  })
+
+  it('gives the last seat to one person when two join together', async () => {
+    const { workspace } = await addTeam('business', 2)
+    const people = [await addUser(), await addUser()]
+    const joined = await Promise.all(people.map((person) => takeSeat(workspace.id, person.id)))
+    expect(joined.filter(Boolean)).toHaveLength(1)
+  })
+
+  it('counts someone in two workspaces of the owner once', async () => {
+    const { owner, workspace } = await addTeam('business', 2)
+    const second = await addWorkspace(owner.id)
+    const member = await addUser()
+    await takeSeat(workspace.id, member.id)
+    expect(await takeSeat(second.id, member.id)).toBe(true)
+    expect(await getSeatsOfWorkspace(second.id)).toEqual({ hasBusiness: true, seats: 2, people: 2 })
+  })
+
+  it('lets nobody new in without Business, and keeps the people who are there', async () => {
+    const { workspace } = await addTeam('pro', 1)
+    const member = await addUser()
+    await addMember(workspace.id, member.id)
+    expect(await takeSeat(workspace.id, (await addUser()).id)).toBe(false)
+    expect(await isWorkspaceMember(workspace.id, member.id)).toBe(true)
   })
 })
 

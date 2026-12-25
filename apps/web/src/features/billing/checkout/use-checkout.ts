@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react'
 
 import { apiPost } from '#/shared/http/api-fetch.ts'
-import type { PaidPlan } from '../plan-offers.ts'
+import type { Purchase } from '../purchase.ts'
 import { loadPaymentWindow, type PaymentSettings } from './payment-window.ts'
 
 export interface Checkout {
-  plan: PaidPlan
+  purchase: Purchase
   orderId: string | null
   /** `paying` is while the payment window is open. */
   status: 'opening' | 'paying' | 'closed' | 'failed' | 'confirming' | 'paid'
@@ -16,33 +16,33 @@ export function useCheckout({ clientKey, isProduction }: PaymentSettings, onPaid
   const [checkout, setCheckout] = useState<Checkout | null>(null)
 
   const verify = useCallback(
-    async (plan: PaidPlan, orderId: string) => {
+    async (purchase: Purchase, orderId: string) => {
       try {
         const { activated } = await apiPost<{ activated: boolean }>('/api/billing/verify', { orderId })
         if (activated) await onPaid()
-        setCheckout({ plan, orderId, status: activated ? 'paid' : 'confirming' })
+        setCheckout({ purchase, orderId, status: activated ? 'paid' : 'confirming' })
       } catch {
         // The bank may have the money, so never say that it failed.
-        setCheckout({ plan, orderId, status: 'confirming' })
+        setCheckout({ purchase, orderId, status: 'confirming' })
       }
     },
     [onPaid],
   )
 
   const pay = useCallback(
-    async (plan: PaidPlan) => {
-      setCheckout({ plan, orderId: null, status: 'opening' })
+    async (purchase: Purchase) => {
+      setCheckout({ purchase, orderId: null, status: 'opening' })
       try {
         const [open, { snapToken, orderId }] = await Promise.all([
           loadPaymentWindow({ clientKey, isProduction }),
-          apiPost<{ snapToken: string; orderId: string }>('/api/billing/checkout', { plan }),
+          apiPost<{ snapToken: string; orderId: string }>('/api/billing/checkout', purchase),
         ])
-        setCheckout({ plan, orderId, status: 'paying' })
+        setCheckout({ purchase, orderId, status: 'paying' })
         const outcome = await open(snapToken)
-        if (outcome === 'finished') await verify(plan, orderId)
-        else setCheckout({ plan, orderId, status: outcome })
+        if (outcome === 'finished') await verify(purchase, orderId)
+        else setCheckout({ purchase, orderId, status: outcome })
       } catch {
-        setCheckout({ plan, orderId: null, status: 'failed' })
+        setCheckout({ purchase, orderId: null, status: 'failed' })
       }
     },
     [clientKey, isProduction, verify],

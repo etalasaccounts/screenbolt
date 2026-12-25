@@ -25,11 +25,11 @@ import { createWebVideoSource } from './video-source-adapter.ts'
 
 interface SharedEditorProps {
   blob: Blob
-  canAddAudio: boolean
+  hasFullEditing: boolean
   onSave: (take: Take) => void
 }
 
-export function SharedEditor({ blob, canAddAudio, onSave }: SharedEditorProps) {
+export function SharedEditor({ blob, hasFullEditing, onSave }: SharedEditorProps) {
   // Must run before <ContentState>/<EditorApp> render (they call
   // chrome.i18n.getMessage(...) synchronously during render, not just in
   // effects) -- see chrome-shim.ts. A plain call in the render body, before
@@ -45,7 +45,10 @@ export function SharedEditor({ blob, canAddAudio, onSave }: SharedEditorProps) {
   const [videoSource] = useState(() => createWebVideoSource(blob))
   const [saveDestination] = useState(() => createWebSaveDestination({ onSave }))
   // In a new tab, because the recording is only on this page.
-  const host = { takeOver: onSave, openPlans: canAddAudio ? null : () => window.open('/d/settings/billing', '_blank') }
+  const host = {
+    takeOver: onSave,
+    openPlans: hasFullEditing ? null : () => window.open('/d/settings/billing', '_blank'),
+  }
 
   return (
     <ContentState videoSource={videoSource} saveDestination={saveDestination}>

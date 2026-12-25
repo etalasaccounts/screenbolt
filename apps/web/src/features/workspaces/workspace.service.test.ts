@@ -6,7 +6,7 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors.ts'
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors.ts'
 import { WorkspaceService } from './workspace.service.ts'
 
 vi.mock('./workspaces.queries.server.ts', () => ({
@@ -20,7 +20,8 @@ vi.mock('./workspaces.queries.server.ts', () => ({
 
 vi.mock('./workspace-members.queries.server.ts', () => ({
   isWorkspaceMember: vi.fn(),
-  addWorkspaceMember: vi.fn(),
+  getSeatsOfWorkspace: vi.fn(),
+  takeSeat: vi.fn(),
   getWorkspaceMemberRole: vi.fn(),
   listWorkspaceMembers: vi.fn(),
   removeWorkspaceMember: vi.fn(),
@@ -35,11 +36,12 @@ vi.mock('./workspace-invites.queries.server.ts', () => ({
 
 import { createInvite, findActiveInvite, getInviteByToken } from './workspace-invites.queries.server.ts'
 import {
-  addWorkspaceMember,
+  getSeatsOfWorkspace,
   getWorkspaceMemberRole,
   isWorkspaceMember,
   listWorkspaceMembers,
   removeWorkspaceMember,
+  takeSeat,
 } from './workspace-members.queries.server.ts'
 import { createWorkspace, deleteWorkspace, renameWorkspace, setActiveWorkspace } from './workspaces.queries.server.ts'
 
@@ -47,7 +49,7 @@ const mockCreateWorkspace = vi.mocked(createWorkspace)
 const mockSetActiveWorkspace = vi.mocked(setActiveWorkspace)
 const mockRenameWorkspace = vi.mocked(renameWorkspace)
 const mockIsWorkspaceMember = vi.mocked(isWorkspaceMember)
-const mockAddWorkspaceMember = vi.mocked(addWorkspaceMember)
+const mockTakeSeat = vi.mocked(takeSeat)
 const mockGetWorkspaceMemberRole = vi.mocked(getWorkspaceMemberRole)
 const mockListWorkspaceMembers = vi.mocked(listWorkspaceMembers)
 const mockRemoveWorkspaceMember = vi.mocked(removeWorkspaceMember)
@@ -129,6 +131,21 @@ describe('WorkspaceService', () => {
   })
 
   describe('createInvite', () => {
+    const seats = { hasBusiness: true, seats: 3, people: 2 }
+    beforeEach(() => {
+      vi.mocked(getSeatsOfWorkspace).mockResolvedValue(seats)
+    })
+
+    it.each([
+      ['every seat is taken', { ...seats, people: 3 }],
+      ['the owner is not on Business', { hasBusiness: false, seats: 1, people: 1 }],
+    ])('makes no invite when %s', async (_, taken) => {
+      mockIsWorkspaceMember.mockResolvedValueOnce(true)
+      vi.mocked(getSeatsOfWorkspace).mockResolvedValue(taken)
+      await expect(WorkspaceService.createInvite('user-1', 'ws-1')).rejects.toThrow(ForbiddenError)
+      expect(mockCreateInvite).not.toHaveBeenCalled()
+    })
+
     it('reuses an existing active invite for the workspace', async () => {
       mockIsWorkspaceMember.mockResolvedValueOnce(true)
       mockFindActiveInvite.mockResolvedValueOnce({
@@ -173,13 +190,28 @@ describe('WorkspaceService', () => {
         expiresAt: new Date(Date.now() + 1000 * 60 * 60),
       } as any)
       mockIsWorkspaceMember.mockResolvedValueOnce(false)
+      mockTakeSeat.mockResolvedValueOnce(true)
       mockSetActiveWorkspace.mockResolvedValueOnce({ id: 'ws-1' } as any)
 
       const result = await WorkspaceService.acceptInvite('tok', 'user-2')
 
       expect(result).toEqual({ workspaceId: 'ws-1' })
-      expect(mockAddWorkspaceMember).toHaveBeenCalledWith('ws-1', 'user-2', 'member')
+      expect(mockTakeSeat).toHaveBeenCalledWith('ws-1', 'user-2')
       expect(mockSetActiveWorkspace).toHaveBeenCalledWith('user-2', 'ws-1')
+    })
+
+    it('refuses someone new when there is no free seat', async () => {
+      mockGetInviteByToken.mockResolvedValueOnce({
+        token: 'tok',
+        workspaceId: 'ws-1',
+        status: 'active',
+        expiresAt: new Date(Date.now() + 1000 * 60 * 60),
+      } as any)
+      mockIsWorkspaceMember.mockResolvedValueOnce(false)
+      mockTakeSeat.mockResolvedValueOnce(false)
+
+      await expect(WorkspaceService.acceptInvite('tok', 'user-2')).rejects.toThrow(ConflictError)
+      expect(mockSetActiveWorkspace).not.toHaveBeenCalled()
     })
 
     it('does not re-add membership if the user is already a member', async () => {
@@ -194,7 +226,7 @@ describe('WorkspaceService', () => {
 
       await WorkspaceService.acceptInvite('tok', 'user-1')
 
-      expect(mockAddWorkspaceMember).not.toHaveBeenCalled()
+      expect(mockTakeSeat).not.toHaveBeenCalled()
     })
 
     it('throws ValidationError when the token does not match any invite', async () => {
@@ -314,6 +346,7 @@ describe('WorkspaceService', () => {
 
       expect(result.members).toHaveLength(3)
       expect(result.viewerRole).toBe('owner')
+      expect(result.room).toBe('needs-business')
       // Owner first
       expect(result.members[0]).toEqual({
         userId: 'user-1',

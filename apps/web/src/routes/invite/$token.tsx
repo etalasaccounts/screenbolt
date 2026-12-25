@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { getCurrentUser } from '#/features/accounts/session.ts'
 import { WorkspaceService } from '#/features/workspaces/workspace.service.ts'
 import { pageHead } from '#/shared/config/page-head.ts'
-import { ApiError } from '#/shared/http/errors.ts'
+import { ApiError, ConflictError } from '#/shared/http/errors.ts'
 import inviteExpired from '#/shared/ui/art/invite-expired.svg'
 import { Avatar } from '#/shared/ui/avatar.tsx'
 import { Button, buttonStyle } from '#/shared/ui/button.tsx'
@@ -31,9 +31,10 @@ const acceptInvite = createServerFn({ method: 'POST' })
     if (!user) throw redirect({ to: '/login', search: { callbackUrl: `/invite/${token}` } })
     try {
       await WorkspaceService.acceptInvite(token, user.id)
-      return { isJoined: true }
+      return { answer: 'joined' as const }
     } catch (error) {
-      if (error instanceof ApiError) return { isJoined: false }
+      if (error instanceof ConflictError) return { answer: 'full' as const }
+      if (error instanceof ApiError) return { answer: 'expired' as const }
       throw error
     }
   })
@@ -47,18 +48,36 @@ export const Route = createFileRoute('/invite/$token')({
 function InvitePage() {
   const invite = Route.useLoaderData()
   const params = Route.useParams()
-  const [state, setState] = useState<'idle' | 'joining' | 'expired' | 'failed'>('idle')
+  const [state, setState] = useState<'idle' | 'joining' | 'expired' | 'full' | 'failed'>('idle')
 
   async function join() {
     setState('joining')
     try {
-      const { isJoined } = await acceptInvite({ data: params })
+      const { answer } = await acceptInvite({ data: params })
       // A full page load, because everything in memory belongs to the previous workspace.
-      if (isJoined) window.location.assign('/d')
-      else setState('expired')
+      if (answer === 'joined') window.location.assign('/d')
+      else setState(answer)
     } catch {
       setState('failed')
     }
+  }
+
+  if (invite && state === 'full') {
+    return (
+      <MessagePage
+        art={inviteExpired}
+        title={
+          <>
+            There’s no <em>room yet</em>
+          </>
+        }
+        text={`Every place in ${invite.workspaceName} is taken. Ask ${invite.inviterName ?? 'whoever invited you'} to add one, then open this link again.`}
+      >
+        <Link to="/d" className={buttonStyle({ tone: 'cobalt', size: 'lg' })}>
+          Go to your workspace
+        </Link>
+      </MessagePage>
+    )
   }
 
   if (!invite || state === 'expired') {

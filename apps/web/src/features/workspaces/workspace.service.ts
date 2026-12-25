@@ -1,4 +1,5 @@
-import { ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors.ts'
+import type { Seats } from '#/shared/db/seats.queries.server.ts'
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors.ts'
 import {
   createInvite,
   findActiveInvite,
@@ -6,11 +7,12 @@ import {
   getInvitePreview,
 } from './workspace-invites.queries.server.ts'
 import {
-  addWorkspaceMember,
+  getSeatsOfWorkspace,
   getWorkspaceMemberRole,
   isWorkspaceMember,
   listWorkspaceMembers,
   removeWorkspaceMember,
+  takeSeat,
 } from './workspace-members.queries.server.ts'
 import {
   createWorkspace,
@@ -40,6 +42,14 @@ export interface WorkspaceMemberData {
 export interface WorkspaceInviteData {
   token: string
   expiresAt: string
+}
+
+/** Whether someone new can join: yes, no because each paid seat is taken, or no because the owner is not on Business. */
+export type Room = 'open' | 'full' | 'needs-business'
+
+function roomIn(seats: Seats | null): Room {
+  if (!seats?.hasBusiness) return 'needs-business'
+  return seats.people < seats.seats ? 'open' : 'full'
 }
 
 export class WorkspaceService {
@@ -85,6 +95,11 @@ export class WorkspaceService {
       throw new ForbiddenError('You are not a member of this workspace')
     }
 
+    const room = roomIn(await getSeatsOfWorkspace(workspaceId))
+    if (room !== 'open') {
+      throw new ForbiddenError(room === 'full' ? 'Every seat is taken' : 'Inviting people comes with Business')
+    }
+
     const existing = await findActiveInvite(workspaceId)
     const invite = existing ?? (await createInvite(workspaceId, userId))
 
@@ -103,8 +118,8 @@ export class WorkspaceService {
     }
 
     const alreadyMember = await isWorkspaceMember(invite.workspaceId, userId)
-    if (!alreadyMember) {
-      await addWorkspaceMember(invite.workspaceId, userId, 'member')
+    if (!alreadyMember && !(await takeSeat(invite.workspaceId, userId))) {
+      throw new ConflictError('There is no free seat in this workspace')
     }
 
     await setActiveWorkspace(userId, invite.workspaceId)
@@ -140,13 +155,13 @@ export class WorkspaceService {
   static async listMembers(
     userId: string,
     workspaceId: string,
-  ): Promise<{ members: WorkspaceMemberData[]; viewerRole: 'owner' | 'member' }> {
+  ): Promise<{ members: WorkspaceMemberData[]; viewerRole: 'owner' | 'member'; room: Room }> {
     const userRole = await getWorkspaceMemberRole(workspaceId, userId)
     if (!userRole) {
       throw new ForbiddenError('You are not a member of this workspace')
     }
 
-    const members = await listWorkspaceMembers(workspaceId)
+    const [members, seats] = await Promise.all([listWorkspaceMembers(workspaceId), getSeatsOfWorkspace(workspaceId)])
     const sorted = members.sort((a, b) => {
       if (a.role === 'owner' && b.role !== 'owner') return -1
       if (a.role !== 'owner' && b.role === 'owner') return 1
@@ -163,6 +178,7 @@ export class WorkspaceService {
         joinedAt: m.createdAt.toISOString(),
       })),
       viewerRole: userRole,
+      room: roomIn(seats),
     }
   }
 

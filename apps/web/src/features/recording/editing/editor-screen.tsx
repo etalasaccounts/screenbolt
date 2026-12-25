@@ -9,7 +9,7 @@ import { type OpenRecording, openRecording } from './open-recording.ts'
 
 interface EditorScreenProps {
   take: Take
-  canAddAudio: boolean
+  hasFullEditing: boolean
   onSave: (take: Take) => void
   /** The person leaves, and the recording goes away. */
   onDiscard: () => Promise<void>
@@ -29,7 +29,7 @@ const SLOW_MS = 15_000
 const canMakeVideos = () => 'VideoEncoder' in window && 'AudioEncoder' in window
 
 /** Fills the page between recording and saving. */
-export function EditorScreen({ take, canAddAudio, onSave, onDiscard }: EditorScreenProps) {
+export function EditorScreen({ take, hasFullEditing, onSave, onDiscard }: EditorScreenProps) {
   const [opening, setOpening] = useState<Opening>({ name: 'opening' })
   const { blob } = take
 
@@ -65,7 +65,7 @@ export function EditorScreen({ take, canAddAudio, onSave, onDiscard }: EditorScr
       <Editor
         take={take}
         recording={opening.recording}
-        canAddAudio={canAddAudio}
+        hasFullEditing={hasFullEditing}
         onSave={onSave}
         onDiscard={onDiscard}
       />
