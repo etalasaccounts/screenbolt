@@ -16,6 +16,8 @@ export const LINK_GROUPS: [LinkGroup, ...LinkGroup[]] = [
     links: [
       { label: 'Blog', href: '/blogs' },
       { label: 'Questions', href: '#faq' },
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Terms', href: '/terms' },
     ],
   },
   {
