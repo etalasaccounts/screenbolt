@@ -104,5 +104,5 @@ test('adding audio asks for Pro on the free plan, and trimming does not', async 
 
   await editor.getByRole('slider', { name: 'Start' }).press('ArrowRight')
   await editor.getByRole('button', { name: 'Trim video' }).click()
-  await expect(editor.getByText('Trimmed')).toBeVisible()
+  await expect(editor.getByText('Trimmed', { exact: true })).toBeVisible()
 })

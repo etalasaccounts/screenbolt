@@ -597,7 +597,8 @@ body {
 }
 .ed-volume {
   input {
-    width: 220px;
+    flex: 0 1 220px;
+    min-width: 0;
     accent-color: $cobalt;
   }
   output {
