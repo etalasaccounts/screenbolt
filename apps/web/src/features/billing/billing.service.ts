@@ -7,7 +7,7 @@ import {
   upsertSubscription,
 } from '#/shared/db/subscriptions.queries.server'
 import { createSnapToken, getTransactionStatus, isSuccessfulTransaction, verifyWebhookSignature } from './midtrans'
-import { getPlanLimits, getUserPlan } from './plans'
+import { getPlanLimits, getUserPlan, type PlanLimits } from './plans'
 import { countUserVideos } from './quota.queries.server'
 
 const PLAN_PRICES: Record<'pro' | 'business', number> = {
@@ -36,6 +36,13 @@ export class BillingService {
   }
 
   /** How much of the plan is used. The app shows it on every page. */
+  static async getUserPlanWithLimits(
+    userId: string,
+  ): Promise<{ plan: 'free' | 'pro' | 'business'; limits: PlanLimits }> {
+    const plan = await getUserPlan(userId)
+    return { plan, limits: getPlanLimits(plan) }
+  }
+
   static async getUsage(userId: string) {
     const [plan, videoCount, subscription] = await Promise.all([
       getUserPlan(userId),

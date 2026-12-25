@@ -1,5 +1,5 @@
 /**
- * Builds a URL-safe support-context object for Tally form prefills.
+ * Builds the technical details for a support email.
  * No URLs, tokens, page content, or blobs, only sanitized technical metadata.
  */
 
@@ -225,7 +225,7 @@ export const buildSupportContext = async (opts = {}) => {
       // means the SW restarted 4 times).
       .map((ev) => `${ev.e}@${ev.t}${ev.n > 1 ? `x${ev.n}` : ""}`)
       .join(",");
-     // Cap so a runaway log doesn't blow past Tally URL limits.
+     // Cap so a runaway log doesn't grow without end.
      if (compact && compact.length <= 3000) {
       ctx.diagEvents = compact;
      } else if (compact) {
@@ -269,16 +269,4 @@ export const buildSupportContext = async (opts = {}) => {
  }
 
  return ctx;
-};
-
-/** Build context and return as a query string. */
-export const supportContextQuery = async (opts = {}) => {
- const ctx = await buildSupportContext(opts);
- const params = new URLSearchParams();
- for (const [k, val] of Object.entries(ctx)) {
-  if (val !== undefined && val !== null && val !== "") {
-   params.set(k, val);
-  }
- }
- return params.toString();
 };

@@ -1,8 +1,9 @@
+import { HELP_URL } from "../../../utils/links";
 import React from "react";
 
 const Announcement = (props) => {
   const URL =
-    "https://help.screenbolt.app/getting-started/77KizPC8MHVGfpKpqdux9D/what%E2%80%99s-changed-in-the-new-version-of-screenbolt/bDtvcwAtw9PPesQeNH4zjE";
+    HELP_URL;
 
   return (
     <div className="welcome">
