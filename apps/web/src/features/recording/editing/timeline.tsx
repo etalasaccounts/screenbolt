@@ -31,6 +31,7 @@ export function Timeline({ recording, parts, mutes, crop, seconds, onSeek, selec
         <Pictures recording={recording} parts={parts} crop={crop} />
         <input
           type="range"
+          data-position
           aria-label="Position in the video"
           aria-valuetext={formatDuration(seconds)}
           min={0}
@@ -50,13 +51,17 @@ export function Timeline({ recording, parts, mutes, crop, seconds, onSeek, selec
           side="start"
           value={selection.start}
           total={total}
-          onMove={(value) => onSelect({ ...selection, start: Math.min(value, selection.end - SHORTEST_SECONDS) })}
+          onMove={(value) =>
+            onSelect({ ...selection, start: Math.max(0, Math.min(value, selection.end - SHORTEST_SECONDS)) })
+          }
         />
         <Handle
           side="end"
           value={selection.end}
           total={total}
-          onMove={(value) => onSelect({ ...selection, end: Math.max(value, selection.start + SHORTEST_SECONDS) })}
+          onMove={(value) =>
+            onSelect({ ...selection, end: Math.min(total, Math.max(value, selection.start + SHORTEST_SECONDS)) })
+          }
         />
         <span
           aria-hidden="true"
@@ -100,7 +105,7 @@ function Handle({ side, value, total, onMove }: HandleProps) {
   }
 
   function nudge(event: KeyboardEvent) {
-    const step = event.shiftKey ? 1 : 0.1
+    const step = event.shiftKey ? 5 : 0.5
     const next = {
       ArrowLeft: value - step,
       ArrowDown: value - step,
@@ -118,7 +123,7 @@ function Handle({ side, value, total, onMove }: HandleProps) {
     <div
       role="slider"
       tabIndex={0}
-      aria-label={side === 'start' ? 'Start of the selection' : 'End of the selection'}
+      aria-label={side === 'start' ? 'Start' : 'End'}
       aria-valuemin={0}
       aria-valuemax={total}
       aria-valuenow={value}
@@ -205,6 +210,7 @@ function Loudness({ audio, seconds, parts, mutes, selection }: LoudnessProps) {
     return () => stop.abort()
   }, [audio, seconds])
 
+  const loudest = useMemo(() => (peaks ? peaks.reduce((most, peak) => Math.max(most, peak), 0) : 0) || 1, [peaks])
   const barSeconds = lengthOf(parts) / BARS.length
   const heights = useMemo(
     () =>
@@ -213,9 +219,9 @@ function Loudness({ audio, seconds, parts, mutes, selection }: LoudnessProps) {
         if (!peaks || isInside(mutes, toRecordingTime(parts, (bar + 0.5) * barSeconds))) return 0
         const first = Math.floor(from * PEAKS_PER_SECOND)
         const count = Math.max(1, Math.ceil(barSeconds * PEAKS_PER_SECOND))
-        return Math.max(...peaks.subarray(first, first + count), 0)
+        return Math.max(...peaks.subarray(first, first + count), 0) / loudest
       }),
-    [peaks, parts, mutes, barSeconds],
+    [peaks, loudest, parts, mutes, barSeconds],
   )
 
   return (

@@ -24,8 +24,11 @@ export interface Edit {
 
 export const untouched: Edit = { cuts: [], mutes: [], crop: null }
 
-/** Shorter than this is a slip of the hand, and too short to grab on the timeline. */
-export const SHORTEST_SECONDS = 0.1
+/** A shorter selection is a slip of the hand, and too short to grab on the timeline. */
+export const SHORTEST_SECONDS = 0.5
+
+/** A result shorter than this is no video. */
+const NOTHING_SECONDS = 0.1
 
 export function isUntouched(edit: Edit): boolean {
   return edit.cuts.length === 0 && edit.mutes.length === 0 && edit.crop === null
@@ -64,13 +67,13 @@ export function keptParts(cuts: readonly Range[], seconds: number): Range[] {
 /** Null when nearly nothing would be left. */
 export function cutOut(edit: Edit, range: Range, seconds: number): Edit | null {
   const cuts = addRange(edit.cuts, range)
-  return lengthOf(keptParts(cuts, seconds)) < SHORTEST_SECONDS ? null : { ...edit, cuts }
+  return lengthOf(keptParts(cuts, seconds)) < NOTHING_SECONDS ? null : { ...edit, cuts }
 }
 
 /** Cuts away everything before and after the range. Null when nearly nothing would be left. */
 export function keepOnly(edit: Edit, range: Range, seconds: number): Edit | null {
   const cuts = addRange(addRange(edit.cuts, { start: 0, end: range.start }), { start: range.end, end: seconds })
-  return lengthOf(keptParts(cuts, seconds)) < SHORTEST_SECONDS ? null : { ...edit, cuts }
+  return lengthOf(keptParts(cuts, seconds)) < NOTHING_SECONDS ? null : { ...edit, cuts }
 }
 
 export function isInside(ranges: readonly Range[], seconds: number): boolean {

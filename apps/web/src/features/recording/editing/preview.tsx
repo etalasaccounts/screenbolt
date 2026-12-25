@@ -7,12 +7,14 @@ interface PreviewProps {
   blob: Blob
   picture: { width: number; height: number }
   crop: Box | null
+  /** A click on the video. The button and the space bar do the same. */
+  onPress: () => void
   /** Lies over the video. */
   children?: ReactNode
 }
 
 /** The video as it will be saved. */
-export function Preview({ ref, blob, picture, crop, children }: PreviewProps) {
+export function Preview({ ref, blob, picture, crop, onPress, children }: PreviewProps) {
   const [url, setUrl] = useState<string>()
   useEffect(() => {
     const next = URL.createObjectURL(blob)
@@ -39,6 +41,7 @@ export function Preview({ ref, blob, picture, crop, children }: PreviewProps) {
             src={url}
             playsInline
             preload="auto"
+            onClick={onPress}
             className="absolute max-w-none"
             style={{
               width: percent(picture.width / box.width),

@@ -2,6 +2,8 @@ import {
   AudioSample,
   AudioSampleSource,
   BufferTarget,
+  EncodedPacketSink,
+  EncodedVideoPacketSource,
   getFirstEncodableAudioCodec,
   getFirstEncodableVideoCodec,
   Mp4OutputFormat,
@@ -22,47 +24,38 @@ interface SaveOptions {
   recording: OpenRecording
   edit: Edit
   music: Music | null
+  /** Otherwise the kind that fits best. */
+  isWebM: boolean
   /** From 0 to 1. */
   onProgress: (done: number) => void
   signal: AbortSignal
 }
 
 /** Makes the edited video. Rejects with the reason of the signal when that stops it. */
-export async function saveEdit({ recording, edit, music, onProgress, signal }: SaveOptions): Promise<Blob> {
+export async function saveEdit({ recording, edit, music, isWebM, onProgress, signal }: SaveOptions): Promise<Blob> {
   const parts = keptParts(edit.cuts, recording.seconds)
-  const crop = edit.crop && fitBox(edit.crop, recording)
-  // H.264 needs an even size, also without a crop.
-  const box = crop ?? fitBox({ x: 0, y: 0, width: recording.width, height: recording.height }, recording)
-  const quality = new Quality({ bitrate: await chooseBitrate(recording), bitrateMode: 'variable' })
-  const { format, videoCodec, audioCodec } = await chooseFormat(box, quality)
-  const isWholePicture = box.width === recording.width && box.height === recording.height
-
-  const output = new Output({ format, target: new BufferTarget() })
-  const video = new VideoSampleSource({
-    codec: videoCodec,
-    quality,
-    ...(!isWholePicture && {
-      transform: { crop: { left: box.x, top: box.y, width: box.width, height: box.height } },
-    }),
-  })
-  output.addVideoTrack(video)
+  const picture = await choosePicture({ recording, edit, isWebM })
+  const output = new Output({ format: picture.format, target: new BufferTarget() })
+  output.addVideoTrack(picture.source)
 
   let sound: AudioSampleSource | null = null
   if (recording.audio || music) {
     sound = new AudioSampleSource({
-      codec: audioCodec,
+      codec: picture.audioCodec,
       quality: QUALITY_HIGH,
       // Opus knows only a few rates. The file of a screen recording already has this one.
-      ...(audioCodec === 'opus' && { transform: { sampleRate: 48_000 } }),
+      ...(picture.audioCodec === 'opus' && { transform: { sampleRate: 48_000 } }),
     })
     output.addAudioTrack(sound)
   }
 
   try {
     await output.start()
-    const total = lengthOf(parts)
+    const onSecond = (seconds: number) => onProgress(seconds / lengthOf(parts))
     await Promise.all([
-      writePicture({ recording, parts, target: video, signal, onSecond: (seconds) => onProgress(seconds / total) }),
+      picture.isCopy
+        ? copyPicture({ recording, target: picture.source, signal, onSecond })
+        : writePicture({ recording, parts, target: picture.source, signal, onSecond }),
       sound && writeSound({ recording, edit, parts, music, target: sound, signal }),
     ])
     await output.finalize()
@@ -74,7 +67,7 @@ export async function saveEdit({ recording, edit, music, onProgress, signal }: S
 
   const { buffer } = output.target
   if (!buffer) throw new Error('The finished video is empty')
-  return new Blob([buffer], { type: format.mimeType })
+  return new Blob([buffer], { type: picture.format.mimeType })
 }
 
 /** Below this, small text in a screen recording gets blurry. */
@@ -89,17 +82,66 @@ async function chooseBitrate({ video }: OpenRecording): Promise<number> {
   return Math.max(LOWEST_BITRATE, Math.round(averageBitrate * 1.25))
 }
 
-/** MP4 plays everywhere, and most computers make it in hardware. Some browsers can only make WebM. */
-async function chooseFormat({ width, height }: { width: number; height: number }, quality: Quality) {
-  if (
-    (await getFirstEncodableVideoCodec(['avc'], { width, height, quality })) &&
-    (await getFirstEncodableAudioCodec(['aac'], { quality: QUALITY_HIGH }))
-  ) {
-    return { format: new Mp4OutputFormat(), videoCodec: 'avc', audioCodec: 'aac' } as const
+const MP4 = ['avc'] as const
+const WEBM = ['vp9', 'vp8'] as const
+
+/** How the picture gets into the new file, and which file that is. */
+async function choosePicture({ recording, edit, isWebM }: Pick<SaveOptions, 'recording' | 'edit' | 'isWebM'>) {
+  const { width, height } = recording
+  // Without a cut or a crop the picture stays as it is. That takes no time and loses nothing.
+  if (edit.cuts.length === 0 && !edit.crop) {
+    const codec = await recording.video.getCodec()
+    if (codec === 'avc' && !isWebM) {
+      const audioCodec = (await getFirstEncodableAudioCodec(['aac', 'opus'], { quality: QUALITY_HIGH })) ?? 'aac'
+      return {
+        isCopy: true,
+        format: new Mp4OutputFormat(),
+        source: new EncodedVideoPacketSource(codec),
+        audioCodec,
+      } as const
+    }
+    if (codec === 'vp8' || codec === 'vp9' || codec === 'av1') {
+      const source = new EncodedVideoPacketSource(codec)
+      return { isCopy: true, format: new WebMOutputFormat(), source, audioCodec: 'opus' } as const
+    }
   }
-  const videoCodec = await getFirstEncodableVideoCodec(['vp9', 'vp8'], { width, height, quality })
-  if (!videoCodec) throw new Error('This browser cannot make a video')
-  return { format: new WebMOutputFormat(), videoCodec, audioCodec: 'opus' } as const
+
+  // Encoders need an even size, also without a crop.
+  const box = fitBox(edit.crop ?? { x: 0, y: 0, width, height }, recording)
+  const quality = new Quality({ bitrate: await chooseBitrate(recording), bitrateMode: 'variable' })
+  const options = {
+    quality,
+    ...((box.width !== width || box.height !== height) && {
+      transform: { crop: { left: box.x, top: box.y, width: box.width, height: box.height } },
+    }),
+  }
+  const size = { width: box.width, height: box.height, quality }
+  // MP4 plays everywhere, and most computers make it in hardware. Some browsers can only make WebM.
+  const mp4Codec = isWebM ? null : await getFirstEncodableVideoCodec([...MP4], size)
+  if (mp4Codec && (await getFirstEncodableAudioCodec(['aac'], { quality: QUALITY_HIGH }))) {
+    const source = new VideoSampleSource({ codec: mp4Codec, ...options })
+    return { isCopy: false, format: new Mp4OutputFormat(), source, audioCodec: 'aac' } as const
+  }
+  const codec = await getFirstEncodableVideoCodec([...WEBM], size)
+  if (!codec) throw new Error('This browser cannot make a video')
+  const source = new VideoSampleSource({ codec, ...options })
+  return { isCopy: false, format: new WebMOutputFormat(), source, audioCodec: 'opus' } as const
+}
+
+interface CopyOptions {
+  recording: OpenRecording
+  target: EncodedVideoPacketSource
+  signal: AbortSignal
+  onSecond: (seconds: number) => void
+}
+
+async function copyPicture({ recording: { video }, target, signal, onSecond }: CopyOptions) {
+  const decoderConfig = await video.getDecoderConfig()
+  for await (const packet of new EncodedPacketSink(video).packets()) {
+    signal.throwIfAborted()
+    await target.add(packet, decoderConfig ? { decoderConfig } : undefined)
+    onSecond(packet.timestamp + packet.duration)
+  }
 }
 
 interface PictureOptions {

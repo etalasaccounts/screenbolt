@@ -17,6 +17,11 @@ export function formatShortDate(date: string): string {
   return day.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(!isThisYear && { year: 'numeric' }) })
 }
 
+/** "Dec 25, 2026, 8 16 AM", without the colon that a file name cannot have. */
+export function formatMoment(date: Date): string {
+  return date.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }).replace(':', ' ')
+}
+
 /** "January 23". In UTC, so that the server and the browser write the same day. */
 export function formatDay(date: string): string {
   return new Date(date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })

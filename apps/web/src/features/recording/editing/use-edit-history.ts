@@ -8,19 +8,13 @@ export interface Changes extends Edit {
   music: Music | null
 }
 
-interface Step {
-  changes: Changes
-  /** What made it. The steps of one slide of the volume count as one. */
-  slide: string | null
-}
-
 interface History {
-  past: readonly Step[]
-  now: Step
-  future: readonly Step[]
+  past: readonly Changes[]
+  now: Changes
+  future: readonly Changes[]
 }
 
-const start: History = { past: [], now: { changes: { ...untouched, music: null }, slide: null }, future: [] }
+const start: History = { past: [], now: { ...untouched, music: null }, future: [] }
 
 export function hasChanges(changes: Changes): boolean {
   return !isUntouched(changes) || changes.music !== null
@@ -30,12 +24,8 @@ export function hasChanges(changes: Changes): boolean {
 export function useEditHistory() {
   const [history, setHistory] = useState(start)
 
-  const change = useCallback((next: Partial<Changes>, slide: string | null = null) => {
-    setHistory(({ past, now }) => {
-      const step = { changes: { ...now.changes, ...next }, slide }
-      const isSameSlide = slide !== null && slide === now.slide
-      return { past: isSameSlide ? past : [...past, now], now: step, future: [] }
-    })
+  const change = useCallback((next: Partial<Changes>) => {
+    setHistory(({ past, now }) => ({ past: [...past, now], now: { ...now, ...next }, future: [] }))
   }, [])
 
   const undo = useCallback(() => {
@@ -53,7 +43,7 @@ export function useEditHistory() {
   }, [])
 
   return {
-    changes: history.now.changes,
+    changes: history.now,
     canUndo: history.past.length > 0,
     canRedo: history.future.length > 0,
     change,

@@ -1,17 +1,18 @@
 import { useMemo, useRef, useState } from 'react'
 
-import { formatDuration } from '#/shared/format.ts'
+import { formatDuration, formatMoment } from '#/shared/format.ts'
 import { Button } from '#/shared/ui/button.tsx'
 import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
 import { PauseIcon, PlayIcon } from '#/shared/ui/icons.tsx'
 import { Logo } from '#/shared/ui/logo.tsx'
 import type { Take } from '../recording-request.ts'
+import { saveToComputer } from '../save-to-computer.ts'
 import { CropBox } from './crop-box.tsx'
+import { DoneMessage, useDoneMessage } from './done-message.tsx'
 import {
   addRange,
   type Box,
   cutOut,
-  type Edit,
   fitBox,
   isCovered,
   keepOnly,
@@ -24,16 +25,17 @@ import {
 } from './edit.ts'
 import { ScissorsIcon, SoundOffIcon, UndoIcon } from './icons.tsx'
 import { countChanges, listChanges } from './list-changes.ts'
+import { LONGEST_GIF_SECONDS } from './make-gif.ts'
 import { soundRate } from './mix-result.ts'
 import { MusicPanel } from './music-panel.tsx'
 import type { OpenRecording } from './open-recording.ts'
 import { Preview } from './preview.tsx'
 import { SaveDialog } from './save-dialog.tsx'
 import { Timeline } from './timeline.tsx'
-import { CropPanel, type Tool, ToolList } from './tools.tsx'
-import { hasChanges, useEditHistory } from './use-edit-history.ts'
+import { CropPanel, Downloads, type Tool, ToolList } from './tools.tsx'
+import { type Changes, hasChanges, useEditHistory } from './use-edit-history.ts'
+import { useMakeVideo } from './use-make-video.ts'
 import { usePlayback } from './use-playback.ts'
-import { useSaveEdit } from './use-save-edit.ts'
 import { useShortcuts } from './use-shortcuts.ts'
 
 interface EditorProps {
@@ -51,13 +53,15 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
   const [asking, setAsking] = useState<'revert' | 'leave' | null>(null)
   const parts = useMemo(() => keptParts(edit.cuts, recording.seconds), [edit.cuts, recording.seconds])
   const total = lengthOf(parts)
-  const [selection, setSelection] = useSelection(total)
+  const [selection, setSelection] = useSelection(edit, total)
+  const done = useDoneMessage()
   const [draftCrop, setDraftCrop] = useState<Box | null>(null)
   const wholePicture = { x: 0, y: 0, width: recording.width, height: recording.height }
 
+  const [openedAt] = useState(() => new Date())
   const video = useRef<HTMLVideoElement>(null)
   const playback = usePlayback({ video, recordingSeconds: recording.seconds, edit, music })
-  const saving = useSaveEdit({ take, recording, onSave })
+  const making = useMakeVideo(recording)
 
   const selected: Range = {
     start: toRecordingTime(parts, selection.start),
@@ -66,8 +70,17 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
   const isAllSelected = selection.end - selection.start >= total - 0.01
   const isMuted = isCovered(toResultRanges(parts, edit.mutes), selection)
 
-  const apply = (next: Edit | null) => {
-    if (next) change(next)
+  function apply(next: Partial<Changes> | null, text: string) {
+    if (!next) return
+    change(next)
+    setTool('cut')
+    setDraftCrop(null)
+    done.say(text)
+  }
+
+  function undoLast() {
+    undo()
+    done.say(null)
   }
 
   function openTool(next: Tool) {
@@ -80,12 +93,23 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
     if (!draftCrop) return
     const box = fitBox(draftCrop, recording)
     const isWhole = box.width >= recording.width - 1 && box.height >= recording.height - 1
-    change({ crop: isWhole ? null : box })
-    setTool('cut')
-    setDraftCrop(null)
+    apply({ crop: isWhole ? null : box }, 'Cropped')
   }
 
-  useShortcuts({ undo, redo, togglePlaying: playback.toggle, isOff: asking !== null || saving.state.name !== 'idle' })
+  const name = take.title || `Screenbolt video - ${formatMoment(openedAt)}`
+
+  function makeFile(what: 'webm' | 'gif') {
+    playback.pause()
+    making.make(what, edit, (blob) => saveToComputer(blob, name))
+  }
+
+  useShortcuts({
+    undo: undoLast,
+    redo,
+    togglePlaying: playback.toggle,
+    skip: (seconds) => playback.seek(playback.seconds + seconds),
+    isOff: asking !== null || making.state.name !== 'idle',
+  })
 
   return (
     <div className="bg-fog text-ink fixed inset-0 z-[80] flex flex-col gap-3 overflow-y-auto px-[18px] pt-4 pb-[18px] text-[15px]">
@@ -93,7 +117,7 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
         <span className="mr-auto ml-2.5">
           <Logo alt="Screenbolt" className="h-5 w-auto brightness-0" />
         </span>
-        <Button tone="plain" size="icon" aria-label="Undo" title="Undo" disabled={!canUndo} onClick={undo}>
+        <Button tone="plain" size="icon" aria-label="Undo" title="Undo" disabled={!canUndo} onClick={undoLast}>
           <UndoIcon />
         </Button>
         <Button tone="plain" size="icon" aria-label="Redo" title="Redo" disabled={!canRedo} onClick={redo}>
@@ -109,7 +133,9 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
           tone="cobalt"
           onClick={() => {
             playback.pause()
-            void saving.start(edit)
+            making.make('video', edit, (blob) =>
+              onSave({ ...take, blob, seconds: hasChanges(edit) ? total : take.seconds }),
+            )
           }}
         >
           Save changes
@@ -119,7 +145,7 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
       <main className="flex flex-1 flex-col gap-3">
         <h1 className="sr-only">Edit recording</h1>
         <div className="flex flex-1 gap-3">
-          <nav aria-label="Tools" className="w-[230px] flex-none pt-1">
+          <div className="flex w-[230px] flex-none flex-col pt-1">
             <ToolList current={tool} onOpen={openTool} />
             {draftCrop && (
               <CropPanel size={fitBox(draftCrop, recording)} onCrop={crop} onReset={() => setDraftCrop(wholePicture)} />
@@ -128,20 +154,28 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
               <MusicPanel
                 canAddAudio={canAddAudio}
                 music={music}
-                onChange={(next, slide) => change({ music: next }, slide)}
+                onAdd={(next) => apply({ music: next }, 'Audio added')}
+                onRemove={() => apply({ music: null }, 'Audio removed')}
                 sampleRate={soundRate(recording)}
-                hasOwnSound={recording.audio !== null}
                 onClose={() => setTool('cut')}
               />
             )}
-          </nav>
+            <Downloads
+              isTooLongForGif={total > LONGEST_GIF_SECONDS}
+              onVideo={() => makeFile('webm')}
+              onGif={() => makeFile('gif')}
+              onRaw={() => saveToComputer(recording.blob, 'raw-recording')}
+            />
+          </div>
           <Preview
+            onPress={playback.toggle}
             ref={video}
             blob={recording.blob}
             picture={recording}
             // The whole picture has to be there to choose from.
             crop={draftCrop ? null : edit.crop}
           >
+            <DoneMessage text={done.text} onUndo={undoLast} />
             {draftCrop && <CropBox picture={recording} box={draftCrop} onChange={setDraftCrop} />}
           </Preview>
         </div>
@@ -157,23 +191,26 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
             {recording.audio && (
               <Button
                 onClick={() =>
-                  change({
-                    mutes: isMuted ? removeRange(edit.mutes, selected) : addRange(edit.mutes, selected),
-                  })
+                  isMuted
+                    ? apply({ mutes: removeRange(edit.mutes, selected) }, 'Sound is back')
+                    : apply({ mutes: addRange(edit.mutes, selected) }, 'Muted')
                 }
               >
                 <SoundOffIcon />
                 {isMuted ? 'Unmute audio' : 'Mute audio'}
               </Button>
             )}
-            <Button disabled={isAllSelected} onClick={() => apply(cutOut(edit, selected, recording.seconds))}>
+            <Button
+              disabled={isAllSelected}
+              onClick={() => apply(cutOut(edit, selected, recording.seconds), 'Cut out')}
+            >
               <ScissorsIcon />
               Cut section
             </Button>
             <Button
               tone="ink"
               disabled={isAllSelected}
-              onClick={() => apply(keepOnly(edit, selected, recording.seconds))}
+              onClick={() => apply(keepOnly(edit, selected, recording.seconds), 'Trimmed')}
             >
               Trim video
             </Button>
@@ -186,17 +223,16 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
             seconds={playback.seconds}
             onSeek={playback.seek}
             selection={selection}
-            onSelect={setSelection}
+            onSelect={(next) => {
+              playback.pause()
+              playback.seek(next.start === selection.start ? next.end : next.start)
+              setSelection(next)
+            }}
           />
         </section>
       </main>
 
-      <SaveDialog
-        state={saving.state}
-        seconds={total}
-        onCancel={saving.cancel}
-        onRetry={() => void saving.start(edit)}
-      />
+      <SaveDialog state={making.state} seconds={total} onCancel={making.cancel} onRetry={making.retry} />
       <ConfirmDialog
         isOpen={asking === 'revert'}
         onClose={() => setAsking(null)}
@@ -211,6 +247,7 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
         tone="ink"
         onConfirm={async () => {
           reset()
+          done.say(null)
           setTool('cut')
           setDraftCrop(null)
         }}
@@ -232,9 +269,9 @@ export function Editor({ take, recording, canAddAudio, onSave, onDiscard }: Edit
   )
 }
 
-/** Goes back to the whole video when its length changes. */
-function useSelection(total: number) {
-  const [state, setState] = useState({ total, selection: { start: 0, end: total } })
-  const current = state.total === total ? state.selection : { start: 0, end: total }
-  return [current, (selection: Range) => setState({ total, selection })] as const
+/** Goes back to the whole video after every change. */
+function useSelection(changes: Changes, total: number) {
+  const [state, setState] = useState<{ changes: Changes; selection: Range } | null>(null)
+  const current = state?.changes === changes ? state.selection : { start: 0, end: total }
+  return [current, (selection: Range) => setState({ changes, selection })] as const
 }

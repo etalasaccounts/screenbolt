@@ -4,11 +4,22 @@ import { dragBox, type Handle } from './drag-box.ts'
 import type { Box } from './edit.ts'
 
 const corners = [
-  { handle: 'top-left', label: 'Top left corner', className: '-top-3.5 -left-3.5 cursor-nwse-resize' },
-  { handle: 'top-right', label: 'Top right corner', className: '-top-3.5 -right-3.5 cursor-nesw-resize' },
-  { handle: 'bottom-left', label: 'Bottom left corner', className: '-bottom-3.5 -left-3.5 cursor-nesw-resize' },
-  { handle: 'bottom-right', label: 'Bottom right corner', className: '-right-3.5 -bottom-3.5 cursor-nwse-resize' },
+  { handle: 'top-left', label: 'Move the top left corner', className: '-top-3.5 -left-3.5 cursor-nwse-resize' },
+  { handle: 'top-right', label: 'Move the top right corner', className: '-top-3.5 -right-3.5 cursor-nesw-resize' },
+  {
+    handle: 'bottom-left',
+    label: 'Move the bottom left corner',
+    className: '-bottom-3.5 -left-3.5 cursor-nesw-resize',
+  },
+  {
+    handle: 'bottom-right',
+    label: 'Move the bottom right corner',
+    className: '-right-3.5 -bottom-3.5 cursor-nwse-resize',
+  },
 ] as const
+
+/** Pixels of the recording for one press of an arrow key. */
+const KEY_STEP = 16
 
 interface CropBoxProps {
   picture: { width: number; height: number }
@@ -36,12 +47,11 @@ export function CropBox({ picture, box, onChange }: CropBoxProps) {
     drag.current = null
   }
   const nudge = (handle: Handle) => (event: KeyboardEvent) => {
-    const step = event.shiftKey ? 50 : 10
     const moved = {
-      ArrowLeft: { x: -step, y: 0 },
-      ArrowRight: { x: step, y: 0 },
-      ArrowUp: { x: 0, y: -step },
-      ArrowDown: { x: 0, y: step },
+      ArrowLeft: { x: -KEY_STEP, y: 0 },
+      ArrowRight: { x: KEY_STEP, y: 0 },
+      ArrowUp: { x: 0, y: -KEY_STEP },
+      ArrowDown: { x: 0, y: KEY_STEP },
     }[event.key]
     if (!moved) return
     event.preventDefault()
@@ -71,7 +81,7 @@ export function CropBox({ picture, box, onChange }: CropBoxProps) {
       <div className="absolute rounded-md shadow-[0_0_0_3px_#fff]" style={place}>
         <button
           type="button"
-          aria-label="Crop area"
+          aria-label="Move the whole area"
           className="focus-visible:outline-cobalt absolute inset-0 cursor-move focus-visible:outline-2"
           {...events('move')}
         />

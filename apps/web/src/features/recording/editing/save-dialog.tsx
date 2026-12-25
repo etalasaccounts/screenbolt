@@ -3,16 +3,18 @@ import * as AlertDialog from '@radix-ui/react-alert-dialog'
 import { formatDuration } from '#/shared/format.ts'
 import { Button } from '#/shared/ui/button.tsx'
 import { DialogPanel, DialogText, DialogTitle } from '#/shared/ui/dialog-panel.tsx'
-import type { SaveState } from './use-save-edit.ts'
+import type { MakeState } from './use-make-video.ts'
 
 interface SaveDialogProps {
-  state: SaveState
+  state: MakeState
   seconds: number
   onCancel: () => void
   onRetry: () => void
 }
 
 export function SaveDialog({ state, seconds, onCancel, onRetry }: SaveDialogProps) {
+  const what = state.name === 'making' ? state.what : 'video'
+
   return (
     <AlertDialog.Root open={state.name !== 'idle'} onOpenChange={(isOpen) => !isOpen && onCancel()}>
       <DialogPanel>
@@ -34,10 +36,10 @@ export function SaveDialog({ state, seconds, onCancel, onRetry }: SaveDialogProp
         ) : (
           <>
             <DialogTitle>
-              Making <em>your video</em>
+              Making <em>your {what === 'gif' ? 'GIF' : 'video'}</em>
             </DialogTitle>
             <DialogText>{formatDuration(seconds)} long. Keep this tab open.</DialogText>
-            <Progress percent={state.name === 'saving' ? state.percent : 0} />
+            <Progress percent={state.name === 'making' ? state.percent : 0} />
             <Button className="w-full" onClick={onCancel}>
               Cancel
             </Button>
@@ -53,7 +55,7 @@ function Progress({ percent }: { percent: number }) {
     <div className="mb-[22px] flex items-center gap-3 tabular-nums">
       <div
         role="progressbar"
-        aria-label="Making your video"
+        aria-label="Done"
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
