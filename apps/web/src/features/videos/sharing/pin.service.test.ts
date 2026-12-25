@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const store = vi.hoisted(() => ({ rows: [] as { subject: string; visitor: string; attemptId: string }[] }))
-vi.mock('#/features/videos/videos.queries.server', () => ({ getVideo: vi.fn(), updateVideoPin: vi.fn() }))
-vi.mock('#/shared/db/attempts.queries.server', () => ({
+vi.mock('#/features/videos/videos.queries.server.ts', () => ({ getVideo: vi.fn(), updateVideoPin: vi.fn() }))
+vi.mock('#/shared/db/attempts.queries.server.ts', () => ({
   addAttempt: async (subject: string, visitor: string, attemptId: string) => {
     store.rows.push({ subject, visitor, attemptId })
     return store.rows.filter((row) => row.subject === subject).map((row) => row.visitor)
@@ -12,7 +12,7 @@ vi.mock('#/shared/db/attempts.queries.server', () => ({
   },
 }))
 
-import { PinService } from './pin.service'
+import { PinService } from './pin.service.ts'
 
 const video = { id: 'v-1', pin: '123456' }
 

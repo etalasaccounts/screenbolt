@@ -1,7 +1,7 @@
 import { and, countDistinct, desc, eq, gt, gte, ilike, or, sql } from 'drizzle-orm'
-import { db } from '#/shared/db/client'
-import { firstRow } from '#/shared/db/first-row'
-import { comments, users, videos, videoViews, workspaces } from '#/shared/db/schema'
+import { db } from '#/shared/db/client.ts'
+import { firstRow } from '#/shared/db/first-row.ts'
+import { comments, users, videos, videoViews, workspaces } from '#/shared/db/schema.ts'
 
 const MAX_COMMENTS = 500
 

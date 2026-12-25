@@ -1,9 +1,9 @@
 import { type FormEvent, type KeyboardEvent, type Ref, useEffect, useState } from 'react'
 
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { Notice } from '#/shared/ui/notice'
-import { Spinner } from '#/shared/ui/spinner'
-import { SendIcon } from '../../icons'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { Spinner } from '#/shared/ui/spinner.tsx'
+import { SendIcon } from '../../icons.tsx'
 
 /** Must match the limit of POST /api/videos/$id/comments. */
 const MAX_LENGTH = 2000

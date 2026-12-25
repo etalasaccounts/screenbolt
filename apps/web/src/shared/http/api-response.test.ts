@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { type ApiFailure, type ApiResponseBody, type ApiSuccess, fail, handleApiError, ok } from './api-response'
-import { ConflictError, InternalServerError, NotFoundError, UnauthorizedError, ValidationError } from './errors'
+import { type ApiFailure, type ApiResponseBody, type ApiSuccess, fail, handleApiError, ok } from './api-response.ts'
+import { ConflictError, InternalServerError, NotFoundError, UnauthorizedError, ValidationError } from './errors.ts'
 
 describe('ok()', () => {
   it('produces { success: true, data } with status 200 by default', async () => {

@@ -1,8 +1,8 @@
 /** Queries for the Google Drive and Dropbox tokens stored on a user. */
 
 import { eq } from 'drizzle-orm'
-import { db } from '#/shared/db/client'
-import { users } from '#/shared/db/schema'
+import { db } from '#/shared/db/client.ts'
+import { users } from '#/shared/db/schema.ts'
 
 /**
  * Get a user's Google access token.

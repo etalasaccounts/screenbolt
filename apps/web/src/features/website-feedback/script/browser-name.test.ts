@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { readBrowserName } from './browser-name'
+import { readBrowserName } from './browser-name.ts'
 
 const chrome =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'

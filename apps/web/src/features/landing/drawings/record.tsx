@@ -1,13 +1,13 @@
 import hill from '#/shared/ui/images/hill.jpg?w=200;400&format=avif;webp&as=picture'
 import sea from '#/shared/ui/images/sea.jpg?w=200;400&format=avif;webp&as=picture'
 import womanPhoto from '#/shared/ui/images/woman.webp?w=280;560&format=avif;webp&as=picture'
-import { Picture } from '#/shared/ui/picture'
-import { ScissorsIcon } from '../icons'
+import { Picture } from '#/shared/ui/picture.tsx'
+import { ScissorsIcon } from '../icons.tsx'
 import daisy from '../images/daisy.webp?w=132;264&format=avif;webp&as=picture'
 import paperPlanes from '../images/paper-plan.webp?w=132;264&format=avif;webp&as=picture'
 import sky from '../images/sky.webp?w=132;264&format=avif;webp&as=picture'
-import { Glass } from './glass'
-import { Drawing } from './pieces'
+import { Glass } from './glass.tsx'
+import { Drawing } from './pieces.tsx'
 import './record.css'
 
 const FRAMES = [

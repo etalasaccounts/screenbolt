@@ -1,8 +1,8 @@
 import shore from '#/shared/ui/images/shore.jpg?w=960;1800&format=avif;webp&as=picture'
-import { Picture } from '#/shared/ui/picture'
-import { Enter } from './enter'
-import { PlayIcon } from './icons'
-import { Heading, StartFree, Tagline } from './parts'
+import { Picture } from '#/shared/ui/picture.tsx'
+import { Enter } from './enter.tsx'
+import { PlayIcon } from './icons.tsx'
+import { Heading, StartFree, Tagline } from './parts.tsx'
 
 export function Cta() {
   return (

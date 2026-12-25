@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { type CameraComposer, composeCamera } from './capture/camera-composer'
-import type { CameraPosition } from './capture/camera-position'
-import { type Recorder, startRecorder } from './capture/recorder'
-import { requestScreen, stopStream } from './capture/request-screen'
-import type { Take } from './recording-request'
-import { keepRecording, type Safety } from './saving/unsaved-recordings'
+import { type CameraComposer, composeCamera } from './capture/camera-composer.ts'
+import type { CameraPosition } from './capture/camera-position.ts'
+import { type Recorder, startRecorder } from './capture/recorder.ts'
+import { requestScreen, stopStream } from './capture/request-screen.ts'
+import type { Take } from './recording-request.ts'
+import { keepRecording, type Safety } from './saving/unsaved-recordings.ts'
 
 export type StopReason = 'person' | 'limit' | 'unshared'
 

@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { AuthService } from '#/features/accounts/auth.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { ConflictError, ValidationError } from '#/shared/http/errors'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { AuthService } from '#/features/accounts/auth.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { ConflictError, ValidationError } from '#/shared/http/errors.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const signUpSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').max(100).optional(),

@@ -5,10 +5,10 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ConflictError, ValidationError } from '#/shared/http/errors'
+import { ConflictError, ValidationError } from '#/shared/http/errors.ts'
 
 // Mock the database modules
-vi.mock('./users.queries.server', () => ({
+vi.mock('./users.queries.server.ts', () => ({
   findUserByEmail: vi.fn(),
   createUserWithPassword: vi.fn(),
   createUserWithWorkspace: vi.fn(),
@@ -16,7 +16,7 @@ vi.mock('./users.queries.server', () => ({
   updateUserPassword: vi.fn(),
 }))
 
-vi.mock('#/shared/db/users.queries.server', () => ({
+vi.mock('#/shared/db/users.queries.server.ts', () => ({
   findUserById: vi.fn(),
 }))
 
@@ -30,15 +30,15 @@ vi.mock('bcryptjs', () => ({
   },
 }))
 
-import { findUserById } from '#/shared/db/users.queries.server'
-import { AuthService } from './auth.service'
+import { findUserById } from '#/shared/db/users.queries.server.ts'
+import { AuthService } from './auth.service.ts'
 import {
   createUserWithPassword,
   createUserWithWorkspace,
   findUserByEmail,
   updateUserPassword,
   updateUserProfile,
-} from './users.queries.server'
+} from './users.queries.server.ts'
 
 const mockFindUserByEmail = vi.mocked(findUserByEmail)
 const mockFindUserById = vi.mocked(findUserById)

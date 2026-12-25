@@ -40,6 +40,9 @@
     },
     "rules": {
       "preset": "recommended",
+      "correctness": {
+        "useImportExtensions": "error"
+      },
       "suspicious": {
         "noImportCycles": "error",
         "noConsole": {
@@ -137,7 +140,7 @@
                     "message": "Dependencies point one way: routes -> features -> shared."
                   },
                   {
-                    "group": ["**/*.service"],
+                    "group": ["**/*.service.ts"],
                     "message": "Only routes call services. Browser code goes through an endpoint, and a route combines services."
                   },
                   {
@@ -145,7 +148,7 @@
                     "message": "Services and queries do not know the framework. Build the response in the route."
                   },
                   {
-                    "group": ["**/google-drive", "**/dropbox", "**/bunny", "**/midtrans"],
+                    "group": ["**/google-drive.ts", "**/dropbox.ts", "**/bunny.ts", "**/midtrans.ts"],
                     "message": "Only services talk to vendors."
                   }
                 ]
@@ -173,7 +176,7 @@
                     "message": "Only *.queries.server.ts files and src/shared/db contain queries."
                   },
                   {
-                    "group": ["**/*.service"],
+                    "group": ["**/*.service.ts"],
                     "message": "Only routes call services. Browser code goes through an endpoint, and a route combines services."
                   },
                   {
@@ -181,7 +184,7 @@
                     "message": "Services and queries do not know the framework. Build the response in the route."
                   },
                   {
-                    "group": ["#/shared/db/client", "#/shared/db/schema"],
+                    "group": ["#/shared/db/client.ts", "#/shared/db/schema.ts"],
                     "message": "Services do not build queries. Import a named function from a *.queries.server.ts file."
                   }
                 ]
@@ -217,15 +220,15 @@
                     "message": "Only *.queries.server.ts files and src/shared/db contain queries."
                   },
                   {
-                    "group": ["**/*.service"],
+                    "group": ["**/*.service.ts"],
                     "message": "Only routes call services. Browser code goes through an endpoint, and a route combines services."
                   },
                   {
-                    "group": ["**/*.queries.server", "#/shared/db/**"],
+                    "group": ["**/*.queries.server.ts", "#/shared/db/**"],
                     "message": "Entry points and browser code do not query the database. Call a service of the feature."
                   },
                   {
-                    "group": ["**/google-drive", "**/dropbox", "**/bunny", "**/midtrans"],
+                    "group": ["**/google-drive.ts", "**/dropbox.ts", "**/bunny.ts", "**/midtrans.ts"],
                     "message": "Only services talk to vendors."
                   }
                 ]
@@ -249,11 +252,11 @@
                     "message": "Only *.queries.server.ts files and src/shared/db contain queries."
                   },
                   {
-                    "group": ["**/*.queries.server", "#/shared/db/**"],
+                    "group": ["**/*.queries.server.ts", "#/shared/db/**"],
                     "message": "Entry points and browser code do not query the database. Call a service of the feature."
                   },
                   {
-                    "group": ["**/google-drive", "**/dropbox", "**/bunny", "**/midtrans"],
+                    "group": ["**/google-drive.ts", "**/dropbox.ts", "**/bunny.ts", "**/midtrans.ts"],
                     "message": "Only services talk to vendors."
                   }
                 ]

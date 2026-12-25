@@ -8,7 +8,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the database modules
-vi.mock('#/shared/db/device-tokens.queries.server', () => ({
+vi.mock('#/shared/db/device-tokens.queries.server.ts', () => ({
   createDeviceToken: vi.fn(),
   moveDeviceToken: vi.fn(async () => true),
   revokeDeviceToken: vi.fn(),
@@ -16,11 +16,11 @@ vi.mock('#/shared/db/device-tokens.queries.server', () => ({
   generatePairingCode: vi.fn(() => 'CODE-123456'),
 }))
 
-vi.mock('#/shared/db/active-workspace.queries.server', () => ({
+vi.mock('#/shared/db/active-workspace.queries.server.ts', () => ({
   isWorkspaceMember: vi.fn(async (workspaceId: string) => workspaceId === 'mine'),
 }))
 
-vi.mock('./pairing.queries.server', () => ({
+vi.mock('./pairing.queries.server.ts', () => ({
   createPairingRequest: vi.fn(),
   getPairingRequest: vi.fn(),
   approvePairingRequest: vi.fn(),
@@ -33,15 +33,15 @@ import {
   generatePairingCode,
   listDeviceTokens,
   revokeDeviceToken,
-} from '#/shared/db/device-tokens.queries.server'
-import { DeviceService } from './device.service'
+} from '#/shared/db/device-tokens.queries.server.ts'
+import { DeviceService } from './device.service.ts'
 import {
   approvePairingRequest,
   attachTokenToPairing,
   createPairingRequest,
   getPairingRequest,
   takePairingToken,
-} from './pairing.queries.server'
+} from './pairing.queries.server.ts'
 
 const mockCreateDeviceToken = vi.mocked(createDeviceToken)
 const mockRevokeDeviceToken = vi.mocked(revokeDeviceToken)

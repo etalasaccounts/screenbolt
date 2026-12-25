@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react'
 
-import { apiPost } from '#/shared/http/api-fetch'
-import type { PaidPlan } from '../plan-offers'
-import { loadPaymentWindow, type PaymentSettings } from './payment-window'
+import { apiPost } from '#/shared/http/api-fetch.ts'
+import type { PaidPlan } from '../plan-offers.ts'
+import { loadPaymentWindow, type PaymentSettings } from './payment-window.ts'
 
 export interface Checkout {
   plan: PaidPlan

@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
-import { UploadService } from '#/features/videos/upload/upload.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session.ts'
+import { UploadService } from '#/features/videos/upload/upload.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 /**
  * Vercel caps a serverless function's request body at 4.5MB and there is no

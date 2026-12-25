@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { Picture, type PictureSource } from '#/shared/ui/picture'
-import { ArrowIcon } from './icons'
+import { Picture, type PictureSource } from '#/shared/ui/picture.tsx'
+import { ArrowIcon } from './icons.tsx'
 
 /** Small pieces that several sections of the landing page repeat. */
 

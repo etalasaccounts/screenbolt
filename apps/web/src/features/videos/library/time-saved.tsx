@@ -1,4 +1,4 @@
-import type { TimeSaved } from './use-videos'
+import type { TimeSaved } from './use-videos.ts'
 
 /** Short recordings are common at first, so seconds are not rounded down to "0 min". */
 function formatSaved(seconds: number): string {

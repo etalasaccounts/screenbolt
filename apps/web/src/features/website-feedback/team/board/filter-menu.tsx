@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { CheckIcon } from '#/shared/ui/icons'
-import { MenuItem, MenuPanel, useMenu } from '#/shared/ui/menu'
-import { ChevronDownIcon } from '../icons'
+import { Button } from '#/shared/ui/button.tsx'
+import { CheckIcon } from '#/shared/ui/icons.tsx'
+import { MenuItem, MenuPanel, useMenu } from '#/shared/ui/menu.tsx'
+import { ChevronDownIcon } from '../icons.tsx'
 
 interface FilterMenuProps {
   /** Says what the menu filters, for a screen reader. */

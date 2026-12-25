@@ -1,5 +1,5 @@
-import { LINK_GROUPS } from './links'
-import { CONTAINER } from './parts'
+import { LINK_GROUPS } from './links.ts'
+import { CONTAINER } from './parts.tsx'
 
 export function LandingFooter() {
   return (

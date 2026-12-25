@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { NoPictureIcon } from './icons'
+import { NoPictureIcon } from './icons.tsx'
 
 interface PinnedScreenshotProps {
   url: string | null

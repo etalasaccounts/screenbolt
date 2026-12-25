@@ -1,6 +1,6 @@
 import { defineConfig, mergeConfig } from 'vitest/config'
-import { databaseUrl } from './tests/database-setup.js'
-import base from './vitest.config.mjs'
+import { databaseUrl } from './tests/database-setup.ts'
+import base from './vitest.config.mts'
 
 export default mergeConfig(
   { ...base, test: {} },

@@ -1,6 +1,6 @@
 import { infiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query'
 
-import { apiFetch } from '#/shared/http/api-fetch'
+import { apiFetch } from '#/shared/http/api-fetch.ts'
 
 export interface LibraryVideo {
   id: string

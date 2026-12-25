@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { passwordProblem } from './password'
+import { passwordProblem } from './password.ts'
 
 test('says how many characters are missing', () => {
   expect(passwordProblem('')).toBe('Pick a password.')

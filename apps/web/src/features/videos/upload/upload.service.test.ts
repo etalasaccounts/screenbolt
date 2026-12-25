@@ -8,7 +8,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the integrations and database
-vi.mock('#/shared/storage/bunny', () => ({
+vi.mock('#/shared/storage/bunny.ts', () => ({
   isStorageConfigured: vi.fn(() => true),
   putObject: vi.fn(),
   createMultipartUpload: vi.fn(),
@@ -16,24 +16,24 @@ vi.mock('#/shared/storage/bunny', () => ({
   completeMultipartUpload: vi.fn(),
 }))
 
-vi.mock('#/features/videos/videos.queries.server', () => ({
+vi.mock('#/features/videos/videos.queries.server.ts', () => ({
   createVideo: vi.fn(),
 }))
 
-vi.mock('#/features/videos/video', () => ({
+vi.mock('#/features/videos/video.ts', () => ({
   generateVideoTitleWithTimestamp: vi.fn(() => 'Recording 2024-01-01 12:00:00'),
 }))
 
-import { generateVideoTitleWithTimestamp } from '#/features/videos/video'
-import { createVideo } from '#/features/videos/videos.queries.server'
+import { generateVideoTitleWithTimestamp } from '#/features/videos/video.ts'
+import { createVideo } from '#/features/videos/videos.queries.server.ts'
 import {
   completeMultipartUpload,
   createMultipartUpload,
   isStorageConfigured,
   putObject,
   uploadPart,
-} from '#/shared/storage/bunny'
-import { UploadService } from './upload.service'
+} from '#/shared/storage/bunny.ts'
+import { UploadService } from './upload.service.ts'
 
 const mockIsStorageConfigured = vi.mocked(isStorageConfigured)
 const mockPutObject = vi.mocked(putObject)

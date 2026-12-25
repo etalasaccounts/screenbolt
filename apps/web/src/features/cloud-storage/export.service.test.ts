@@ -7,9 +7,9 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { BadGatewayError } from '#/shared/http/errors'
+import { BadGatewayError } from '#/shared/http/errors.ts'
 
-vi.mock('./cloud-tokens.queries.server', () => ({
+vi.mock('./cloud-tokens.queries.server.ts', () => ({
   getGoogleTokens: vi.fn(),
   saveGoogleTokens: vi.fn(),
   getDropboxTokens: vi.fn(),
@@ -17,20 +17,20 @@ vi.mock('./cloud-tokens.queries.server', () => ({
 }))
 
 // Mock the integrations
-vi.mock('./google-drive', () => ({
+vi.mock('./google-drive.ts', () => ({
   uploadFileToGoogleDrive: vi.fn(),
   refreshGoogleAccessToken: vi.fn(),
 }))
 
-vi.mock('./dropbox', () => ({
+vi.mock('./dropbox.ts', () => ({
   uploadFileToDropbox: vi.fn(),
   refreshDropboxAccessToken: vi.fn(),
 }))
 
-import { getDropboxTokens, getGoogleTokens } from './cloud-tokens.queries.server'
-import { refreshDropboxAccessToken } from './dropbox'
-import { type ExportableVideo, ExportService } from './export.service'
-import { refreshGoogleAccessToken } from './google-drive'
+import { getDropboxTokens, getGoogleTokens } from './cloud-tokens.queries.server.ts'
+import { refreshDropboxAccessToken } from './dropbox.ts'
+import { type ExportableVideo, ExportService } from './export.service.ts'
+import { refreshGoogleAccessToken } from './google-drive.ts'
 
 const mockGetGoogleTokens = vi.mocked(getGoogleTokens)
 const mockGetDropboxTokens = vi.mocked(getDropboxTokens)

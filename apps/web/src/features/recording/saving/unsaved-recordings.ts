@@ -1,8 +1,8 @@
 // Keeps a recording in the browser until it is saved, so that a crash or a closed tab does not lose it.
 // Everything here is a safety net: when the browser refuses, recording goes on without it.
 
-import { fixWebmBlobDuration } from '../capture/fix-webm-duration'
-import type { Take } from '../recording-request'
+import { fixWebmBlobDuration } from '../capture/fix-webm-duration.ts'
+import type { Take } from '../recording-request.ts'
 
 export interface UnsavedRecording {
   id: string

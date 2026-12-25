@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { WarningIcon } from '#/shared/ui/icons'
-import { Spinner } from '#/shared/ui/spinner'
+import { Button } from '#/shared/ui/button.tsx'
+import { WarningIcon } from '#/shared/ui/icons.tsx'
+import { Spinner } from '#/shared/ui/spinner.tsx'
 
 /** Something in the middle of the video, with the words below it. */
 export function PlayerOverlay({ children }: { children: ReactNode }) {

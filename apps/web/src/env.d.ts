@@ -7,6 +7,6 @@ interface ImportMetaEnv {
 
 // vite-imagetools transforms images at build time. This describes the import query we use.
 declare module '*&as=picture' {
-  const picture: import('#/shared/ui/picture').PictureSource
+  const picture: import('#/shared/ui/picture.tsx').PictureSource
   export default picture
 }

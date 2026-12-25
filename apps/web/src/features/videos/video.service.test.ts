@@ -8,7 +8,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the database modules
-vi.mock('./videos.queries.server', () => ({
+vi.mock('./videos.queries.server.ts', () => ({
   countVideos: vi.fn(),
   getTimeSaved: vi.fn(),
   getVideos: vi.fn(),
@@ -22,20 +22,20 @@ vi.mock('./videos.queries.server', () => ({
   recordVideoView: vi.fn(),
 }))
 
-vi.mock('./comments.queries.server', () => ({
+vi.mock('./comments.queries.server.ts', () => ({
   createComment: vi.fn(),
 }))
 
 // Mock only the title generator; countExternalViewers and calculateTimeSaved are
 // pure domain logic and are exercised for real.
-vi.mock('./video', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('./video')>()),
+vi.mock('./video.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./video.ts')>()),
   generateVideoTitleWithTimestamp: vi.fn(() => 'Recording 2024-01-01 12:00:00'),
 }))
 
-import { createComment } from './comments.queries.server'
-import { generateVideoTitleWithTimestamp } from './video'
-import { VideoService } from './video.service'
+import { createComment } from './comments.queries.server.ts'
+import { VideoService } from './video.service.ts'
+import { generateVideoTitleWithTimestamp } from './video.ts'
 import {
   countVideos,
   createVideo,
@@ -48,7 +48,7 @@ import {
   recordVideoView,
   updateVideo,
   updateVideoTitle,
-} from './videos.queries.server'
+} from './videos.queries.server.ts'
 
 const mockGetVideos = vi.mocked(getVideos)
 const mockGetVideo = vi.mocked(getVideo)

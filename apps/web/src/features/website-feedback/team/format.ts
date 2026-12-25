@@ -1,4 +1,4 @@
-import { formatShortDate } from '#/shared/format'
+import { formatShortDate } from '#/shared/format.ts'
 
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE

@@ -2,10 +2,10 @@ import { useQueryClient } from '@tanstack/react-query'
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { apiFetch, apiPatch } from '#/shared/http/api-fetch'
-import { Avatar } from '#/shared/ui/avatar'
-import { Button } from '#/shared/ui/button'
-import { cropPhoto } from './crop-photo'
+import { apiFetch, apiPatch } from '#/shared/http/api-fetch.ts'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { Button } from '#/shared/ui/button.tsx'
+import { cropPhoto } from './crop-photo.ts'
 
 export function PhotoForm({ name, image }: { name: string; image: string | null }) {
   const queryClient = useQueryClient()

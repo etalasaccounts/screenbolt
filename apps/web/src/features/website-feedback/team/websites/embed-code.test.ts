@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { makeClientLink, makeEmbedCode, makeInstructions } from './embed-code'
+import { makeClientLink, makeEmbedCode, makeInstructions } from './embed-code.ts'
 
 const ORIGIN = 'https://screenbolt.com'
 

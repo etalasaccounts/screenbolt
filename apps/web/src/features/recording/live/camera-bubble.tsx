@@ -1,7 +1,7 @@
 import { type KeyboardEvent, type PointerEvent, useRef, useState } from 'react'
 
-import { type CameraPosition, startPosition } from '../capture/camera-position'
-import { LiveVideo } from './live-video'
+import { type CameraPosition, startPosition } from '../capture/camera-position.ts'
+import { LiveVideo } from './live-video.tsx'
 
 const between = (value: number) => Math.min(1, Math.max(0, value))
 const STEP = 0.05

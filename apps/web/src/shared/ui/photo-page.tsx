@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { Logo } from './logo'
-import { Picture, type PictureSource } from './picture'
+import { Logo } from './logo.tsx'
+import { Picture, type PictureSource } from './picture.tsx'
 
 interface PhotoPageProps {
   photo: PictureSource

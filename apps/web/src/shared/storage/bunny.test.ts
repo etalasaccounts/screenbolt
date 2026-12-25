@@ -5,7 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { abortMultipartUpload, completeMultipartUpload, createMultipartUpload, uploadPart } from './bunny'
+import { abortMultipartUpload, completeMultipartUpload, createMultipartUpload, uploadPart } from './bunny.ts'
 
 interface RecordedCall {
   method: string

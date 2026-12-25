@@ -1,7 +1,7 @@
 import { createFileRoute, Navigate, Outlet, redirect } from '@tanstack/react-router'
 
-import { AppShell } from './-components/app-shell'
-import { shellQuery, useShell } from './-components/shell-query'
+import { AppShell } from './-components/app-shell.tsx'
+import { shellQuery, useShell } from './-components/shell-query.ts'
 
 export const Route = createFileRoute('/d')({
   loader: async ({ context }) => {

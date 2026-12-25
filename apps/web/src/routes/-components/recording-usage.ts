@@ -1,7 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query'
 
-import type { RecordingUsage } from '#/features/recording/recording-request'
-import { shellQuery } from './shell-query'
+import type { RecordingUsage } from '#/features/recording/recording-request.ts'
+import { shellQuery } from './shell-query.ts'
 
 /** Asks the server again, because the person can change plan or delete a video in another tab. */
 export async function loadRecordingUsage(queryClient: QueryClient): Promise<RecordingUsage> {

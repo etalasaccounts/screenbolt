@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { ensureActiveWorkspace, isWorkspaceMember } from './active-workspace.queries.server'
-import { db } from './client'
-import { users, workspaceMembers } from './schema'
-import { addUser, addWorkspace, emptyDatabase } from './test-records'
+import { ensureActiveWorkspace, isWorkspaceMember } from './active-workspace.queries.server.ts'
+import { db } from './client.ts'
+import { users, workspaceMembers } from './schema.ts'
+import { addUser, addWorkspace, emptyDatabase } from './test-records.ts'
 
 beforeEach(emptyDatabase)
 

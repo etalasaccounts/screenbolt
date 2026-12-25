@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
 
 export function NothingRecorded({ onClose, onRetry }: { onClose: () => void; onRetry: () => void }) {
   const isRetrying = useRef(false)

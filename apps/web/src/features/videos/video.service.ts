@@ -5,8 +5,8 @@
  * Delegates database operations to videos.queries.server.ts and comments.queries.server.ts.
  */
 
-import { createComment as dbCreateComment, deleteOwnComment } from './comments.queries.server'
-import { formatVideoCursor, generateVideoTitleWithTimestamp, TIME_SAVED_WINDOW_DAYS } from './video'
+import { createComment as dbCreateComment, deleteOwnComment } from './comments.queries.server.ts'
+import { formatVideoCursor, generateVideoTitleWithTimestamp, TIME_SAVED_WINDOW_DAYS } from './video.ts'
 import {
   countVideos,
   createVideo as dbCreateVideo,
@@ -21,7 +21,7 @@ import {
   getVideoWithComments,
   recordVideoView,
   type VideoCursor,
-} from './videos.queries.server'
+} from './videos.queries.server.ts'
 
 const VIDEOS_PER_PAGE = 60
 

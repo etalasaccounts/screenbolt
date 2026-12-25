@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { cutAbove } from './pinned-screenshot'
+import { cutAbove } from './pinned-screenshot.tsx'
 
 const LAPTOP = { width: 1440, height: 900 }
 

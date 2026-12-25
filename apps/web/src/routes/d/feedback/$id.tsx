@@ -2,13 +2,13 @@ import { useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, getRouteApi } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { useRecording } from '#/features/recording/recording-provider'
-import { CommentPage } from '#/features/website-feedback/team/comment/comment-page'
-import { commentQuery } from '#/features/website-feedback/team/use-comments'
-import { websitesQuery } from '#/features/website-feedback/team/use-websites'
-import { preloadQueries } from '#/shared/http/query-config'
-import { loadRecordingUsage } from '../../-components/recording-usage'
-import { useShell } from '../../-components/shell-query'
+import { useRecording } from '#/features/recording/recording-provider.tsx'
+import { CommentPage } from '#/features/website-feedback/team/comment/comment-page.tsx'
+import { commentQuery } from '#/features/website-feedback/team/use-comments.ts'
+import { websitesQuery } from '#/features/website-feedback/team/use-websites.ts'
+import { preloadQueries } from '#/shared/http/query-config.ts'
+import { loadRecordingUsage } from '../../-components/recording-usage.ts'
+import { useShell } from '../../-components/shell-query.ts'
 
 const parent = getRouteApi('/d')
 

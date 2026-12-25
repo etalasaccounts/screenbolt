@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { Spinner } from '#/shared/ui/spinner'
-import type { Take } from '../recording-request'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { Spinner } from '#/shared/ui/spinner.tsx'
+import type { Take } from '../recording-request.ts'
 
 interface EditingViewProps {
   blob: Blob

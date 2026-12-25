@@ -1,8 +1,8 @@
 import { and, asc, count, desc, eq, inArray, isNull, lt, or } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 
-import { db } from '#/shared/db/client'
-import { firstRow } from '#/shared/db/first-row'
+import { db } from '#/shared/db/client.ts'
+import { firstRow } from '#/shared/db/first-row.ts'
 import {
   feedbackComments,
   feedbackReplies,
@@ -11,7 +11,7 @@ import {
   videos,
   websites,
   workspaceMembers,
-} from '#/shared/db/schema'
+} from '#/shared/db/schema.ts'
 
 const MAX_REPLIES = 200
 

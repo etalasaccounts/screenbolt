@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countExternalViewers, formatVideoCursor, generateVideoTitleWithTimestamp, parseVideoCursor } from './video'
+import { countExternalViewers, formatVideoCursor, generateVideoTitleWithTimestamp, parseVideoCursor } from './video.ts'
 
 describe('generateVideoTitleWithTimestamp', () => {
   it('should generate a title with the default-to-now path', () => {

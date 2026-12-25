@@ -1,4 +1,4 @@
-import type { DeviceStatus } from './use-device'
+import type { DeviceStatus } from './use-device.ts'
 
 /** `picking` is while the box of the browser is open, `failed` when it could not share anything. */
 export type SetupState = 'ready' | 'picking' | 'not-shared' | 'failed'

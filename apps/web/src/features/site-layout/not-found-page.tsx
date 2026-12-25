@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
 
 import nothingHere from '#/shared/ui/art/nothing-here.svg'
-import { buttonStyle } from '#/shared/ui/button'
-import { MessagePage } from '#/shared/ui/message-page'
+import { buttonStyle } from '#/shared/ui/button.tsx'
+import { MessagePage } from '#/shared/ui/message-page.tsx'
 
 export function NotFoundPage() {
   return (

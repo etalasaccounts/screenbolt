@@ -1,4 +1,4 @@
-import type { SerializedComment } from './comment-item'
+import type { SerializedComment } from './comment-item.tsx'
 
 interface CommentRow {
   id: string

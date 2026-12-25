@@ -1,4 +1,4 @@
-import { type CameraPosition, contain, cover, placeCamera, startPosition } from './camera-position'
+import { type CameraPosition, contain, cover, placeCamera, startPosition } from './camera-position.ts'
 
 export interface CameraComposer {
   /** The screen with the camera on it. */

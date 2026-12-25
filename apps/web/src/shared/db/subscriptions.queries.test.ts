@@ -6,8 +6,8 @@ import {
   expireSubscriptions,
   getUserSubscription,
   upsertSubscription,
-} from './subscriptions.queries.server'
-import { addUser, emptyDatabase } from './test-records'
+} from './subscriptions.queries.server.ts'
+import { addUser, emptyDatabase } from './test-records.ts'
 
 beforeEach(emptyDatabase)
 

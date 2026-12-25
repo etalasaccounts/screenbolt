@@ -1,6 +1,6 @@
 import html2canvas from 'html2canvas-pro'
 
-import type { Area } from './store'
+import type { Area } from './store.ts'
 
 /** Its own file, because the library is five times the size of the rest. See docs/decisions/0007-screenshots-of-client-websites.md. */
 export function capture(view: Area, scale: number): Promise<HTMLCanvasElement> {

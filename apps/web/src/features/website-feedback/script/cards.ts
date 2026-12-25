@@ -1,6 +1,6 @@
-import { button, countOf, make, title } from './dom'
-import { icon } from './icons'
-import type { Point } from './store'
+import { button, countOf, make, title } from './dom.ts'
+import { icon } from './icons.ts'
+import type { Point } from './store.ts'
 
 const CARD_WIDTH = 360
 const CARD_HEIGHT = 210

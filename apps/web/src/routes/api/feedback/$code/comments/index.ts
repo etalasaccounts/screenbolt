@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { newCommentSchema, readCommentForm } from '#/features/website-feedback/comment-form'
-import { forOtherSites, preflight, readVisitorToken } from '#/features/website-feedback/public-endpoint'
-import { VisitorService } from '#/features/website-feedback/visitor.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { newCommentSchema, readCommentForm } from '#/features/website-feedback/comment-form.ts'
+import { forOtherSites, preflight, readVisitorToken } from '#/features/website-feedback/public-endpoint.ts'
+import { VisitorService } from '#/features/website-feedback/visitor.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const commentSchema = newCommentSchema.extend({ name: z.string().trim().min(1).max(100) })
 

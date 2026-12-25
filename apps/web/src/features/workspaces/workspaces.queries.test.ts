@@ -1,19 +1,24 @@
 import { eq } from 'drizzle-orm'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { ensureActiveWorkspace } from '#/shared/db/active-workspace.queries.server'
-import { db } from '#/shared/db/client'
-import { videos, workspaceInvites } from '#/shared/db/schema'
-import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records'
-import { findUserById } from '#/shared/db/users.queries.server'
-import { createInvite, findActiveInvite, getInviteByToken, getInvitePreview } from './workspace-invites.queries.server'
+import { ensureActiveWorkspace } from '#/shared/db/active-workspace.queries.server.ts'
+import { db } from '#/shared/db/client.ts'
+import { videos, workspaceInvites } from '#/shared/db/schema.ts'
+import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records.ts'
+import { findUserById } from '#/shared/db/users.queries.server.ts'
+import {
+  createInvite,
+  findActiveInvite,
+  getInviteByToken,
+  getInvitePreview,
+} from './workspace-invites.queries.server.ts'
 import {
   addWorkspaceMember,
   getWorkspaceMemberRole,
   isWorkspaceMember,
   listWorkspaceMembers,
   removeWorkspaceMember,
-} from './workspace-members.queries.server'
+} from './workspace-members.queries.server.ts'
 import {
   createWorkspace,
   deleteWorkspace,
@@ -21,7 +26,7 @@ import {
   getWorkspacesForUser,
   renameWorkspace,
   setActiveWorkspace,
-} from './workspaces.queries.server'
+} from './workspaces.queries.server.ts'
 
 beforeEach(emptyDatabase)
 

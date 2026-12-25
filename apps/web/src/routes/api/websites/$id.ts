@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { readGithubRepository } from '#/features/website-feedback/github-repository'
-import { WebsiteService } from '#/features/website-feedback/website.service'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { readGithubRepository } from '#/features/website-feedback/github-repository.ts'
+import { WebsiteService } from '#/features/website-feedback/website.service.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const changesSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),

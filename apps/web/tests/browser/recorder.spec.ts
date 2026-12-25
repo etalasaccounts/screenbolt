@@ -1,6 +1,6 @@
 import { type BrowserContext, chromium, expect, type Page, test } from '@playwright/test'
 
-import { signUp } from './sign-up'
+import { signUp } from './sign-up.ts'
 
 /** A browser with a pretend camera and microphone, that shares the tab with this title without asking. */
 async function openBrowser(

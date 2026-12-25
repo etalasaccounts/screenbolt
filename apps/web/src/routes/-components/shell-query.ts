@@ -1,11 +1,11 @@
 import { queryOptions, useQuery } from '@tanstack/react-query'
 import { createServerFn } from '@tanstack/react-start'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { BillingService } from '#/features/billing/billing.service'
-import { WebsiteService } from '#/features/website-feedback/website.service'
-import { WorkspaceService } from '#/features/workspaces/workspace.service'
-import { accountQueryConfig } from '#/shared/http/query-config'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { BillingService } from '#/features/billing/billing.service.ts'
+import { WebsiteService } from '#/features/website-feedback/website.service.ts'
+import { WorkspaceService } from '#/features/workspaces/workspace.service.ts'
+import { accountQueryConfig } from '#/shared/http/query-config.ts'
 
 // Apart from app-shell.tsx: the loaders need this on every page, and the sidebar only where it shows.
 

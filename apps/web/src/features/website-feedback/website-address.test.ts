@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isHostOf, readHost, readPageUrl, suggestName } from './website-address'
+import { isHostOf, readHost, readPageUrl, suggestName } from './website-address.ts'
 
 describe('readHost', () => {
   it.each([

@@ -13,8 +13,8 @@
  * frozen contract shared with the Chrome extension.
  */
 
-import { apiFetch, apiFetchRaw } from '#/shared/http/api-fetch'
-import { throwIfAborted, UploadAbortedError, withRetry, withTimeout } from './retry'
+import { apiFetch, apiFetchRaw } from '#/shared/http/api-fetch.ts'
+import { throwIfAborted, UploadAbortedError, withRetry, withTimeout } from './retry.ts'
 
 /** Vercel's hard request-body cap is 4.5MB; 4MB leaves room for overhead. */
 const PART_SIZE = 4 * 1024 * 1024

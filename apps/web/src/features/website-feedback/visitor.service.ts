@@ -1,12 +1,12 @@
 import { createHash, createHmac, randomUUID } from 'node:crypto'
 
-import { addAttempt, removeAttempt } from '#/shared/db/attempts.queries.server'
-import { ForbiddenError, NotFoundError, TooManyRequestsError, ValidationError } from '#/shared/http/errors'
-import { addComment, addReply, listReplies, markRepliesSeen, updateComment } from './comments.queries.server'
-import { checkScreenshot, type Screenshot, saveScreenshot } from './screenshot.server'
-import { findVisitor, getOwnComment, listOwnComments, saveVisitor } from './visitors.queries.server'
-import { isHostOf, readPageUrl } from './website-address'
-import { getWebsiteByCode, markUnknownHost, markWebsiteSeen } from './websites.queries.server'
+import { addAttempt, removeAttempt } from '#/shared/db/attempts.queries.server.ts'
+import { ForbiddenError, NotFoundError, TooManyRequestsError, ValidationError } from '#/shared/http/errors.ts'
+import { addComment, addReply, listReplies, markRepliesSeen, updateComment } from './comments.queries.server.ts'
+import { checkScreenshot, type Screenshot, saveScreenshot } from './screenshot.server.ts'
+import { findVisitor, getOwnComment, listOwnComments, saveVisitor } from './visitors.queries.server.ts'
+import { isHostOf, readPageUrl } from './website-address.ts'
+import { getWebsiteByCode, markUnknownHost, markWebsiteSeen } from './websites.queries.server.ts'
 
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PER_ADDRESS = 60

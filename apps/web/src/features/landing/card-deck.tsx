@@ -1,5 +1,5 @@
 import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react'
-import { NextIcon, PreviousIcon } from './icons'
+import { NextIcon, PreviousIcon } from './icons.tsx'
 
 const LEAVE_MS = 260
 const SWIPE_DISTANCE_PX = 80

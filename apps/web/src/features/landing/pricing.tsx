@@ -1,8 +1,8 @@
 import businessArt from '#/shared/ui/art/plan-business.svg'
 import freeArt from '#/shared/ui/art/plan-free.svg'
 import proArt from '#/shared/ui/art/plan-pro.svg'
-import { Enter } from './enter'
-import { CONTAINER, Heading } from './parts'
+import { Enter } from './enter.tsx'
+import { CONTAINER, Heading } from './parts.tsx'
 
 // The limits must match src/features/billing/plans.ts, which enforces them.
 const PLANS = [

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Logo } from '#/shared/ui/logo'
-import { Picture } from '#/shared/ui/picture'
+import { Logo } from '#/shared/ui/logo.tsx'
+import { Picture } from '#/shared/ui/picture.tsx'
 import manPhoto from '../images/man.jpg?w=60;120;180&format=avif;webp&as=picture'
 import './pieces.css'
 

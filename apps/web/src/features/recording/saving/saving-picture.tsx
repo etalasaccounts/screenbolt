@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { RecordIcon } from '#/shared/ui/icons'
+import { RecordIcon } from '#/shared/ui/icons.tsx'
 
 /** A frame of the recording, a little faded because it is not saved yet. */
 export function SavingPicture({ url, badge }: { url: string | null; badge?: ReactNode }) {

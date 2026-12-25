@@ -7,11 +7,11 @@ import { DrizzleAdapter } from '@auth/drizzle-adapter'
 import { getRequest } from '@tanstack/react-start/server'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
-import { ensureActiveWorkspace } from '#/shared/db/active-workspace.queries.server'
-import { db } from '#/shared/db/client'
-import { authSchema } from '#/shared/db/schema'
-import { upsertSubscription } from '#/shared/db/subscriptions.queries.server'
-import { getUserByEmail } from './users.queries.server'
+import { ensureActiveWorkspace } from '#/shared/db/active-workspace.queries.server.ts'
+import { db } from '#/shared/db/client.ts'
+import { authSchema } from '#/shared/db/schema.ts'
+import { upsertSubscription } from '#/shared/db/subscriptions.queries.server.ts'
+import { getUserByEmail } from './users.queries.server.ts'
 
 const credentialsSchema = z.object({
   email: z.string().email(),

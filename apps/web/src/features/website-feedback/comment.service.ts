@@ -1,6 +1,6 @@
-import { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server'
-import { NotFoundError, ValidationError } from '#/shared/http/errors'
-import { deleteObject } from '#/shared/storage/bunny'
+import { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server.ts'
+import { NotFoundError, ValidationError } from '#/shared/http/errors.ts'
+import { deleteObject } from '#/shared/storage/bunny.ts'
 import {
   addComment,
   addReply,
@@ -16,11 +16,11 @@ import {
   type ReplyRow,
   type TeamComment,
   updateComment,
-} from './comments.queries.server'
-import { checkScreenshot, type Screenshot, saveScreenshot } from './screenshot.server'
-import type { FeedbackComment, FeedbackReply } from './types'
-import { readPageUrl } from './website-address'
-import { getWebsite } from './websites.queries.server'
+} from './comments.queries.server.ts'
+import { checkScreenshot, type Screenshot, saveScreenshot } from './screenshot.server.ts'
+import type { FeedbackComment, FeedbackReply } from './types.ts'
+import { readPageUrl } from './website-address.ts'
+import { getWebsite } from './websites.queries.server.ts'
 
 const PAGE_SIZE = 30
 

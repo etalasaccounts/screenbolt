@@ -1,4 +1,4 @@
-import { VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from '#/shared/http/time-limits'
+import { VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from '#/shared/http/time-limits.ts'
 
 const CLIENT_ID = process.env.GOOGLE_DRIVE_CLIENT_ID
 const CLIENT_SECRET = process.env.GOOGLE_DRIVE_CLIENT_SECRET

@@ -1,4 +1,4 @@
-import { CameraIcon, CursorIcon, CursorSolidIcon, PeopleIcon, PeopleSolidIcon, RecordIcon } from '#/shared/ui/icons'
+import { CameraIcon, CursorIcon, CursorSolidIcon, PeopleIcon, PeopleSolidIcon, RecordIcon } from '#/shared/ui/icons.tsx'
 
 /**
  * The main pages of the app, in the order in which every menu shows them. `hasSubpages` keeps the link active on

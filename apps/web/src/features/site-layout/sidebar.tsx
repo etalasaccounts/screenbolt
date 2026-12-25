@@ -1,10 +1,10 @@
 import { Link } from '@tanstack/react-router'
 
-import { Logo } from '#/shared/ui/logo'
-import { AccountMenu } from './account-menu'
-import { navigation } from './navigation'
-import { PlanCard, type PlanUsage } from './plan-card'
-import { WorkspaceSwitcher, type WorkspaceSwitcherProps } from './workspace-switcher'
+import { Logo } from '#/shared/ui/logo.tsx'
+import { AccountMenu } from './account-menu.tsx'
+import { navigation } from './navigation.ts'
+import { PlanCard, type PlanUsage } from './plan-card.tsx'
+import { WorkspaceSwitcher, type WorkspaceSwitcherProps } from './workspace-switcher.tsx'
 
 export interface SidebarProps extends WorkspaceSwitcherProps {
   user: { name: string; image: string | null }

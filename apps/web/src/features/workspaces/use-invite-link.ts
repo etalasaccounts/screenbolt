@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { formatDay } from '#/shared/format'
-import { apiPost } from '#/shared/http/api-fetch'
+import { formatDay } from '#/shared/format.ts'
+import { apiPost } from '#/shared/http/api-fetch.ts'
 
 /** The link that lets anyone join the workspace. Loaded with the page, because a browser only copies right after a click. */
 export function useInviteLink(workspaceId: string) {

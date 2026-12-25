@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { formatDuration } from '#/shared/format'
-import { RecordIcon } from '#/shared/ui/icons'
+import { formatDuration } from '#/shared/format.ts'
+import { RecordIcon } from '#/shared/ui/icons.tsx'
 
 /** `children` are drawn on top of the picture. */
 export function VideoThumbnail({

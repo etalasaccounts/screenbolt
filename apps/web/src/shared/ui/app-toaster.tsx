@@ -1,7 +1,7 @@
 import { Toaster } from 'sonner'
 
-import { CheckCircleIcon, InfoIcon, WarningIcon } from './icons'
-import { Spinner } from './spinner'
+import { CheckCircleIcon, InfoIcon, WarningIcon } from './icons.tsx'
+import { Spinner } from './spinner.tsx'
 
 /** Shows what `toast()` from sonner is given, as the black pill of the design. */
 export function AppToaster() {

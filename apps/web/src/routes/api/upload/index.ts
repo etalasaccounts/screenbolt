@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
-import { assertDurationAllowed, assertVideoQuota } from '#/features/billing/plans'
-import { UploadService } from '#/features/videos/upload/upload.service'
-import { ApiError } from '#/shared/http/errors'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
-import { VENDOR_CALL_TIMEOUT_MS } from '#/shared/http/time-limits'
+import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session.ts'
+import { assertDurationAllowed, assertVideoQuota } from '#/features/billing/plans.ts'
+import { UploadService } from '#/features/videos/upload/upload.service.ts'
+import { ApiError } from '#/shared/http/errors.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
+import { VENDOR_CALL_TIMEOUT_MS } from '#/shared/http/time-limits.ts'
 
 /**
  * Note this is not the effective ceiling on Vercel, which rejects any request

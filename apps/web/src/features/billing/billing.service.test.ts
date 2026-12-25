@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('#/shared/db/subscriptions.queries.server', () => ({
+vi.mock('#/shared/db/subscriptions.queries.server.ts', () => ({
   activatePaidOrder: vi.fn(),
   getUserSubscription: vi.fn(),
   upsertSubscription: vi.fn(),
 }))
-vi.mock('./quota.queries.server', () => ({ countUserVideos: vi.fn() }))
+vi.mock('./quota.queries.server.ts', () => ({ countUserVideos: vi.fn() }))
 
-import { activatePaidOrder, getUserSubscription, upsertSubscription } from '#/shared/db/subscriptions.queries.server'
-import { BillingService } from './billing.service'
-import { verifyWebhookSignature } from './midtrans'
+import { activatePaidOrder, getUserSubscription, upsertSubscription } from '#/shared/db/subscriptions.queries.server.ts'
+import { BillingService } from './billing.service.ts'
+import { verifyWebhookSignature } from './midtrans.ts'
 
 const userId = '11111111-2222-3333-4444-555555555555'
 const orderId = `sb-pro-${userId.replaceAll('-', '')}-ab12`

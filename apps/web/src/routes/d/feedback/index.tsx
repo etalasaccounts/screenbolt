@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { FeedbackBoard } from '#/features/website-feedback/team/board/feedback-board'
-import { commentsQuery } from '#/features/website-feedback/team/use-comments'
-import { websitesQuery } from '#/features/website-feedback/team/use-websites'
-import { preloadQueries } from '#/shared/http/query-config'
+import { FeedbackBoard } from '#/features/website-feedback/team/board/feedback-board.tsx'
+import { commentsQuery } from '#/features/website-feedback/team/use-comments.ts'
+import { websitesQuery } from '#/features/website-feedback/team/use-websites.ts'
+import { preloadQueries } from '#/shared/http/query-config.ts'
 
 export const Route = createFileRoute('/d/feedback/')({
   validateSearch: z.object({ website: z.string().optional(), person: z.string().optional() }),

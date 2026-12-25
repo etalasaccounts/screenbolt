@@ -1,16 +1,16 @@
 import { useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import { apiPut } from '#/shared/http/api-fetch'
-import { Button } from '#/shared/ui/button'
-import { Notice } from '#/shared/ui/notice'
-import { Spinner } from '#/shared/ui/spinner'
-import { Switch } from '#/shared/ui/switch'
-import { LockIcon } from '../icons'
-import { CopyButton } from './copy-button'
-import { Digits } from './digits'
-import { watchUrl } from './share-links'
-import { ShareRow } from './share-row'
+import { apiPut } from '#/shared/http/api-fetch.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { Spinner } from '#/shared/ui/spinner.tsx'
+import { Switch } from '#/shared/ui/switch.tsx'
+import { LockIcon } from '../icons.tsx'
+import { CopyButton } from './copy-button.tsx'
+import { Digits } from './digits.tsx'
+import { watchUrl } from './share-links.ts'
+import { ShareRow } from './share-row.tsx'
 
 interface PinRowProps {
   videoId: string

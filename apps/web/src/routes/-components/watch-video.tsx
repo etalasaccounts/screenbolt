@@ -1,26 +1,26 @@
 import { Link } from '@tanstack/react-router'
 import { lazy, Suspense, useRef, useState } from 'react'
-import { VisitorFrame } from '#/features/site-layout/visitor-frame'
-import { AgainIcon, BackIcon, CommentIcon, ShareIcon } from '#/features/videos/icons'
-import { CopyButton } from '#/features/videos/sharing/copy-button'
-import { watchUrl } from '#/features/videos/sharing/share-links'
-import { ThumbnailBackfill } from '#/features/videos/upload/thumbnail-backfill'
-import type { SerializedComment } from '#/features/videos/watching/comments/comment-item'
-import { CommentSection } from '#/features/videos/watching/comments/comment-section'
-import { VideoPlayer } from '#/features/videos/watching/player/video-player'
-import { VideoTitle } from '#/features/videos/watching/video-title'
-import { ViewTracker } from '#/features/videos/watching/view-tracker'
-import { WatchEvent } from '#/features/videos/watching/watch-event'
-import { formatShortDate } from '#/shared/format'
-import { Avatar } from '#/shared/ui/avatar'
-import { Button } from '#/shared/ui/button'
-import { LinkIcon } from '#/shared/ui/icons'
-import { AppShell } from './app-shell'
-import type { Shell } from './shell-query'
+import { VisitorFrame } from '#/features/site-layout/visitor-frame.tsx'
+import { AgainIcon, BackIcon, CommentIcon, ShareIcon } from '#/features/videos/icons.tsx'
+import { CopyButton } from '#/features/videos/sharing/copy-button.tsx'
+import { watchUrl } from '#/features/videos/sharing/share-links.ts'
+import { ThumbnailBackfill } from '#/features/videos/upload/thumbnail-backfill.tsx'
+import type { SerializedComment } from '#/features/videos/watching/comments/comment-item.tsx'
+import { CommentSection } from '#/features/videos/watching/comments/comment-section.tsx'
+import { VideoPlayer } from '#/features/videos/watching/player/video-player.tsx'
+import { VideoTitle } from '#/features/videos/watching/video-title.tsx'
+import { ViewTracker } from '#/features/videos/watching/view-tracker.tsx'
+import { WatchEvent } from '#/features/videos/watching/watch-event.tsx'
+import { formatShortDate } from '#/shared/format.ts'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { Button } from '#/shared/ui/button.tsx'
+import { LinkIcon } from '#/shared/ui/icons.tsx'
+import { AppShell } from './app-shell.tsx'
+import type { Shell } from './shell-query.ts'
 
 // Most people come to watch, so the dialog loads when someone opens it.
 const ShareDialog = lazy(async () => {
-  const { ShareDialog: Dialog } = await import('#/features/videos/sharing/share-dialog')
+  const { ShareDialog: Dialog } = await import('#/features/videos/sharing/share-dialog.tsx')
   return { default: Dialog }
 })
 

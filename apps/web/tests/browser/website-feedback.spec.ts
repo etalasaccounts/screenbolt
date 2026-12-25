@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { signUp } from './sign-up'
+import { signUp } from './sign-up.ts'
 
 const SITE = 'http://harborandpine.example'
 /** A browser does not let a public website load a script from localhost, so our own server gets a public name. */

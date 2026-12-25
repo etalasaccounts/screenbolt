@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { makeSendAddresses } from './send-targets'
+import { makeSendAddresses } from './send-targets.ts'
 
 const LINK = 'https://screenbolt.com/d/feedback/c1'
 const comment = {

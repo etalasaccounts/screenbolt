@@ -1,6 +1,6 @@
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
-import * as schema from './schema'
+import * as schema from './schema.ts'
 
 /**
  * Normalize the Neon connection string for drivers that don't understand

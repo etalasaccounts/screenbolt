@@ -1,6 +1,6 @@
-import { button, countOf, make } from './dom'
-import { type IconName, icon } from './icons'
-import type { Point } from './store'
+import { button, countOf, make } from './dom.ts'
+import { type IconName, icon } from './icons.ts'
+import type { Point } from './store.ts'
 
 export type Tool = 'comment' | 'draw' | 'blur' | 'links'
 

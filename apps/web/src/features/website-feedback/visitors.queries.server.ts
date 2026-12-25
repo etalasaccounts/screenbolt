@@ -1,8 +1,8 @@
 import { and, desc, eq } from 'drizzle-orm'
 
-import { db } from '#/shared/db/client'
-import { firstRow } from '#/shared/db/first-row'
-import { feedbackComments, feedbackVisitors } from '#/shared/db/schema'
+import { db } from '#/shared/db/client.ts'
+import { firstRow } from '#/shared/db/first-row.ts'
+import { feedbackComments, feedbackVisitors } from '#/shared/db/schema.ts'
 
 /** Far more than one person writes about one website. */
 const MAX_OWN_COMMENTS = 200

@@ -7,10 +7,10 @@
 
 import { randomBytes } from 'node:crypto'
 import { and, desc, eq, gt } from 'drizzle-orm'
-import { db } from '#/shared/db/client'
-import { firstRow } from '#/shared/db/first-row'
-import type { WorkspaceInvite } from '#/shared/db/schema'
-import { users, workspaceInvites, workspaces } from '#/shared/db/schema'
+import { db } from '#/shared/db/client.ts'
+import { firstRow } from '#/shared/db/first-row.ts'
+import type { WorkspaceInvite } from '#/shared/db/schema.ts'
+import { users, workspaceInvites, workspaces } from '#/shared/db/schema.ts'
 
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 

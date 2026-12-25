@@ -1,10 +1,10 @@
 import { Icon } from '@iconify/react'
 import { Link } from '@tanstack/react-router'
 
-import { Reveal } from '#/shared/ui/reveal'
-import { ArticleSidebar } from './article-sidebar'
-import type { BlogContentBlock, BlogPost, BlogPostSummary } from './blog'
-import { formatPostDate } from './format-post-date'
+import { Reveal } from '#/shared/ui/reveal.tsx'
+import { ArticleSidebar } from './article-sidebar.tsx'
+import type { BlogContentBlock, BlogPost, BlogPostSummary } from './blog.ts'
+import { formatPostDate } from './format-post-date.ts'
 
 /** Stable anchor id from a heading's text — shared by the headings and the TOC. */
 function slugify(text: string): string {

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { canOpenVideo, pinCookieName, pinCookieValue } from './video-access'
+import { canOpenVideo, pinCookieName, pinCookieValue } from './video-access.ts'
 
 const video = { id: 'v-1', userId: 'owner', pin: '123456', pinEnabled: true }
 const noCookie = () => undefined

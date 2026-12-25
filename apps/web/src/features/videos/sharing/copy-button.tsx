@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react'
 
-import { Button } from '#/shared/ui/button'
-import { CheckIcon } from '#/shared/ui/icons'
+import { Button } from '#/shared/ui/button.tsx'
+import { CheckIcon } from '#/shared/ui/icons.tsx'
 
 type ButtonProps = Pick<Parameters<typeof Button>[0], 'tone' | 'size' | 'className'>
 

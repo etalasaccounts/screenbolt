@@ -1,5 +1,5 @@
-import type { Connection, SentComment } from './api'
-import { repliesPanel, threadPanel } from './panels'
+import type { Connection, SentComment } from './api.ts'
+import { repliesPanel, threadPanel } from './panels.ts'
 
 interface Setup {
   api: Connection

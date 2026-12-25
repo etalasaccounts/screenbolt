@@ -1,7 +1,11 @@
 import { randomUUID } from 'node:crypto'
 
-import { ValidationError } from '#/shared/http/errors'
-import { PART_TRANSFER_TIMEOUT_MS, VENDOR_CALL_TIMEOUT_MS, VIDEO_TRANSFER_TIMEOUT_MS } from '#/shared/http/time-limits'
+import { ValidationError } from '#/shared/http/errors.ts'
+import {
+  PART_TRANSFER_TIMEOUT_MS,
+  VENDOR_CALL_TIMEOUT_MS,
+  VIDEO_TRANSFER_TIMEOUT_MS,
+} from '#/shared/http/time-limits.ts'
 
 /**
  * Bunny CDN (Edge Storage) client. Bunny's Storage API is a plain PUT/GET/

@@ -1,29 +1,29 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { findUserById } from '#/shared/db/users.queries.server'
-import { ValidationError } from '#/shared/http/errors'
-import { CloudOAuthService } from './cloud-oauth.service'
+import { findUserById } from '#/shared/db/users.queries.server.ts'
+import { ValidationError } from '#/shared/http/errors.ts'
+import { CloudOAuthService } from './cloud-oauth.service.ts'
 import {
   clearDropboxTokens,
   clearGoogleTokens,
   updateDropboxTokens,
   updateGoogleTokens,
-} from './cloud-tokens.queries.server'
-import { exchangeDropboxCode } from './dropbox'
-import { exchangeGoogleDriveCode } from './google-drive'
+} from './cloud-tokens.queries.server.ts'
+import { exchangeDropboxCode } from './dropbox.ts'
+import { exchangeGoogleDriveCode } from './google-drive.ts'
 
-vi.mock('#/shared/db/users.queries.server', () => ({ findUserById: vi.fn() }))
-vi.mock('./cloud-tokens.queries.server', () => ({
+vi.mock('#/shared/db/users.queries.server.ts', () => ({ findUserById: vi.fn() }))
+vi.mock('./cloud-tokens.queries.server.ts', () => ({
   updateGoogleTokens: vi.fn(),
   clearGoogleTokens: vi.fn(),
   updateDropboxTokens: vi.fn(),
   clearDropboxTokens: vi.fn(),
 }))
-vi.mock('./google-drive', () => ({
+vi.mock('./google-drive.ts', () => ({
   generateGoogleDriveAuthUrl: vi.fn(),
   exchangeGoogleDriveCode: vi.fn(),
   isDriveConfigured: vi.fn(() => true),
 }))
-vi.mock('./dropbox', () => ({
+vi.mock('./dropbox.ts', () => ({
   generateDropboxAuthUrl: vi.fn(),
   exchangeDropboxCode: vi.fn(),
   isDropboxConfigured: vi.fn(() => true),

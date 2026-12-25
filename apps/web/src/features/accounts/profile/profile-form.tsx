@@ -2,10 +2,10 @@ import { useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useState } from 'react'
 import { toast } from 'sonner'
 
-import { apiPatch } from '#/shared/http/api-fetch'
-import { Button } from '#/shared/ui/button'
-import { Notice } from '#/shared/ui/notice'
-import { TextField } from '#/shared/ui/text-field'
+import { apiPatch } from '#/shared/http/api-fetch.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { TextField } from '#/shared/ui/text-field.tsx'
 
 export function ProfileForm({ initialName, email }: { initialName: string; email: string }) {
   const queryClient = useQueryClient()

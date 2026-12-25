@@ -1,8 +1,8 @@
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-import { apiFetch, apiPatch } from '#/shared/http/api-fetch'
-import type { Website, WebsiteChanges } from '../types'
+import { apiFetch, apiPatch } from '#/shared/http/api-fetch.ts'
+import type { Website, WebsiteChanges } from '../types.ts'
 
 export interface TeamMember {
   id: string

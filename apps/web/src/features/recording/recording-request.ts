@@ -1,4 +1,4 @@
-import type { UnsavedRecording } from './saving/unsaved-recordings'
+import type { UnsavedRecording } from './saving/unsaved-recordings.ts'
 
 /** What the plan allows, and how much of it is used. Null is without a limit. */
 export interface RecordingUsage {

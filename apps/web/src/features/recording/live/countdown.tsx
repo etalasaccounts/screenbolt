@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { Button } from '#/shared/ui/button'
+import { Button } from '#/shared/ui/button.tsx'
 
 /** Gives the person three seconds to get ready. */
 export function Countdown({ onDone, onCancel }: { onDone: () => void; onCancel: () => void }) {

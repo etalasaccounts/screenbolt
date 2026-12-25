@@ -2,8 +2,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { createContext, type ReactNode, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { captureThumbnail } from '#/shared/upload/capture-thumbnail'
-import { uploadVideo } from '#/shared/upload/chunked-upload'
+import { captureThumbnail } from '#/shared/upload/capture-thumbnail.ts'
+import { uploadVideo } from '#/shared/upload/chunked-upload.ts'
 
 export interface Upload {
   id: string

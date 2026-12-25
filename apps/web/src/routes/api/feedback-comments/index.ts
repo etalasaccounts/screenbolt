@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
-import { CommentService } from '#/features/website-feedback/comment.service'
-import { newCommentSchema, readCommentForm } from '#/features/website-feedback/comment-form'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session.ts'
+import { CommentService } from '#/features/website-feedback/comment.service.ts'
+import { newCommentSchema, readCommentForm } from '#/features/website-feedback/comment-form.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const filterSchema = z.object({
   status: z.enum(['new', 'doing', 'done']).optional(),

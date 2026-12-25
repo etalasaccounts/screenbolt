@@ -1,6 +1,6 @@
-import { getDropboxAccessToken, getGoogleAccessToken } from './cloud-tokens.queries.server'
-import { isDropboxConfigured } from './dropbox'
-import { isDriveConfigured } from './google-drive'
+import { getDropboxAccessToken, getGoogleAccessToken } from './cloud-tokens.queries.server.ts'
+import { isDropboxConfigured } from './dropbox.ts'
+import { isDriveConfigured } from './google-drive.ts'
 
 export interface CloudConfig {
   drive: { configured: boolean; connected: boolean }

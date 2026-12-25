@@ -1,11 +1,11 @@
 import * as AlertDialog from '@radix-ui/react-alert-dialog'
 import { Link } from '@tanstack/react-router'
 
-import { Button, buttonStyle } from '#/shared/ui/button'
-import { DialogPanel, DialogText, DialogTitle } from '#/shared/ui/dialog-panel'
-import { Spinner } from '#/shared/ui/spinner'
-import { planOffers } from '../plan-offers'
-import type { Checkout } from './use-checkout'
+import { Button, buttonStyle } from '#/shared/ui/button.tsx'
+import { DialogPanel, DialogText, DialogTitle } from '#/shared/ui/dialog-panel.tsx'
+import { Spinner } from '#/shared/ui/spinner.tsx'
+import { planOffers } from '../plan-offers.ts'
+import type { Checkout } from './use-checkout.ts'
 
 interface CheckoutDialogProps {
   checkout: Checkout | null

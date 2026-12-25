@@ -1,11 +1,11 @@
 import { sql } from 'drizzle-orm'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { addAttempt, removeAttempt } from '#/shared/db/attempts.queries.server'
-import { db } from '#/shared/db/client'
-import { comments, videoViews } from '#/shared/db/schema'
-import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records'
-import { createComment, deleteOwnComment } from './comments.queries.server'
+import { addAttempt, removeAttempt } from '#/shared/db/attempts.queries.server.ts'
+import { db } from '#/shared/db/client.ts'
+import { comments, videoViews } from '#/shared/db/schema.ts'
+import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records.ts'
+import { createComment, deleteOwnComment } from './comments.queries.server.ts'
 import {
   countVideos,
   createVideo,
@@ -19,7 +19,7 @@ import {
   updateVideo,
   updateVideoPin,
   updateVideoTitle,
-} from './videos.queries.server'
+} from './videos.queries.server.ts'
 
 beforeEach(emptyDatabase)
 

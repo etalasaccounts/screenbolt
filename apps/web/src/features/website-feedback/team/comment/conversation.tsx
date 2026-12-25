@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
 
-import { formatDuration } from '#/shared/format'
-import { Avatar } from '#/shared/ui/avatar'
-import { PlayIcon, RecordIcon } from '#/shared/ui/icons'
-import { Notice } from '#/shared/ui/notice'
-import type { FeedbackComment, FeedbackReply } from '../../types'
-import { firstName, formatWhen } from '../format'
+import { formatDuration } from '#/shared/format.ts'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { PlayIcon, RecordIcon } from '#/shared/ui/icons.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import type { FeedbackComment, FeedbackReply } from '../../types.ts'
+import { firstName, formatWhen } from '../format.ts'
 
 interface ConversationProps {
   comment: FeedbackComment

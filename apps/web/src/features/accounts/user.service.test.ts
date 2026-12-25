@@ -5,19 +5,19 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ValidationError } from '#/shared/http/errors'
+import { ValidationError } from '#/shared/http/errors.ts'
 
 // Mock the database module
-vi.mock('#/shared/db/users.queries.server', () => ({
+vi.mock('#/shared/db/users.queries.server.ts', () => ({
   findUserById: vi.fn(),
 }))
-vi.mock('./users.queries.server', () => ({
+vi.mock('./users.queries.server.ts', () => ({
   updateUserProfile: vi.fn(),
 }))
 
-import { findUserById } from '#/shared/db/users.queries.server'
-import { UserService } from './user.service'
-import { updateUserProfile } from './users.queries.server'
+import { findUserById } from '#/shared/db/users.queries.server.ts'
+import { UserService } from './user.service.ts'
+import { updateUserProfile } from './users.queries.server.ts'
 
 const mockFindUserById = vi.mocked(findUserById)
 const mockUpdateUserProfile = vi.mocked(updateUserProfile)

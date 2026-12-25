@@ -1,19 +1,19 @@
-import { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server'
+import { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server.ts'
 import {
   createDeviceToken,
   generatePairingCode,
   listDeviceTokens,
   moveDeviceToken,
   revokeDeviceToken,
-} from '#/shared/db/device-tokens.queries.server'
-import { NotFoundError } from '#/shared/http/errors'
+} from '#/shared/db/device-tokens.queries.server.ts'
+import { NotFoundError } from '#/shared/http/errors.ts'
 import {
   approvePairingRequest,
   attachTokenToPairing,
   createPairingRequest,
   getPairingRequest,
   takePairingToken,
-} from './pairing.queries.server'
+} from './pairing.queries.server.ts'
 
 export interface DeviceTokenData {
   id: string

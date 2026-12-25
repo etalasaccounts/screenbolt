@@ -1,9 +1,9 @@
-import { connect, type Visit } from './api'
-import { FeedbackApp } from './app'
-import { dialog } from './cards'
-import { make } from './dom'
-import { openMemory } from './store'
-import { STYLES } from './styles'
+import { connect, type Visit } from './api.ts'
+import { FeedbackApp } from './app.ts'
+import { dialog } from './cards.ts'
+import { make } from './dom.ts'
+import { openMemory } from './store.ts'
+import { STYLES } from './styles.ts'
 
 /**
  * Runs on the websites of clients, from one line of code:

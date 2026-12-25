@@ -1,9 +1,9 @@
 import { createContext, lazy, type ReactNode, Suspense, useContext, useMemo, useState } from 'react'
 
-import type { RecordingRequest } from './recording-request'
+import type { RecordingRequest } from './recording-request.ts'
 
 // Loads when someone opens it. This provider is on every page, also for visitors.
-const RecorderFlow = lazy(() => import('./recorder-flow'))
+const RecorderFlow = lazy(() => import('./recorder-flow.tsx'))
 
 interface Recording {
   isOpen: boolean

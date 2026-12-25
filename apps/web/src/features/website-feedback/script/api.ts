@@ -1,4 +1,4 @@
-import type { Draft } from './store'
+import type { Draft } from './store.ts'
 
 export interface SentComment {
   id: string

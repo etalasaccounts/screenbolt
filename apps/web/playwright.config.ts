@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { databaseUrl } from './tests/database-setup'
+import { databaseUrl } from './tests/database-setup.ts'
 
 const port = 3100
 const baseURL = `http://localhost:${port}`

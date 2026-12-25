@@ -7,23 +7,23 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the database and integration modules
-vi.mock('./cloud-tokens.queries.server', () => ({
+vi.mock('./cloud-tokens.queries.server.ts', () => ({
   getGoogleAccessToken: vi.fn(),
   getDropboxAccessToken: vi.fn(),
 }))
 
-vi.mock('./google-drive', () => ({
+vi.mock('./google-drive.ts', () => ({
   isDriveConfigured: vi.fn(),
 }))
 
-vi.mock('./dropbox', () => ({
+vi.mock('./dropbox.ts', () => ({
   isDropboxConfigured: vi.fn(),
 }))
 
-import { CloudService } from './cloud.service'
-import { getDropboxAccessToken, getGoogleAccessToken } from './cloud-tokens.queries.server'
-import { isDropboxConfigured } from './dropbox'
-import { isDriveConfigured } from './google-drive'
+import { CloudService } from './cloud.service.ts'
+import { getDropboxAccessToken, getGoogleAccessToken } from './cloud-tokens.queries.server.ts'
+import { isDropboxConfigured } from './dropbox.ts'
+import { isDriveConfigured } from './google-drive.ts'
 
 const mockGetGoogleAccessToken = vi.mocked(getGoogleAccessToken)
 const mockGetDropboxAccessToken = vi.mocked(getDropboxAccessToken)

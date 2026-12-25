@@ -1,4 +1,4 @@
-import { getUserInitials } from '#/shared/format'
+import { getUserInitials } from '#/shared/format.ts'
 
 const tones = { cobalt: 'bg-cobalt text-white', sky: 'bg-sky text-ink', leaf: 'bg-[#dff3cf] text-ink' }
 

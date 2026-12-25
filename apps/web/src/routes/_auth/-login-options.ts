@@ -2,8 +2,8 @@ import { redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
-import { getSession } from '#/features/accounts/auth'
-import { safeCallbackUrl } from '#/features/accounts/callback-url'
+import { getSession } from '#/features/accounts/auth.ts'
+import { safeCallbackUrl } from '#/features/accounts/callback-url.ts'
 
 export const authSearchSchema = z.object({
   callbackUrl: z.string().optional(),

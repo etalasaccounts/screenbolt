@@ -2,15 +2,15 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
-import { signOut } from '#/features/accounts/auth-client'
-import { getCurrentUser } from '#/features/accounts/session'
-import { ConnectCard, type ConnectState } from '#/features/devices/connect-card'
-import { DeviceService } from '#/features/devices/device.service'
-import { WorkspaceService } from '#/features/workspaces/workspace.service'
-import { pageHead } from '#/shared/config/page-head'
-import { Avatar } from '#/shared/ui/avatar'
+import { signOut } from '#/features/accounts/auth-client.ts'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { ConnectCard, type ConnectState } from '#/features/devices/connect-card.tsx'
+import { DeviceService } from '#/features/devices/device.service.ts'
+import { WorkspaceService } from '#/features/workspaces/workspace.service.ts'
+import { pageHead } from '#/shared/config/page-head.ts'
+import { Avatar } from '#/shared/ui/avatar.tsx'
 import shore from '#/shared/ui/images/shore.jpg?w=960;1800&format=avif;webp&as=picture'
-import { PhotoPage } from '#/shared/ui/photo-page'
+import { PhotoPage } from '#/shared/ui/photo-page.tsx'
 
 const searchSchema = z.object({ code: z.string().optional() })
 

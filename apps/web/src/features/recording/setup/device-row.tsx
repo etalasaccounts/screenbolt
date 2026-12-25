@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
-import { Switch } from '#/shared/ui/switch'
-import { ChevronDownIcon } from '../icons'
-import type { DeviceControl } from './use-device'
+import { Switch } from '#/shared/ui/switch.tsx'
+import { ChevronDownIcon } from '../icons.tsx'
+import type { DeviceControl } from './use-device.ts'
 
 interface DeviceRowProps {
   /** "Camera" or "Microphone". */

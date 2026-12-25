@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server'
-import { addUser, emptyDatabase } from '#/shared/db/test-records'
-import { findUserById } from '#/shared/db/users.queries.server'
+import { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server.ts'
+import { addUser, emptyDatabase } from '#/shared/db/test-records.ts'
+import { findUserById } from '#/shared/db/users.queries.server.ts'
 import {
   createUserWithPassword,
   createUserWithWorkspace,
@@ -10,7 +10,7 @@ import {
   getUserByEmail,
   getUserById,
   updateUserProfile,
-} from './users.queries.server'
+} from './users.queries.server.ts'
 
 beforeEach(emptyDatabase)
 

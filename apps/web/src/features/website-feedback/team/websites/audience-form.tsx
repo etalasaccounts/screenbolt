@@ -1,9 +1,9 @@
-import { Button } from '#/shared/ui/button'
-import { LinkIcon } from '#/shared/ui/icons'
-import type { Website } from '../../types'
-import { useWebsiteActions } from '../use-websites'
-import { copyText } from './copy-text'
-import { makeClientLink } from './embed-code'
+import { Button } from '#/shared/ui/button.tsx'
+import { LinkIcon } from '#/shared/ui/icons.tsx'
+import type { Website } from '../../types.ts'
+import { useWebsiteActions } from '../use-websites.ts'
+import { copyText } from './copy-text.ts'
+import { makeClientLink } from './embed-code.ts'
 
 const choices = [
   { value: 'everyone', title: 'Everyone who opens the website', text: 'Best for a staging site.' },

@@ -1,8 +1,8 @@
 import { and, eq, gt, lt, or } from 'drizzle-orm'
-import { db } from './client'
-import { firstRow } from './first-row'
-import type { Subscription } from './schema'
-import { paidOrders, subscriptions } from './schema'
+import { db } from './client.ts'
+import { firstRow } from './first-row.ts'
+import type { Subscription } from './schema.ts'
+import { paidOrders, subscriptions } from './schema.ts'
 
 export type UpsertSubscriptionData = {
   userId: string

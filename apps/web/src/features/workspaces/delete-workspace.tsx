@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { apiFetch } from '#/shared/http/api-fetch'
-import { Button } from '#/shared/ui/button'
-import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
-import { countOf } from './count-of'
+import { apiFetch } from '#/shared/http/api-fetch.ts'
+import { Button } from '#/shared/ui/button.tsx'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
+import { countOf } from './count-of.ts'
 
 interface DeleteWorkspaceProps {
   workspace: { id: string; name: string; videoCount: number }

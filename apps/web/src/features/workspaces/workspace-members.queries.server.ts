@@ -3,10 +3,10 @@
  */
 
 import { and, asc, eq, sql } from 'drizzle-orm'
-import { db } from '#/shared/db/client'
-import { users, workspaceMembers } from '#/shared/db/schema'
+import { db } from '#/shared/db/client.ts'
+import { users, workspaceMembers } from '#/shared/db/schema.ts'
 
-export { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server'
+export { isWorkspaceMember } from '#/shared/db/active-workspace.queries.server.ts'
 
 export async function addWorkspaceMember(workspaceId: string, userId: string, role: 'owner' | 'member'): Promise<void> {
   await db.insert(workspaceMembers).values({ workspaceId, userId, role }).onConflictDoNothing()

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isReminderDue } from './ending-soon'
+import { isReminderDue } from './ending-soon.tsx'
 
 describe('isReminderDue', () => {
   const now = new Date('2027-01-20T10:00:00Z')

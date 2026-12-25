@@ -2,8 +2,8 @@ import aiTeammates from './art/ai-teammates.svg'
 import etalas from './art/etalas.svg'
 import record from './art/record.svg'
 import websiteFeedback from './art/website-feedback.svg'
-import { Enter } from './enter'
-import { CONTAINER, ComingSoon, Heading } from './parts'
+import { Enter } from './enter.tsx'
+import { CONTAINER, ComingSoon, Heading } from './parts.tsx'
 
 const FEATURES = [
   { href: '#record', art: record, title: 'Record your screen', text: 'Talk it through on video.', isComingSoon: false },

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 
-import { formatShortDate } from '#/shared/format'
-import { Avatar } from '#/shared/ui/avatar'
-import { Button } from '#/shared/ui/button'
-import { Notice } from '#/shared/ui/notice'
-import { CommentForm } from './comment-form'
+import { formatShortDate } from '#/shared/format.ts'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { Button } from '#/shared/ui/button.tsx'
+import { Notice } from '#/shared/ui/notice.tsx'
+import { CommentForm } from './comment-form.tsx'
 
 export interface SerializedComment {
   id: string

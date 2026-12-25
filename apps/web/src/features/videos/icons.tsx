@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react'
 
-import { Icon } from '#/shared/ui/icons'
+import { Icon } from '#/shared/ui/icons.tsx'
 
 export function BackIcon(props: SVGProps<SVGSVGElement>) {
   return (

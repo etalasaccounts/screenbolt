@@ -1,7 +1,7 @@
 import { and, eq, gt, lt } from 'drizzle-orm'
 
-import { db } from './client'
-import { verificationTokens } from './schema'
+import { db } from './client.ts'
+import { verificationTokens } from './schema.ts'
 
 /**
  * Counts attempts, to stop someone who tries too often. They live in the table

@@ -1,8 +1,8 @@
 import dropboxLogo from '#/shared/ui/art/dropbox.svg'
 import driveLogo from '#/shared/ui/art/google-drive.svg'
-import { Button } from '#/shared/ui/button'
-import { DotsIcon, LinkIcon, PenIcon, TrashIcon } from '#/shared/ui/icons'
-import { MenuItem, MenuPanel, useMenu } from '#/shared/ui/menu'
+import { Button } from '#/shared/ui/button.tsx'
+import { DotsIcon, LinkIcon, PenIcon, TrashIcon } from '#/shared/ui/icons.tsx'
+import { MenuItem, MenuPanel, useMenu } from '#/shared/ui/menu.tsx'
 
 interface VideoMenuProps {
   title: string

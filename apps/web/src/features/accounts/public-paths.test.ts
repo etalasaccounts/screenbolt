@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isPublicPath } from './public-paths'
+import { isPublicPath } from './public-paths.ts'
 
 describe('isPublicPath', () => {
   it.each([

@@ -1,4 +1,4 @@
-import type { Area, Point } from './store'
+import type { Area, Point } from './store.ts'
 
 export interface Marks {
   /** Lines that the visitor drew, on the page. */

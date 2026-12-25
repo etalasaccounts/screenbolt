@@ -1,8 +1,8 @@
 import { and, asc, count, desc, eq, inArray, isNull, lt, ne, or, sql } from 'drizzle-orm'
 
-import { db } from '#/shared/db/client'
-import { firstRow } from '#/shared/db/first-row'
-import { feedbackComments, users, websites, workspaceMembers, workspaces } from '#/shared/db/schema'
+import { db } from '#/shared/db/client.ts'
+import { firstRow } from '#/shared/db/first-row.ts'
+import { feedbackComments, users, websites, workspaceMembers, workspaces } from '#/shared/db/schema.ts'
 
 /** Far more than a workspace has. It keeps the list from growing without end. */
 const MAX_WEBSITES = 200

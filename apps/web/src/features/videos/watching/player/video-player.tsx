@@ -1,9 +1,9 @@
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 
-import { PlayIcon } from '#/shared/ui/icons'
-import { PlayerControls } from './player-controls'
-import { FailedOverlay, PlayerOverlay, WaitingOverlay } from './player-overlay'
-import { usePlayback } from './use-playback'
+import { PlayIcon } from '#/shared/ui/icons.tsx'
+import { PlayerControls } from './player-controls.tsx'
+import { FailedOverlay, PlayerOverlay, WaitingOverlay } from './player-overlay.tsx'
+import { usePlayback } from './use-playback.ts'
 
 /** A video that was just uploaded may take a while before it plays. */
 const PROCESSING_TIME = 15 * 60 * 1000

@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-import { AuthService } from '#/features/accounts/auth.service'
-import { getCurrentUser } from '#/features/accounts/session'
-import { fail, handleApiError, ok } from '#/shared/http/api-response'
-import { methodNotAllowed } from '#/shared/http/method-not-allowed'
+import { AuthService } from '#/features/accounts/auth.service.ts'
+import { getCurrentUser } from '#/features/accounts/session.ts'
+import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const passwordSchema = z.object({ currentPassword: z.string(), newPassword: z.string().min(8).max(200) })
 

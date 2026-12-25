@@ -1,6 +1,6 @@
-import { Enter } from './enter'
-import { ExpandIcon } from './icons'
-import { Heading } from './parts'
+import { Enter } from './enter.tsx'
+import { ExpandIcon } from './icons.tsx'
+import { Heading } from './parts.tsx'
 
 const QUESTIONS = [
   {

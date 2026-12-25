@@ -1,10 +1,10 @@
 import { type FormEvent, useState } from 'react'
 
-import { Avatar } from '#/shared/ui/avatar'
-import { Button } from '#/shared/ui/button'
-import { CheckIcon, PlusIcon, UpDownIcon } from '#/shared/ui/icons'
-import { MenuItem, MenuPanel, useMenu } from '#/shared/ui/menu'
-import { TextField } from '#/shared/ui/text-field'
+import { Avatar } from '#/shared/ui/avatar.tsx'
+import { Button } from '#/shared/ui/button.tsx'
+import { CheckIcon, PlusIcon, UpDownIcon } from '#/shared/ui/icons.tsx'
+import { MenuItem, MenuPanel, useMenu } from '#/shared/ui/menu.tsx'
+import { TextField } from '#/shared/ui/text-field.tsx'
 
 interface Workspace {
   id: string
