@@ -19,7 +19,7 @@ We tried four libraries on four pages: a plain page, one with a strict policy, o
 
 ## Decision
 
-`public/feedback.js` is one script without a framework. It loads `public/feedback-capture.js`, which holds html2canvas-pro, when the client places the first comment. `scripts/build-feedback.mjs` builds both.
+`/feedback.js` is one script without a framework. It loads `/feedback-capture.js`, which holds html2canvas-pro, when the client places the first comment. `scripts/build-feedback.mjs` builds both into `public`, which git ignores.
 
 A comment is saved without its screenshot when the screenshot fails.
 
