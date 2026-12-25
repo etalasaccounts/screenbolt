@@ -24,6 +24,8 @@ const EDITOR_PACKAGES = [
   'webm-duration-fix',
 ]
 
+const FOR_OTHER_SITES = { 'access-control-allow-origin': '*', 'cross-origin-resource-policy': 'cross-origin' }
+
 /** packages/editor writes JSX in .js files, which Vite reads as plain JavaScript. */
 const editorJsx: Plugin = {
   name: 'screenbolt:editor-jsx',
@@ -80,6 +82,10 @@ export default defineConfig({
             'permissions-policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=()',
           },
         },
+        // Websites of clients load these. A module and a font need permission for that.
+        '/feedback.js': { headers: FOR_OTHER_SITES },
+        '/feedback-capture.js': { headers: FOR_OTHER_SITES },
+        '/feedback-fonts/**': { headers: FOR_OTHER_SITES },
         '/embed/**': { headers: { 'content-security-policy': 'frame-ancestors *' } },
       },
       vercel: {

@@ -109,6 +109,31 @@ const EXEMPT = {
     reason:
       'Public endpoint: PIN verification for protected videos. No user session required — any viewer with the correct PIN may verify.',
   },
+  'src/routes/api/feedback/$code/visit.ts': {
+    rules: ['auth'],
+    reason:
+      "Public endpoint: the script on a client's website asks whether to show the button. It returns only names that the button shows.",
+  },
+  'src/routes/api/feedback/$code/comments/index.ts': {
+    rules: ['auth'],
+    reason:
+      'Public endpoint: clients comment on their website without an account. A secret token in their browser stands for them, and VisitorService checks it.',
+  },
+  'src/routes/api/feedback/$code/comments/$id/replies.ts': {
+    rules: ['auth'],
+    reason:
+      'Public endpoint: clients comment on their website without an account. A secret token in their browser stands for them, and VisitorService checks it.',
+  },
+  'src/routes/api/feedback/$code/comments/$id/answer.ts': {
+    rules: ['auth'],
+    reason:
+      'Public endpoint: clients comment on their website without an account. A secret token in their browser stands for them, and VisitorService checks it.',
+  },
+  'src/routes/api/feedback/$code/comments/$id/seen.ts': {
+    rules: ['auth'],
+    reason:
+      'Public endpoint: clients comment on their website without an account. A secret token in their browser stands for them, and VisitorService checks it.',
+  },
   'src/routes/api/billing/webhook.ts': {
     rules: ['auth'],
     reason:

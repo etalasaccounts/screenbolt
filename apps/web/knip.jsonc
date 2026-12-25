@@ -1,6 +1,11 @@
 {
   "$schema": "./node_modules/knip/schema-jsonc.json",
-  "entry": ["src/routes/**/*.{ts,tsx}", "scripts/*.mjs", "drizzle.config.ts"],
+  "entry": [
+    "src/routes/**/*.{ts,tsx}",
+    "scripts/*.mjs",
+    "drizzle.config.ts",
+    "src/features/website-feedback/script/{main,capture}.ts"
+  ],
   "project": ["src/**/*.{ts,tsx}", "scripts/*.mjs"],
   // Loading its config needs a database address.
   "drizzle": false,

@@ -9,11 +9,13 @@ import { WorkspaceSwitcher, type WorkspaceSwitcherProps } from './workspace-swit
 export interface SidebarProps extends WorkspaceSwitcherProps {
   user: { name: string; image: string | null }
   usage: PlanUsage
+  /** Comments from clients that nobody has looked at. */
+  newFeedback: number
   onSignOut: () => void
 }
 
 /** The column on the left of the app. A phone gets `MobileHeader` instead. */
-export function Sidebar({ user, usage, onSignOut, ...workspaces }: SidebarProps) {
+export function Sidebar({ user, usage, newFeedback, onSignOut, ...workspaces }: SidebarProps) {
   return (
     <aside className="sticky top-0 hidden h-dvh w-[248px] flex-none flex-col overflow-y-auto px-3.5 pt-[26px] pb-[18px] md:flex">
       <Link to="/d" className="flex px-4 pb-[22px]">
@@ -23,11 +25,11 @@ export function Sidebar({ user, usage, onSignOut, ...workspaces }: SidebarProps)
       <WorkspaceSwitcher {...workspaces} />
 
       <nav aria-label="Main" className="mt-3.5 flex flex-col gap-1">
-        {navigation.map(({ label, to, icon: Icon, activeIcon: ActiveIcon }) => (
+        {navigation.map(({ label, to, icon: Icon, activeIcon: ActiveIcon, hasSubpages }) => (
           <Link
             key={to}
             to={to}
-            activeOptions={{ exact: true }}
+            activeOptions={{ exact: !hasSubpages, includeSearch: false }}
             className="flex h-[46px] items-center gap-3 rounded-full px-4 text-base transition-colors"
             activeProps={{ className: 'bg-white text-ink' }}
             inactiveProps={{ className: 'text-ash hover:bg-mist hover:text-ink' }}
@@ -40,6 +42,12 @@ export function Sidebar({ user, usage, onSignOut, ...workspaces }: SidebarProps)
                   <Icon width={20} height={20} className="flex-none" />
                 )}
                 {label}
+                {to === '/d/feedback' && newFeedback > 0 && (
+                  <span className="bg-leaf text-ink ml-auto min-w-6 rounded-full px-[7px] py-[3px] text-center text-[13px] leading-[18px]">
+                    {newFeedback}
+                    <span className="sr-only"> new</span>
+                  </span>
+                )}
               </>
             )}
           </Link>

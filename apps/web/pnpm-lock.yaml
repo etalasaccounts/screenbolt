@@ -50,6 +50,9 @@ importers:
       gif.js:
         specifier: ^0.2.0
         version: 0.2.0
+      html2canvas-pro:
+        specifier: ^2.6.7
+        version: 2.6.7
       localforage:
         specifier: ^1.10.0
         version: 1.10.0
@@ -2350,6 +2353,9 @@ packages:
         optional: true
       ocache:
         optional: true
+
+  html2canvas-pro@2.6.7:
+    resolution: {integrity: sha512-LHMM2ScK3EM5ZAS+SiNBiWmXFWrHuySIeElt87pvJdvUn3VbG6WxptMxx435nbyZ50YrOPcSPAEb7uHMPwtu4g==}
 
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
@@ -4672,6 +4678,8 @@ snapshots:
     optionalDependencies:
       crossws: 0.4.17(srvx@1.0.10)
       ocache: 0.3.2
+
+  html2canvas-pro@2.6.7: {}
 
   ieee754@1.2.1: {}
 

@@ -10,9 +10,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 // Mock the database modules
 vi.mock('#/shared/db/device-tokens.queries.server', () => ({
   createDeviceToken: vi.fn(),
+  moveDeviceToken: vi.fn(async () => true),
   revokeDeviceToken: vi.fn(),
   listDeviceTokens: vi.fn(),
   generatePairingCode: vi.fn(() => 'CODE-123456'),
+}))
+
+vi.mock('#/shared/db/active-workspace.queries.server', () => ({
+  isWorkspaceMember: vi.fn(async (workspaceId: string) => workspaceId === 'mine'),
 }))
 
 vi.mock('./pairing.queries.server', () => ({
@@ -337,5 +342,12 @@ describe('DeviceService', () => {
 
       expect(result).toBeNull()
     })
+  })
+})
+
+describe('moveToWorkspace', () => {
+  it('refuses a workspace that the person is not in', async () => {
+    await expect(DeviceService.moveToWorkspace('sbt_1', 'user-1', 'other')).rejects.toMatchObject({ status: 404 })
+    await expect(DeviceService.moveToWorkspace('sbt_1', 'user-1', 'mine')).resolves.toBeUndefined()
   })
 })

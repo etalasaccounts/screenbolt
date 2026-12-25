@@ -663,10 +663,6 @@
     "message": "உங்கள் பதிவு தரத்தை உயர்த்த தயாரா?",
     "description": "Share modal title in sandbox editor page"
   },
-  "shareModalSandboxDescription": {
-    "message": "க்ளவுட் பகிர்வு, பூம், டெம்ப்ளேட்டுகள்... மற்றும் தனியொரு டெவலப்பரால் உருவாக்கப்பட்ட, தனியுரிமையை மதிக்கும் டூலை ஆதரிக்கவும் ❤️",
-    "description": "Share modal description in sandbox editor page"
-  },
   "shareModalSandboxButton": {
     "message": "Pro பற்றி மேலும் அறிக",
     "description": "Share modal email placeholder in sandbox editor page"
@@ -1169,10 +1165,6 @@
     "message": "🔓 கூடுதல் அம்சங்களைத் திறக்கவும்",
     "description": "Call to action button for the cloud storage feature in the welcome popup"
   },
-  "welcomePopupSupport": {
-    "message": "+ ஒரு தனி சுயாதீன படைப்பாளரின் வளர்ச்சிக்கு ஆதரவளியுங்கள்!",
-    "description": "Message for supporting the indie maker in the welcome popup"
-  },
   "accountSettingsOption": {
     "message": "கணக்கு அமைப்புகள்",
     "description": "Label for the account settings option in the popup"
@@ -1272,10 +1264,6 @@
   "welcomeProButton": {
     "message": "எடிட்டரைத் திறக்கவும்",
     "description": "Button to sign in to Screenbolt Pro"
-  },
-  "welcomeProSupport": {
-    "message": "ஒரு தனி சுயாதீன படைப்பாளரின் வளர்ச்சிக்கு ஆதரவளியுங்கள்",
-    "description": "Message for supporting the indie maker in the welcome Pro popup"
   },
   "unlockMoreFeatures": {
     "message": "மேலும் அம்சங்களைத் திறக்கவும்",

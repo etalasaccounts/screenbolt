@@ -1,5 +1,5 @@
-import githubLogo from '../art/github.svg'
-import linearLogo from '../art/linear.svg'
+import githubLogo from '#/shared/ui/art/github.svg'
+import linearLogo from '#/shared/ui/art/linear.svg'
 import { DoneIcon, MailIcon, PlusIcon } from '../icons'
 import { Glass } from './glass'
 import { Bolt, Drawing, JonasAvatar, Marker, MayaAvatar } from './pieces'

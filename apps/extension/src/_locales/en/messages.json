@@ -684,7 +684,7 @@
     "description": "Share modal title in sandbox editor page"
   },
   "shareModalSandboxDescription": {
-    "message": "Get cloud sharing, zooms, templates... And support a privacy-friendly tool made by a solo indie dev! ❤️",
+    "message": "Get a link you can share, and your videos in one library.",
     "description": "Share modal description in sandbox editor page"
   },
   "shareModalSandboxButton": {
@@ -1277,10 +1277,6 @@
     "message": "🔓 Unlock extra features",
     "description": "Call to action button for the cloud storage feature in the welcome popup"
   },
-  "welcomePopupSupport": {
-    "message": "+ Support development by a solo indie maker!",
-    "description": "Message for supporting the indie maker in the welcome popup"
-  },
   "accountSettingsOption": {
     "message": "Account settings",
     "description": "Label for the account settings option in the popup"
@@ -1385,10 +1381,6 @@
     "message": "Unlock the editor",
     "description": "Button to sign in to Screenbolt Pro"
   },
-  "welcomeProSupport": {
-    "message": "Support development by a solo indie maker",
-    "description": "Message for supporting the indie maker in the welcome Pro popup"
-  },
   "unlockMoreFeatures": {
     "message": "Unlock more features",
     "description": "Button to unlock more features in the editor"
@@ -1400,10 +1392,6 @@
   "proBannerTitle": {
     "message": "Unlock cloud sharing, multi-scene editing, auto zooms, captions & more",
     "description": "Pro banner title in the editor"
-  },
-  "proBannerDescription": {
-    "message": "Screenbolt will always be free, open-source, and ad-free. Pro helps cover cloud & infra costs, & supports development by a solo indie dev! ❤️",
-    "description": "Pro banner description in the editor"
   },
   "proBannerAltButton": {
     "message": "Don't show again",
@@ -1480,10 +1468,6 @@
   "hostBannerTitle": {
     "message": "Enjoying Screenbolt locally? Help support future development!",
     "description": "Self-host banner title in the editor"
-  },
-  "hostBannerDescription": {
-    "message": "Screenbolt is built by a solo indie dev. Self-hosting is free, but if you find it useful, consider supporting with Pro ❤️",
-    "description": "Self-host banner description in the editor"
   },
   "welcomeBackPopupTitle": {
     "message": "Welcome back to Screenbolt",
@@ -1812,7 +1796,12 @@
   "recordingLimitMessage": {
     "message": "Your plan records up to $MINUTES$ minutes at a time.",
     "description": "Notification text when a recording stops at the plan's time limit",
-    "placeholders": { "minutes": { "content": "$1", "example": "5" } }
+    "placeholders": {
+      "minutes": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
   },
   "uploadAuthModalTitle": {
     "message": "Couldn't upload to Screenbolt",
@@ -1885,5 +1874,121 @@
   "emptyRecordingDescription": {
     "message": "No video was captured. Please try recording again.",
     "description": "Modal description when the recording file contains no video"
+  },
+  "feedbackTab": {
+    "message": "Feedback",
+    "description": "Feedback tab label on popup"
+  },
+  "accountConnectTitle": {
+    "message": "One quick connection"
+  },
+  "accountConnectText": {
+    "message": "It opens Screenbolt, so videos and comments land in your workspace."
+  },
+  "accountConnect": {
+    "message": "Connect"
+  },
+  "accountApproveTitle": {
+    "message": "Approve it in the other tab"
+  },
+  "accountApproveText": {
+    "message": "The request lasts 10 minutes."
+  },
+  "accountApproveAgain": {
+    "message": "Open that tab again"
+  },
+  "accountOfflineTitle": {
+    "message": "We can’t reach Screenbolt"
+  },
+  "accountOfflineText": {
+    "message": "Check your internet. You can still record."
+  },
+  "accountRetry": {
+    "message": "Try again"
+  },
+  "workspaceSavesTo": {
+    "message": "Saves to",
+    "description": "Stands before the name of a workspace"
+  },
+  "feedbackNotHereTitle": {
+    "message": "Not on this page"
+  },
+  "feedbackNotHereText": {
+    "message": "Chrome doesn’t let extensions touch its settings or the Web Store. Try another tab."
+  },
+  "feedbackNewTitle": {
+    "message": "New around here"
+  },
+  "feedbackNewText": {
+    "message": "Add $HOST$ to $WORKSPACE$ to leave comments on it.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      },
+      "workspace": {
+        "content": "$2"
+      }
+    }
+  },
+  "feedbackAddWebsite": {
+    "message": "Add this website"
+  },
+  "feedbackElsewhereTitle": {
+    "message": "It’s in $WORKSPACE$",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "feedbackElsewhereText": {
+    "message": "Switch there, so your comments land in the right place."
+  },
+  "feedbackSwitch": {
+    "message": "Switch workspace"
+  },
+  "feedbackReadyText": {
+    "message": "Click anything on the page and say what should change. Your team gets it with a screenshot."
+  },
+  "feedbackPoint": {
+    "message": "Point at something"
+  },
+  "feedbackPointHint": {
+    "message": "Click what should change",
+    "description": "Shown while the person points"
+  },
+  "feedbackDone": {
+    "message": "Done"
+  },
+  "feedbackPlaceholder": {
+    "message": "What should change?"
+  },
+  "feedbackCancel": {
+    "message": "Cancel"
+  },
+  "feedbackSend": {
+    "message": "Send"
+  },
+  "feedbackSending": {
+    "message": "Sending"
+  },
+  "feedbackSent": {
+    "message": "Sent. Click the next thing, or stop here."
+  },
+  "feedbackNotSent": {
+    "message": "That didn’t send. Try once more."
+  },
+  "webVideosTitle": {
+    "message": "Your videos are in Screenbolt"
+  },
+  "webVideosText": {
+    "message": "Watch them, share them, and read the comments."
+  },
+  "webVideosOpen": {
+    "message": "Open your videos"
+  },
+  "sourceMenuOption": {
+    "message": "License and source code",
+    "description": "Settings menu item that opens the license, the origin and the source code"
   }
 }

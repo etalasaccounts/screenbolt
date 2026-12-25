@@ -94,7 +94,7 @@ export function ConnectCard({ code, initialState, workspaceName, userName, onSwi
               Connect <em>this browser?</em>
             </>
           ),
-          text: `The Chrome extension will be able to save recordings to ${workspaceName}.`,
+          text: `The Chrome extension will save recordings and comments to ${workspaceName}. You can choose another of your workspaces there.`,
         }
       : messages[state]
 

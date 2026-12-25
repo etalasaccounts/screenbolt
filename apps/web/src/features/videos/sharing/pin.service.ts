@@ -1,7 +1,7 @@
 import { createHash, randomInt, randomUUID } from 'node:crypto'
 
-import { addPinAttempt, removePinAttempt } from '#/features/videos/sharing/pin-attempts.queries.server'
 import { getVideo, updateVideoPin } from '#/features/videos/videos.queries.server'
+import { addAttempt, removeAttempt } from '#/shared/db/attempts.queries.server'
 import { ApiError, TooManyRequestsError } from '#/shared/http/errors'
 
 const ATTEMPT_WINDOW_MS = 15 * 60 * 1000
@@ -24,17 +24,18 @@ export class PinService {
   }
   /** Compares a PIN. Each attempt counts before the comparison, so that parallel guesses count too. */
   static async isCorrectPin(video: { id: string; pin: string }, pin: string, address: string): Promise<boolean> {
+    const subject = `pin:${video.id}`
     const visitor = createHash('sha256').update(`${video.id}:${address}`).digest('hex')
     const attemptId = randomUUID()
-    const attempts = await addPinAttempt(video.id, visitor, attemptId, new Date(Date.now() + ATTEMPT_WINDOW_MS))
+    const attempts = await addAttempt(subject, visitor, attemptId, new Date(Date.now() + ATTEMPT_WINDOW_MS))
     const ownAttempts = attempts.filter((attempt) => attempt === visitor).length
     if (ownAttempts > MAX_ATTEMPTS_PER_VISITOR || attempts.length > MAX_ATTEMPTS_PER_VIDEO) {
-      await removePinAttempt(video.id, visitor, attemptId)
+      await removeAttempt(subject, visitor, attemptId)
       throw new TooManyRequestsError('Too many attempts. Try again in 15 minutes.')
     }
 
     if (video.pin !== pin) return false
-    await removePinAttempt(video.id, visitor, attemptId)
+    await removeAttempt(subject, visitor, attemptId)
     return true
   }
 }

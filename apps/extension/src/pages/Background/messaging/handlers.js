@@ -76,8 +76,17 @@ import {
   startDevicePairing,
   getPairingState,
   clearDevicePairing,
+  getDeviceToken,
 } from "../pairing/pairingClient";
 import { handleUploadToWeb } from "../upload/uploadToWeb";
+import {
+  addWebsite,
+  captureTab,
+  getWorkspace,
+  sendComment,
+  switchWorkspace,
+} from "../feedback/feedbackClient";
+import { WEB_APP_URL } from "../webApp/config";
 import {
   getDiagnosticLog,
   getErrorSnapshot,
@@ -88,6 +97,7 @@ import {
   HELP_URL,
   HOME_URL,
   PRICING_URL,
+  SOURCE_URL,
   supportEmailUrl,
 } from "../../utils/links";
 
@@ -1599,6 +1609,7 @@ export const setupHandlers = () => {
       true,
     ),
   );
+  registerMessage("open-source", () => createTab(SOURCE_URL, true));
   registerMessage("pricing", () => createTab(PRICING_URL, true));
   registerMessage("open-processing-info", () => createTab(HELP_URL, true));
   registerMessage("upgrade-info", () => createTab(HELP_URL, true));
@@ -1752,6 +1763,26 @@ export const setupHandlers = () => {
   registerMessage(
     "save-to-drive-fallback",
     async (message) => await handleSaveToDrive(message, true),
+  );
+  // Website feedback, see feedback/feedbackClient.js.
+  const connection = async () => ({
+    baseUrl: WEB_APP_URL,
+    token: await getDeviceToken(),
+  });
+  registerMessage("feedback-get-workspace", async () =>
+    getWorkspace(await connection()),
+  );
+  registerMessage("feedback-switch-workspace", async ({ workspaceId }) =>
+    switchWorkspace(await connection(), workspaceId),
+  );
+  registerMessage("feedback-add-website", async ({ address }) =>
+    addWebsite(await connection(), address),
+  );
+  registerMessage("feedback-capture", async (message, sender) =>
+    captureTab(sender.tab?.windowId),
+  );
+  registerMessage("feedback-send", async ({ comment, screenshot }) =>
+    sendComment(await connection(), { comment, screenshot }),
   );
   // Device pairing + upload to apps/web (docs/specs/04-integration.md).
   // Not gated behind CLOUD_FEATURES_ENABLED -- see webApp/config.js's

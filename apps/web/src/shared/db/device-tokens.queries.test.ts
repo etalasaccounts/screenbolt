@@ -4,6 +4,7 @@ import {
   createDeviceToken,
   findValidDeviceToken,
   listDeviceTokens,
+  moveDeviceToken,
   revokeDeviceToken,
   touchDeviceToken,
 } from './device-tokens.queries.server'
@@ -39,6 +40,15 @@ describe('device tokens', () => {
     expect(await revokeDeviceToken(device.id, other.id)).toBeNull()
     expect(await listDeviceTokens(other.id)).toEqual([])
     expect(await findValidDeviceToken(device.token)).not.toBeNull()
+  })
+
+  it('moves a device to another workspace, for its owner only', async () => {
+    const device = await pairedDevice()
+    const next = await addWorkspace(device.user.id)
+    const other = await addUser()
+    expect(await moveDeviceToken(device.token, other.id, next.id)).toBe(false)
+    expect(await moveDeviceToken(device.token, device.user.id, next.id)).toBe(true)
+    expect(await findValidDeviceToken(device.token)).toMatchObject({ workspaceId: next.id })
   })
 
   it('remembers when a device was used', async () => {

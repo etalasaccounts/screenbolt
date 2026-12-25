@@ -18,6 +18,9 @@ test-results/
 .output/
 .tanstack/
 
+# built from src/features/website-feedback/script
+apps/web/public/feedback*
+
 # production
 build
 extension.zip

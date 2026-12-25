@@ -8,12 +8,8 @@ import {
 } from '#/shared/db/subscriptions.queries.server'
 import { createSnapToken, getTransactionStatus, isSuccessfulTransaction, verifyWebhookSignature } from './midtrans'
 import { getPlanLimits, getUserPlan, type PlanLimits } from './plans'
+import { RUPIAH_PRICES } from './prices'
 import { countUserVideos } from './quota.queries.server'
-
-const PLAN_PRICES: Record<'pro' | 'business', number> = {
-  pro: 50000,
-  business: 100000,
-}
 
 const PLAN_LABELS: Record<'pro' | 'business', string> = {
   pro: 'Screenbolt Pro',
@@ -71,7 +67,7 @@ export class BillingService {
     const orderId = `sb-${plan}-${uid}-${rand}` // max 49 chars (business)
     const { token: snapToken, redirectUrl } = await createSnapToken({
       orderId,
-      grossAmount: PLAN_PRICES[plan],
+      grossAmount: RUPIAH_PRICES[plan],
       customerName: userName,
       customerEmail: userEmail,
       planLabel: PLAN_LABELS[plan],

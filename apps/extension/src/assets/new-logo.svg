@@ -1,17 +1,1 @@
-<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_6516_510)">
-<path d="M60 30C60 46.5685 46.5685 60 30 60C13.4315 60 0 46.5685 0 30C0 13.4315 13.4315 0 30 0C46.5685 0 60 13.4315 60 30Z" fill="#9D9D9D"/>
-<path d="M60 30C60 46.5685 46.5685 60 30 60C13.4315 60 0 46.5685 0 30C0 13.4315 13.4315 0 30 0C46.5685 0 60 13.4315 60 30Z" fill="url(#paint0_radial_6516_510)"/>
-</g>
-<defs>
-<radialGradient id="paint0_radial_6516_510" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(21.2658 1.41795e-06) rotate(81.7628) scale(71.4033 70.9651)">
-<stop offset="0.231286" stop-color="#2BAEF8"/>
-<stop offset="0.463542" stop-color="#3582F6"/>
-<stop offset="0.744792" stop-color="#486DEF"/>
-<stop offset="1" stop-color="#7B9AEA"/>
-</radialGradient>
-<clipPath id="clip0_6516_510">
-<rect width="60" height="60" fill="white"/>
-</clipPath>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" rx="50" fill="#1743d1"/><svg x="22" y="24.5" width="56" height="50.4" viewBox="0 0 103 93" fill="#fff"><path d="M44.4205 0.504135L0.463698 49.177C-0.523408 50.27 0.169936 52.1495 1.56025 52.1495H45.8045C46.2152 52.1495 46.6094 51.9683 46.901 51.6454L90.8579 2.9725C91.845 1.87949 91.1516 0 89.7613 0H45.5171C45.1063 0 44.7122 0.181201 44.4205 0.504135Z"/><path d="M56.099 41.3546L12.1421 90.0275C11.155 91.1205 11.8484 93 13.2387 93H57.4829C57.8937 93 58.2878 92.8188 58.5794 92.4959L102.536 43.823C103.523 42.73 102.83 40.8505 101.44 40.8505H57.1955C56.7848 40.8505 56.3906 41.0317 56.099 41.3546Z"/></svg></svg>

@@ -2,12 +2,15 @@
 
 [Decisions](../standards/decisions.md) explains when to write a record.
 
-| Record                                                     | Status   |
-| ---------------------------------------------------------- | -------- |
-| [0001: Niposcript standards](0001-niposcript-standards.md) | Accepted |
-| [0002: TanStack Start on Vercel](0002-tanstack-start.md)   | Accepted |
-| [0003: Login with Auth.js core](0003-login.md)             | Accepted |
-| [0004: JavaScript budget](0004-javascript-budget.md)       | Accepted |
+| Record                                                                         | Status   |
+| ------------------------------------------------------------------------------ | -------- |
+| [0001: Niposcript standards](0001-niposcript-standards.md)                     | Accepted |
+| [0002: TanStack Start on Vercel](0002-tanstack-start.md)                       | Accepted |
+| [0003: Login with Auth.js core](0003-login.md)                                 | Accepted |
+| [0004: JavaScript budget](0004-javascript-budget.md)                           | Accepted |
+| [0005: Playwright](0005-playwright.md)                                         | Accepted |
+| [0006: Content-Security-Policy](0006-content-security-policy.md)               | Accepted |
+| [0007: Screenshots of client websites](0007-screenshots-of-client-websites.md) | Accepted |
 
 ## Template
 

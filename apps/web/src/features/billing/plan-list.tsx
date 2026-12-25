@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { Button } from '#/shared/ui/button'
 import { UsageDots } from '#/shared/ui/usage-dots'
 import { type PaidPlan, planOffers } from './plan-offers'
+import { formatRupiah, RUPIAH_PRICES } from './prices'
 
 interface PlanListProps {
   used: number
@@ -40,6 +41,10 @@ export function PlanList({ used, total, onChoose }: PlanListProps) {
           </Button>
         </PlanOffer>
       </div>
+      <p className="text-ash mt-10 text-center text-[15px] leading-[1.45]">
+        You pay in rupiah: {formatRupiah(RUPIAH_PRICES.pro)} a month for Pro, or {formatRupiah(RUPIAH_PRICES.business)}{' '}
+        for Business.
+      </p>
     </>
   )
 }

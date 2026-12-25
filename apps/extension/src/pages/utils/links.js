@@ -4,6 +4,9 @@ import { buildSupportContext } from "./buildSupportContext";
 export const HOME_URL = WEB_APP_URL;
 export const HELP_URL = `${WEB_APP_URL}/#faq`;
 export const PRICING_URL = `${WEB_APP_URL}/#pricing`;
+// The GPL asks us to show people the license, the origin and the source code.
+export const SOURCE_URL =
+  "https://github.com/etalasaccounts/screenbolt/tree/main/apps/extension#license-and-origin";
 // There are no help pages of our own yet, and Chrome's page covers this one.
 export const PERMISSIONS_HELP_URL =
   "https://support.google.com/chrome/answer/2693767";

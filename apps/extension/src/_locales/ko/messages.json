@@ -663,10 +663,6 @@
     "message": "녹화를 한 단계 업그레이드해 볼까요?",
     "description": "Share modal title in sandbox editor page"
   },
-  "shareModalSandboxDescription": {
-    "message": "클라우드 공유, 줌, 템플릿 제공… 그리고 프라이버시를 지키는 여성 인디 개발자를 응원해 주세요! ❤️",
-    "description": "Share modal description in sandbox editor page"
-  },
   "shareModalSandboxButton": {
     "message": "Pro 자세히 알아보기",
     "description": "Share modal email placeholder in sandbox editor page"
@@ -1165,10 +1161,6 @@
     "message": "🔓 추가 기능 잠금 해제",
     "description": "Call to action button for the cloud storage feature in the welcome popup"
   },
-  "welcomePopupSupport": {
-    "message": "+ 1인 인디 개발자를 응원해 주세요!",
-    "description": "Message for supporting the indie maker in the welcome popup"
-  },
   "accountSettingsOption": {
     "message": "계정 설정",
     "description": "Label for the account settings option in the popup"
@@ -1268,10 +1260,6 @@
   "welcomeProButton": {
     "message": "에디터 잠금 해제",
     "description": "Button to sign in to Screenbolt Pro"
-  },
-  "welcomeProSupport": {
-    "message": "1인 인디 개발자를 응원해 주세요",
-    "description": "Message for supporting the indie maker in the welcome Pro popup"
   },
   "unlockMoreFeatures": {
     "message": "더 많은 기능 잠금 해제",

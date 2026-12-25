@@ -65,6 +65,16 @@ export async function findValidDeviceToken(token: string) {
   return row
 }
 
+/** The caller has checked that the user is a member of the workspace. */
+export async function moveDeviceToken(token: string, userId: string, workspaceId: string): Promise<boolean> {
+  const rows = await db
+    .update(deviceTokens)
+    .set({ workspaceId })
+    .where(and(eq(deviceTokens.tokenHash, sha256(token)), eq(deviceTokens.userId, userId)))
+    .returning({ id: deviceTokens.id })
+  return rows.length > 0
+}
+
 export async function touchDeviceToken(id: string) {
   await db.update(deviceTokens).set({ lastUsedAt: new Date() }).where(eq(deviceTokens.id, id))
 }

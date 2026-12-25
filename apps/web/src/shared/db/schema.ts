@@ -1,4 +1,4 @@
-import { relations } from 'drizzle-orm'
+import { relations, sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   boolean,
@@ -10,6 +10,8 @@ import {
   primaryKey,
   text,
   timestamp,
+  uniqueIndex,
+  uuid,
 } from 'drizzle-orm/pg-core'
 
 /**
@@ -298,6 +300,120 @@ export const pairingRequests = pgTable('pairing_requests', {
   createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
   expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull(),
 })
+
+// ---------------------------------------------------------------------------
+// Website feedback
+// ---------------------------------------------------------------------------
+
+/** Everyone who opens the website sees the button, or only people with the link. */
+export const feedbackAudienceEnum = pgEnum('feedback_audience', ['everyone', 'link'])
+
+/** A website of a client, on which people can comment. */
+export const websites = pgTable(
+  'websites',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    workspaceId: text('workspace_id')
+      .notNull()
+      .references(() => workspaces.id, { onDelete: 'cascade' }),
+    /** Stands in the line of code on the website, so anyone can read it. */
+    code: text('code').notNull().unique(),
+    name: text('name').notNull(),
+    host: text('host').notNull(),
+    /** Other addresses of the same website, such as the live one next to staging. */
+    extraHosts: text('extra_hosts').array().notNull().default([]),
+    audience: feedbackAudienceEnum('audience').default('everyone').notNull(),
+    isHidden: boolean('is_hidden').default(false).notNull(),
+    /** "owner/name". The team opens issues there, from their own accounts. */
+    githubRepository: text('github_repository'),
+    /** When a visitor last loaded the button on one of the addresses. */
+    lastSeenAt: timestamp('last_seen_at', { withTimezone: true, mode: 'date' }),
+    /** An address that is not in the list and has our code. */
+    unknownHost: text('unknown_host'),
+    /** A removed website keeps its comments. */
+    removedAt: timestamp('removed_at', { withTimezone: true, mode: 'date' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex('websites_workspace_host_idx').on(table.workspaceId, table.host).where(sql`${table.removedAt} is null`),
+  ],
+)
+
+/** Someone who commented on a website. They have no account, only a secret in their browser. */
+export const feedbackVisitors = pgTable('feedback_visitors', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  websiteId: text('website_id')
+    .notNull()
+    .references(() => websites.id, { onDelete: 'cascade' }),
+  tokenHash: text('token_hash').notNull().unique(),
+  name: text('name').notNull(),
+  blockedAt: timestamp('blocked_at', { withTimezone: true, mode: 'date' }),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+})
+
+export const feedbackStatusEnum = pgEnum('feedback_status', ['new', 'doing', 'done'])
+/** What the client says about the answer. */
+export const feedbackVerdictEnum = pgEnum('feedback_verdict', ['good', 'not_yet'])
+
+export const feedbackComments = pgTable(
+  'feedback_comments',
+  {
+    /** Made in the visitor's browser, so that sending the same comment twice saves it once. */
+    id: uuid('id').primaryKey(),
+    websiteId: text('website_id')
+      .notNull()
+      .references(() => websites.id, { onDelete: 'cascade' }),
+    /** One of these two wrote it: a visitor, or a member who used the extension. */
+    visitorId: text('visitor_id').references(() => feedbackVisitors.id, { onDelete: 'cascade' }),
+    authorId: text('author_id').references(() => users.id, { onDelete: 'set null' }),
+    body: text('body').notNull(),
+    pageUrl: text('page_url').notNull(),
+    pageTitle: text('page_title').notNull(),
+    /** A CSS selector of the element that the visitor clicked. */
+    selector: text('selector'),
+    /** Where the pin stands in the screenshot, from 0 to 1. */
+    pinX: doublePrecision('pin_x').notNull(),
+    pinY: doublePrecision('pin_y').notNull(),
+    screenshotUrl: text('screenshot_url'),
+    browser: text('browser').notNull(),
+    screenWidth: integer('screen_width').notNull(),
+    screenHeight: integer('screen_height').notNull(),
+    status: feedbackStatusEnum('status').default('new').notNull(),
+    verdict: feedbackVerdictEnum('verdict'),
+    assigneeId: text('assignee_id').references(() => users.id, { onDelete: 'set null' }),
+    /** In milliseconds, like a Date, because the list pages by this value. */
+    createdAt: timestamp('created_at', { precision: 3, withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('feedback_comments_website_idx').on(table.websiteId, table.createdAt),
+    index('feedback_comments_visitor_idx').on(table.visitorId),
+  ],
+)
+
+export const feedbackReplies = pgTable(
+  'feedback_replies',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    commentId: uuid('comment_id')
+      .notNull()
+      .references(() => feedbackComments.id, { onDelete: 'cascade' }),
+    /** False when the team wrote it. The author stays unknown after an account is deleted. */
+    isFromVisitor: boolean('is_from_visitor').notNull(),
+    authorId: text('author_id').references(() => users.id, { onDelete: 'set null' }),
+    body: text('body').notNull(),
+    videoId: text('video_id').references(() => videos.id, { onDelete: 'set null' }),
+    /** When the visitor saw it. */
+    seenAt: timestamp('seen_at', { withTimezone: true, mode: 'date' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
+  },
+  (table) => [index('feedback_replies_comment_idx').on(table.commentId)],
+)
 
 // Auth.js adapter schema mapping
 export const authSchema = {

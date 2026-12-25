@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const store = vi.hoisted(() => ({ rows: [] as { videoId: string; visitor: string; attemptId: string }[] }))
+const store = vi.hoisted(() => ({ rows: [] as { subject: string; visitor: string; attemptId: string }[] }))
 vi.mock('#/features/videos/videos.queries.server', () => ({ getVideo: vi.fn(), updateVideoPin: vi.fn() }))
-vi.mock('./pin-attempts.queries.server', () => ({
-  addPinAttempt: async (videoId: string, visitor: string, attemptId: string) => {
-    store.rows.push({ videoId, visitor, attemptId })
-    return store.rows.filter((row) => row.videoId === videoId).map((row) => row.visitor)
+vi.mock('#/shared/db/attempts.queries.server', () => ({
+  addAttempt: async (subject: string, visitor: string, attemptId: string) => {
+    store.rows.push({ subject, visitor, attemptId })
+    return store.rows.filter((row) => row.subject === subject).map((row) => row.visitor)
   },
-  removePinAttempt: async (_videoId: string, _visitor: string, attemptId: string) => {
+  removeAttempt: async (_subject: string, _visitor: string, attemptId: string) => {
     store.rows = store.rows.filter((row) => row.attemptId !== attemptId)
   },
 }))

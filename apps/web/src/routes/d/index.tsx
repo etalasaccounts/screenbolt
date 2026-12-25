@@ -11,7 +11,8 @@ import { UnsavedNotice } from '#/features/recording/saving/unsaved-notice'
 import { Library } from '#/features/videos/library/library'
 import { videosQuery } from '#/features/videos/library/use-videos'
 import { watchUrl } from '#/features/videos/sharing/share-links'
-import { shellQuery, useShell } from '../-components/shell-query'
+import { loadRecordingUsage } from '../-components/recording-usage'
+import { useShell } from '../-components/shell-query'
 
 const parent = getRouteApi('/d')
 
@@ -41,12 +42,7 @@ function LibraryPage() {
   const viewerId = shell.user.id
   const request: RecordingRequest = {
     viewerId,
-    async loadUsage() {
-      const latest = await queryClient.fetchQuery({ ...shellQuery, staleTime: 0 })
-      if (!latest) throw new Error('Logged out')
-      const { plan, ...usage } = latest.usage
-      return { ...usage, planName: `${plan.charAt(0).toUpperCase()}${plan.slice(1)}` }
-    },
+    loadUsage: () => loadRecordingUsage(queryClient),
     async onSaved(id) {
       const isCopied = await navigator.clipboard.writeText(watchUrl(id)).then(
         () => true,
