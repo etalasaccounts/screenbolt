@@ -10,19 +10,19 @@
 // `{ open, readBlob, close }` ChunkReaderInterface contract
 // (packages/editor/../Editor/recorderStorage/chunkReaderInterface.js on the
 // extension side) with a reader that already has the answer.
-import { stageBlobToOpfs } from "./opfs-stage";
+import { stageBlobToOpfs } from './opfs-stage'
 
 export interface WebVideoSource {
   chooseReader: (backendRef?: unknown) => {
-    open: (backendRef?: unknown) => Promise<void>;
-    readBlob: (opts?: unknown) => Promise<{ blob: Blob; byteSize: number; chunkCount: number }>;
-    close: () => Promise<void>;
-  };
+    open: (backendRef?: unknown) => Promise<void>
+    readBlob: (opts?: unknown) => Promise<{ blob: Blob; byteSize: number; chunkCount: number }>
+    close: () => Promise<void>
+  }
   downloadResolvedRecording: (
     titleBase: string | null | undefined,
-    onResult?: (status: "started" | "no-data" | "active" | "failed") => void,
-  ) => Promise<void>;
-  stageBlobToOpfs: (blob: Blob, ext?: string) => Promise<string | null>;
+    onResult?: (status: 'started' | 'no-data' | 'active' | 'failed') => void,
+  ) => Promise<void>
+  stageBlobToOpfs: (blob: Blob, ext?: string) => Promise<string | null>
 }
 
 /** `blob` is the just-finished web recording (see use-screen-recorder.ts). */
@@ -32,10 +32,10 @@ export function createWebVideoSource(blob: Blob): WebVideoSource {
       return {
         async open() {},
         async readBlob() {
-          return { blob, byteSize: blob.size, chunkCount: 1 };
+          return { blob, byteSize: blob.size, chunkCount: 1 }
         },
         async close() {},
-      };
+      }
     },
     async downloadResolvedRecording(titleBase, onResult) {
       // No OPFS-recovery concept on web -- the recording blob is always
@@ -45,23 +45,23 @@ export function createWebVideoSource(blob: Blob): WebVideoSource {
       // pointer after the background service worker restarts), which can't
       // happen when the video source was never chunked in the first place.
       if (!blob || blob.size === 0) {
-        onResult?.("no-data");
-        return;
+        onResult?.('no-data')
+        return
       }
       try {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${titleBase || "Screenbolt recording"}.${blob.type.includes("mp4") ? "mp4" : "webm"}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        onResult?.("started");
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `${titleBase || 'Screenbolt recording'}.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+        onResult?.('started')
       } catch {
-        onResult?.("failed");
+        onResult?.('failed')
       }
     },
     stageBlobToOpfs,
-  };
+  }
 }

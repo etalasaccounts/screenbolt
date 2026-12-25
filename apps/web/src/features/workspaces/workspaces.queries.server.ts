@@ -1,17 +1,17 @@
-import { eq, desc, inArray } from "drizzle-orm";
-import { db } from "#/shared/db/client";
-import { workspaces, users, workspaceMembers } from "#/shared/db/schema";
-import { isWorkspaceMember } from "./workspace-members.queries.server";
-import { firstRow } from "#/shared/db/first-row";
+import { desc, eq, inArray } from 'drizzle-orm'
+import { db } from '#/shared/db/client'
+import { firstRow } from '#/shared/db/first-row'
+import { users, workspaceMembers, workspaces } from '#/shared/db/schema'
+import { isWorkspaceMember } from './workspace-members.queries.server'
 
 export async function getWorkspacesForUser(userId: string) {
   const memberships = await db
     .select({ workspaceId: workspaceMembers.workspaceId })
     .from(workspaceMembers)
-    .where(eq(workspaceMembers.userId, userId));
+    .where(eq(workspaceMembers.userId, userId))
 
-  const workspaceIds = memberships.map((m) => m.workspaceId);
-  if (workspaceIds.length === 0) return [];
+  const workspaceIds = memberships.map((m) => m.workspaceId)
+  if (workspaceIds.length === 0) return []
 
   return db.query.workspaces.findMany({
     where: inArray(workspaces.id, workspaceIds),
@@ -20,7 +20,7 @@ export async function getWorkspacesForUser(userId: string) {
       videos: { columns: { id: true } },
       members: { columns: { userId: true } },
     },
-  });
+  })
 }
 
 export async function getWorkspace(id: string) {
@@ -32,7 +32,7 @@ export async function getWorkspace(id: string) {
         members: { columns: { userId: true } },
       },
     })) ?? null
-  );
+  )
 }
 
 export async function createWorkspace(userId: string, name: string) {
@@ -40,22 +40,22 @@ export async function createWorkspace(userId: string, name: string) {
     const workspace = firstRow(
       await tx
         .insert(workspaces)
-        .values({ name: name.trim() || "Untitled workspace", userId })
+        .values({ name: name.trim() || 'Untitled workspace', userId })
         .returning(),
-    );
+    )
 
-    await tx.insert(workspaceMembers).values({ workspaceId: workspace.id, userId, role: "owner" });
+    await tx.insert(workspaceMembers).values({ workspaceId: workspace.id, userId, role: 'owner' })
 
-    return workspace;
-  });
+    return workspace
+  })
 }
 
 export async function setActiveWorkspace(userId: string, workspaceId: string) {
-  const isMember = await isWorkspaceMember(workspaceId, userId);
-  if (!isMember) return null;
+  const isMember = await isWorkspaceMember(workspaceId, userId)
+  if (!isMember) return null
 
-  await db.update(users).set({ activeWorkspaceId: workspaceId }).where(eq(users.id, userId));
-  return { id: workspaceId };
+  await db.update(users).set({ activeWorkspaceId: workspaceId }).where(eq(users.id, userId))
+  return { id: workspaceId }
 }
 
 export async function renameWorkspace(workspaceId: string, name: string) {
@@ -63,6 +63,6 @@ export async function renameWorkspace(workspaceId: string, name: string) {
     .update(workspaces)
     .set({ name, updatedAt: new Date() })
     .where(eq(workspaces.id, workspaceId))
-    .returning();
-  return workspace ?? null;
+    .returning()
+  return workspace ?? null
 }

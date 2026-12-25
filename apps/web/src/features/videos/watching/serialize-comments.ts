@@ -1,20 +1,20 @@
-import type { SerializedComment } from "./comment-section";
+import type { SerializedComment } from './comment-section'
 
 type CommentUser = {
-  id: string;
-  name: string | null;
-  email: string | null;
-  avatarUrl: string | null;
-};
+  id: string
+  name: string | null
+  email: string | null
+  avatarUrl: string | null
+}
 
 type RawCommentRow = {
-  id: string;
-  content: string;
-  createdAt: Date;
-  user: CommentUser;
-};
+  id: string
+  content: string
+  createdAt: Date
+  user: CommentUser
+}
 
-type RawTopLevelComment = RawCommentRow & { replies: RawCommentRow[] };
+type RawTopLevelComment = RawCommentRow & { replies: RawCommentRow[] }
 
 export function serializeComments(comments: RawTopLevelComment[]): SerializedComment[] {
   return comments.map((c) => ({
@@ -29,5 +29,5 @@ export function serializeComments(comments: RawTopLevelComment[]): SerializedCom
       user: r.user,
       replies: [],
     })),
-  }));
+  }))
 }

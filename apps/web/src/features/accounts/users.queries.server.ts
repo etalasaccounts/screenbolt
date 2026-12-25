@@ -1,10 +1,10 @@
 /** Queries for user accounts: lookup, creation and profile updates. */
 
-import { eq } from "drizzle-orm";
-import { db } from "#/shared/db/client";
-import { users, workspaces, workspaceMembers } from "#/shared/db/schema";
-import type { User } from "#/shared/db/schema";
-import { firstRow } from "#/shared/db/first-row";
+import { eq } from 'drizzle-orm'
+import { db } from '#/shared/db/client'
+import { firstRow } from '#/shared/db/first-row'
+import type { User } from '#/shared/db/schema'
+import { users, workspaceMembers, workspaces } from '#/shared/db/schema'
 
 /**
  * Find a user by email address.
@@ -15,8 +15,8 @@ import { firstRow } from "#/shared/db/first-row";
 export async function findUserByEmail(email: string): Promise<User | null> {
   const user = await db.query.users.findFirst({
     where: eq(users.email, email.toLowerCase()),
-  });
-  return user ?? null;
+  })
+  return user ?? null
 }
 
 /**
@@ -41,33 +41,24 @@ export async function createUserWithPassword(
         password: hashedPassword,
       })
       .returning(),
-  );
+  )
 
   // The email column is nullable for OAuth accounts, but this insert always
   // writes one, so the returned row is guaranteed to carry it.
-  return user as User & { email: string };
+  return user as User & { email: string }
 }
 
 /**
  * Update user profile information.
  */
-export async function updateUserProfile(
-  userId: string,
-  data: { name?: string; email?: string },
-): Promise<User> {
-  const updateData: Record<string, unknown> = {};
-  if (data.name !== undefined) updateData.name = data.name.trim();
-  if (data.email !== undefined) updateData.email = data.email.toLowerCase();
+export async function updateUserProfile(userId: string, data: { name?: string; email?: string }): Promise<User> {
+  const updateData: Record<string, unknown> = {}
+  if (data.name !== undefined) updateData.name = data.name.trim()
+  if (data.email !== undefined) updateData.email = data.email.toLowerCase()
 
-  const user = firstRow(
-    await db
-      .update(users)
-      .set(updateData)
-      .where(eq(users.id, userId))
-      .returning(),
-  );
+  const user = firstRow(await db.update(users).set(updateData).where(eq(users.id, userId)).returning())
 
-  return user;
+  return user
 }
 
 /**
@@ -77,24 +68,22 @@ export async function updateUserProfile(
  * @param userId - The user ID
  * @returns User object with selected fields, or null if not found
  */
-export async function getUserById(
-  userId: string,
-): Promise<{
-  id: string;
-  name: string | null;
-  email: string | null;
-  image: string | null;
-  avatarUrl: string | null;
-  activeWorkspaceId: string | null;
-  createdAt: Date;
-  password: string | null;
-  googleAccessToken: string | null;
-  googleRefreshToken: string | null;
-  googleTokenExpiry: Date | null;
-  dropboxAccessToken: string | null;
-  dropboxRefreshToken: string | null;
-  dropboxTokenExpiry: Date | null;
-  updatedAt: Date;
+export async function getUserById(userId: string): Promise<{
+  id: string
+  name: string | null
+  email: string | null
+  image: string | null
+  avatarUrl: string | null
+  activeWorkspaceId: string | null
+  createdAt: Date
+  password: string | null
+  googleAccessToken: string | null
+  googleRefreshToken: string | null
+  googleTokenExpiry: Date | null
+  dropboxAccessToken: string | null
+  dropboxRefreshToken: string | null
+  dropboxTokenExpiry: Date | null
+  updatedAt: Date
 } | null> {
   const [user] = await db
     .select({
@@ -116,9 +105,9 @@ export async function getUserById(
     })
     .from(users)
     .where(eq(users.id, userId))
-    .limit(1);
+    .limit(1)
 
-  return user ?? null;
+  return user ?? null
 }
 
 /**
@@ -128,13 +117,9 @@ export async function getUserById(
  * @returns User object, or null if not found
  */
 export async function getUserByEmail(email: string): Promise<User | null> {
-  const [user] = await db
-    .select()
-    .from(users)
-    .where(eq(users.email, email.toLowerCase()))
-    .limit(1);
+  const [user] = await db.select().from(users).where(eq(users.email, email.toLowerCase())).limit(1)
 
-  return user ?? null;
+  return user ?? null
 }
 
 /**
@@ -161,24 +146,18 @@ export async function createUserWithWorkspace(
           password: hashedPassword,
         })
         .returning({ id: users.id, name: users.name, email: users.email }),
-    );
+    )
 
     const workspace = firstRow(
-      await tx
-        .insert(workspaces)
-        .values({ name: "Personal", userId: user.id })
-        .returning({ id: workspaces.id }),
-    );
+      await tx.insert(workspaces).values({ name: 'Personal', userId: user.id }).returning({ id: workspaces.id }),
+    )
 
-    await tx.insert(workspaceMembers).values({ workspaceId: workspace.id, userId: user.id, role: "owner" });
+    await tx.insert(workspaceMembers).values({ workspaceId: workspace.id, userId: user.id, role: 'owner' })
 
-    await tx
-      .update(users)
-      .set({ activeWorkspaceId: workspace.id })
-      .where(eq(users.id, user.id));
+    await tx.update(users).set({ activeWorkspaceId: workspace.id }).where(eq(users.id, user.id))
 
-    return { ...user, activeWorkspaceId: workspace.id };
-  });
+    return { ...user, activeWorkspaceId: workspace.id }
+  })
 
-  return result;
+  return result
 }

@@ -1,5 +1,5 @@
-import { captureThumbnail } from "#/shared/upload/capture-thumbnail";
-import { uploadVideo } from "#/shared/upload/chunked-upload";
+import { captureThumbnail } from '#/shared/upload/capture-thumbnail'
+import { uploadVideo } from '#/shared/upload/chunked-upload'
 
 // apps/web's implementation of the shared editor's "save/export destination"
 // adapter point (docs/specs/07-shared-editor.md). apps/extension's
@@ -20,66 +20,63 @@ import { uploadVideo } from "#/shared/upload/chunked-upload";
 // rejection, since ContentState's call sites don't all wrap
 // `await requestDownload(...)` in their own try/catch.
 export interface SaveDestinationHelpers {
-  revoke: () => void;
-  setContentState: (updater: (prev: Record<string, unknown>) => Record<string, unknown>) => void;
-  contentStateRef: { current: Record<string, unknown> };
-  diagForward: (event: string, data: unknown) => void;
-  showEditorToast: (contentState: unknown, message: string, durationMs?: number) => void;
+  revoke: () => void
+  setContentState: (updater: (prev: Record<string, unknown>) => Record<string, unknown>) => void
+  contentStateRef: { current: Record<string, unknown> }
+  diagForward: (event: string, data: unknown) => void
+  showEditorToast: (contentState: unknown, message: string, durationMs?: number) => void
 }
 
 export interface WebSaveDestination {
-  deliver: (url: string, filename: string, helpers: SaveDestinationHelpers) => Promise<void>;
+  deliver: (url: string, filename: string, helpers: SaveDestinationHelpers) => Promise<void>
 }
 
 function titleFromFilename(filename: string): string {
-  const dot = filename.lastIndexOf(".");
-  return dot > 0 ? filename.slice(0, dot) : filename;
+  const dot = filename.lastIndexOf('.')
+  return dot > 0 ? filename.slice(0, dot) : filename
 }
 
-export function createWebSaveDestination(opts: {
-  onUploaded: (video: { id: string }) => void;
-}): WebSaveDestination {
+export function createWebSaveDestination(opts: { onUploaded: (video: { id: string }) => void }): WebSaveDestination {
   return {
     async deliver(url, filename, helpers) {
-      const { setContentState, contentStateRef, showEditorToast } = helpers;
+      const { setContentState, contentStateRef, showEditorToast } = helpers
       try {
-        const [resp, thumbnailBlob] = await Promise.all([fetch(url), captureThumbnail(url)]);
-        const blob = await resp.blob();
+        const [resp, thumbnailBlob] = await Promise.all([fetch(url), captureThumbnail(url)])
+        const blob = await resp.blob()
 
-        const durationSec = Number(contentStateRef.current?.duration) || 0;
+        const durationSec = Number(contentStateRef.current?.duration) || 0
 
         // A long recording is a long upload, and the editor's only feedback
         // channel is this toast -- without a live percentage a multi-minute
         // save is indistinguishable from a hang, which is exactly when people
         // close the tab and lose the recording. Throttled to whole percents so
         // a 500-part upload does not re-render the toast on every chunk.
-        let lastShownMessage = "";
+        let lastShownMessage = ''
         const { video } = await uploadVideo(new File([blob], filename, { type: blob.type }), {
           title: titleFromFilename(filename),
           durationSeconds: durationSec,
           thumbnail: thumbnailBlob,
           onProgress: ({ percent, phase }) => {
-            const message =
-              phase === "finishing" ? "Finishing up…" : `Uploading… ${percent}%`;
-            if (message === lastShownMessage) return;
-            lastShownMessage = message;
+            const message = phase === 'finishing' ? 'Finishing up…' : `Uploading… ${percent}%`
+            if (message === lastShownMessage) return
+            lastShownMessage = message
             try {
-              showEditorToast(contentStateRef.current, message, 60_000);
+              showEditorToast(contentStateRef.current, message, 60_000)
             } catch {
               // Same rationale as the catch below: the toast slot is optional.
             }
           },
-        });
+        })
 
-        if (!video?.id) throw new Error("Upload failed");
+        if (!video?.id) throw new Error('Upload failed')
 
-        setContentState((prev) => ({ ...prev, saved: true }));
-        opts.onUploaded(video as { id: string });
+        setContentState((prev) => ({ ...prev, saved: true }))
+        opts.onUploaded(video as { id: string })
       } catch (err) {
-        const message = err instanceof Error ? err.message : "Upload failed";
-        setContentState((prev) => ({ ...prev, downloadError: message }));
+        const message = err instanceof Error ? err.message : 'Upload failed'
+        setContentState((prev) => ({ ...prev, downloadError: message }))
         try {
-          showEditorToast(contentStateRef.current, message, 8000);
+          showEditorToast(contentStateRef.current, message, 8000)
         } catch {
           // showEditorToast needs the editor's own toast slot mounted;
           // swallow if it isn't (matches the extension adapter's
@@ -87,5 +84,5 @@ export function createWebSaveDestination(opts: {
         }
       }
     },
-  };
+  }
 }

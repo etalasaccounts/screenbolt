@@ -1,5 +1,5 @@
-import { Logo } from "#/shared/ui/logo";
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router'
+import { Logo } from '#/shared/ui/logo'
 
 /**
  * Public marketing header — mirrors the landing hero's pill nav, tuned for the
@@ -9,11 +9,11 @@ import { Link } from "@tanstack/react-router";
  */
 
 const NAV = [
-  { label: "Product", to: "/" },
-  { label: "Features", to: "/", hash: "analytics" },
-  { label: "Pricing", to: "/", hash: "pricing" },
-  { label: "Blog", to: "/blogs" },
-];
+  { label: 'Product', to: '/' },
+  { label: 'Features', to: '/', hash: 'analytics' },
+  { label: 'Pricing', to: '/', hash: 'pricing' },
+  { label: 'Blog', to: '/blogs' },
+]
 
 export function SiteHeader() {
   return (
@@ -52,5 +52,5 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
-  );
+  )
 }

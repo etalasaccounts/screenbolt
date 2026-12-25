@@ -1,25 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { getCurrentUser } from "#/features/accounts/session";
-import { CloudOAuthService } from "#/features/cloud-storage/cloud-oauth.service";
-import { ok, handleApiError, fail } from "#/shared/http/api-response";
-import { methodNotAllowed } from "#/shared/http/method-not-allowed";
+import { createFileRoute } from '@tanstack/react-router'
+import { getCurrentUser } from '#/features/accounts/session'
+import { CloudOAuthService } from '#/features/cloud-storage/cloud-oauth.service'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
-export const Route = createFileRoute("/api/auth/dropbox/disconnect")({
+export const Route = createFileRoute('/api/auth/dropbox/disconnect')({
   server: {
     handlers: {
       POST: async () => {
         try {
-          const user = await getCurrentUser();
-          if (!user) return fail("Unauthorized", "UNAUTHORIZED", 401);
+          const user = await getCurrentUser()
+          if (!user) return fail('Unauthorized', 'UNAUTHORIZED', 401)
 
-          await CloudOAuthService.disconnectDropbox(user.id);
+          await CloudOAuthService.disconnectDropbox(user.id)
 
-          return ok(null);
+          return ok(null)
         } catch (error) {
-          return handleApiError(error, "POST /api/auth/dropbox/disconnect");
+          return handleApiError(error, 'POST /api/auth/dropbox/disconnect')
         }
       },
       ANY: methodNotAllowed,
     },
   },
-});
+})

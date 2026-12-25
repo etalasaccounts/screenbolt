@@ -11,7 +11,8 @@
     "dev": "vite dev",
     "build": "vite build",
     "start": "node .output/server/index.mjs",
-    "lint": "eslint",
+    "lint": "biome check",
+    "fix": "biome check --write",
     "check:pattern": "node scripts/check-pattern.mjs",
     "check:unused": "knip",
     "check:bundle": "node scripts/check-bundle.mjs",
@@ -60,6 +61,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "@playwright/test": "1.63.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.5",
@@ -67,13 +69,10 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",
     "drizzle-kit": "^0.31.10",
-    "eslint": "^9",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "knip": "5.88.1",
+    "knip": "6.56.2",
     "sass": "^1.103.0",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "typescript-eslint": "^8.76.0",
+    "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vite-imagetools": "^12.0.2",
     "vitest": "^4.1.11"

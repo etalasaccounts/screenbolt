@@ -1,8 +1,8 @@
-import { and, eq, lt } from "drizzle-orm";
-import { db } from "#/shared/db/client";
-import { pairingRequests } from "#/shared/db/schema";
-import { PAIRING_TTL_MS } from "#/shared/db/device-tokens.queries.server";
-import { firstRow } from "#/shared/db/first-row";
+import { and, eq, lt } from 'drizzle-orm'
+import { db } from '#/shared/db/client'
+import { PAIRING_TTL_MS } from '#/shared/db/device-tokens.queries.server'
+import { firstRow } from '#/shared/db/first-row'
+import { pairingRequests } from '#/shared/db/schema'
 
 /** Register a pending pairing request (called by the extension via init). */
 export async function createPairingRequest(code: string) {
@@ -11,51 +11,42 @@ export async function createPairingRequest(code: string) {
       .insert(pairingRequests)
       .values({
         id: code,
-        status: "pending",
+        status: 'pending',
         expiresAt: new Date(Date.now() + PAIRING_TTL_MS),
       })
       .returning(),
-  );
-  return row;
+  )
+  return row
 }
 
 /** Expire any pending requests past their TTL, then return the request. */
 export async function getPairingRequest(code: string) {
   await db
     .update(pairingRequests)
-    .set({ status: "expired" })
-    .where(and(eq(pairingRequests.status, "pending"), lt(pairingRequests.expiresAt, new Date())));
+    .set({ status: 'expired' })
+    .where(and(eq(pairingRequests.status, 'pending'), lt(pairingRequests.expiresAt, new Date())))
 
-  const [row] = await db
-    .select()
-    .from(pairingRequests)
-    .where(eq(pairingRequests.id, code))
-    .limit(1);
+  const [row] = await db.select().from(pairingRequests).where(eq(pairingRequests.id, code)).limit(1)
 
-  if (!row) return null;
+  if (!row) return null
 
   // A request whose TTL passed but that wasn't caught above (e.g. already
   // approved) is fine; report expired status for pending ones.
-  if (row.status === "pending" && row.expiresAt.getTime() <= Date.now()) {
-    return { ...row, status: "expired" as const };
+  if (row.status === 'pending' && row.expiresAt.getTime() <= Date.now()) {
+    return { ...row, status: 'expired' as const }
   }
-  return row;
+  return row
 }
 
 /** Approve a pending request for a user/workspace. Returns true on success. */
 export async function approvePairingRequest(code: string, userId: string, workspaceId: string) {
   const [row] = await db
     .update(pairingRequests)
-    .set({ status: "approved", userId, workspaceId })
-    .where(
-      and(
-        eq(pairingRequests.id, code),
-        eq(pairingRequests.status, "pending"),
-      ),
-    )
-    .returning();
+    .set({ status: 'approved', userId, workspaceId })
+    .where(and(eq(pairingRequests.id, code), eq(pairingRequests.status, 'pending')))
+    .returning()
 
-  return row ?? null;
+  return row ?? null
 }
 
 /** Store the raw token on an approved request for the one-time status handoff. */
@@ -63,9 +54,9 @@ export async function attachTokenToPairing(code: string, token: string) {
   const [row] = await db
     .update(pairingRequests)
     .set({ token })
-    .where(and(eq(pairingRequests.id, code), eq(pairingRequests.status, "approved")))
-    .returning();
-  return row ?? null;
+    .where(and(eq(pairingRequests.id, code), eq(pairingRequests.status, 'approved')))
+    .returning()
+  return row ?? null
 }
 
 /**
@@ -79,14 +70,14 @@ export async function takePairingToken(code: string): Promise<string | null> {
     const [row] = await tx
       .select({ token: pairingRequests.token })
       .from(pairingRequests)
-      .where(and(eq(pairingRequests.id, code), eq(pairingRequests.status, "approved")))
-      .for("update")
-      .limit(1);
+      .where(and(eq(pairingRequests.id, code), eq(pairingRequests.status, 'approved')))
+      .for('update')
+      .limit(1)
 
-    const token = row?.token ?? null;
+    const token = row?.token ?? null
     if (token) {
-      await tx.update(pairingRequests).set({ token: null }).where(eq(pairingRequests.id, code));
+      await tx.update(pairingRequests).set({ token: null }).where(eq(pairingRequests.id, code))
     }
-    return token;
-  });
+    return token
+  })
 }

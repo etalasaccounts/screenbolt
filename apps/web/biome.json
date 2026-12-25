@@ -1,0 +1,267 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "root": "../.."
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.gen.ts",
+      "!public/assets/vendor",
+      "!drizzle",
+      "!docs/design.html",
+      "!src/features/blog/posts.json",
+      "!**/*.svg"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "domains": {
+      "react": "recommended",
+      "project": "recommended",
+      "playwright": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noImportCycles": "error",
+        "noConsole": {
+          "level": "error",
+          "options": {
+            "allow": ["error", "warn", "info"]
+          }
+        }
+      },
+      "style": {
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"]
+          }
+        }
+      },
+      "nursery": {
+        "useTailwindSortedClasses": {
+          "level": "error",
+          "fix": "safe"
+        }
+      },
+      "complexity": {
+        "noStaticOnlyClass": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/routes/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/**", "src/shared/**", "!**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["#/routes/**"],
+                    "message": "Dependencies point one way: routes -> features -> shared."
+                  },
+                  {
+                    "group": ["drizzle-orm", "drizzle-orm/**", "postgres"],
+                    "message": "Only *.queries.server.ts files and src/shared/db contain queries."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/**/*.queries.server.ts", "src/shared/db/**", "!**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["#/routes/**"],
+                    "message": "Dependencies point one way: routes -> features -> shared."
+                  },
+                  {
+                    "group": ["**/*.service"],
+                    "message": "Only routes call services. Browser code goes through an endpoint, and a route combines services."
+                  },
+                  {
+                    "group": ["@tanstack/react-start", "@tanstack/react-start/**", "@tanstack/react-router"],
+                    "message": "Services and queries do not know the framework. Build the response in the route."
+                  },
+                  {
+                    "group": ["**/google-drive", "**/dropbox", "**/bunny", "**/midtrans"],
+                    "message": "Only services talk to vendors."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/**/*.service.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["#/routes/**"],
+                    "message": "Dependencies point one way: routes -> features -> shared."
+                  },
+                  {
+                    "group": ["drizzle-orm", "drizzle-orm/**", "postgres"],
+                    "message": "Only *.queries.server.ts files and src/shared/db contain queries."
+                  },
+                  {
+                    "group": ["**/*.service"],
+                    "message": "Only routes call services. Browser code goes through an endpoint, and a route combines services."
+                  },
+                  {
+                    "group": ["@tanstack/react-start", "@tanstack/react-start/**", "@tanstack/react-router"],
+                    "message": "Services and queries do not know the framework. Build the response in the route."
+                  },
+                  {
+                    "group": ["#/shared/db/client", "#/shared/db/schema"],
+                    "message": "Services do not build queries. Import a named function from a *.queries.server.ts file."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/features/**/*.tsx",
+        "src/features/**/use-*.ts",
+        "src/features/recording/**",
+        "src/shared/ui/**",
+        "src/shared/upload/**",
+        "src/shared/http/api-fetch.ts",
+        "!**/*.test.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["#/routes/**"],
+                    "message": "Dependencies point one way: routes -> features -> shared."
+                  },
+                  {
+                    "group": ["drizzle-orm", "drizzle-orm/**", "postgres"],
+                    "message": "Only *.queries.server.ts files and src/shared/db contain queries."
+                  },
+                  {
+                    "group": ["**/*.service"],
+                    "message": "Only routes call services. Browser code goes through an endpoint, and a route combines services."
+                  },
+                  {
+                    "group": ["**/*.queries.server", "#/shared/db/**"],
+                    "message": "Entry points and browser code do not query the database. Call a service of the feature."
+                  },
+                  {
+                    "group": ["**/google-drive", "**/dropbox", "**/bunny", "**/midtrans"],
+                    "message": "Only services talk to vendors."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/routes/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["drizzle-orm", "drizzle-orm/**", "postgres"],
+                    "message": "Only *.queries.server.ts files and src/shared/db contain queries."
+                  },
+                  {
+                    "group": ["**/*.queries.server", "#/shared/db/**"],
+                    "message": "Entry points and browser code do not query the database. Call a service of the feature."
+                  },
+                  {
+                    "group": ["**/google-drive", "**/dropbox", "**/bunny", "**/midtrans"],
+                    "message": "Only services talk to vendors."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,17 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
+import { createFileRoute } from '@tanstack/react-router'
+import { z } from 'zod'
 
-import { getCurrentUser, getCurrentUserOrToken } from "#/features/accounts/session";
-import { UploadService } from "#/features/videos/upload/upload.service";
-import { ok, handleApiError, fail } from "#/shared/http/api-response";
-import { methodNotAllowed } from "#/shared/http/method-not-allowed";
+import { getCurrentUser, getCurrentUserOrToken } from '#/features/accounts/session'
+import { UploadService } from '#/features/videos/upload/upload.service'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const initSchema = z.object({
   filename: z.string().min(1).max(255),
   contentType: z.string().optional(),
-});
+})
 
-export const Route = createFileRoute("/api/upload/init")({
+export const Route = createFileRoute('/api/upload/init')({
   server: {
     handlers: {
       /**
@@ -20,31 +20,32 @@ export const Route = createFileRoute("/api/upload/init")({
        */
       POST: async ({ request }) => {
         try {
-          let user = await getCurrentUser();
-          if (!user) user = await getCurrentUserOrToken(request);
-          if (!user) return fail("Unauthorized", "UNAUTHORIZED", 401);
+          let user = await getCurrentUser()
+          if (!user) user = await getCurrentUserOrToken(request)
+          if (!user) return fail('Unauthorized', 'UNAUTHORIZED', 401)
 
           if (!UploadService.checkStorageConfiguration()) {
-            return fail("Storage is not configured (BUNNY_STORAGE_ZONE/BUNNY_STORAGE_ACCESS_KEY/BUNNY_PULL_ZONE_HOST missing)", "SERVICE_UNAVAILABLE", 503);
+            return fail(
+              'Storage is not configured (BUNNY_STORAGE_ZONE/BUNNY_STORAGE_ACCESS_KEY/BUNNY_PULL_ZONE_HOST missing)',
+              'SERVICE_UNAVAILABLE',
+              503,
+            )
           }
 
-          const body = await request.json();
-          const parsed = initSchema.safeParse(body);
+          const body = await request.json()
+          const parsed = initSchema.safeParse(body)
           if (!parsed.success) {
-            return fail("filename is required", "VALIDATION_ERROR", 400);
+            return fail('filename is required', 'VALIDATION_ERROR', 400)
           }
 
-          const result = await UploadService.initChunkedUpload(
-            parsed.data.filename,
-            parsed.data.contentType,
-          );
+          const result = await UploadService.initChunkedUpload(parsed.data.filename, parsed.data.contentType)
 
-          return ok({ uploadId: result.uploadId, key: result.key, pathname: result.pathname }, 201);
+          return ok({ uploadId: result.uploadId, key: result.key, pathname: result.pathname }, 201)
         } catch (error) {
-          return handleApiError(error, "POST /api/upload/init");
+          return handleApiError(error, 'POST /api/upload/init')
         }
       },
       ANY: methodNotAllowed,
     },
   },
-});
+})

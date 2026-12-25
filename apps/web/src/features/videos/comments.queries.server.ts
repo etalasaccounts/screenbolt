@@ -1,7 +1,12 @@
-import { db } from "#/shared/db/client";
-import { comments } from "#/shared/db/schema";
+import { db } from '#/shared/db/client'
+import { comments } from '#/shared/db/schema'
 
-export async function createComment(data: { content: string; videoId: string; userId: string; parentId?: string | null }) {
+export async function createComment(data: {
+  content: string
+  videoId: string
+  userId: string
+  parentId?: string | null
+}) {
   const [comment] = await db
     .insert(comments)
     .values({
@@ -10,6 +15,6 @@ export async function createComment(data: { content: string; videoId: string; us
       userId: data.userId,
       parentId: data.parentId ?? null,
     })
-    .returning();
-  return comment;
+    .returning()
+  return comment
 }

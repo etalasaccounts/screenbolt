@@ -13,33 +13,32 @@
 // dedicated /record page anymore -- "Record" is an action (open the
 // panel), triggered from wherever (navbar, the home page's CTA), not a
 // destination.
-import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
-import { toast } from "sonner";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
+import { toast } from 'sonner'
+import { EditingView } from '#/features/recording/editor/editing-view'
+import { CameraBubble } from './camera-bubble'
+import { ControlBar } from './control-bar'
+import { CountdownOverlay } from './countdown-overlay'
+import { SourcePanel } from './source-panel'
+import { useScreenRecorder } from './use-screen-recorder'
 
-import { useScreenRecorder } from "./use-screen-recorder";
-import { CountdownOverlay } from "./countdown-overlay";
-import { ControlBar } from "./control-bar";
-import { SourcePanel } from "./source-panel";
-import { CameraBubble } from "./camera-bubble";
-import { EditingView } from "#/features/recording/editor/editing-view";
-
-type Phase = "idle" | "preparing" | "countdown" | "recording" | "editing";
+type Phase = 'idle' | 'preparing' | 'countdown' | 'recording' | 'editing'
 
 interface RecordingContextValue {
-  phase: Phase;
-  openPanel: () => void;
+  phase: Phase
+  openPanel: () => void
 }
 
-const RecordingContext = createContext<RecordingContextValue | null>(null);
+const RecordingContext = createContext<RecordingContextValue | null>(null)
 
 export function useRecording() {
-  const ctx = useContext(RecordingContext);
-  if (!ctx) throw new Error("useRecording must be used within RecordingProvider");
-  return ctx;
+  const ctx = useContext(RecordingContext)
+  if (!ctx) throw new Error('useRecording must be used within RecordingProvider')
+  return ctx
 }
 
-const noopSubscribe = () => () => {};
+const noopSubscribe = () => () => {}
 
 export function RecordingProvider({ children }: { children: React.ReactNode }) {
   // Client-only mount detection without an effect+setState (flagged by
@@ -52,32 +51,32 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
     noopSubscribe,
     () => true,
     () => false,
-  );
+  )
 
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [starting, setStarting] = useState(false);
-  const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
-  const [recordingType, setRecordingType] = useState<"screen" | "camera">(() =>
-    typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getDisplayMedia === "function"
-      ? "screen"
-      : "camera",
-  );
+  const [phase, setPhase] = useState<Phase>('idle')
+  const [starting, setStarting] = useState(false)
+  const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null)
+  const [recordingType, setRecordingType] = useState<'screen' | 'camera'>(() =>
+    typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getDisplayMedia === 'function'
+      ? 'screen'
+      : 'camera',
+  )
 
-  const phaseRef = useRef<Phase>(phase);
-  phaseRef.current = phase;
+  const phaseRef = useRef<Phase>(phase)
+  phaseRef.current = phase
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs only when the listed values change.
   const handleScreenShareEnded = useCallback(() => {
-    if (phaseRef.current === "recording" || phaseRef.current === "countdown") {
-      void handleStop();
+    if (phaseRef.current === 'recording' || phaseRef.current === 'countdown') {
+      void handleStop()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [])
 
-  const recorder = useScreenRecorder({ onScreenShareEnded: handleScreenShareEnded });
+  const recorder = useScreenRecorder({ onScreenShareEnded: handleScreenShareEnded })
 
   // Keep a stable ref to the recorder so we can clean up on unmount
-  const recorderRef = useRef(recorder);
-  recorderRef.current = recorder;
+  const recorderRef = useRef(recorder)
+  recorderRef.current = recorder
 
   // Clean up all acquired media streams and stop any active recording when
   // the provider unmounts. Otherwise the browser would keep the camera/screen
@@ -91,76 +90,72 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
   // and stopCamera paths in the hook.
   useEffect(() => {
     return () => {
-      recorderRef.current?.cancel();
-    };
-  }, []);
+      recorderRef.current?.cancel()
+    }
+  }, [])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Runs only when the listed values change.
   const openPanel = useCallback(() => {
-    if (phaseRef.current !== "idle") return; // already mid-flow somewhere
-    setPhase("preparing");
-    void recorder.refreshDevices();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (phaseRef.current !== 'idle') return // already mid-flow somewhere
+    setPhase('preparing')
+    void recorder.refreshDevices()
+  }, [])
 
   async function handleStartFromPanel() {
-    setStarting(true);
-    const ok = await recorder.prepare({ mic: recorder.micEnabled, source: recordingType });
-    setStarting(false);
-    if (ok) setPhase("countdown");
+    setStarting(true)
+    const ok = await recorder.prepare({ mic: recorder.micEnabled, source: recordingType })
+    setStarting(false)
+    if (ok) setPhase('countdown')
   }
 
   function handleCountdownComplete() {
-    const started = recorder.beginRecording();
+    const started = recorder.beginRecording()
     if (started) {
-      setPhase("recording");
-      window.umami?.track("recording-started", { type: recordingType });
+      setPhase('recording')
+      window.umami?.track('recording-started', { type: recordingType })
     } else {
-      toast.error("Could not start recording");
-      recorder.cancel();
-      setPhase("idle");
+      toast.error('Could not start recording')
+      recorder.cancel()
+      setPhase('idle')
     }
   }
 
   async function handleStop() {
-    const elapsedMs = recorder.elapsedMs;
-    const result = await recorder.stop();
+    const elapsedMs = recorder.elapsedMs
+    const result = await recorder.stop()
     if (!result) {
-      toast.error("Recording failed — no data was captured");
-      setPhase("idle");
-      return;
+      toast.error('Recording failed — no data was captured')
+      setPhase('idle')
+      return
     }
-    window.umami?.track("recording-stopped", { duration_seconds: Math.round(elapsedMs / 1000) });
-    setRecordedBlob(result.blob);
-    setPhase("editing");
+    window.umami?.track('recording-stopped', { duration_seconds: Math.round(elapsedMs / 1000) })
+    setRecordedBlob(result.blob)
+    setPhase('editing')
   }
 
   function handleDiscardEdit() {
-    setRecordedBlob(null);
-    recorder.cancel();
-    setPhase("idle");
+    setRecordedBlob(null)
+    recorder.cancel()
+    setPhase('idle')
   }
 
   function handleCancelFromPanel() {
-    recorder.cancel();
-    setPhase("idle");
+    recorder.cancel()
+    setPhase('idle')
   }
 
   return (
     <RecordingContext.Provider value={{ phase, openPanel }}>
       {children}
       {mounted &&
-        phase !== "idle" &&
+        phase !== 'idle' &&
         createPortal(
           <>
-            {phase === "editing" && recordedBlob && (
-              <EditingView blob={recordedBlob} onDiscard={handleDiscardEdit} />
-            )}
+            {phase === 'editing' && recordedBlob && <EditingView blob={recordedBlob} onDiscard={handleDiscardEdit} />}
 
-            {phase === "preparing" && (
-              <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm" />
-            )}
+            {phase === 'preparing' && <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm" />}
 
-            {phase === "preparing" && (
+            {phase === 'preparing' && (
               <SourcePanel
                 mode="prepare"
                 micEnabled={recorder.micEnabled}
@@ -182,21 +177,17 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
               />
             )}
 
-            {(phase === "countdown" || phase === "recording") && (
-              <SourcePanel
-                mode="live"
-                micEnabled={recorder.micEnabled}
-                cameraEnabled={recorder.cameraEnabled}
-              />
+            {(phase === 'countdown' || phase === 'recording') && (
+              <SourcePanel mode="live" micEnabled={recorder.micEnabled} cameraEnabled={recorder.cameraEnabled} />
             )}
 
-            {phase === "countdown" && <CountdownOverlay onComplete={handleCountdownComplete} />}
+            {phase === 'countdown' && <CountdownOverlay onComplete={handleCountdownComplete} />}
 
-            {(phase === "recording" || phase === "countdown") && recorder.cameraStream && (
+            {(phase === 'recording' || phase === 'countdown') && recorder.cameraStream && (
               <CameraBubble stream={recorder.cameraStream} />
             )}
 
-            {phase === "preparing" && (
+            {phase === 'preparing' && (
               <button
                 type="button"
                 onClick={handleCancelFromPanel}
@@ -206,9 +197,9 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
               </button>
             )}
 
-            {phase === "recording" && (
+            {phase === 'recording' && (
               <ControlBar
-                status={recorder.status === "paused" ? "paused" : "recording"}
+                status={recorder.status === 'paused' ? 'paused' : 'recording'}
                 elapsedMs={recorder.elapsedMs}
                 micEnabled={recorder.micEnabled}
                 cameraEnabled={recorder.cameraEnabled}
@@ -224,5 +215,5 @@ export function RecordingProvider({ children }: { children: React.ReactNode }) {
           document.body,
         )}
     </RecordingContext.Provider>
-  );
+  )
 }

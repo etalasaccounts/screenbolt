@@ -41,25 +41,25 @@
 // Only installed when running in this web app -- guarded per sub-API so it
 // never overwrites a real `chrome.*` (e.g. this repo's Chromium browsers
 // have `window.chrome` as a non-empty object even outside an extension).
-import messagesEn from "./messages.en.json";
+import messagesEn from './messages.en.json'
 
-type MessageEntry = { message: string; description?: string };
-const MESSAGES = messagesEn as Record<string, MessageEntry>;
+type MessageEntry = { message: string; description?: string }
+const MESSAGES = messagesEn as Record<string, MessageEntry>
 
-const STORAGE_KEY = "__screenbolt_editor_chrome_storage_shim__";
+const STORAGE_KEY = '__screenbolt_editor_chrome_storage_shim__'
 
 function readStore(): Record<string, unknown> {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
+    const raw = sessionStorage.getItem(STORAGE_KEY)
+    return raw ? JSON.parse(raw) : {}
   } catch {
-    return {};
+    return {}
   }
 }
 
 function writeStore(store: Record<string, unknown>) {
   try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(store))
   } catch {
     // sessionStorage unavailable (private mode, SSR edge case) -- settings
     // just won't persist across a reload, which is a no-op for a single
@@ -71,16 +71,16 @@ function normalizeGetKeys(
   keys: string | string[] | Record<string, unknown> | null | undefined,
   store: Record<string, unknown>,
 ): Record<string, unknown> {
-  if (keys == null) return { ...store };
-  if (typeof keys === "string") return { [keys]: store[keys] };
+  if (keys == null) return { ...store }
+  if (typeof keys === 'string') return { [keys]: store[keys] }
   if (Array.isArray(keys)) {
-    const out: Record<string, unknown> = {};
-    for (const k of keys) out[k] = store[k];
-    return out;
+    const out: Record<string, unknown> = {}
+    for (const k of keys) out[k] = store[k]
+    return out
   }
-  const out: Record<string, unknown> = {};
-  for (const k of Object.keys(keys)) out[k] = k in store ? store[k] : keys[k];
-  return out;
+  const out: Record<string, unknown> = {}
+  for (const k of Object.keys(keys)) out[k] = k in store ? store[k] : keys[k]
+  return out
 }
 
 // chrome.storage.local's real API is dual-mode: callback-style (MV2 habit,
@@ -92,63 +92,61 @@ function makeStorageArea() {
       keys?: string | string[] | Record<string, unknown> | null,
       callback?: (items: Record<string, unknown>) => void,
     ) {
-      const result = normalizeGetKeys(keys, readStore());
-      if (typeof callback === "function") {
-        callback(result);
-        return undefined;
+      const result = normalizeGetKeys(keys, readStore())
+      if (typeof callback === 'function') {
+        callback(result)
+        return undefined
       }
-      return Promise.resolve(result);
+      return Promise.resolve(result)
     },
     set(items: Record<string, unknown>, callback?: () => void) {
-      const store = readStore();
-      Object.assign(store, items);
-      writeStore(store);
-      if (typeof callback === "function") {
-        callback();
-        return undefined;
+      const store = readStore()
+      Object.assign(store, items)
+      writeStore(store)
+      if (typeof callback === 'function') {
+        callback()
+        return undefined
       }
-      return Promise.resolve();
+      return Promise.resolve()
     },
     remove(keys: string | string[], callback?: () => void) {
-      const store = readStore();
-      for (const k of Array.isArray(keys) ? keys : [keys]) delete store[k];
-      writeStore(store);
-      if (typeof callback === "function") {
-        callback();
-        return undefined;
+      const store = readStore()
+      for (const k of Array.isArray(keys) ? keys : [keys]) delete store[k]
+      writeStore(store)
+      if (typeof callback === 'function') {
+        callback()
+        return undefined
       }
-      return Promise.resolve();
+      return Promise.resolve()
     },
-  };
+  }
 }
 
 // Message types ContentState/RightPanel branch on the *response* of --
 // everything else is fire-and-forget telemetry/diagnostics that's safe to
 // resolve to undefined.
 function defaultSendMessageResponse(message: unknown): unknown {
-  const type = (message as { type?: string } | null)?.type;
+  const type = (message as { type?: string } | null)?.type
   switch (type) {
-    case "check-review-prompt":
-      return { showReview: false };
-    case "check-banner-support":
-      return { bannerSupport: false };
-    case "save-to-drive":
-    case "save-to-drive-fallback":
+    case 'check-review-prompt':
+      return { showReview: false }
+    case 'check-banner-support':
+      return { bannerSupport: false }
+    case 'save-to-drive':
+    case 'save-to-drive-fallback':
       // apps/web's own Drive integration (docs/architecture.md) is a
       // separate, dashboard-level feature, not reachable through this
       // chrome-messaging path -- see docs/specs/07-shared-editor.md status
       // notes. Report a generic failure so RightPanel's existing
       // failure-modal path handles it instead of hanging.
-      return { status: "error", error: "not-available-on-web" };
+      return { status: 'error', error: 'not-available-on-web' }
     default:
-      return undefined;
+      return undefined
   }
 }
 
 function makeRuntime() {
-  const listeners = new Set<
-    (message: unknown, sender: unknown, sendResponse: (r?: unknown) => void) => unknown
-  >();
+  const listeners = new Set<(message: unknown, sender: unknown, sendResponse: (r?: unknown) => void) => unknown>()
   return {
     lastError: undefined as { message: string } | undefined,
     getURL(path: string) {
@@ -156,10 +154,10 @@ function makeRuntime() {
       // chrome-extension://<id>/<path> resolves against the extension's
       // origin -- see the packages/editor call sites that were simplified
       // to plain "/assets/..." strings for the same reason.
-      return "/" + String(path).replace(/^\/+/, "");
+      return `/${String(path).replace(/^\/+/, '')}`
     },
     getManifest() {
-      return { version: "0.0.0" };
+      return { version: '0.0.0' }
     },
     sendMessage(message: unknown, callback?: (response?: unknown) => void) {
       // "open-home" is PlayerNav's logo click and its Cancel button (real
@@ -170,26 +168,26 @@ function makeRuntime() {
       // "screenbolt-editor-ready"/"screenbolt-editor-init" handshake this
       // module already does for the blob handoff) and discards back to the
       // library. Without this, those buttons were silently inert on web.
-      const type = (message as { type?: string } | null)?.type;
-      if (type === "open-home" && typeof window !== "undefined" && window.parent !== window) {
-        window.parent.postMessage({ type: "screenbolt-editor-discard" }, window.location.origin);
+      const type = (message as { type?: string } | null)?.type
+      if (type === 'open-home' && typeof window !== 'undefined' && window.parent !== window) {
+        window.parent.postMessage({ type: 'screenbolt-editor-discard' }, window.location.origin)
       }
-      const response = defaultSendMessageResponse(message);
-      if (typeof callback === "function") {
-        callback(response);
-        return undefined;
+      const response = defaultSendMessageResponse(message)
+      if (typeof callback === 'function') {
+        callback(response)
+        return undefined
       }
-      return Promise.resolve(response);
+      return Promise.resolve(response)
     },
     onMessage: {
       addListener(fn: (message: unknown, sender: unknown, sendResponse: (r?: unknown) => void) => unknown) {
-        listeners.add(fn);
+        listeners.add(fn)
       },
       removeListener(fn: (message: unknown, sender: unknown, sendResponse: (r?: unknown) => void) => unknown) {
-        listeners.delete(fn);
+        listeners.delete(fn)
       },
     },
-  };
+  }
 }
 
 function makeStorageNamespace() {
@@ -203,26 +201,23 @@ function makeStorageNamespace() {
       addListener() {},
       removeListener() {},
     },
-  };
+  }
 }
 
 function makeDownloads() {
-  const listeners = new Set<(delta: unknown) => void>();
+  const listeners = new Set<(delta: unknown) => void>()
   return {
-    download(
-      options: { url: string; filename?: string; saveAs?: boolean },
-      callback?: (downloadId?: number) => void,
-    ) {
+    download(options: { url: string; filename?: string; saveAs?: boolean }, callback?: (downloadId?: number) => void) {
       try {
-        const a = document.createElement("a");
-        a.href = options.url;
-        if (options.filename) a.download = options.filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        callback?.(Date.now());
+        const a = document.createElement('a')
+        a.href = options.url
+        if (options.filename) a.download = options.filename
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        callback?.(Date.now())
       } catch {
-        callback?.(undefined);
+        callback?.(undefined)
       }
     },
     onChanged: {
@@ -234,42 +229,42 @@ function makeDownloads() {
       // their only completion signal -- see
       // packages/editor/layout/player/RightPanel.js.
       addListener(fn: (delta: unknown) => void) {
-        listeners.add(fn);
+        listeners.add(fn)
       },
       removeListener(fn: (delta: unknown) => void) {
-        listeners.delete(fn);
+        listeners.delete(fn)
       },
     },
-  };
+  }
 }
 
 function makeI18n() {
   return {
     getMessage(key: string): string {
-      if (key === "@@extension_id") return "";
-      return MESSAGES[key]?.message ?? "";
+      if (key === '@@extension_id') return ''
+      return MESSAGES[key]?.message ?? ''
     },
     getUILanguage() {
-      return typeof navigator !== "undefined" ? navigator.language : "en";
+      return typeof navigator !== 'undefined' ? navigator.language : 'en'
     },
-  };
-}
-
-type ChromeShim = {
-  i18n: ReturnType<typeof makeI18n>;
-  storage: ReturnType<typeof makeStorageNamespace>;
-  runtime: ReturnType<typeof makeRuntime>;
-  downloads: ReturnType<typeof makeDownloads>;
-  tabs: { getCurrent(callback: (tab?: { id: number | null }) => void): void };
-};
-
-declare global {
-  interface Window {
-    chrome?: Partial<ChromeShim>;
   }
 }
 
-let installed = false;
+type ChromeShim = {
+  i18n: ReturnType<typeof makeI18n>
+  storage: ReturnType<typeof makeStorageNamespace>
+  runtime: ReturnType<typeof makeRuntime>
+  downloads: ReturnType<typeof makeDownloads>
+  tabs: { getCurrent(callback: (tab?: { id: number | null }) => void): void }
+}
+
+declare global {
+  interface Window {
+    chrome?: Partial<ChromeShim>
+  }
+}
+
+let installed = false
 
 /**
  * Installs the chrome.* polyfill described above, once per page, before the
@@ -284,10 +279,10 @@ let installed = false;
  * -- the ref only needs to say "opfs" to pick the right existing code path.
  */
 export function installChromeShim() {
-  if (typeof window === "undefined") return;
+  if (typeof window === 'undefined') return
   if (!installed) {
-    installed = true;
-    const existing = (window.chrome ?? {}) as Partial<ChromeShim>;
+    installed = true
+    const existing = (window.chrome ?? {}) as Partial<ChromeShim>
     window.chrome = {
       i18n: existing.i18n ?? makeI18n(),
       storage: existing.storage ?? makeStorageNamespace(),
@@ -297,10 +292,10 @@ export function installChromeShim() {
         existing.tabs ??
         ({
           getCurrent(callback: (tab?: { id: number | null }) => void) {
-            callback({ id: null });
+            callback({ id: null })
           },
-        } as ChromeShim["tabs"]),
-    };
+        } as ChromeShim['tabs']),
+    }
   }
   // Re-seed on every mount (not just first install) since each recording
   // session should start from a clean "video is ready, backend is opfs"
@@ -321,7 +316,7 @@ export function installChromeShim() {
   // the blob and immediately calls mediabunny's webm->mp4 conversion just
   // to load the editor -- most of what made recordings show up as an
   // unplayable black frame with a dead transport.
-  window.chrome!.storage!.local!.set({
-    lastRecordingBackendRef: { backend: "opfs", fileName: "web-recording.webm" },
-  });
+  window.chrome?.storage?.local?.set({
+    lastRecordingBackendRef: { backend: 'opfs', fileName: 'web-recording.webm' },
+  })
 }

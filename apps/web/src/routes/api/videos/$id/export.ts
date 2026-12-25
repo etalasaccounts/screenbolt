@@ -1,17 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
+import { createFileRoute } from '@tanstack/react-router'
+import { z } from 'zod'
 
-import { getCurrentUser } from "#/features/accounts/session";
-import { ExportService } from "#/features/cloud-storage/export.service";
-import { VideoService } from "#/features/videos/video.service";
-import { ok, handleApiError, fail } from "#/shared/http/api-response";
-import { methodNotAllowed } from "#/shared/http/method-not-allowed";
+import { getCurrentUser } from '#/features/accounts/session'
+import { ExportService } from '#/features/cloud-storage/export.service'
+import { VideoService } from '#/features/videos/video.service'
+import { fail, handleApiError, ok } from '#/shared/http/api-response'
+import { methodNotAllowed } from '#/shared/http/method-not-allowed'
 
 const exportSchema = z.object({
-  provider: z.enum(["drive", "dropbox"]),
-});
+  provider: z.enum(['drive', 'dropbox']),
+})
 
-export const Route = createFileRoute("/api/videos/$id/export")({
+export const Route = createFileRoute('/api/videos/$id/export')({
   server: {
     handlers: {
       /**
@@ -20,24 +20,24 @@ export const Route = createFileRoute("/api/videos/$id/export")({
        */
       POST: async ({ request, params }) => {
         try {
-          const user = await getCurrentUser();
-          if (!user) return fail("Unauthorized", "UNAUTHORIZED", 401);
+          const user = await getCurrentUser()
+          if (!user) return fail('Unauthorized', 'UNAUTHORIZED', 401)
 
-          const { id } = params;
+          const { id } = params
 
-          const body = await request.json();
-          const parsed = exportSchema.safeParse(body);
+          const body = await request.json()
+          const parsed = exportSchema.safeParse(body)
           if (!parsed.success) {
-            return fail("provider must be 'drive' or 'dropbox'", "VALIDATION_ERROR", 400);
+            return fail("provider must be 'drive' or 'dropbox'", 'VALIDATION_ERROR', 400)
           }
 
-          const result = await ExportService.exportVideo(await VideoService.getVideo(id), user.id, parsed.data.provider);
-          return ok(result);
+          const result = await ExportService.exportVideo(await VideoService.getVideo(id), user.id, parsed.data.provider)
+          return ok(result)
         } catch (error) {
-          return handleApiError(error, "POST /api/videos/[id]/export");
+          return handleApiError(error, 'POST /api/videos/[id]/export')
         }
       },
       ANY: methodNotAllowed,
     },
   },
-});
+})

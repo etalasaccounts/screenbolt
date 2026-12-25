@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react'
 
-const SIZE = 168;
-const MARGIN = 24;
+const SIZE = 168
+const MARGIN = 24
 
 /**
  * Floating camera preview — a plain DOM <video> element positioned over
@@ -12,38 +12,38 @@ const MARGIN = 24;
  * whatever the user is demonstrating.
  */
 export function CameraBubble({ stream }: { stream: MediaStream }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null)
   // Lazy initializer instead of an effect: this component only ever
   // mounts client-side (only rendered once a live MediaStream exists), so
   // `window` is always available here.
   const [pos, setPos] = useState<{ x: number; y: number }>(() => ({
     x: window.innerWidth - SIZE - MARGIN,
     y: window.innerHeight - SIZE - MARGIN - 96,
-  }));
-  const dragState = useRef<{ startX: number; startY: number; originX: number; originY: number } | null>(null);
+  }))
+  const dragState = useRef<{ startX: number; startY: number; originX: number; originY: number } | null>(null)
 
   useEffect(() => {
-    if (videoRef.current) videoRef.current.srcObject = stream;
-  }, [stream]);
+    if (videoRef.current) videoRef.current.srcObject = stream
+  }, [stream])
 
   function onPointerDown(e: React.PointerEvent) {
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
-    dragState.current = { startX: e.clientX, startY: e.clientY, originX: pos.x, originY: pos.y };
+    ;(e.target as HTMLElement).setPointerCapture(e.pointerId)
+    dragState.current = { startX: e.clientX, startY: e.clientY, originX: pos.x, originY: pos.y }
   }
 
   function onPointerMove(e: React.PointerEvent) {
-    if (!dragState.current) return;
-    const { startX, startY, originX, originY } = dragState.current;
-    const nextX = originX + (e.clientX - startX);
-    const nextY = originY + (e.clientY - startY);
+    if (!dragState.current) return
+    const { startX, startY, originX, originY } = dragState.current
+    const nextX = originX + (e.clientX - startX)
+    const nextY = originY + (e.clientY - startY)
     setPos({
       x: Math.min(Math.max(nextX, MARGIN), window.innerWidth - SIZE - MARGIN),
       y: Math.min(Math.max(nextY, MARGIN), window.innerHeight - SIZE - MARGIN),
-    });
+    })
   }
 
   function onPointerUp() {
-    dragState.current = null;
+    dragState.current = null
   }
 
   return (
@@ -60,8 +60,8 @@ export function CameraBubble({ stream }: { stream: MediaStream }) {
         muted
         playsInline
         className="h-full w-full object-cover"
-        style={{ transform: "scaleX(-1)" }}
+        style={{ transform: 'scaleX(-1)' }}
       />
     </div>
-  );
+  )
 }

@@ -1,5 +1,5 @@
-import { Logo } from "#/shared/ui/logo";
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router'
+import { Logo } from '#/shared/ui/logo'
 
 /**
  * Public header for anonymous viewers on /watch/[id].
@@ -12,10 +12,7 @@ export function PublicHeader() {
         <Logo alt="Screenbolt" className="h-[21px] w-auto brightness-0" />
       </Link>
       <div className="flex items-center gap-3">
-        <Link
-          to="/login"
-          className="text-[0.875rem] text-[#090b0c]/70 transition-colors hover:text-[#090b0c]"
-        >
+        <Link to="/login" className="text-[0.875rem] text-[#090b0c]/70 transition-colors hover:text-[#090b0c]">
           Log in
         </Link>
         <Link
@@ -26,5 +23,5 @@ export function PublicHeader() {
         </Link>
       </div>
     </header>
-  );
+  )
 }

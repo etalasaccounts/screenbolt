@@ -1,6 +1,6 @@
-import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
-import * as schema from "./schema";
+import { drizzle } from 'drizzle-orm/postgres-js'
+import postgres from 'postgres'
+import * as schema from './schema'
 
 /**
  * Normalize the Neon connection string for drivers that don't understand
@@ -10,29 +10,28 @@ import * as schema from "./schema";
  * `sslmode=require`, which is preserved.
  */
 function getDatabaseUrl(): string {
-  const url = process.env.DATABASE_URL;
+  const url = process.env.DATABASE_URL
   if (!url) {
-    throw new Error("DATABASE_URL is not set");
+    throw new Error('DATABASE_URL is not set')
   }
   try {
-    const parsed = new URL(url);
-    parsed.searchParams.delete("channel_binding");
-    return parsed.toString();
+    const parsed = new URL(url)
+    parsed.searchParams.delete('channel_binding')
+    return parsed.toString()
   } catch {
-    return url;
+    return url
   }
 }
 
 // Reuse a single client in development (and across hot reloads).
 const globalForDb = globalThis as unknown as {
-  sql?: ReturnType<typeof postgres>;
-};
-
-const sql =
-  globalForDb.sql ?? postgres(getDatabaseUrl(), { max: 5, prepare: false });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.sql = sql;
+  sql?: ReturnType<typeof postgres>
 }
 
-export const db = drizzle(sql, { schema });
+const sql = globalForDb.sql ?? postgres(getDatabaseUrl(), { max: 5, prepare: false })
+
+if (process.env.NODE_ENV !== 'production') {
+  globalForDb.sql = sql
+}
+
+export const db = drizzle(sql, { schema })
