@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  calculateTimeSaved,
-  countExternalViewers,
-  generateVideoTitleWithTimestamp,
-  TIME_SAVED_WINDOW_DAYS,
-} from './video'
+import { countExternalViewers, formatVideoCursor, generateVideoTitleWithTimestamp, parseVideoCursor } from './video'
 
 describe('generateVideoTitleWithTimestamp', () => {
   it('should generate a title with the default-to-now path', () => {
@@ -57,105 +52,17 @@ describe('countExternalViewers', () => {
     ]
     expect(countExternalViewers(views, OWNER)).toBe(2)
   })
-
-  it('drops views older than the cutoff when one is given', () => {
-    const views = [
-      { userId: 'a', viewedAt: new Date('2026-08-20T00:00:00Z') },
-      { userId: 'b', viewedAt: new Date('2026-01-01T00:00:00Z') },
-    ]
-    const since = new Date('2026-08-01T00:00:00Z')
-    expect(countExternalViewers(views, OWNER, since)).toBe(1)
-  })
-
-  it('accepts ISO date strings as well as Date objects', () => {
-    const views = [{ userId: 'a', viewedAt: '2026-08-20T00:00:00Z' }]
-    expect(countExternalViewers(views, OWNER, new Date('2026-08-01T00:00:00Z'))).toBe(1)
-  })
 })
 
-describe('calculateTimeSaved', () => {
-  const OWNER = 'owner-1'
-  const NOW = new Date('2026-08-24T00:00:00Z')
-  const recent = new Date('2026-08-20T00:00:00Z')
-  const old = new Date('2026-01-01T00:00:00Z')
-
-  it('multiplies video length by the number of other people who watched', () => {
-    const result = calculateTimeSaved(
-      [
-        {
-          duration: 300, // 5 minutes
-          userId: OWNER,
-          videoViews: [
-            { userId: 'a', viewedAt: recent },
-            { userId: 'b', viewedAt: recent },
-            { userId: 'c', viewedAt: recent },
-          ],
-        },
-      ],
-      NOW,
-    )
-    expect(result.seconds).toBe(900)
-    expect(result.videoCount).toBe(1)
+describe('video cursor', () => {
+  it('survives a trip through a URL', () => {
+    const cursor = { createdAtMicros: '1766600000123456', id: '3f0c-a_b' }
+    expect(parseVideoCursor(formatVideoCursor(cursor))).toEqual(cursor)
   })
 
-  it('sums across videos', () => {
-    const result = calculateTimeSaved(
-      [
-        { duration: 240, userId: OWNER, videoViews: [{ userId: 'a', viewedAt: recent }] },
-        { duration: 360, userId: OWNER, videoViews: [{ userId: 'b', viewedAt: recent }] },
-      ],
-      NOW,
-    )
-    expect(result.seconds).toBe(600)
-    expect(result.videoCount).toBe(2)
-  })
-
-  it('cannot be inflated by the owner rewatching their own video', () => {
-    const result = calculateTimeSaved(
-      [{ duration: 600, userId: OWNER, videoViews: [{ userId: OWNER, viewedAt: recent }] }],
-      NOW,
-    )
-    expect(result.seconds).toBe(0)
-    expect(result.videoCount).toBe(0)
-  })
-
-  it('ignores videos nobody has watched', () => {
-    const result = calculateTimeSaved([{ duration: 600, userId: OWNER, videoViews: [] }], NOW)
-    expect(result).toEqual({ seconds: 0, videoCount: 0, windowDays: TIME_SAVED_WINDOW_DAYS })
-  })
-
-  it('skips videos whose duration was never recorded', () => {
-    const result = calculateTimeSaved(
-      [{ duration: null, userId: OWNER, videoViews: [{ userId: 'a', viewedAt: recent }] }],
-      NOW,
-    )
-    expect(result.seconds).toBe(0)
-    expect(result.videoCount).toBe(0)
-  })
-
-  it('keeps sub-minute savings instead of rounding them away', () => {
-    const result = calculateTimeSaved(
-      [{ duration: 9, userId: OWNER, videoViews: [{ userId: 'a', viewedAt: recent }] }],
-      NOW,
-    )
-    expect(result.seconds).toBe(9)
-    expect(result.videoCount).toBe(1)
-  })
-
-  it('only counts views inside the reporting window', () => {
-    const result = calculateTimeSaved(
-      [
-        {
-          duration: 300,
-          userId: OWNER,
-          videoViews: [
-            { userId: 'a', viewedAt: recent },
-            { userId: 'b', viewedAt: old },
-          ],
-        },
-      ],
-      NOW,
-    )
-    expect(result.seconds).toBe(300)
+  it('refuses anything else', () => {
+    for (const text of ['', 'abc', '12', '_id', '1_', "1_a'b", `${'9'.repeat(17)}_a`]) {
+      expect(parseVideoCursor(text)).toBeNull()
+    }
   })
 })

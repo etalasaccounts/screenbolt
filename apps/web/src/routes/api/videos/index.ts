@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
 import { getCurrentUser } from '#/features/accounts/session'
+import { parseVideoCursor } from '#/features/videos/video'
 import { VideoService } from '#/features/videos/video.service'
 import { fail, handleApiError, ok } from '#/shared/http/api-response'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed'
@@ -18,7 +19,7 @@ const createVideoSchema = z.object({
 export const Route = createFileRoute('/api/videos/')({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
         try {
           const user = await getCurrentUser()
           if (!user) return fail('Unauthorized', 'UNAUTHORIZED', 401)
@@ -26,9 +27,12 @@ export const Route = createFileRoute('/api/videos/')({
             return fail('No active workspace', 'NO_ACTIVE_WORKSPACE', 400)
           }
 
-          const { videos, timeSaved } = await VideoService.listVideos(user.activeWorkspaceId)
+          // `cursor` is the `nextCursor` of the page before.
+          const cursor = new URL(request.url).searchParams.get('cursor')
+          const after = cursor ? parseVideoCursor(cursor) : undefined
+          if (after === null) return fail('Invalid cursor', 'VALIDATION_ERROR', 400)
 
-          return ok({ videos, timeSaved })
+          return ok(await VideoService.listVideos(user.activeWorkspaceId, after))
         } catch (error) {
           return handleApiError(error, 'GET /api/videos')
         }

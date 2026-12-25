@@ -39,18 +39,10 @@ import {
   listWorkspaceMembers,
   removeWorkspaceMember,
 } from './workspace-members.queries.server'
-import {
-  createWorkspace,
-  getWorkspace,
-  getWorkspacesForUser,
-  renameWorkspace,
-  setActiveWorkspace,
-} from './workspaces.queries.server'
+import { createWorkspace, renameWorkspace, setActiveWorkspace } from './workspaces.queries.server'
 
-const mockGetWorkspacesForUser = vi.mocked(getWorkspacesForUser)
 const mockCreateWorkspace = vi.mocked(createWorkspace)
 const mockSetActiveWorkspace = vi.mocked(setActiveWorkspace)
-const mockGetWorkspace = vi.mocked(getWorkspace)
 const mockRenameWorkspace = vi.mocked(renameWorkspace)
 const mockIsWorkspaceMember = vi.mocked(isWorkspaceMember)
 const mockAddWorkspaceMember = vi.mocked(addWorkspaceMember)
@@ -66,66 +58,6 @@ describe('WorkspaceService', () => {
     vi.resetAllMocks()
   })
 
-  describe('getWorkspacesForUser', () => {
-    it('returns list of workspaces with video and member counts', async () => {
-      mockGetWorkspacesForUser.mockResolvedValueOnce([
-        {
-          id: 'ws-1',
-          name: 'Personal',
-          videos: [{ id: 'v-1' }, { id: 'v-2' }],
-          members: [{ userId: 'user-1' }],
-        },
-        {
-          id: 'ws-2',
-          name: 'Work',
-          videos: [{ id: 'v-3' }],
-          members: [{ userId: 'user-1' }, { userId: 'user-2' }],
-        },
-      ] as any)
-
-      const result = await WorkspaceService.getWorkspacesForUser('user-1')
-
-      expect(result).toHaveLength(2)
-      expect(result[0]).toEqual({
-        id: 'ws-1',
-        name: 'Personal',
-        videos: [{ id: 'v-1' }, { id: 'v-2' }],
-        videoCount: 2,
-        memberCount: 1,
-      })
-      expect(result[1]).toEqual({
-        id: 'ws-2',
-        name: 'Work',
-        videos: [{ id: 'v-3' }],
-        videoCount: 1,
-        memberCount: 2,
-      })
-    })
-
-    it('returns empty list if user has no workspaces', async () => {
-      mockGetWorkspacesForUser.mockResolvedValueOnce([])
-
-      const result = await WorkspaceService.getWorkspacesForUser('user-1')
-
-      expect(result).toEqual([])
-    })
-
-    it('calculates video count from videos array', async () => {
-      mockGetWorkspacesForUser.mockResolvedValueOnce([
-        {
-          id: 'ws-1',
-          name: 'Test',
-          videos: [{ id: 'v-1' }, { id: 'v-2' }, { id: 'v-3' }, { id: 'v-4' }],
-          members: [{ userId: 'user-1' }],
-        },
-      ] as any)
-
-      const result = await WorkspaceService.getWorkspacesForUser('user-1')
-
-      expect(result[0]?.videoCount).toBe(4)
-    })
-  })
-
   describe('createWorkspace', () => {
     it('creates workspace with name and a member count of one', async () => {
       mockCreateWorkspace.mockResolvedValueOnce({
@@ -138,7 +70,6 @@ describe('WorkspaceService', () => {
       expect(result).toEqual({
         id: 'ws-1',
         name: 'New Workspace',
-        videos: [],
         videoCount: 0,
         memberCount: 1,
       })
@@ -192,49 +123,6 @@ describe('WorkspaceService', () => {
         expect(error).toBeInstanceOf(NotFoundError)
         expect((error as NotFoundError).message).toBe('Workspace not found or does not belong to you')
       }
-    })
-  })
-
-  describe('getWorkspace', () => {
-    it('returns workspace with video and member counts', async () => {
-      mockGetWorkspace.mockResolvedValueOnce({
-        id: 'ws-1',
-        name: 'Personal',
-        videos: [{ id: 'v-1' }, { id: 'v-2' }],
-        members: [{ userId: 'user-1' }],
-      } as any)
-
-      const result = await WorkspaceService.getWorkspace('ws-1')
-
-      expect(result).toEqual({
-        id: 'ws-1',
-        name: 'Personal',
-        videos: [{ id: 'v-1' }, { id: 'v-2' }],
-        videoCount: 2,
-        memberCount: 1,
-      })
-    })
-
-    it('returns null if workspace not found', async () => {
-      mockGetWorkspace.mockResolvedValueOnce(null)
-
-      const result = await WorkspaceService.getWorkspace('ws-999')
-
-      expect(result).toBeNull()
-    })
-
-    it('includes empty videos array and zero video count for workspace with no videos', async () => {
-      mockGetWorkspace.mockResolvedValueOnce({
-        id: 'ws-1',
-        name: 'Empty',
-        videos: [],
-        members: [{ userId: 'user-1' }],
-      } as any)
-
-      const result = await WorkspaceService.getWorkspace('ws-1')
-
-      expect(result?.videos).toEqual([])
-      expect(result?.videoCount).toBe(0)
     })
   })
 

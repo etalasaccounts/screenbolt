@@ -9,6 +9,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the database modules
 vi.mock('./videos.queries.server', () => ({
+  countVideos: vi.fn(),
+  getTimeSaved: vi.fn(),
   getVideos: vi.fn(),
   getVideo: vi.fn(),
   getVideoWithComments: vi.fn(),
@@ -35,9 +37,11 @@ import { createComment } from './comments.queries.server'
 import { generateVideoTitleWithTimestamp } from './video'
 import { VideoService } from './video.service'
 import {
+  countVideos,
   createVideo,
   deleteVideo,
   getCommentsForVideo,
+  getTimeSaved,
   getVideo,
   getVideos,
   getVideoWithComments,
@@ -64,177 +68,27 @@ describe('VideoService', () => {
   })
 
   describe('listVideos', () => {
-    const OWNER = 'user-1'
-    const recent = new Date()
+    const video = { id: 'v-1', title: 'Demo', views: 3, createdAtMicros: '1700000000000001' }
 
-    it('returns videos with view count calculated from videoViews array', async () => {
-      mockGetVideos.mockResolvedValueOnce([
-        {
-          id: 'v-1',
-          title: 'Video 1',
-          videoUrl: 'https://example.com/video1.mp4',
-          thumbnailUrl: 'https://example.com/thumb1.jpg',
-          duration: 60,
-          source: 'bunny',
-          userId: OWNER,
-          createdAt: new Date('2024-01-01'),
-          updatedAt: new Date('2024-01-01'),
-          videoViews: [
-            { id: 'view-1', userId: 'viewer-a', viewedAt: recent },
-            { id: 'view-2', userId: 'viewer-b', viewedAt: recent },
-            { id: 'view-3', userId: null, viewedAt: recent },
-          ],
-          user: { id: OWNER, name: 'Test User' },
-          workspace: { id: 'ws-1', name: 'Personal' },
-        },
-      ] as any)
+    it('returns a page, the size of the workspace and the time saved', async () => {
+      mockGetVideos.mockResolvedValueOnce({ videos: [video], hasMore: false } as any)
+      vi.mocked(countVideos).mockResolvedValueOnce(1)
+      vi.mocked(getTimeSaved).mockResolvedValueOnce({ seconds: 600, videoCount: 1 })
 
-      const result = await VideoService.listVideos('ws-1')
-
-      expect(result.videos).toHaveLength(1)
-      expect(result.videos[0]).toEqual({
-        id: 'v-1',
-        title: 'Video 1',
-        videoUrl: 'https://example.com/video1.mp4',
-        thumbnailUrl: 'https://example.com/thumb1.jpg',
-        duration: 60,
-        source: 'bunny',
-        createdAt: new Date('2024-01-01'),
-        updatedAt: new Date('2024-01-01'),
-        views: 3,
-        user: { id: OWNER, name: 'Test User' },
-        workspace: { id: 'ws-1', name: 'Personal' },
+      expect(await VideoService.listVideos('ws-1')).toEqual({
+        videos: [{ id: 'v-1', title: 'Demo', views: 3 }],
+        nextCursor: null,
+        total: 1,
+        timeSaved: { seconds: 600, videoCount: 1, windowDays: 90 },
       })
     })
 
-    it('excludes the owner from the view count', async () => {
-      mockGetVideos.mockResolvedValueOnce([
-        {
-          id: 'v-1',
-          title: 'Video 1',
-          videoUrl: 'https://example.com/video1.mp4',
-          thumbnailUrl: null,
-          duration: 60,
-          source: 'bunny',
-          userId: OWNER,
-          createdAt: new Date('2024-01-01'),
-          updatedAt: new Date('2024-01-01'),
-          videoViews: [
-            { id: 'view-1', userId: OWNER, viewedAt: recent },
-            { id: 'view-2', userId: 'viewer-a', viewedAt: recent },
-          ],
-          user: { id: OWNER },
-          workspace: { id: 'ws-1' },
-        },
-      ] as any)
+    it('points to the next page after the last video', async () => {
+      mockGetVideos.mockResolvedValueOnce({ videos: [video], hasMore: true } as any)
+      const after = { createdAtMicros: '1800000000000000', id: 'v-0' }
 
-      const result = await VideoService.listVideos('ws-1')
-
-      expect(result.videos[0]?.views).toBe(1)
-    })
-
-    it('correctly calculates views count as zero for video with no views', async () => {
-      mockGetVideos.mockResolvedValueOnce([
-        {
-          id: 'v-1',
-          title: 'New Video',
-          videoUrl: 'https://example.com/video1.mp4',
-          thumbnailUrl: null,
-          duration: 120,
-          source: 'local',
-          userId: OWNER,
-          createdAt: new Date('2024-01-01'),
-          updatedAt: new Date('2024-01-01'),
-          videoViews: [],
-          user: { id: OWNER },
-          workspace: { id: 'ws-1' },
-        },
-      ] as any)
-
-      const result = await VideoService.listVideos('ws-1')
-
-      expect(result.videos[0]?.views).toBe(0)
-    })
-
-    it('returns empty list and zero time saved when workspace has no videos', async () => {
-      mockGetVideos.mockResolvedValueOnce([])
-
-      const result = await VideoService.listVideos('ws-1')
-
-      expect(result.videos).toEqual([])
-      expect(result.timeSaved.seconds).toBe(0)
-      expect(result.timeSaved.videoCount).toBe(0)
-    })
-
-    it('maps multiple videos with correct view counts', async () => {
-      mockGetVideos.mockResolvedValueOnce([
-        {
-          id: 'v-1',
-          title: 'Video 1',
-          videoUrl: 'https://example.com/video1.mp4',
-          thumbnailUrl: null,
-          duration: 60,
-          source: 'bunny',
-          userId: OWNER,
-          createdAt: new Date('2024-01-01'),
-          updatedAt: new Date('2024-01-01'),
-          videoViews: [{ id: 'view-1', userId: 'viewer-a', viewedAt: recent }],
-          user: { id: OWNER },
-          workspace: { id: 'ws-1' },
-        },
-        {
-          id: 'v-2',
-          title: 'Video 2',
-          videoUrl: 'https://example.com/video2.mp4',
-          thumbnailUrl: null,
-          duration: 120,
-          source: 'drive',
-          userId: OWNER,
-          createdAt: new Date('2024-01-02'),
-          updatedAt: new Date('2024-01-02'),
-          videoViews: [
-            { id: 'view-2', userId: 'viewer-a', viewedAt: recent },
-            { id: 'view-3', userId: 'viewer-b', viewedAt: recent },
-          ],
-          user: { id: OWNER },
-          workspace: { id: 'ws-1' },
-        },
-      ] as any)
-
-      const result = await VideoService.listVideos('ws-1')
-
-      expect(result.videos).toHaveLength(2)
-      expect(result.videos[0]?.views).toBe(1)
-      expect(result.videos[1]?.views).toBe(2)
-    })
-
-    it('reports time saved as video length times outside viewers', async () => {
-      mockGetVideos.mockResolvedValueOnce([
-        {
-          id: 'v-1',
-          title: 'Video 1',
-          videoUrl: 'https://example.com/video1.mp4',
-          thumbnailUrl: null,
-          duration: 300, // 5 minutes
-          source: 'bunny',
-          userId: OWNER,
-          createdAt: new Date('2024-01-01'),
-          updatedAt: new Date('2024-01-01'),
-          videoViews: [
-            { id: 'view-1', userId: OWNER, viewedAt: recent },
-            { id: 'view-2', userId: 'viewer-a', viewedAt: recent },
-            { id: 'view-3', userId: 'viewer-b', viewedAt: recent },
-          ],
-          user: { id: OWNER },
-          workspace: { id: 'ws-1' },
-        },
-      ] as any)
-
-      const result = await VideoService.listVideos('ws-1')
-
-      // 5 minutes x 2 outside viewers; the owner's own view does not count.
-      expect(result.timeSaved.seconds).toBe(600)
-      expect(result.timeSaved.videoCount).toBe(1)
+      expect((await VideoService.listVideos('ws-1', after)).nextCursor).toBe('1700000000000001_v-1')
+      expect(mockGetVideos).toHaveBeenCalledWith('ws-1', { limit: 60, after })
     })
   })
 

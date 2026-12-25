@@ -1,38 +1,35 @@
 import { desc, eq, inArray } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
 import { firstRow } from '#/shared/db/first-row'
-import { users, workspaceMembers, workspaces } from '#/shared/db/schema'
+import { users, videos, workspaceMembers, workspaces } from '#/shared/db/schema'
 import { isWorkspaceMember } from './workspace-members.queries.server'
 
+const MAX_WORKSPACES = 100
+
+const withCounts = {
+  id: workspaces.id,
+  name: workspaces.name,
+  videoCount: db.$count(videos, eq(videos.workspaceId, workspaces.id)),
+  memberCount: db.$count(workspaceMembers, eq(workspaceMembers.workspaceId, workspaces.id)),
+}
+
 export async function getWorkspacesForUser(userId: string) {
-  const memberships = await db
-    .select({ workspaceId: workspaceMembers.workspaceId })
+  const joined = db
+    .select({ id: workspaceMembers.workspaceId })
     .from(workspaceMembers)
     .where(eq(workspaceMembers.userId, userId))
 
-  const workspaceIds = memberships.map((m) => m.workspaceId)
-  if (workspaceIds.length === 0) return []
-
-  return db.query.workspaces.findMany({
-    where: inArray(workspaces.id, workspaceIds),
-    orderBy: desc(workspaces.createdAt),
-    with: {
-      videos: { columns: { id: true } },
-      members: { columns: { userId: true } },
-    },
-  })
+  return db
+    .select(withCounts)
+    .from(workspaces)
+    .where(inArray(workspaces.id, joined))
+    .orderBy(desc(workspaces.createdAt))
+    .limit(MAX_WORKSPACES)
 }
 
 export async function getWorkspace(id: string) {
-  return (
-    (await db.query.workspaces.findFirst({
-      where: eq(workspaces.id, id),
-      with: {
-        videos: { columns: { id: true } },
-        members: { columns: { userId: true } },
-      },
-    })) ?? null
-  )
+  const [workspace] = await db.select(withCounts).from(workspaces).where(eq(workspaces.id, id)).limit(1)
+  return workspace ?? null
 }
 
 export async function createWorkspace(userId: string, name: string) {

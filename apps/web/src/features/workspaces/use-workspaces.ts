@@ -5,8 +5,8 @@ import { accountQueryConfig } from '#/shared/http/query-config'
 interface Workspace {
   id: string
   name: string
-  videos: { id: string }[]
-  memberCount?: number
+  videoCount: number
+  memberCount: number
 }
 
 async function fetchWorkspaces(): Promise<Workspace[]> {

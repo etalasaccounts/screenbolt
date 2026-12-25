@@ -2,7 +2,7 @@
  * Workspace membership database operations.
  */
 
-import { and, eq } from 'drizzle-orm'
+import { and, asc, eq } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
 import { users, workspaceMembers } from '#/shared/db/schema'
 
@@ -21,6 +21,8 @@ export async function getWorkspaceMemberRole(workspaceId: string, userId: string
   return row?.role ?? null
 }
 
+const MAX_MEMBERS = 500
+
 export async function listWorkspaceMembers(workspaceId: string) {
   return db
     .select({
@@ -34,6 +36,8 @@ export async function listWorkspaceMembers(workspaceId: string) {
     .from(workspaceMembers)
     .innerJoin(users, eq(workspaceMembers.userId, users.id))
     .where(eq(workspaceMembers.workspaceId, workspaceId))
+    .orderBy(asc(workspaceMembers.createdAt), asc(workspaceMembers.userId))
+    .limit(MAX_MEMBERS)
 }
 
 export async function removeWorkspaceMember(workspaceId: string, userId: string): Promise<void> {

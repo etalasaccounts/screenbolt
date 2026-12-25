@@ -22,14 +22,26 @@ interface VideoLibrary {
   timeSaved: TimeSaved
 }
 
-async function fetchVideos(): Promise<VideoLibrary> {
-  const res = await fetch('/api/videos')
+async function fetchPage(cursor: string | null): Promise<VideoLibrary & { nextCursor: string | null }> {
+  const res = await fetch(cursor ? `/api/videos?cursor=${encodeURIComponent(cursor)}` : '/api/videos')
   if (res.status === 400) {
     throw new Error('NO_ACTIVE_WORKSPACE')
   }
   if (!res.ok) throw new Error('Failed to load videos')
   const body = await res.json()
-  return { videos: body.data.videos, timeSaved: body.data.timeSaved }
+  return body.data
+}
+
+/** Reads every page, because the library has no button for more yet. */
+async function fetchVideos(): Promise<VideoLibrary> {
+  const { videos, timeSaved, nextCursor } = await fetchPage(null)
+  let cursor = nextCursor
+  while (cursor) {
+    const page = await fetchPage(cursor)
+    videos.push(...page.videos)
+    cursor = page.nextCursor
+  }
+  return { videos, timeSaved }
 }
 
 export const videosQuery = queryOptions({

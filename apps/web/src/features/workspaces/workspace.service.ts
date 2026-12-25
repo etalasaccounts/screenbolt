@@ -18,9 +18,8 @@ import {
 export interface WorkspaceData {
   id: string
   name: string
-  videos: { id: string }[]
-  videoCount?: number
-  memberCount?: number
+  videoCount: number
+  memberCount: number
 }
 
 export interface WorkspaceMemberData {
@@ -39,15 +38,7 @@ export interface WorkspaceInviteData {
 
 export class WorkspaceService {
   static async getWorkspacesForUser(userId: string): Promise<WorkspaceData[]> {
-    const workspaces = await getWorkspacesForUser(userId)
-
-    return workspaces.map((ws) => ({
-      id: ws.id,
-      name: ws.name,
-      videos: ws.videos,
-      videoCount: ws.videos.length,
-      memberCount: ws.members.length,
-    }))
+    return getWorkspacesForUser(userId)
   }
 
   static async createWorkspace(userId: string, name: string): Promise<WorkspaceData> {
@@ -60,7 +51,6 @@ export class WorkspaceService {
     return {
       id: workspace.id,
       name: workspace.name,
-      videos: [],
       videoCount: 0,
       memberCount: 1,
     }
@@ -80,16 +70,7 @@ export class WorkspaceService {
   }
 
   static async getWorkspace(workspaceId: string): Promise<WorkspaceData | null> {
-    const workspace = await getWorkspace(workspaceId)
-    if (!workspace) return null
-
-    return {
-      id: workspace.id,
-      name: workspace.name,
-      videos: workspace.videos,
-      videoCount: workspace.videos.length,
-      memberCount: workspace.members.length,
-    }
+    return getWorkspace(workspaceId)
   }
 
   static async createInvite(userId: string, workspaceId: string): Promise<WorkspaceInviteData> {

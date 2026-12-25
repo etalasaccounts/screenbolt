@@ -34,10 +34,13 @@ export async function createDeviceToken(userId: string, workspaceId: string, lab
   return { token, row }
 }
 
+const MAX_DEVICES = 100
+
 export async function listDeviceTokens(userId: string) {
   return db.query.deviceTokens.findMany({
     where: eq(deviceTokens.userId, userId),
     orderBy: (tokens, { desc }) => [desc(tokens.createdAt)],
+    limit: MAX_DEVICES,
   })
 }
 

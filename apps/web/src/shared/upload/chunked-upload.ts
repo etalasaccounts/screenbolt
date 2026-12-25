@@ -13,7 +13,8 @@
  * frozen contract shared with the Chrome extension.
  */
 
-import { ApiClientError, apiFetch, apiFetchRaw } from '#/shared/http/api-fetch'
+import { apiFetch, apiFetchRaw } from '#/shared/http/api-fetch'
+import { throwIfAborted, UploadAbortedError, withRetry, withTimeout } from './retry'
 
 /** Vercel's hard request-body cap is 4.5MB; 4MB leaves room for overhead. */
 const PART_SIZE = 4 * 1024 * 1024
@@ -21,15 +22,9 @@ const PART_SIZE = 4 * 1024 * 1024
 /** Below this, one request is simpler and faster than init/part/complete. */
 const SINGLE_SHOT_MAX = 4 * 1024 * 1024
 
-const MAX_ATTEMPTS = 8
-const MAX_BACKOFF_MS = 30_000
-
 /** Parts in flight at once. Enough to use the connection, few enough to keep
  *  a flaky network from failing several parts at the same moment. */
 const CONCURRENCY = 3
-
-/** How long to sit out an offline stretch before giving up on a part. */
-const OFFLINE_WAIT_CAP_MS = 5 * 60 * 1000
 
 /**
  * Per-request ceilings. Without these a request that never answers — a dead
@@ -51,12 +46,6 @@ const PART_TIMEOUT_MS = 3 * 60 * 1000
 function completeTimeoutMs(totalBytes: number): number {
   const budget = 60_000 + (totalBytes / (1024 * 1024)) * 500
   return Math.min(budget, 15 * 60 * 1000)
-}
-
-/** A signal that fires on the caller's abort or after `ms`, whichever first. */
-function withTimeout(ms: number, signal?: AbortSignal): AbortSignal {
-  const timeout = AbortSignal.timeout(ms)
-  return signal ? AbortSignal.any([signal, timeout]) : timeout
 }
 
 export interface UploadProgress {
@@ -88,88 +77,6 @@ export interface UploadVideoOptions {
 export interface UploadVideoResult {
   url: string
   video: UploadedVideo
-}
-
-class UploadAbortedError extends Error {
-  constructor() {
-    super('Upload cancelled')
-    this.name = 'UploadAbortedError'
-    Object.setPrototypeOf(this, UploadAbortedError.prototype)
-  }
-}
-
-function throwIfAborted(signal?: AbortSignal) {
-  if (signal?.aborted) throw new UploadAbortedError()
-}
-
-/**
- * Whether another attempt could plausibly succeed. A rejected part (too large,
- * unauthorised, malformed) will be rejected identically forever, so retrying
- * it just delays the error the user needs to see.
- */
-function isRetryable(error: unknown): boolean {
-  if (!(error instanceof ApiClientError)) return false
-  // status 0 is api-fetch's marker for "the request never completed".
-  return error.status === 0 || error.status === 408 || error.status === 429 || error.status >= 500
-}
-
-function sleep(ms: number, signal?: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      signal?.removeEventListener('abort', onAbort)
-      resolve()
-    }, ms)
-    function onAbort() {
-      clearTimeout(timer)
-      reject(new UploadAbortedError())
-    }
-    signal?.addEventListener('abort', onAbort, { once: true })
-  })
-}
-
-/**
- * Park until the browser reports a connection again. Without this, a tunnel or
- * a lift burns the whole retry budget in a few seconds of instant failures.
- */
-function waitForOnline(signal?: AbortSignal): Promise<void> {
-  if (typeof navigator === 'undefined' || navigator.onLine !== false) return Promise.resolve()
-  return new Promise((resolve, reject) => {
-    const done = () => {
-      clearTimeout(cap)
-      window.removeEventListener('online', done)
-      signal?.removeEventListener('abort', onAbort)
-      resolve()
-    }
-    const onAbort = () => {
-      clearTimeout(cap)
-      window.removeEventListener('online', done)
-      reject(new UploadAbortedError())
-    }
-    const cap = setTimeout(done, OFFLINE_WAIT_CAP_MS)
-    window.addEventListener('online', done, { once: true })
-    signal?.addEventListener('abort', onAbort, { once: true })
-  })
-}
-
-async function withRetry<T>(operation: () => Promise<T>, signal?: AbortSignal): Promise<T> {
-  let lastError: unknown
-  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    throwIfAborted(signal)
-    try {
-      return await operation()
-    } catch (error) {
-      if (error instanceof UploadAbortedError) throw error
-      // A timeout arrives as an abort too, so tell the two apart by asking the
-      // caller's own signal: only a real cancellation must skip the retry.
-      throwIfAborted(signal)
-      if (!isRetryable(error) || attempt === MAX_ATTEMPTS - 1) throw error
-      lastError = error
-      await waitForOnline(signal)
-      const backoff = Math.min(1000 * 2 ** attempt, MAX_BACKOFF_MS)
-      await sleep(backoff + Math.random() * 300, signal)
-    }
-  }
-  throw lastError
 }
 
 async function uploadThumbnail(thumbnail: Blob, signal?: AbortSignal): Promise<string | null> {
