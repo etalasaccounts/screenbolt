@@ -18,7 +18,7 @@ const QUESTIONS = [
   },
   {
     question: 'What’s in the free plan?',
-    answer: 'Up to 15 videos of 5 minutes each, with screen, camera and voice.',
+    answer: 'Up to 25 videos of 5 minutes each, with screen, camera and voice. You can trim and mute them too.',
   },
 ]
 

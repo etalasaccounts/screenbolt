@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { formatLength } from '#/shared/format.ts'
 
 import { canRecordScreen } from './capture/request-screen.ts'
 import { EditorScreen } from './editing/editor-screen.tsx'
@@ -225,7 +226,7 @@ export default function RecorderFlow({ request, onClose }: { request: RecordingR
   if (phase.name === 'stopped') {
     const text =
       phase.reason === 'limit'
-        ? `That’s ${(usage?.maxSeconds ?? 0) / 60} minutes. We stopped and kept it all.`
+        ? `That’s ${formatLength(usage?.maxSeconds ?? 0)}. We stopped and kept it all.`
         : 'You stopped sharing, so we stopped too.'
     return <StoppedNotice text={text} onOpen={() => finish(phase.take)} />
   }

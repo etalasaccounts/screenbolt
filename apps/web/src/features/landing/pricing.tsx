@@ -1,40 +1,29 @@
-import businessArt from '#/shared/ui/art/plan-business.svg'
 import freeArt from '#/shared/ui/art/plan-free.svg'
-import proArt from '#/shared/ui/art/plan-pro.svg'
+import premiumArt from '#/shared/ui/art/plan-premium.svg'
 import { Enter } from './enter.tsx'
 import { CONTAINER, Heading } from './parts.tsx'
 
-// The limits must match src/features/billing/plans.ts, which enforces them.
+// The limits must match src/features/billing/plans.ts, which enforces them, and the prices src/features/billing/prices.ts.
 const PLANS = [
   {
     name: 'Free',
     art: freeArt,
-    price: '$0',
+    price: 'Rp0',
     period: 'always',
-    features: ['15 videos', '5 minutes each', 'Screen, camera and voice'],
+    features: ['25 videos', '5 minutes each', 'Screen, camera and voice', 'Trim and mute'],
     action: 'Start free',
     href: '/signup',
     buttonClassName: 'bg-fog',
   },
   {
-    name: 'Pro',
-    art: proArt,
-    price: '$10',
-    period: 'a month',
-    features: ['Unlimited videos', '30 minutes each', 'Full editing and added audio'],
-    action: 'Go Pro',
-    href: '/d/settings/billing',
+    name: 'Premium',
+    art: premiumArt,
+    price: 'Rp99.000',
+    period: 'a person, a month. Or Rp990.000 a year',
+    features: ['Unlimited videos', '2 hours each', 'Full editing and added audio', 'Shared workspace'],
+    action: 'Go Premium',
+    href: '/d/settings/billing?plan=premium',
     buttonClassName: 'bg-cobalt text-white',
-  },
-  {
-    name: 'Business',
-    art: businessArt,
-    price: '$25',
-    period: 'a person, a month',
-    features: ['Unlimited videos', 'No time limit', 'Shared workspace'],
-    action: 'Go Business',
-    href: '/d/settings/billing',
-    buttonClassName: 'bg-fog',
   },
 ]
 
@@ -49,7 +38,7 @@ export function Pricing() {
         <Heading lead="Start free, and pay when" emphasis="it’s part of the job." breakLine="desktop" />
       </Enter>
       <Enter>
-        <ul className="-mx-4 mt-7 flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain px-[19%] md:mx-0 md:mt-9 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        <ul className="-mx-4 mt-7 flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain px-[19%] md:mx-auto md:mt-9 md:grid md:max-w-[900px] md:grid-cols-2 md:overflow-visible md:px-0">
           {PLANS.map((plan) => (
             <li
               key={plan.name}

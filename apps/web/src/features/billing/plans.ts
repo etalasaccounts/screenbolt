@@ -1,5 +1,6 @@
-import { getBusinessOfTeam } from '#/shared/db/seats.queries.server.ts'
+import { getPremiumOfTeam } from '#/shared/db/seats.queries.server.ts'
 import { getUserSubscription } from '#/shared/db/subscriptions.queries.server.ts'
+import { formatLength } from '#/shared/format.ts'
 import { ValidationError } from '#/shared/http/errors.ts'
 import { countUserVideos } from './quota.queries.server.ts'
 
@@ -10,36 +11,30 @@ export type PlanLimits = {
   fullEditing: boolean
 }
 
-const PLAN_LIMITS: Record<'free' | 'pro' | 'business', PlanLimits> = {
+const PLAN_LIMITS: Record<'free' | 'premium', PlanLimits> = {
   free: {
-    maxVideos: 15,
-    maxDurationSeconds: 300,
+    maxVideos: 25,
+    maxDurationSeconds: 5 * 60,
     fullEditing: false,
   },
-  pro: {
+  premium: {
     maxVideos: null,
-    maxDurationSeconds: 1800,
-    fullEditing: true,
-  },
-  business: {
-    maxVideos: null,
-    maxDurationSeconds: null,
+    maxDurationSeconds: 2 * 60 * 60,
     fullEditing: true,
   },
 }
 
 export interface CurrentPlan {
-  plan: 'free' | 'pro' | 'business'
+  plan: 'free' | 'premium'
   /** Who pays, when the plan comes with the workspace of someone else. */
   paidBy: { ownerName: string | null; workspaceName: string } | null
 }
 
-/** The best plan that covers someone: their own, or the Business plan of a workspace that they are in. */
+/** The best plan that covers someone: their own, or the Premium plan of a workspace that they are in. */
 export async function getCurrentPlan(userId: string): Promise<CurrentPlan> {
-  const own = await getOwnPlan(userId)
-  if (own === 'business') return { plan: own, paidBy: null }
-  const paidBy = await getBusinessOfTeam(userId)
-  return { plan: paidBy ? 'business' : own, paidBy }
+  if ((await getOwnPlan(userId)) === 'premium') return { plan: 'premium', paidBy: null }
+  const paidBy = await getPremiumOfTeam(userId)
+  return { plan: paidBy ? 'premium' : 'free', paidBy }
 }
 
 export async function getUserPlan(userId: string): Promise<CurrentPlan['plan']> {
@@ -55,7 +50,7 @@ export async function getOwnPlan(userId: string): Promise<CurrentPlan['plan']> {
   return 'free'
 }
 
-export function getPlanLimits(plan: 'free' | 'pro' | 'business'): PlanLimits {
+export function getPlanLimits(plan: 'free' | 'premium'): PlanLimits {
   return PLAN_LIMITS[plan]
 }
 
@@ -66,7 +61,7 @@ export async function assertVideoQuota(userId: string): Promise<void> {
 
   if ((await countUserVideos(userId)) >= limits.maxVideos) {
     throw new ValidationError(
-      `Free plan allows a maximum of ${limits.maxVideos} videos. Upgrade to Pro or Business to record more.`,
+      `Free plan allows a maximum of ${limits.maxVideos} videos. Upgrade to Premium to record more.`,
     )
   }
 }
@@ -77,7 +72,6 @@ export async function assertDurationAllowed(userId: string, durationSeconds: num
   if (limits.maxDurationSeconds === null) return
 
   if (durationSeconds > limits.maxDurationSeconds) {
-    const minutes = limits.maxDurationSeconds / 60
-    throw new ValidationError(`Your plan allows recordings up to ${minutes} minutes. Upgrade to record longer videos.`)
+    throw new ValidationError(`Your plan allows recordings up to ${formatLength(limits.maxDurationSeconds)}.`)
   }
 }

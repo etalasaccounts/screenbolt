@@ -2,13 +2,12 @@ import type { ReactNode } from 'react'
 
 import { Button } from '#/shared/ui/button.tsx'
 import { UsageDots } from '#/shared/ui/usage-dots.tsx'
-import { type PaidPlan, planOffers } from './plan-offers.ts'
-import { formatRupiah, RUPIAH_PRICES } from './prices.ts'
+import { planOffers } from './plan-offers.ts'
 
 interface PlanListProps {
   used: number
   total: number
-  onChoose: (plan: PaidPlan) => void
+  onChoose: () => void
 }
 
 /** The plan page of someone on Free. */
@@ -26,25 +25,16 @@ export function PlanList({ used, total, onChoose }: PlanListProps) {
         </p>
         <UsageDots used={used} total={total} className="gap-2 [--dot:22px] max-md:gap-1.5 max-md:[--dot:14px]" />
       </section>
-      <div className="flex flex-wrap gap-y-10">
+      <div className="mx-auto flex max-w-[760px] flex-wrap gap-y-10">
         <PlanOffer plan="free">
           <p className="text-ash flex h-[52px] items-center text-base">You’re on this one</p>
         </PlanOffer>
-        <PlanOffer plan="pro">
-          <Button tone="cobalt" size="lg" onClick={() => onChoose('pro')} className="w-[200px]">
-            Go Pro
-          </Button>
-        </PlanOffer>
-        <PlanOffer plan="business">
-          <Button size="lg" onClick={() => onChoose('business')} className="w-[200px]">
-            Go Business
+        <PlanOffer plan="premium">
+          <Button tone="cobalt" size="lg" onClick={onChoose} className="w-[200px]">
+            Go Premium
           </Button>
         </PlanOffer>
       </div>
-      <p className="text-ash mt-10 text-center text-[15px] leading-[1.45]">
-        You pay in rupiah: {formatRupiah(RUPIAH_PRICES.pro)} a month for Pro, or {formatRupiah(RUPIAH_PRICES.business)}{' '}
-        for each person on Business.
-      </p>
     </>
   )
 }
@@ -52,7 +42,7 @@ export function PlanList({ used, total, onChoose }: PlanListProps) {
 function PlanOffer({ plan, children }: { plan: keyof typeof planOffers; children: ReactNode }) {
   const { name, art, price, period, features } = planOffers[plan]
   return (
-    <article className="flex flex-[1_1_220px] flex-col items-center px-3 text-center">
+    <article className="flex flex-[1_1_280px] flex-col items-center px-3 text-center">
       <img src={art} alt="" width={400} height={330} className="w-[180px]" />
       <h2 className="mt-4 text-lg leading-[1.3]">{name}</h2>
       <p className="mt-1 font-serif text-[68px] leading-none tracking-[-.025em]">{price}</p>

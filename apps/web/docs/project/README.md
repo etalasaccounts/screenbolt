@@ -4,7 +4,7 @@ Facts about this product that the code does not show.
 
 ## Business
 
-Screenbolt records the screen and camera, in the browser or with a Chrome extension, and shares the video with a link. Plans are Free, Pro and Business, paid through Midtrans.
+Screenbolt records the screen and camera, in the browser or with a Chrome extension, and shares the video with a link. Plans are Free and Premium. Premium costs Rp99.000 for each person for a month, or Rp990.000 for a year, paid through Midtrans. It does not renew by itself.
 
 Open question for the owner: which visitor action counts as success?
 
@@ -41,7 +41,6 @@ The photos in `src/features/landing/images` and `src/shared/ui/images` are tempo
 The move to features kept behavior the same, so these gaps remain. Remove a line when it is fixed.
 
 - Someone who forgets their password cannot set a new one. That needs a service that sends email.
-- The pages show prices in dollars, and Midtrans charges rupiah at a fixed rate. Someone has to update `src/features/billing/prices.ts` when the rate moves.
 - The browser tests record with a pretend camera, microphone and tab. They do not cover uploads in parts, Google login or payments. Check those by hand.
 - `style` attributes set icon sizes, and the `Content-Security-Policy` for scripts only reports. See [0006](../decisions/0006-content-security-policy.md).
 - `nitro` is a release candidate, because version 3 has no stable release. See [0002](../decisions/0002-tanstack-start.md).

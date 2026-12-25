@@ -23,22 +23,22 @@ export function Panel({ label, title, text, children }: PanelProps) {
 }
 
 const offers = {
-  cut: 'Cutting out a part comes with Pro',
-  crop: 'Cropping comes with Pro',
-  music: 'Adding music comes with Pro',
+  cut: 'Cutting out a part comes with Premium',
+  crop: 'Cropping comes with Premium',
+  music: 'Adding music comes with Premium',
 }
 
 /** Stands in for a tool that the plan does not have. */
 export function ProOffer({ tool, onClose }: { tool: keyof typeof offers; onClose: () => void }) {
   return (
-    <Panel label="Pro" title={offers[tool]} text="Muting and trimming are free.">
+    <Panel label="Premium" title={offers[tool]} text="Muting and trimming are free.">
       <a
         href="/d/settings/billing"
         target="_blank"
         rel="noopener"
         className={buttonStyle({ tone: 'cobalt', className: 'flex-1' })}
       >
-        Go Pro
+        Go Premium
       </a>
       <Button onClick={onClose}>Not now</Button>
     </Panel>

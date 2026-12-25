@@ -91,7 +91,7 @@ test('someone crops, undoes it, and gets the original back', async ({ page }) =>
   await expect.poll(shape).toEqual([320, 180])
 })
 
-test('cropping, cutting and adding audio ask for Pro on the free plan, and trimming does not', async ({ page }) => {
+test('cropping, cutting and adding audio ask for Premium on the free plan, and trimming does not', async ({ page }) => {
   const editor = await openEditor(page)
   await expect(editor.getByRole('button', { name: 'Add audio' })).toBeEnabled()
   await page.locator('iframe').evaluate((frame) => {
@@ -99,17 +99,17 @@ test('cropping, cutting and adding audio ask for Pro on the free plan, and trimm
     frame.contentWindow?.postMessage({ type: 'screenbolt-editor-plan', hasFullEditing: false }, location.origin)
   })
   await editor.getByRole('button', { name: 'Add audio' }).click()
-  await expect(editor.getByText('Adding music comes with Pro')).toBeVisible()
+  await expect(editor.getByText('Adding music comes with Premium')).toBeVisible()
   await editor.getByRole('button', { name: 'Not now' }).click()
 
   await editor.getByRole('button', { name: 'Crop' }).click()
-  await expect(editor.getByText('Cropping comes with Pro')).toBeVisible()
+  await expect(editor.getByText('Cropping comes with Premium')).toBeVisible()
   await expect(editor.getByRole('button', { name: 'Move the bottom right corner' })).toBeHidden()
   await editor.getByRole('button', { name: 'Not now' }).click()
 
   await editor.getByRole('slider', { name: 'Start' }).press('ArrowRight')
   await editor.getByRole('button', { name: 'Cut section' }).click()
-  await expect(editor.getByText('Cutting out a part comes with Pro')).toBeVisible()
+  await expect(editor.getByText('Cutting out a part comes with Premium')).toBeVisible()
   await editor.getByRole('button', { name: 'Not now' }).click()
   await editor.getByRole('button', { name: 'Trim video' }).click()
   await expect(editor.getByText('Trimmed', { exact: true })).toBeVisible()

@@ -12,28 +12,27 @@ import {
 import { ValidationError } from '#/shared/http/errors.ts'
 import { createSnapToken, getTransactionStatus, isSuccessfulTransaction, verifyWebhookSignature } from './midtrans.ts'
 import { getCurrentPlan, getOwnPlan, getPlanLimits, getUserPlan, type PlanLimits } from './plans.ts'
-import { priceToAdd, RUPIAH_PRICES } from './prices.ts'
+import { priceOfTime, priceToAdd } from './prices.ts'
 import type { Purchase } from './purchase.ts'
 import { countUserVideos } from './quota.queries.server.ts'
 
-const PLAN_LABELS: Record<'pro' | 'business', string> = {
-  pro: 'Screenbolt Pro',
-  business: 'Screenbolt Business',
-}
-
-/** What an order buys. An order from before the orders table says it in its id, and is for one person. */
+/** What an order buys. An order from before the orders table is a month for one person, and says who paid in its id. */
 async function readOrder(orderId: string) {
-  return (await getOrder(orderId)) ?? { ...parseOrderId(orderId), seats: 1, isAdding: false }
+  return (await getOrder(orderId)) ?? { userId: parseUserId(orderId), seats: 1, months: 1, isAdding: false }
 }
 
-/** Reads our order id: sb-<plan>-<user id without hyphens>-<random>. */
-function parseOrderId(orderId: string) {
-  const [, plan, uid] = orderId.split('-')
-  if (!plan || !uid) throw new Error('Unknown order id')
-  return {
-    plan: plan as 'pro' | 'business',
-    userId: `${uid.slice(0, 8)}-${uid.slice(8, 12)}-${uid.slice(12, 16)}-${uid.slice(16, 20)}-${uid.slice(20)}`,
-  }
+/** Reads the person from our order id: sb-<plan>-<user id without hyphens>-<random>. */
+function parseUserId(orderId: string): string {
+  const [, , uid] = orderId.split('-')
+  if (!uid) throw new Error('Unknown order id')
+  return `${uid.slice(0, 8)}-${uid.slice(8, 12)}-${uid.slice(12, 16)}-${uid.slice(16, 20)}-${uid.slice(20)}`
+}
+
+/** What the payment window and the receipt call it. */
+function labelOf({ seats, months, isAdding }: Purchase): string {
+  const people = `${seats} ${seats === 1 ? 'person' : 'people'}`
+  if (isAdding) return `Screenbolt Premium, ${people} more`
+  return `Screenbolt Premium, ${people}, ${months === 12 ? '1 year' : '1 month'}`
 }
 
 export class BillingService {
@@ -42,9 +41,7 @@ export class BillingService {
   }
 
   /** The extension asks for this before it records. */
-  static async getUserPlanWithLimits(
-    userId: string,
-  ): Promise<{ plan: 'free' | 'pro' | 'business'; limits: PlanLimits }> {
+  static async getUserPlanWithLimits(userId: string): Promise<{ plan: 'free' | 'premium'; limits: PlanLimits }> {
     const plan = await getUserPlan(userId)
     return { plan, limits: getPlanLimits(plan) }
   }
@@ -67,36 +64,32 @@ export class BillingService {
     }
   }
 
-  /** How many people the Business plan of this person pays for, and how many there are. */
+  /** How many people the Premium plan of this person pays for, and how many there are. */
   static async getSeats(userId: string): Promise<{ seats: number; people: number }> {
     const { seats, people } = await getSeats(userId)
     return { seats, people }
   }
 
   /** The price, and the number of people that it is for. */
-  private static async priceOf(userId: string, { plan, seats, isAdding }: Purchase) {
-    if (plan === 'pro') {
-      if (isAdding) throw new ValidationError('Only Business is for more than one person')
-      return { seats: 1, amount: RUPIAH_PRICES.pro }
-    }
-
+  private static async priceOf(userId: string, { seats, months, isAdding }: Purchase) {
     const [current, ownPlan, subscription] = await Promise.all([
       getSeats(userId),
       getOwnPlan(userId),
       getUserSubscription(userId),
     ])
+    const isOnPremium = ownPlan === 'premium'
     if (isAdding) {
-      if (ownPlan !== 'business') throw new ValidationError('You are not on Business')
+      if (!isOnPremium) throw new ValidationError('You are not on Premium')
       // A plan that never ends was a gift, so its people cost a whole month.
       const endsAt = subscription?.currentPeriodEnd
-      return { seats, amount: endsAt ? priceToAdd(seats, endsAt, new Date()) : seats * RUPIAH_PRICES.business }
+      return { seats, amount: endsAt ? priceToAdd(seats, endsAt, new Date()) : priceOfTime(seats, 1) }
     }
-    // The next month is for the same people as this one.
-    const monthSeats = ownPlan === 'business' ? Math.max(current.seats, current.people) : seats
-    if (monthSeats < current.people) {
-      throw new ValidationError(`There are ${current.people} people in your workspaces, so Business is for all of them`)
+    // More time is for the same people as now.
+    const people = isOnPremium ? Math.max(current.seats, current.people) : seats
+    if (people < current.people) {
+      throw new ValidationError(`There are ${current.people} people in your workspaces, so Premium is for all of them`)
     }
-    return { seats: monthSeats, amount: monthSeats * RUPIAH_PRICES.business }
+    return { seats: people, amount: priceOfTime(people, months) }
   }
 
   static async createCheckoutToken(
@@ -105,19 +98,18 @@ export class BillingService {
     userName: string,
     purchase: Purchase,
   ): Promise<{ snapToken: string; redirectUrl: string; orderId: string }> {
-    const { plan, isAdding } = purchase
+    const { months, isAdding } = purchase
     const { seats, amount } = await BillingService.priceOf(userId, purchase)
     const uid = userId.replace(/-/g, '') // 32 hex chars, no hyphens
     const rand = Math.random().toString(36).slice(2, 6)
-    const orderId = `sb-${plan}-${uid}-${rand}` // max 49 chars (business)
-    await addOrder({ id: orderId, userId, plan, seats, isAdding })
+    const orderId = `sb-premium-${uid}-${rand}` // 48 characters, and Midtrans takes 50
+    await addOrder({ id: orderId, userId, seats, months, isAdding })
     const { token: snapToken, redirectUrl } = await createSnapToken({
       orderId,
       grossAmount: amount,
       customerName: userName,
       customerEmail: userEmail,
-      planLabel:
-        plan === 'pro' ? PLAN_LABELS.pro : `${PLAN_LABELS.business}, ${seats} ${seats === 1 ? 'person' : 'people'}`,
+      label: labelOf({ seats, months, isAdding }),
     })
     return { snapToken, redirectUrl, orderId }
   }
@@ -145,13 +137,13 @@ export class BillingService {
     const expected = verifyWebhookSignature(order_id, status_code, gross_amount, serverKey)
     if (expected !== signature_key) return { valid: false }
 
-    const { plan, userId, seats, isAdding } = await readOrder(order_id)
+    const { userId, seats, months, isAdding } = await readOrder(order_id)
 
     if (isSuccessfulTransaction(transaction_status, fraud_status)) {
       await activatePaidOrder({
-        plan,
         userId,
         seats,
+        months,
         isAdding,
         orderId: order_id,
         transactionId: transaction_id,
@@ -185,9 +177,9 @@ export class BillingService {
       return { activated: false, status: transaction_status }
     }
 
-    const { plan, userId, seats, isAdding } = await readOrder(orderId)
+    const { userId, seats, months, isAdding } = await readOrder(orderId)
 
-    await activatePaidOrder({ plan, userId, seats, isAdding, orderId, transactionId: transaction_id })
+    await activatePaidOrder({ userId, seats, months, isAdding, orderId, transactionId: transaction_id })
     return { activated: true, status: transaction_status }
   }
 

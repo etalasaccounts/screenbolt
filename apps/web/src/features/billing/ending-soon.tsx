@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { formatDay } from '#/shared/format.ts'
 import { buttonStyle } from '#/shared/ui/button.tsx'
 import { Notice } from '#/shared/ui/notice.tsx'
-import { type PaidPlan, planOffers } from './plan-offers.ts'
 
 const SHOWN_ON = 'plan-reminder-shown-on'
 const WEEK = 7 * 24 * 60 * 60 * 1000
@@ -15,7 +14,7 @@ export function isReminderDue(endsAt: string, now: Date, shownOn: string | null)
   return left > 0 && left <= WEEK && shownOn !== now.toDateString()
 }
 
-export function EndingSoon({ plan, endsAt }: { plan: PaidPlan; endsAt: string }) {
+export function EndingSoon({ endsAt }: { endsAt: string }) {
   const [isShown, setShown] = useState(false)
 
   useEffect(() => {
@@ -30,10 +29,10 @@ export function EndingSoon({ plan, endsAt }: { plan: PaidPlan; endsAt: string })
   return (
     <div className="mb-7">
       <Notice>
-        {planOffers[plan].name} runs out on {formatDay(endsAt)}.
+        Premium runs out on {formatDay(endsAt)}.
         <div className="mt-2.5">
           <Link to="/d/settings/billing" className={buttonStyle({ tone: 'white' })}>
-            Add a month
+            Add time
           </Link>
         </div>
       </Notice>

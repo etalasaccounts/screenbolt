@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { giveBusiness } from './give-business.ts'
+import { givePremium } from './give-premium.ts'
 import { signUp } from './sign-up.ts'
 
 async function addVideo(page: Page, title: string): Promise<string> {
@@ -74,21 +74,23 @@ test('people comment, answer and take a comment back', async ({ page, browser })
   await expect(viewer.getByText('No comments yet.')).toBeVisible()
 })
 
-test('inviting people comes with Business', async ({ page }) => {
+test('inviting people comes with Premium', async ({ page }) => {
   await signUp(page, 'Dana')
   expect((await page.request.post('/api/workspace/invite', { data: {} })).status()).toBe(403)
   await page.goto('/d/workspace')
   await page.waitForLoadState('networkidle')
-  await page.getByRole('link', { name: 'Go Business' }).click()
+  await page.getByRole('link', { name: 'Go Premium' }).click()
 
   const dialog = page.getByRole('alertdialog')
-  await expect(dialog.getByText('Rp460.000 a month')).toBeVisible()
+  await expect(dialog.getByText('Rp99.000')).toBeVisible()
   await dialog.getByRole('button', { name: 'One more' }).click()
-  await expect(dialog.getByText('Rp920.000 a month')).toBeVisible()
+  await expect(dialog.getByText('Rp198.000')).toBeVisible()
+  await dialog.getByText('A year, 2 months free').click()
+  await expect(dialog.getByText('Rp1.980.000')).toBeVisible()
 })
 
 test('a removed member no longer sees the videos of the team', async ({ page, browser }) => {
-  await giveBusiness(await signUp(page, 'Dana'), 2)
+  await givePremium(await signUp(page, 'Dana'), 2)
   await addVideo(page, 'Team video')
   const invite = await (await page.request.post('/api/workspace/invite', { data: {} })).json()
 

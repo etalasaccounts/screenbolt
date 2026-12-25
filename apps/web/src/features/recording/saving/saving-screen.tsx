@@ -1,6 +1,6 @@
 import { type FormEvent, type ReactNode, useState } from 'react'
 
-import { formatDuration } from '#/shared/format.ts'
+import { formatDuration, formatLength } from '#/shared/format.ts'
 import { Button, buttonStyle } from '#/shared/ui/button.tsx'
 import { WarningIcon } from '#/shared/ui/icons.tsx'
 import { Spinner } from '#/shared/ui/spinner.tsx'
@@ -66,9 +66,9 @@ export function SavingScreen({ take, usage: firstUsage, loadUsage, onSaved, onCu
       Save to this computer
     </Button>
   )
-  const goPro = (tone: 'cobalt' | 'fog') => (
+  const goPremium = (tone: 'cobalt' | 'fog') => (
     <a href="/d/settings/billing" target="_blank" rel="noopener" className={buttonStyle({ tone, size: 'lg' })}>
-      Go Pro
+      Go Premium
     </a>
   )
 
@@ -141,13 +141,15 @@ export function SavingScreen({ take, usage: firstUsage, loadUsage, onSaved, onCu
           <a href="/d" target="_blank" rel="noopener" className={buttonStyle({ tone: 'cobalt', size: 'lg' })}>
             Choose one to delete
           </a>
-          {goPro('fog')}
+          {goPremium('fog')}
         </div>
       ),
     })
   }
 
   if (saving.problem === 'too-long') {
+    const over = formatDuration(secondsOver(take.seconds, usage))
+    const isFree = !usage?.hasFullEditing
     return page({
       badge: <span className="text-[15px] tabular-nums">{formatDuration(take.seconds)}</span>,
       title: (
@@ -155,7 +157,7 @@ export function SavingScreen({ take, usage: firstUsage, loadUsage, onSaved, onCu
           A bit <em>too long</em>
         </>
       ),
-      text: `${usage?.planName} videos go up to ${(usage?.maxSeconds ?? 0) / 60} minutes. Cut ${formatDuration(secondsOver(take.seconds, usage))}, or get a bigger plan and keep it all.`,
+      text: `${usage?.planName} videos go up to ${formatLength(usage?.maxSeconds ?? 0)}. ${isFree ? `Cut ${over}, or go Premium for up to 2 hours.` : `Cut ${over} to save it.`}`,
       children: (
         <div className="flex flex-wrap justify-center gap-2">
           {onCut && (
@@ -163,7 +165,7 @@ export function SavingScreen({ take, usage: firstUsage, loadUsage, onSaved, onCu
               Cut it down
             </Button>
           )}
-          {goPro(onCut ? 'fog' : 'cobalt')}
+          {isFree && goPremium(onCut ? 'fog' : 'cobalt')}
           {!onCut && download}
         </div>
       ),

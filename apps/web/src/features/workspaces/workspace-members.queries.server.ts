@@ -28,8 +28,8 @@ export async function takeSeat(workspaceId: string, userId: string): Promise<boo
   const ownerId = await getOwnerId(workspaceId)
   if (!ownerId) return false
   return db.transaction(async (tx) => {
-    const { hasBusiness, seats, people } = await getSeats(ownerId, tx, true)
-    if (!hasBusiness) return false
+    const { hasPremium, seats, people } = await getSeats(ownerId, tx, true)
+    if (!hasPremium) return false
     const [counted] = await tx
       .select({ userId: workspaceMembers.userId })
       .from(workspaceMembers)

@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { ApiClientError } from '#/shared/http/api-fetch.ts'
 import { problemOf, secondsOver, timeLeft } from './saving-state.ts'
 
-const free = { planName: 'Free', maxSeconds: 300, maxVideos: 15, videoCount: 3, hasFullEditing: false }
+const free = { planName: 'Free', maxSeconds: 300, maxVideos: 25, videoCount: 3, hasFullEditing: false }
 const refused = new ApiClientError('No', 'VALIDATION_ERROR', 400)
 
 it('accepts a recording that stopped at the limit', () => {
@@ -15,7 +15,7 @@ it('accepts a recording that stopped at the limit', () => {
 it('finds out why a video was refused', () => {
   expect(problemOf(new ApiClientError('No', 'UNAUTHORIZED', 401), 10, null)).toBe('logged-out')
   expect(problemOf(refused, 372, free)).toBe('too-long')
-  expect(problemOf(refused, 10, { ...free, videoCount: 15 })).toBe('no-room')
+  expect(problemOf(refused, 10, { ...free, videoCount: 25 })).toBe('no-room')
   expect(problemOf(refused, 10, free)).toBe('failed')
   expect(problemOf(new Error('?'), 10, null)).toBe('failed')
 })

@@ -6,7 +6,7 @@ import { fail, handleApiError, ok } from '#/shared/http/api-response.ts'
 import { methodNotAllowed } from '#/shared/http/method-not-allowed.ts'
 
 const bodySchema = z.object({
-  plan: z.enum(['pro', 'business']),
+  months: z.union([z.literal(1), z.literal(12)]).default(1),
   seats: z.int().min(1).max(100).default(1),
   isAdding: z.boolean().default(false),
 })

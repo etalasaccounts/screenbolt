@@ -1,26 +1,17 @@
 import { join } from 'node:path'
 import { type Download, expect, type Page } from '@playwright/test'
-import postgres from 'postgres'
 
-import { databaseUrl } from '../database-setup.ts'
+import { givePremium } from './give-premium.ts'
 import { type Measured, measureVideo, type Sample } from './measure-video.ts'
 import { signUp } from './sign-up.ts'
 
 export const samplePath = (name: string) => join(import.meta.dirname, 'samples', name)
 
-export async function giveProPlan(email: string) {
-  const database = postgres(databaseUrl, { max: 1 })
-  await database`
-    insert into subscriptions (id, user_id, plan, current_period_end)
-    select gen_random_uuid(), id, 'pro', now() + interval '30 days' from users where email = ${email}`
-  await database.end()
-}
-
 /** Records with our own recorder, in a browser that answers with a sample instead of a real recording. */
 export async function openEditor(
   page: Page,
   sample: Sample | { path: string },
-  plan: 'free' | 'pro' = 'pro',
+  plan: 'free' | 'premium' = 'premium',
 ): Promise<void> {
   const path = typeof sample === 'string' ? samplePath(sample) : sample.path
   const type = path.endsWith('.mp4') ? 'video/mp4' : 'video/webm'
@@ -45,7 +36,7 @@ export async function openEditor(
   }, type)
 
   const email = await signUp(page, 'Dana')
-  if (plan === 'pro') await giveProPlan(email)
+  if (plan === 'premium') await givePremium(email, 1)
   await page.goto('/d?editor=new')
   // It has the second name in a browser without a microphone, as soon as it knows.
   const start = page.getByRole('button', { name: /^(Start recording|Record without sound)$/ })

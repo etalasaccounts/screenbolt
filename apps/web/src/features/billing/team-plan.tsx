@@ -1,9 +1,9 @@
 import { PlanBenefits } from './plan-benefits.tsx'
 import { planOffers } from './plan-offers.ts'
 
-/** The plan page of someone whose Business comes with the workspace of someone else. */
+/** The plan page of someone whose Premium comes with the workspace of someone else. */
 export function TeamPlanView({ ownerName, workspaceName }: { ownerName: string | null; workspaceName: string }) {
-  const { name, art } = planOffers.business
+  const { name, art } = planOffers.premium
   return (
     <>
       <section className="bg-fog mt-8 flex flex-wrap items-center gap-x-10 gap-y-6 rounded-[32px] px-[34px] py-[30px]">
@@ -17,7 +17,7 @@ export function TeamPlanView({ ownerName, workspaceName }: { ownerName: string |
           </p>
         </div>
       </section>
-      <PlanBenefits plan="business" />
+      <PlanBenefits />
     </>
   )
 }

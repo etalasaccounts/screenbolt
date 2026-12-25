@@ -10,7 +10,8 @@ export type SnapTokenParams = {
   grossAmount: number // in IDR
   customerName: string
   customerEmail: string
-  planLabel: string // e.g. "Screenbolt Pro"
+  /** What the person buys, such as "Screenbolt Premium, 1 person, 1 month". Midtrans takes 50 characters. */
+  label: string
 }
 
 export async function createSnapToken(params: SnapTokenParams): Promise<{ token: string; redirectUrl: string }> {
@@ -33,7 +34,7 @@ export async function createSnapToken(params: SnapTokenParams): Promise<{ token:
         id: 'item-1',
         price: params.grossAmount,
         quantity: 1,
-        name: params.planLabel,
+        name: params.label,
       },
     ],
   }

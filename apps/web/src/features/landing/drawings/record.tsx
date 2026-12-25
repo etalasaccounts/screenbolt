@@ -54,7 +54,7 @@ export function RecordingDrawing() {
 
 export function FreeVideosDrawing({ count }: { count: number }) {
   return (
-    <div aria-hidden="true" className="drawing grid grid-cols-5 gap-3.5 md:max-w-[200px] md:gap-[7px]">
+    <div aria-hidden="true" className="drawing grid grid-cols-5 gap-3.5 md:max-w-[220px] md:grid-cols-9 md:gap-[6px]">
       {Array.from({ length: count }, (_, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: This list never changes order.
         <span key={index} className="free-video bg-cobalt relative aspect-square overflow-hidden rounded-full" />

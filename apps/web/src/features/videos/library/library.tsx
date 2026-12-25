@@ -165,12 +165,12 @@ function FullNotice({ used, allowed }: { used: number; allowed: number }) {
         {hadPaidPlan ? 'Everything is still here' : `All ${allowed} free videos are used`}
         <span className="mt-0.5 block text-base">
           {hadPaidPlan
-            ? `All ${used} videos play. To record again, get below ${allowed} or go back to Pro.`
+            ? `All ${used} videos play. To record again, get below ${allowed} or go back to Premium.`
             : 'Everything here still plays. New ones need room.'}
         </span>
       </p>
       <Link to="/d/settings/billing" className={buttonStyle({ tone: 'cobalt', size: 'lg' })}>
-        Go Pro
+        Go Premium
       </Link>
     </div>
   )

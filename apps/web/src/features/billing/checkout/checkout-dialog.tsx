@@ -20,7 +20,7 @@ interface CheckoutDialogProps {
 export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose }: CheckoutDialogProps) {
   if (!checkout || checkout.status === 'paying') return null
   const { purchase, orderId, status } = checkout
-  const { name, art, welcome } = planOffers[purchase.plan]
+  const { name, art } = planOffers.premium
 
   return (
     <AlertDialog.Root open onOpenChange={(open) => !open && status !== 'opening' && onClose()}>
@@ -104,7 +104,7 @@ export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose
             <DialogTitle>
               Welcome <em>to {name}</em>
             </DialogTitle>
-            <DialogText>{welcome}</DialogText>
+            <DialogText>Record as many as you like, up to 2 hours each.</DialogText>
             <Link to="/d" className={buttonStyle({ tone: 'cobalt', size: 'lg', className: 'w-full' })}>
               Record something
             </Link>
