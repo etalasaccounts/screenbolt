@@ -31,15 +31,16 @@ describe('workspaces', () => {
     expect(await getWorkspaceMemberRole(workspace.id, user.id)).toBe('owner')
   })
 
-  it('lists only the workspaces of a member, with their videos and members', async () => {
+  it('lists only the workspaces of a member, with the number of videos and members', async () => {
     const user = await addUser()
     const other = await addUser()
     const own = await addWorkspace(user.id)
     await addWorkspace(other.id)
     await addVideo(user.id, own.id)
+    await addVideo(user.id, own.id)
 
     const list = await getWorkspacesForUser(user.id)
-    expect(list.map(({ id, videos, members }) => [id, videos.length, members.length])).toEqual([[own.id, 1, 1]])
+    expect(list).toEqual([{ id: own.id, name: 'Team', videoCount: 2, memberCount: 1 }])
     expect(await getWorkspacesForUser('nobody')).toEqual([])
   })
 
@@ -56,7 +57,7 @@ describe('workspaces', () => {
   it('renames a workspace that exists', async () => {
     const workspace = await addWorkspace((await addUser()).id)
     expect(await renameWorkspace(workspace.id, 'Design')).toMatchObject({ name: 'Design' })
-    expect(await getWorkspace(workspace.id)).toMatchObject({ name: 'Design' })
+    expect(await getWorkspace(workspace.id)).toMatchObject({ name: 'Design', videoCount: 0, memberCount: 1 })
     expect(await renameWorkspace('unknown', 'Design')).toBeNull()
     expect(await getWorkspace('unknown')).toBeNull()
   })

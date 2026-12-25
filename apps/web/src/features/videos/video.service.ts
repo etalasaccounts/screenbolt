@@ -6,45 +6,44 @@
  */
 
 import { createComment as dbCreateComment } from './comments.queries.server'
-import { calculateTimeSaved, countExternalViewers, generateVideoTitleWithTimestamp } from './video'
+import { formatVideoCursor, generateVideoTitleWithTimestamp, TIME_SAVED_WINDOW_DAYS } from './video'
 import {
+  countVideos,
   createVideo as dbCreateVideo,
   deleteVideo as dbDeleteVideo,
   updateVideo as dbUpdateVideo,
   updateVideoTitle as dbUpdateVideoTitle,
   getCommentsForVideo,
   getPublicVideos,
+  getTimeSaved,
   getVideo,
   getVideos,
   getVideoWithComments,
   recordVideoView,
+  type VideoCursor,
 } from './videos.queries.server'
+
+const VIDEOS_PER_PAGE = 60
 
 export class VideoService {
   /**
-   * List all videos in a workspace, serialized for API response, plus the
-   * workspace's time-saved estimate (see src/features/videos/video.ts for the formula).
+   * One page of the videos in a workspace, newest first, with the number of
+   * videos and the time saved in the whole workspace (see video.ts for the formula).
    */
-  static async listVideos(workspaceId: string) {
-    const videos = await getVideos(workspaceId)
+  static async listVideos(workspaceId: string, after?: VideoCursor) {
+    const since = new Date(Date.now() - TIME_SAVED_WINDOW_DAYS * 24 * 60 * 60 * 1000)
+    const [page, total, timeSaved] = await Promise.all([
+      getVideos(workspaceId, { limit: VIDEOS_PER_PAGE, after }),
+      countVideos(workspaceId),
+      getTimeSaved(workspaceId, since),
+    ])
+    const last = page.videos.at(-1)
 
     return {
-      videos: videos.map((v) => ({
-        id: v.id,
-        title: v.title,
-        videoUrl: v.videoUrl,
-        thumbnailUrl: v.thumbnailUrl,
-        duration: v.duration,
-        source: v.source,
-        createdAt: v.createdAt,
-        updatedAt: v.updatedAt,
-        // Owner excluded: "12 views" should mean twelve other people, not
-        // eleven plus you re-opening your own recording.
-        views: countExternalViewers(v.videoViews, v.userId),
-        user: v.user,
-        workspace: v.workspace,
-      })),
-      timeSaved: calculateTimeSaved(videos),
+      videos: page.videos.map(({ createdAtMicros: _, ...video }) => video),
+      nextCursor: page.hasMore && last ? formatVideoCursor(last) : null,
+      total,
+      timeSaved: { ...timeSaved, windowDays: TIME_SAVED_WINDOW_DAYS },
     }
   }
 

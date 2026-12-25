@@ -102,7 +102,7 @@ function AccountPage() {
                   <div>
                     <p className="text-[0.9375rem] font-medium">{ws.name}</p>
                     <p className="text-[0.8125rem] text-[#090b0c]/45">
-                      {ws.videos.length} {ws.videos.length === 1 ? 'video' : 'videos'}
+                      {ws.videoCount} {ws.videoCount === 1 ? 'video' : 'videos'}
                     </p>
                   </div>
                 </div>

@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { db } from '#/shared/db/client'
@@ -6,9 +7,11 @@ import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test
 import { createComment } from './comments.queries.server'
 import { addPinAttempt, removePinAttempt } from './sharing/pin-attempts.queries.server'
 import {
+  countVideos,
   createVideo,
   deleteVideo,
   getPublicVideos,
+  getTimeSaved,
   getVideo,
   getVideos,
   getVideoWithComments,
@@ -33,7 +36,57 @@ describe('videos', () => {
     await addVideo(user.id, other.id, { title: 'Elsewhere' })
     await addVideo(user.id, workspace.id, { title: 'Later', createdAt: new Date(Date.now() + 1000) })
 
-    expect((await getVideos(workspace.id)).map(({ title }) => title)).toEqual(['Later', 'Demo'])
+    const { videos, hasMore } = await getVideos(workspace.id, { limit: 10 })
+    expect(videos.map(({ title }) => title)).toEqual(['Later', 'Demo'])
+    expect(hasMore).toBe(false)
+    expect(await countVideos(workspace.id)).toBe(2)
+  })
+
+  it('pages through every video once, also when they are equally old', async () => {
+    const user = await addUser()
+    const workspace = await addWorkspace(user.id)
+    // The last three differ by less than a Date can show.
+    for (const time of ['10:00:02', '10:00:01', '10:00:00.000300', '10:00:00.000200', '10:00:00.000200']) {
+      const video = await addVideo(user.id, workspace.id)
+      await db.execute(
+        sql`update videos set created_at = ${`2026-01-01 ${time}+00`}::timestamptz where id = ${video.id}`,
+      )
+    }
+
+    const seen: string[] = []
+    let page = await getVideos(workspace.id, { limit: 2 })
+    seen.push(...page.videos.map(({ id }) => id))
+    while (page.hasMore) {
+      page = await getVideos(workspace.id, { limit: 2, after: page.videos.at(-1) })
+      seen.push(...page.videos.map(({ id }) => id))
+    }
+    expect(seen).toEqual((await getVideos(workspace.id, { limit: 10 })).videos.map(({ id }) => id))
+    expect(new Set(seen).size).toBe(5)
+  })
+
+  it('counts the views of other people, and the time that they saved', async () => {
+    const { user, workspace, video } = await addOwnedVideo()
+    const viewer = await addUser()
+    await updateVideo(video.id, { duration: 300 })
+    const unwatched = await addVideo(user.id, workspace.id, { duration: 60, createdAt: new Date(0) })
+    const noLength = await addVideo(user.id, workspace.id, { createdAt: new Date(1) })
+    const old = new Date('2020-01-01')
+    await db.insert(videoViews).values([
+      { videoId: video.id, userId: user.id },
+      { videoId: video.id, userId: viewer.id },
+      { videoId: video.id, sessionId: 'visitor' },
+      { videoId: video.id, sessionId: 'long-ago', viewedAt: old },
+      { videoId: noLength.id, sessionId: 'visitor' },
+    ])
+
+    const { videos } = await getVideos(workspace.id, { limit: 10 })
+    expect(videos.map(({ id, views }) => [id, views])).toEqual([
+      [video.id, 3],
+      [noLength.id, 1],
+      [unwatched.id, 0],
+    ])
+    expect(await getTimeSaved(workspace.id, new Date('2021-01-01'))).toEqual({ seconds: 600, videoCount: 1 })
+    expect(await getTimeSaved('unknown', old)).toEqual({ seconds: 0, videoCount: 0 })
   })
 
   it('creates a private video without a PIN', async () => {

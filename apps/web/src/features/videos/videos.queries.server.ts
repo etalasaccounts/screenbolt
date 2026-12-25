@@ -1,28 +1,74 @@
-import { asc, desc, eq } from 'drizzle-orm'
+import { and, countDistinct, desc, eq, gt, gte, sql } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
 import { firstRow } from '#/shared/db/first-row'
-import { comments, videos, videoViews } from '#/shared/db/schema'
+import { comments, users, videos, videoViews, workspaces } from '#/shared/db/schema'
+
+const MAX_COMMENTS = 500
+
+/** A sitemap may hold 50,000 addresses, and the other pages need some. */
+const MAX_SITEMAP_VIDEOS = 45_000
 
 export type VideoSource = 'local' | 'bunny' | 'drive' | 'dropbox'
 
-export async function getVideos(workspaceId: string) {
-  return db.query.videos.findMany({
-    where: eq(videos.workspaceId, workspaceId),
-    orderBy: desc(videos.createdAt),
-    with: {
-      user: {
-        columns: { id: true, name: true, email: true, avatarUrl: true },
-      },
-      workspace: {
-        columns: { id: true, name: true },
-      },
-      // userId and viewedAt are needed to attribute views: the owner's own views
-      // are excluded from counts, and time-saved is windowed by date.
-      videoViews: {
-        columns: { id: true, userId: true, viewedAt: true },
-      },
-    },
-  })
+/** Where a page of videos ended: when the last one was made, to the microsecond, and its id. */
+export type VideoCursor = { createdAtMicros: string; id: string }
+
+/** Someone who is not the owner. Visitors without an account have no user id. */
+const viewByOther = sql`${videoViews.userId} is distinct from ${videos.userId}`
+
+/** One page of the videos in a workspace, newest first. Asks for one extra row to see if there is more. */
+export async function getVideos(
+  workspaceId: string,
+  { limit, after }: { limit: number; after?: VideoCursor | undefined },
+) {
+  const rows = await db
+    .select({
+      id: videos.id,
+      title: videos.title,
+      videoUrl: videos.videoUrl,
+      thumbnailUrl: videos.thumbnailUrl,
+      duration: videos.duration,
+      source: videos.source,
+      createdAt: videos.createdAt,
+      updatedAt: videos.updatedAt,
+      // A Date drops the microseconds, and then two videos could look equally old.
+      createdAtMicros: sql<string>`(extract(epoch from ${videos.createdAt}) * 1000000)::bigint::text`,
+      views: db.$count(videoViews, and(eq(videoViews.videoId, videos.id), viewByOther)),
+      user: { id: users.id, name: users.name, email: users.email, avatarUrl: users.avatarUrl },
+      workspace: { id: workspaces.id, name: workspaces.name },
+    })
+    .from(videos)
+    .innerJoin(users, eq(users.id, videos.userId))
+    .innerJoin(workspaces, eq(workspaces.id, videos.workspaceId))
+    .where(
+      and(
+        eq(videos.workspaceId, workspaceId),
+        after &&
+          sql`(${videos.createdAt}, ${videos.id}) < ('epoch'::timestamptz + ${after.createdAtMicros}::bigint * interval '1 microsecond', ${after.id})`,
+      ),
+    )
+    .orderBy(desc(videos.createdAt), desc(videos.id))
+    .limit(limit + 1)
+  return { videos: rows.slice(0, limit), hasMore: rows.length > limit }
+}
+
+export async function countVideos(workspaceId: string): Promise<number> {
+  return db.$count(videos, eq(videos.workspaceId, workspaceId))
+}
+
+/** Length times viewers, for the videos in a workspace that someone else watched since a date. */
+export async function getTimeSaved(workspaceId: string, since: Date) {
+  const [row] = await db
+    .select({
+      seconds: sql<number>`coalesce(sum(${videos.duration}), 0)`.mapWith(Number),
+      videoCount: countDistinct(videos.id),
+    })
+    .from(videos)
+    .innerJoin(videoViews, eq(videoViews.videoId, videos.id))
+    .where(
+      and(eq(videos.workspaceId, workspaceId), gt(videos.duration, 0), viewByOther, gte(videoViews.viewedAt, since)),
+    )
+  return row ?? { seconds: 0, videoCount: 0 }
 }
 
 export async function getVideo(id: string) {
@@ -53,14 +99,17 @@ export async function getVideoWithComments(id: string) {
   return { ...video, comments: videoComments }
 }
 
+/** The newest comments, oldest first. */
 export async function getCommentsForVideo(videoId: string) {
-  const all = await db.query.comments.findMany({
+  const newest = await db.query.comments.findMany({
     where: eq(comments.videoId, videoId),
-    orderBy: asc(comments.createdAt),
+    orderBy: desc(comments.createdAt),
+    limit: MAX_COMMENTS,
     with: {
       user: { columns: { id: true, name: true, email: true, avatarUrl: true } },
     },
   })
+  const all = newest.reverse()
 
   // Nest replies under their parent (top-level = parentId null).
   const topLevel = all.filter((c) => !c.parentId)
@@ -144,6 +193,7 @@ export async function getPublicVideos() {
   return db.query.videos.findMany({
     where: eq(videos.isPublic, true),
     orderBy: desc(videos.updatedAt),
+    limit: MAX_SITEMAP_VIDEOS,
     columns: { id: true, title: true, updatedAt: true },
   })
 }
