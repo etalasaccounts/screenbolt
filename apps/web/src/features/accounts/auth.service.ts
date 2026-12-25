@@ -7,6 +7,7 @@ import {
   createUserWithPassword,
   createUserWithWorkspace,
   findUserByEmail,
+  updateUserPassword,
   updateUserProfile,
 } from './users.queries.server'
 
@@ -118,6 +119,15 @@ export class AuthService {
     } catch {
       return false
     }
+  }
+
+  /** Returns false when the current password is wrong. An account that only uses Google has none. */
+  static async changePassword(userId: string, currentPassword: string, newPassword: string): Promise<boolean> {
+    const user = await findUserById(userId)
+    if (!user?.password || !(await AuthService.verifyPassword(user.password, currentPassword))) return false
+
+    await updateUserPassword(userId, await bcrypt.hash(newPassword, 10))
+    return true
   }
 
   /**

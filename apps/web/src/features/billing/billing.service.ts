@@ -1,11 +1,14 @@
 import {
+  activatePaidOrder,
   cancelSubscriptionAtPeriodEnd,
   expireSubscriptions,
   getUserSubscription,
+  keepSubscription,
   upsertSubscription,
 } from '#/shared/db/subscriptions.queries.server'
 import { createSnapToken, getTransactionStatus, isSuccessfulTransaction, verifyWebhookSignature } from './midtrans'
 import { getPlanLimits, getUserPlan, type PlanLimits } from './plans'
+import { countUserVideos } from './quota.queries.server'
 
 const PLAN_PRICES: Record<'pro' | 'business', number> = {
   pro: 50000,
@@ -32,12 +35,29 @@ export class BillingService {
     return getUserSubscription(userId)
   }
 
+  /** The extension asks for this before it records. */
   static async getUserPlanWithLimits(
     userId: string,
   ): Promise<{ plan: 'free' | 'pro' | 'business'; limits: PlanLimits }> {
     const plan = await getUserPlan(userId)
-    const limits = getPlanLimits(plan)
-    return { plan, limits }
+    return { plan, limits: getPlanLimits(plan) }
+  }
+
+  /** How much of the plan is used. The app shows it on every page. */
+  static async getUsage(userId: string) {
+    const [plan, videoCount, subscription] = await Promise.all([
+      getUserPlan(userId),
+      countUserVideos(userId),
+      getUserSubscription(userId),
+    ])
+    return {
+      plan,
+      videoCount,
+      maxVideos: getPlanLimits(plan).maxVideos,
+      maxSeconds: getPlanLimits(plan).maxDurationSeconds,
+      canAddAudio: getPlanLimits(plan).addAudio,
+      endsAt: plan === 'free' ? null : (subscription?.currentPeriodEnd?.toISOString() ?? null),
+    }
   }
 
   static async createCheckoutToken(
@@ -85,18 +105,12 @@ export class BillingService {
     const { plan, userId } = parseOrderId(order_id)
 
     if (isSuccessfulTransaction(transaction_status, fraud_status)) {
-      const now = new Date()
-      const periodEnd = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000)
-      await upsertSubscription({
-        userId,
-        plan,
-        status: 'active',
-        midtransOrderId: order_id,
-        midtransTransactionId: transaction_id,
-        currentPeriodStart: now,
-        currentPeriodEnd: periodEnd,
-      })
+      await activatePaidOrder({ plan, userId, orderId: order_id, transactionId: transaction_id })
     } else if (transaction_status === 'expire' || transaction_status === 'cancel') {
+      // An order that was never paid also expires. It must not end the plan that another order paid for.
+      const existing = await getUserSubscription(userId)
+      if (existing && existing.midtransOrderId !== order_id) return { valid: true }
+
       await upsertSubscription({
         userId,
         plan: 'free',
@@ -123,24 +137,7 @@ export class BillingService {
 
     const { plan, userId } = parseOrderId(orderId)
 
-    // Skip upsert if webhook already activated this exact order — avoids
-    // a double-write race in prod where both this endpoint and the Midtrans
-    // webhook fire within seconds of each other.
-    const existing = await getUserSubscription(userId)
-    if (existing?.status === 'active' && existing.midtransOrderId === orderId) {
-      return { activated: true, status: transaction_status }
-    }
-
-    const now = new Date()
-    await upsertSubscription({
-      userId,
-      plan,
-      status: 'active',
-      midtransOrderId: orderId,
-      midtransTransactionId: transaction_id,
-      currentPeriodStart: now,
-      currentPeriodEnd: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000),
-    })
+    await activatePaidOrder({ plan, userId, orderId, transactionId: transaction_id })
     return { activated: true, status: transaction_status }
   }
 
@@ -148,6 +145,11 @@ export class BillingService {
     const row = await cancelSubscriptionAtPeriodEnd(userId)
     if (!row) return { cancelled: false, periodEnd: null }
     return { cancelled: true, periodEnd: row.currentPeriodEnd?.toISOString() ?? null }
+  }
+
+  /** Takes back a cancellation while the plan still runs. Costs nothing, because a plan does not renew by itself. */
+  static async keepSubscription(userId: string): Promise<{ kept: boolean }> {
+    return { kept: (await keepSubscription(userId)) !== null }
   }
 
   static async runDailyExpiry(): Promise<void> {

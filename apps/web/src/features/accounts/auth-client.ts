@@ -34,7 +34,7 @@ export async function signInWithGoogle(callbackUrl: string): Promise<void> {
 }
 
 /** A full page load, so nothing of the account stays in memory. */
-export async function signOut(): Promise<void> {
-  const { url } = await postAuthForm('signout', { callbackUrl: '/' })
+export async function signOut(callbackUrl = '/'): Promise<void> {
+  const { url } = await postAuthForm('signout', { callbackUrl })
   window.location.href = url
 }

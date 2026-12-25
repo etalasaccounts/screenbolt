@@ -1,18 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-
-/** Creates an account through the form and ends on the video library. */
-async function signUp(page: Page, name: string) {
-  const email = `${name.toLowerCase()}-${crypto.randomUUID()}@example.test`
-  await page.goto('/signup')
-  // The form works only after the scripts have loaded.
-  await page.waitForLoadState('networkidle')
-  await page.getByPlaceholder('Full name').fill(name)
-  await page.getByPlaceholder('Email').fill(email)
-  await page.getByPlaceholder('Password').fill('correct-horse')
-  await page.getByRole('button', { name: 'Create account' }).click()
-  await page.waitForURL('**/home')
-  return email
-}
+import { signUp } from './sign-up'
 
 async function addVideo(page: Page, title: string): Promise<string> {
   const response = await page.request.post('/api/videos', {
@@ -26,17 +13,17 @@ test('someone signs up, logs out and logs in again', async ({ page, context }) =
   const email = await signUp(page, 'Dana')
   await context.clearCookies()
 
-  await page.goto('/home')
+  await page.goto('/d')
   await expect(page).toHaveURL(/\/login\?callbackUrl=/)
   await page.waitForLoadState('networkidle')
-  await page.getByPlaceholder('Email').fill(email)
-  await page.getByPlaceholder('Password').fill('wrong-password')
-  await page.getByRole('button', { name: 'Continue with email' }).click()
-  await expect(page.getByText('Invalid email or password')).toBeVisible()
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Password').fill('wrong-password')
+  await page.getByRole('button', { name: 'Log in' }).click()
+  await expect(page.getByText('Those two don’t match')).toBeVisible()
 
-  await page.getByPlaceholder('Password').fill('correct-horse')
-  await page.getByRole('button', { name: 'Continue with email' }).click()
-  await page.waitForURL('**/home')
+  await page.getByLabel('Password').fill('correct-horse')
+  await page.getByRole('button', { name: 'Log in' }).click()
+  await page.waitForURL('**/d')
 })
 
 test('a visitor needs the PIN to watch a protected video', async ({ page, browser }) => {
@@ -45,21 +32,45 @@ test('a visitor needs the PIN to watch a protected video', async ({ page, browse
   await page.goto(`/watch/${id}`)
   await page.waitForLoadState('networkidle')
   await page.getByRole('button', { name: 'Share' }).click()
-  await page.getByRole('checkbox', { name: 'Protect with PIN' }).click()
-  const pin = await page.getByRole('button', { name: /Copy PIN$/ }).innerText()
+  await page.getByRole('switch', { name: 'Ask for a PIN' }).click()
+  const pin = /\d{6}/.exec(await page.getByText(/^PIN: \d{6}$/).innerText())?.[0] ?? ''
 
   const visitor = await (await browser.newContext()).newPage()
   const response = await visitor.goto(`/watch/${id}`)
   expect(await response?.text()).not.toContain('Quarterly numbers')
   await visitor.waitForLoadState('networkidle')
-  const wrongPin = pin.includes('000000') ? '111111' : '000000'
-  await visitor.getByPlaceholder('000000').fill(wrongPin)
+  await visitor.getByLabel('PIN').fill(pin === '000000' ? '111111' : '000000')
   await visitor.getByRole('button', { name: 'Watch' }).click()
-  await expect(visitor.getByText('Incorrect PIN')).toBeVisible()
+  await expect(visitor.getByText('That’s not it')).toBeVisible()
 
-  await visitor.getByPlaceholder('000000').fill(/\d{6}/.exec(pin)?.[0] ?? '')
+  await visitor.getByLabel('PIN').fill(pin)
   await visitor.getByRole('button', { name: 'Watch' }).click()
-  await expect(visitor.getByText('Quarterly numbers')).toBeVisible()
+  await expect(visitor.getByRole('heading', { name: 'Quarterly numbers' })).toBeVisible()
+})
+
+test('people comment, answer and take a comment back', async ({ page, browser }) => {
+  await signUp(page, 'Dana')
+  const id = await addVideo(page, 'Product demo')
+
+  const viewer = await (await browser.newContext()).newPage()
+  const email = await signUp(viewer, 'Mira')
+  await viewer.goto(`/watch/${id}`)
+  await viewer.waitForLoadState('networkidle')
+  await viewer.getByLabel('Add a comment').fill('Does it send right away?')
+  await viewer.getByRole('button', { name: 'Post' }).click()
+  await expect(viewer.getByRole('listitem').getByText('Does it send right away?')).toBeVisible()
+
+  const response = await page.goto(`/watch/${id}`)
+  expect(await response?.text()).not.toContain(email)
+  await page.waitForLoadState('networkidle')
+  await page.getByRole('button', { name: 'Reply' }).click()
+  await page.getByLabel('Reply to Mira').fill('Right away.')
+  await page.getByRole('button', { name: 'Post' }).click()
+  await expect(page.getByRole('listitem').getByText('Right away.').first()).toBeVisible()
+
+  await viewer.getByRole('button', { name: 'Delete' }).click()
+  await viewer.getByRole('status').getByRole('button', { name: 'Delete' }).click()
+  await expect(viewer.getByText('No comments yet.')).toBeVisible()
 })
 
 test('a removed member no longer sees the videos of the team', async ({ page, browser }) => {
@@ -70,13 +81,14 @@ test('a removed member no longer sees the videos of the team', async ({ page, br
   const member = await (await browser.newContext()).newPage()
   await signUp(member, 'Sam')
   await member.goto(`/invite/${invite.data.token}`)
-  await member.goto('/d')
+  await member.waitForLoadState('networkidle')
+  await member.getByRole('button', { name: 'Join' }).click()
   await expect(member.getByText('Team video')).toBeVisible()
 
-  page.on('dialog', (dialog) => dialog.accept())
   await page.goto('/d/workspace')
   await page.waitForLoadState('networkidle')
-  await page.getByRole('button', { name: 'Remove member' }).click()
+  await page.getByRole('button', { name: 'Remove Sam' }).click()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Remove' }).click()
   await expect(page.getByText('Sam', { exact: true })).toBeHidden()
 
   await member.goto('/d')
@@ -90,6 +102,22 @@ test('a video link opens for anyone', async ({ page, browser }) => {
 
   const visitor = await (await browser.newContext()).newPage()
   await visitor.goto(`/watch/${id}`)
-  await expect(visitor.getByText('Product demo')).toBeVisible()
+  await expect(visitor.getByRole('heading', { name: 'Product demo' })).toBeVisible()
   await expect(visitor.locator('video')).toHaveAttribute('src', 'https://cdn.example.test/video.mp4')
+})
+
+test('the owner finds and deletes a video', async ({ page }) => {
+  await signUp(page, 'Dana')
+  await addVideo(page, 'Quarterly numbers')
+  await addVideo(page, 'Product demo')
+
+  await page.goto('/d?q=quarter')
+  await expect(page.getByText('Quarterly numbers')).toBeVisible()
+  await expect(page.getByText('Product demo')).toBeHidden()
+
+  await page.waitForLoadState('networkidle')
+  await page.getByRole('button', { name: 'Actions for Quarterly numbers' }).click()
+  await page.getByRole('button', { name: 'Delete' }).click()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click()
+  await expect(page.getByText('Quarterly numbers', { exact: true })).toBeHidden()
 })

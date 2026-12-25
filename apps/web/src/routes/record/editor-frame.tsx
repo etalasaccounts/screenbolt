@@ -7,10 +7,9 @@ import { EditorFrameClient } from '#/features/recording/editor/editor-frame-clie
 const requireWorkspace = createServerFn().handler(async () => {
   const user = await getCurrentUser()
   if (!user) throw redirect({ to: '/login' })
-  if (!user.activeWorkspaceId) throw redirect({ to: '/account' })
 })
 
-// Deliberately outside the _home layout -- this route is only ever loaded inside
+// This route is only ever loaded inside
 // the iframe rendered by src/features/recording/editor/editing-view.tsx, as a real
 // top-level page/document (not embedded in the layout's shared
 // chrome), so packages/editor's global stylesheet can own its whole

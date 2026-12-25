@@ -1,57 +1,48 @@
-import { queryOptions, useQuery } from '@tanstack/react-query'
+import { infiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query'
 
-interface VideoListItem {
+import { apiFetch } from '#/shared/http/api-fetch'
+
+export interface LibraryVideo {
   id: string
   title: string
-  videoUrl: string
   thumbnailUrl: string | null
   duration: number | null
   createdAt: string
   views: number
-  user: { name: string | null; email: string | null } | null
+  user: { id: string; name: string | null }
 }
 
-interface TimeSaved {
+export interface TimeSaved {
   seconds: number
   videoCount: number
   windowDays: number
 }
 
-interface VideoLibrary {
-  videos: VideoListItem[]
+interface VideosPage {
+  videos: LibraryVideo[]
+  nextCursor: string | null
+  /** The number of videos in the workspace, whatever the search is. */
+  total: number
   timeSaved: TimeSaved
 }
 
-async function fetchPage(cursor: string | null): Promise<VideoLibrary & { nextCursor: string | null }> {
-  const res = await fetch(cursor ? `/api/videos?cursor=${encodeURIComponent(cursor)}` : '/api/videos')
-  if (res.status === 400) {
-    throw new Error('NO_ACTIVE_WORKSPACE')
-  }
-  if (!res.ok) throw new Error('Failed to load videos')
-  const body = await res.json()
-  return body.data
+/** The key starts with 'videos', so that invalidating ['videos'] refreshes every search. */
+export function videosQuery(search: string) {
+  return infiniteQueryOptions({
+    queryKey: ['videos', search],
+    queryFn: ({ pageParam }) => {
+      const params = new URLSearchParams()
+      if (search) params.set('q', search)
+      if (pageParam) params.set('cursor', pageParam)
+      return apiFetch<VideosPage>(`/api/videos?${params}`)
+    },
+    initialPageParam: '',
+    getNextPageParam: (page) => page.nextCursor,
+    staleTime: 1000 * 60 * 5,
+    refetchOnWindowFocus: true,
+  })
 }
 
-/** Reads every page, because the library has no button for more yet. */
-async function fetchVideos(): Promise<VideoLibrary> {
-  const { videos, timeSaved, nextCursor } = await fetchPage(null)
-  let cursor = nextCursor
-  while (cursor) {
-    const page = await fetchPage(cursor)
-    videos.push(...page.videos)
-    cursor = page.nextCursor
-  }
-  return { videos, timeSaved }
-}
-
-export const videosQuery = queryOptions({
-  queryKey: ['videos'],
-  queryFn: fetchVideos,
-  staleTime: 1000 * 60 * 5, // 5 minutes
-  gcTime: 1000 * 60 * 10, // 10 minutes (formerly cacheTime)
-  refetchOnWindowFocus: true,
-})
-
-export function useVideos() {
-  return useQuery(videosQuery)
+export function useVideos(search: string) {
+  return useInfiniteQuery(videosQuery(search))
 }

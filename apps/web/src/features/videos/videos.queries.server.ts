@@ -1,4 +1,4 @@
-import { and, countDistinct, desc, eq, gt, gte, sql } from 'drizzle-orm'
+import { and, countDistinct, desc, eq, gt, gte, ilike, or, sql } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
 import { firstRow } from '#/shared/db/first-row'
 import { comments, users, videos, videoViews, workspaces } from '#/shared/db/schema'
@@ -19,8 +19,10 @@ const viewByOther = sql`${videoViews.userId} is distinct from ${videos.userId}`
 /** One page of the videos in a workspace, newest first. Asks for one extra row to see if there is more. */
 export async function getVideos(
   workspaceId: string,
-  { limit, after }: { limit: number; after?: VideoCursor | undefined },
+  { limit, after, search }: { limit: number; after?: VideoCursor | undefined; search?: string | undefined },
 ) {
+  // The visitor's own % and _ are letters, not wildcards.
+  const pattern = search && `%${search.replace(/[\\%_]/g, '\\$&')}%`
   const rows = await db
     .select({
       id: videos.id,
@@ -43,6 +45,7 @@ export async function getVideos(
     .where(
       and(
         eq(videos.workspaceId, workspaceId),
+        pattern ? or(ilike(videos.title, pattern), ilike(users.name, pattern)) : undefined,
         after &&
           sql`(${videos.createdAt}, ${videos.id}) < ('epoch'::timestamptz + ${after.createdAtMicros}::bigint * interval '1 microsecond', ${after.id})`,
       ),
@@ -191,7 +194,8 @@ export async function updateVideo(
 
 export async function getPublicVideos() {
   return db.query.videos.findMany({
-    where: eq(videos.isPublic, true),
+    // A PIN keeps a video out of search engines.
+    where: and(eq(videos.isPublic, true), eq(videos.pinEnabled, false)),
     orderBy: desc(videos.updatedAt),
     limit: MAX_SITEMAP_VIDEOS,
     columns: { id: true, title: true, updatedAt: true },

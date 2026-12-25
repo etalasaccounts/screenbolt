@@ -2,7 +2,7 @@
  * Workspace membership database operations.
  */
 
-import { and, asc, eq } from 'drizzle-orm'
+import { and, asc, eq, sql } from 'drizzle-orm'
 import { db } from '#/shared/db/client'
 import { users, workspaceMembers } from '#/shared/db/schema'
 
@@ -29,7 +29,7 @@ export async function listWorkspaceMembers(workspaceId: string) {
       userId: workspaceMembers.userId,
       name: users.name,
       email: users.email,
-      image: users.image,
+      image: sql<string | null>`coalesce(${users.avatarUrl}, ${users.image})`,
       role: workspaceMembers.role,
       createdAt: workspaceMembers.createdAt,
     })

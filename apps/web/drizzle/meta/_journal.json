@@ -71,6 +71,13 @@
       "when": 1798172518208,
       "tag": "0009_list_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798177232567,
+      "tag": "0010_paid_orders",
+      "breakpoints": true
     }
   ]
 }

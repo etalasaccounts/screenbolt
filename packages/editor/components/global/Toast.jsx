@@ -57,7 +57,7 @@ const Toast = () => {
       >
         <ToastEl.Title className="ToastTitle">{title}</ToastEl.Title>
         {actionRef.current && (
-          <ToastEl.Action className="ToastAction" asChild altText="Esc">
+          <ToastEl.Action className="ToastAction" asChild altText="Undo">
             <button
               className="ToastEscButton"
               onClick={(e) => {
@@ -65,7 +65,7 @@ const Toast = () => {
                 fireAction();
               }}
             >
-              Esc
+              Undo
             </button>
           </ToastEl.Action>
         )}

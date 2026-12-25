@@ -9,7 +9,8 @@ The [official documentation](https://tanstack.com/start/latest/docs/framework/re
 - `/`, `/blogs`, every blog post, `/privacy` and `/terms` are rendered to HTML during the build. Everything else runs on the server.
 - The build follows links to find blog posts. A public page of another kind needs an entry in `prerender` in `vite.config.ts`.
 - `src/routeTree.gen.ts` is generated. Commit it, and never edit it.
-- `vite.config.ts` sets time limits and the `frame-ancestors` header per path. `vercel.json` sets the daily job.
+- `vite.config.ts` sets time limits and the `frame-ancestors` header per path. `vercel.json` sets the daily job and the build command.
+- A deployment to production runs the waiting migrations after the build and before the new version is online. The old version still runs at that moment, so a migration must work with it too. See `scripts/build-on-vercel.sh`.
 - `packages/editor` has no packages of its own. Add each package that it imports to `EDITOR_PACKAGES` in `vite.config.ts`.
 
 ## Pages
@@ -62,9 +63,9 @@ export const Route = createFileRoute('/api/user/')({
 ## Data in the browser
 
 - Browser code calls the API with `src/shared/http/api-fetch.ts`. It unwraps the envelope and throws `ApiClientError`. Use `apiFetchRaw` only for the three endpoints above.
-- Pages under `/d`, `/home` and `/account` read data with TanStack Query. After a change, invalidate every query that shows it. The queries stay in memory between pages.
+- Pages under `/d` read data with TanStack Query. After a change, invalidate every query that shows it. The queries stay in memory between pages.
 - A route loader starts the queries of its page with `preloadQueries`, so the data is on its way when someone hovers the link.
-- The sidebar reads `shellQuery` in `src/routes/-components/app-shell.tsx`. It loads once for all pages.
+- The sidebar reads `shellQuery` in `src/routes/-components/shell-query.ts`. It loads once for all pages.
 - After a login or a switch of workspace, empty the memory, because it holds the data of someone or something else.
 - `/watch` gets its data from the route loader. After a change, call `router.invalidate()`.
 

@@ -1,51 +1,80 @@
-import { queryOptions, useQuery } from '@tanstack/react-query'
-import { createServerFn } from '@tanstack/react-start'
+import { useQueryClient } from '@tanstack/react-query'
+import { useRouter } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { Toaster } from 'sonner'
+import { toast } from 'sonner'
+import { signOut } from '#/features/accounts/auth-client'
+import { SessionEnded } from '#/features/accounts/session-ended'
+import { MobileHeader } from '#/features/site-layout/mobile-header'
+import { Sidebar } from '#/features/site-layout/sidebar'
+import { UploadButton } from '#/features/videos/upload/upload-button'
+import { UploadProvider } from '#/features/videos/upload/upload-provider'
+import { apiPost } from '#/shared/http/api-fetch'
+import { AppToaster } from '#/shared/ui/app-toaster'
+import { UploadIcon } from '#/shared/ui/icons'
+import { OfflineToast } from '#/shared/ui/offline-toast'
+import type { Shell } from './shell-query'
 
-import { getCurrentUser } from '#/features/accounts/session'
-import { getUserPlan } from '#/features/billing/plans'
-import { WorkspaceService } from '#/features/workspaces/workspace.service'
-import { accountQueryConfig } from '#/shared/http/query-config'
-import { AppSidebar } from './app-sidebar'
-
-/** The account and workspaces for the sidebar, or null for a visitor without a session. */
-const getShell = createServerFn().handler(async () => {
-  const user = await getCurrentUser()
-  if (!user) return null
-
-  const [workspaces, plan] = await Promise.all([WorkspaceService.getWorkspacesForUser(user.id), getUserPlan(user.id)])
-  const active = workspaces.find((workspace) => workspace.id === user.activeWorkspaceId) ?? workspaces[0]
-  return {
-    user: { id: user.id, name: user.name, email: user.email, image: user.image ?? user.avatarUrl },
-    workspaces: workspaces.map(({ id, name }) => ({ id, name })),
-    activeWorkspaceId: user.activeWorkspaceId,
-    activeWorkspaceMemberCount: active?.memberCount ?? 1,
-    plan,
-  }
-})
-
-/** Every layout with a sidebar shares this query, so moving between them does not load it again. */
-export const shellQuery = queryOptions({
-  queryKey: ['shell'],
-  queryFn: () => getShell(),
-  ...accountQueryConfig,
-})
-
-type Shell = NonNullable<Awaited<ReturnType<typeof getShell>>>
-
-/** `loaded` is what the route loader returned. After a change, the query has the newer answer. */
-export function useShell(loaded: Shell | null): Shell | null {
-  const { data = loaded } = useQuery({ ...shellQuery, initialData: loaded })
-  return data
+interface AppShellProps {
+  shell: Shell
+  /** Stands at the top of a phone. Uploading, unless the page has something better. */
+  mobileAction?: ReactNode
+  children: ReactNode
 }
 
-export function AppShell({ shell, children }: { shell: Shell; children: ReactNode }) {
+export function AppShell({ shell, mobileAction, children }: AppShellProps) {
+  const router = useRouter()
+  const queryClient = useQueryClient()
+
+  async function openWorkspace(workspace: { id: string; name: string }) {
+    await apiPost('/api/workspace/switch', { workspaceId: workspace.id })
+    // Everything in memory belongs to the previous workspace, so load it again.
+    await Promise.all([queryClient.resetQueries(), router.navigate({ to: '/d' })])
+  }
+
+  const menu = {
+    ...shell,
+    onSignOut: () => void signOut(),
+    async onSwitchWorkspace(workspace: { id: string; name: string }) {
+      const opening = toast.loading(`Opening ${workspace.name}`)
+      try {
+        await openWorkspace(workspace)
+      } catch {
+        toast.error(`Couldn’t open ${workspace.name}`)
+      } finally {
+        toast.dismiss(opening)
+      }
+    },
+    async onCreateWorkspace(name: string) {
+      try {
+        const { workspace } = await apiPost<{ workspace: { id: string; name: string } }>('/api/workspace', { name })
+        await openWorkspace(workspace)
+      } catch {
+        toast.error('Couldn’t create that workspace')
+      }
+    },
+  }
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f5f2] text-[#090b0c] md:flex-row">
-      <AppSidebar {...shell} />
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-8 md:px-8">{children}</main>
-      <Toaster position="bottom-center" />
-    </div>
+    <UploadProvider>
+      <div className="text-ink md:bg-fog flex min-h-dvh flex-col bg-white md:flex-row">
+        <Sidebar {...menu} />
+        <MobileHeader
+          {...menu}
+          actions={
+            mobileAction ?? (
+              <UploadButton size="icon" aria-label="Upload a video" onPicked={() => void router.navigate({ to: '/d' })}>
+                <UploadIcon />
+              </UploadButton>
+            )
+          }
+        />
+        <main className="min-w-0 flex-1 bg-white px-4 pt-2 pb-28 md:my-2.5 md:mr-2.5 md:rounded-[32px] md:px-9 md:pt-[34px] md:pb-11">
+          {children}
+        </main>
+      </div>
+      <AppToaster />
+      <SessionEnded />
+      <OfflineToast />
+    </UploadProvider>
   )
 }

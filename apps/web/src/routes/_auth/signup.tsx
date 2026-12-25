@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { SignupForm } from '#/features/accounts/signup-form'
+import { SignupForm } from '#/features/accounts/login/signup-form'
 import { pageHead } from '#/shared/config/page-head'
 import { authSearchSchema, getLoginOptions } from './-login-options'
 
@@ -23,11 +23,11 @@ function SignupPage() {
   const { googleEnabled, callbackUrl } = Route.useLoaderData()
 
   return (
-    <div className="w-full max-w-sm">
-      <h1 className="mb-8 text-center text-[2rem] leading-tight font-normal tracking-tight">
-        Record &amp; share — <span className="font-serif-italic">free</span>
+    <>
+      <h1 className="serif-title text-center text-[50px]">
+        Start <em>free</em>
       </h1>
       <SignupForm googleEnabled={googleEnabled} callbackUrl={callbackUrl} />
-    </div>
+    </>
   )
 }

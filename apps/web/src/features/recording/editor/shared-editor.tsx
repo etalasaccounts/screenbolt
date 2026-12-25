@@ -18,11 +18,18 @@ import ContentState from '@screenbolt/editor/context/ContentState'
 import EditorApp from '@screenbolt/editor/EditorApp'
 import { useState } from 'react'
 
+import type { Take } from '../recording-request'
 import { installChromeShim } from './chrome-shim'
 import { createWebSaveDestination } from './save-destination-adapter'
 import { createWebVideoSource } from './video-source-adapter'
 
-export function SharedEditor({ blob, onUploaded }: { blob: Blob; onUploaded: (video: { id: string }) => void }) {
+interface SharedEditorProps {
+  blob: Blob
+  canAddAudio: boolean
+  onSave: (take: Take) => void
+}
+
+export function SharedEditor({ blob, canAddAudio, onSave }: SharedEditorProps) {
   // Must run before <ContentState>/<EditorApp> render (they call
   // chrome.i18n.getMessage(...) synchronously during render, not just in
   // effects) -- see chrome-shim.ts. A plain call in the render body, before
@@ -36,11 +43,13 @@ export function SharedEditor({ blob, onUploaded }: { blob: Blob; onUploaded: (vi
   // own mount-time effects, not reactively. Lazy useState (not useRef)
   // computes each exactly once without reading a ref's value during render.
   const [videoSource] = useState(() => createWebVideoSource(blob))
-  const [saveDestination] = useState(() => createWebSaveDestination({ onUploaded }))
+  const [saveDestination] = useState(() => createWebSaveDestination({ onSave }))
+  // In a new tab, because the recording is only on this page.
+  const host = { takeOver: onSave, openPlans: canAddAudio ? null : () => window.open('/d/settings/billing', '_blank') }
 
   return (
     <ContentState videoSource={videoSource} saveDestination={saveDestination}>
-      <EditorApp />
+      <EditorApp host={host} />
     </ContentState>
   )
 }

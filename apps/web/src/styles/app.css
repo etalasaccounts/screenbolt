@@ -8,13 +8,27 @@
   --font-sans: "Inter Tight Variable", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
 
-  /* The landing page uses these. The app still has its colors in the components. */
   --color-ink: #090b0c;
   --color-ash: #5f6162;
   --color-fog: #f4f5f5;
   --color-cobalt: #1743d1;
   --color-leaf: #a8e07c;
   --color-ember: #d63f0c;
+  /* A gray one step darker than fog, for something on top of fog. */
+  --color-mist: #e6ebec;
+  --color-sky: #cfe6f8;
+  /* Red text, a red button, and the background of a red message. */
+  --color-danger: #a3231b;
+  --color-danger-strong: #b3261e;
+  --color-blush: #fdecea;
+}
+
+/* The large serif headings. Put the words to stress in <em>. */
+@utility serif-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
 }
 
 /* packages/editor reads this name to use the same font. */
@@ -71,4 +85,45 @@ body {
 
 .animate-countdown-pop {
   animation: countdownPop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The line to seek in a video. `--progress` is how much was played. */
+.player-range {
+  appearance: none;
+  background: transparent;
+  border-radius: 99px;
+  outline-offset: 2px;
+}
+
+.player-range:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+}
+
+.player-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--color-cobalt) var(--progress), #c3ced6 var(--progress));
+}
+
+.player-range::-moz-range-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--color-cobalt) var(--progress), #c3ced6 var(--progress));
+}
+
+.player-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--color-cobalt);
+}
+
+.player-range::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-cobalt);
 }

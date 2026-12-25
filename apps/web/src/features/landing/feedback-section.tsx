@@ -1,9 +1,9 @@
+import lake from '#/shared/ui/images/lake.jpg?w=800;1400&format=avif;webp&as=picture'
 import feedbackArt from './art/website-feedback.svg'
 import { CardDeck, type DeckCard } from './card-deck'
 import { DoneDrawing, PickUpDrawing, PointDrawing, SendDrawing } from './drawings/feedback'
 import { Enter } from './enter'
 import grass from './images/grass.webp?w=627&format=avif;webp&as=picture'
-import lake from './images/lake.jpg?w=800;1400&format=avif;webp&as=picture'
 import sky from './images/sky.webp?w=627&format=avif;webp&as=picture'
 import { CardPhoto, CardTitle, DRAWING_CARD, SectionIntro, Shards } from './parts'
 

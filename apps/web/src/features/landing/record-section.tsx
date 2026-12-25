@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
+import meadow from '#/shared/ui/images/meadow.jpg?w=800;1400&format=avif;webp&as=picture'
 import recordArt from './art/record.svg'
 import { CardDeck, type DeckCard } from './card-deck'
 import { FilmStripDrawing, FreeVideosDrawing, RecordingDrawing } from './drawings/record'
 import { Enter } from './enter'
 import { LinkIcon, LockIcon } from './icons'
-import meadow from './images/meadow.jpg?w=800;1400&format=avif;webp&as=picture'
 import { CardPhoto, CardTitle, CONTAINER, DRAWING_CARD, SectionIntro } from './parts'
 
 const SMALL_CARD = 'flex h-[250px] flex-col justify-between gap-4 overflow-hidden rounded-[28px] p-8 md:p-6.5'

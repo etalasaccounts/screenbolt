@@ -22,7 +22,7 @@ npm run build
 ## Setup
 
 - Copy `.env.example` to `.env.local` in `apps/web`
-- Database schema is auto-migrated on startup
+- Run `pnpm db:migrate` in `apps/web` to create the tables. Production runs its migrations during the deployment.
 - Run `pnpm test` to verify everything works
 
 ## Project Layout

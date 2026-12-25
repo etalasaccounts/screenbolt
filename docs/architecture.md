@@ -59,12 +59,14 @@ Code is grouped by capability, and dependencies point one way: `src/routes` → 
 
 ## Shared Code: `packages/editor`
 
-The video editor (trim, crop, annotate, effects) is shared between both apps. Each app provides its own I/O adapter:
+The video editor (trim, cut, crop, mute, add audio) is shared between both apps. Each app provides its own I/O adapter:
 
 - **Video source:** `apps/extension` reads from IndexedDB; `apps/web` reads from blob URL
 - **Export destination:** `apps/extension` uses chrome messaging; `apps/web` calls `/api/upload`
 
-The shared code takes these as injected callbacks, so it runs unmodified in both webpack and Vite.
+The shared code takes these as injected callbacks, so it runs unmodified in both webpack and Vite. `host.ts` lists what else an app may answer differently, such as where "Go Pro" leads.
+
+`apps/web` checks its types and runs its tests. The extension's build only compiles it.
 
 ## Sub-projects
 

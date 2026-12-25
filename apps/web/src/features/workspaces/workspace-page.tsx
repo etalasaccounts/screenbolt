@@ -1,0 +1,142 @@
+import { useQueryClient } from '@tanstack/react-query'
+import { useRouter } from '@tanstack/react-router'
+import { formatDay } from '#/shared/format'
+import didNotLoad from '#/shared/ui/art/did-not-load.svg'
+import justYou from '#/shared/ui/art/just-you.svg'
+import house from '#/shared/ui/art/workspace.svg'
+import { Button } from '#/shared/ui/button'
+import { LinkIcon } from '#/shared/ui/icons'
+import { Message } from '#/shared/ui/message'
+import { Section } from '#/shared/ui/section'
+import { countOf } from './count-of'
+import { DeleteWorkspace } from './delete-workspace'
+import { NameForm } from './name-form'
+import { displayName, PeopleList } from './people-list'
+import { useInviteLink } from './use-invite-link'
+import { useWorkspaceMembers } from './use-workspace-members'
+
+interface WorkspacePageProps {
+  workspace: { id: string; name: string; memberCount: number; videoCount: number }
+  viewerId: string
+}
+
+export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
+  const router = useRouter()
+  const queryClient = useQueryClient()
+  const { data, isError, refetch } = useWorkspaceMembers()
+  const { invite, copy } = useInviteLink(workspace.id)
+
+  /** Everything in memory belongs to a workspace that the person can no longer open. */
+  async function openNextWorkspace() {
+    await router.navigate({ to: '/d' })
+    await queryClient.resetQueries()
+  }
+
+  if (isError) {
+    return (
+      <Message
+        art={didNotLoad}
+        title={
+          <>
+            Your workspace <em>didn’t load</em>
+          </>
+        }
+        text="This is on our side, or your internet."
+      >
+        <Button tone="cobalt" size="lg" onClick={() => void refetch()}>
+          Try again
+        </Button>
+      </Message>
+    )
+  }
+
+  if (!data) {
+    return (
+      <div role="status" aria-label="Loading your workspace" className="mx-auto max-w-[860px] animate-pulse">
+        <div className="bg-mist mt-2.5 h-16 w-2/3 rounded-3xl" />
+        <div className="bg-mist mt-24 h-[72px] rounded-3xl" />
+        <div className="bg-mist mt-2 h-[72px] rounded-3xl" />
+      </div>
+    )
+  }
+
+  const { members } = data
+  const isOwner = data.viewerRole === 'owner'
+  const isAlone = isOwner && members.length === 1
+  const owner = members.find((member) => member.role === 'owner')
+  const [ownerName = 'The owner'] = owner ? displayName(owner).split(' ') : []
+  const nameParts = workspace.name.trim().split(' ')
+  const lastWord = nameParts.pop()
+
+  return (
+    <div className="mx-auto max-w-[860px]">
+      {isAlone ? (
+        <Message
+          art={justYou}
+          title={
+            <>
+              Just you <em>so far</em>
+            </>
+          }
+          text={
+            invite
+              ? `Send this link to your team. Anyone who opens it before ${formatDay(invite.expiresAt)} can join.`
+              : 'Send a link to your team. Anyone who opens it can join.'
+          }
+        >
+          <div className="bg-fog flex w-full items-center gap-2 rounded-full py-2 pr-2 pl-6 text-[17px]">
+            <span className="min-w-0 flex-1 truncate">
+              {invite?.url.replace(/^https?:\/\//, '') ?? 'Making your link'}
+            </span>
+            <Button tone="cobalt" size="lg" disabled={!invite} onClick={() => void copy()}>
+              Copy link
+            </Button>
+          </div>
+        </Message>
+      ) : (
+        <>
+          <header className="flex flex-wrap items-center gap-x-[18px] gap-y-4 pt-2.5">
+            <img src={house} alt="" className="w-16" />
+            <div className="min-w-0 flex-[1_1_200px]">
+              <h1 className="serif-title text-[40px] [overflow-wrap:anywhere]">
+                {nameParts.join(' ')} <em>{lastWord}</em>
+              </h1>
+              <p className="text-ash mt-1 text-base">
+                {countOf(members.length, 'person', 'people')}, {countOf(workspace.videoCount, 'video').toLowerCase()}
+              </p>
+            </div>
+            <Button tone="cobalt" disabled={!invite} onClick={() => void copy()}>
+              <LinkIcon />
+              Copy invite link
+            </Button>
+          </header>
+          <Section
+            title="People"
+            text={isOwner ? 'Anyone with the invite link can join.' : `${ownerName} looks after this workspace.`}
+          >
+            <PeopleList
+              workspace={workspace}
+              members={members}
+              viewerId={viewerId}
+              isOwner={isOwner}
+              onLeft={openNextWorkspace}
+            />
+          </Section>
+        </>
+      )}
+
+      <Section title="Name" text={isOwner ? 'Everyone in the workspace sees it.' : `Only ${ownerName} can change it.`}>
+        {isOwner ? (
+          <NameForm key={workspace.id} initialName={workspace.name} />
+        ) : (
+          <p className="bg-fog rounded-[18px] px-5 py-4 text-base [overflow-wrap:anywhere]">{workspace.name}</p>
+        )}
+      </Section>
+      {isOwner && (
+        <Section title="Delete this workspace" text="Its videos and comments go too.">
+          <DeleteWorkspace workspace={workspace} onDeleted={openNextWorkspace} />
+        </Section>
+      )}
+    </div>
+  )
+}

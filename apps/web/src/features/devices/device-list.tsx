@@ -1,86 +1,82 @@
-import { Icon } from '@iconify/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
+import { apiPost } from '#/shared/http/api-fetch'
+import chromeLogo from '#/shared/ui/art/chrome.svg'
+import { Button } from '#/shared/ui/button'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
+import { Row, RowIcon } from '#/shared/ui/section'
+import { useDeviceTokens } from './use-device-tokens'
 
-export interface DeviceRow {
-  id: string
-  label: string | null
-  createdAt: string
-  lastUsedAt: string | null
-  revoked: boolean
+const units = [
+  { name: 'day', minutes: 24 * 60 },
+  { name: 'hour', minutes: 60 },
+  { name: 'minute', minutes: 1 },
+] as const
+
+function lastUsed(date: string | null): string {
+  if (!date) return 'Never used'
+  const minutes = Math.floor((Date.now() - new Date(date).getTime()) / 60_000)
+  const unit = units.find((candidate) => minutes >= candidate.minutes)
+  if (!unit) return 'Used just now'
+  const count = Math.floor(minutes / unit.minutes)
+  return `Used ${count} ${unit.name}${count === 1 ? '' : 's'} ago`
 }
 
-function relative(iso: string | null): string {
-  if (!iso) return 'Never used'
-  const d = new Date(iso)
-  const diffMs = Date.now() - d.getTime()
-  const mins = Math.floor(diffMs / 60000)
-  if (mins < 1) return 'Used just now'
-  if (mins < 60) return `Used ${mins}m ago`
-  const hours = Math.floor(mins / 60)
-  if (hours < 24) return `Used ${hours}h ago`
-  const days = Math.floor(hours / 24)
-  return `Used ${days}d ago`
-}
-
-export function DeviceList({ devices }: { devices: DeviceRow[] }) {
+/** The browsers with the extension that can save to this account. */
+export function DeviceList() {
   const queryClient = useQueryClient()
-  const [busyId, setBusyId] = useState<string | null>(null)
+  const { data, isError } = useDeviceTokens()
+  const [leaving, setLeaving] = useState<{ id: string; label: string } | null>(null)
+  const devices = data?.filter((device) => !device.revoked)
 
-  async function revoke(id: string) {
-    setBusyId(id)
+  async function remove(id: string) {
     try {
       await apiPost('/api/extension/device/revoke', { deviceId: id })
-      toast.success('Device disconnected')
-      queryClient.invalidateQueries({ queryKey: ['devices'] })
-    } catch (error) {
-      toast.error(error instanceof ApiClientError ? error.message : 'Could not revoke device')
-    } finally {
-      setBusyId(null)
+      await queryClient.invalidateQueries({ queryKey: ['devices'] })
+      toast.success('Browser removed')
+    } catch {
+      toast.error('Couldn’t remove that browser')
     }
   }
 
-  if (devices.length === 0) {
-    return (
-      <p className="text-[0.875rem] text-[#090b0c]/50">
-        No connected devices. Pair the Screenbolt extension to see it here.
-      </p>
-    )
-  }
+  const logo = (
+    <RowIcon>
+      <img src={chromeLogo} alt="" className="w-6" />
+    </RowIcon>
+  )
 
   return (
-    <ul className="divide-y divide-black/[.06]">
-      {devices.map((d) => (
-        <li key={d.id} className="flex items-center justify-between py-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-black/[.06]">
-              <Icon icon="solar:videocamera-linear" style={{ fontSize: '1.1rem' }} />
-            </span>
-            <div>
-              <p className="text-[0.9375rem] font-medium">
-                {d.label || 'Device'}
-                {d.revoked && <span className="ml-2 text-[0.75rem] text-[#090b0c]/40">(revoked)</span>}
-              </p>
-              <p className="text-[0.8125rem] text-[#090b0c]/45">
-                Added {new Date(d.createdAt).toLocaleDateString()} · {relative(d.lastUsedAt)}
-              </p>
-            </div>
-          </div>
-          {!d.revoked && (
-            <button
-              type="button"
-              onClick={() => revoke(d.id)}
-              disabled={busyId === d.id}
-              className="flex h-9 items-center rounded-full border border-black/[.12] px-3.5 text-[0.8125rem] text-red-600 transition-colors hover:bg-red-50 disabled:opacity-50"
-            >
-              {busyId === d.id ? 'Revoking…' : 'Revoke'}
-            </button>
-          )}
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="flex flex-col gap-2">
+        {!devices && <Row media={logo} title={isError ? 'Your browsers didn’t load' : 'Checking'} />}
+        {devices?.length === 0 && (
+          <Row media={logo} title="Nothing connected" text="The Chrome extension shows up here." />
+        )}
+        {devices?.map(({ id, label, lastUsedAt }) => (
+          <Row key={id} media={logo} title={label ?? 'Chrome extension'} text={lastUsed(lastUsedAt)}>
+            <Button tone="danger-white" aria-label={`Remove ${label}`} onClick={() => setLeaving({ id, label })}>
+              Remove
+            </Button>
+          </Row>
+        ))}
+      </ul>
+      <ConfirmDialog
+        isOpen={leaving !== null}
+        onClose={() => setLeaving(null)}
+        title={
+          <>
+            Remove <em>{leaving?.label}?</em>
+          </>
+        }
+        text="It can’t save here until someone connects it again."
+        keepLabel="Keep"
+        confirmLabel="Remove"
+        onConfirm={async () => {
+          if (leaving) await remove(leaving.id)
+        }}
+      />
+    </>
   )
 }

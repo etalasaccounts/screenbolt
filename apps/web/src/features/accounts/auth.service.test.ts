@@ -13,6 +13,7 @@ vi.mock('./users.queries.server', () => ({
   createUserWithPassword: vi.fn(),
   createUserWithWorkspace: vi.fn(),
   updateUserProfile: vi.fn(),
+  updateUserPassword: vi.fn(),
 }))
 
 vi.mock('#/shared/db/users.queries.server', () => ({
@@ -35,6 +36,7 @@ import {
   createUserWithPassword,
   createUserWithWorkspace,
   findUserByEmail,
+  updateUserPassword,
   updateUserProfile,
 } from './users.queries.server'
 
@@ -196,6 +198,25 @@ describe('AuthService', () => {
     it('returns false for non-matching password', async () => {
       const result = await AuthService.verifyPassword('hashed_password123', 'wrongpassword')
       expect(result).toBe(false)
+    })
+  })
+
+  describe('changePassword', () => {
+    it('saves a new password for someone who knows the current one', async () => {
+      mockFindUserById.mockResolvedValueOnce({ id: 'user-1', password: 'hashed_current' } as any)
+
+      expect(await AuthService.changePassword('user-1', 'current', 'new-password')).toBe(true)
+      expect(updateUserPassword).toHaveBeenCalledWith('user-1', 'hashed_new-password')
+    })
+
+    it.each([
+      ['the current password is wrong', 'hashed_other'],
+      ['the account has no password', null],
+    ])('changes nothing when %s', async (_, password) => {
+      mockFindUserById.mockResolvedValueOnce({ id: 'user-1', password } as any)
+
+      expect(await AuthService.changePassword('user-1', 'current', 'new-password')).toBe(false)
+      expect(updateUserPassword).not.toHaveBeenCalled()
     })
   })
 

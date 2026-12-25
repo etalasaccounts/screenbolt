@@ -1,14 +1,28 @@
 import type { ErrorComponentProps } from '@tanstack/react-router'
 
+import crash from '#/shared/ui/art/crash.svg'
+import { Button, buttonStyle } from '#/shared/ui/button'
+import { MessagePage } from '#/shared/ui/message-page'
+
 /** Shown when a page fails to load. The cause goes to the log, not to the visitor. */
 export function ErrorPage({ reset }: ErrorComponentProps) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#f5f5f2] px-6 text-center text-[#090b0c]">
-      <h1 className="text-[2rem] font-normal tracking-tight">Something went wrong</h1>
-      <p className="text-[0.9375rem] text-[#090b0c]/60">The page could not load. Please try again.</p>
-      <button type="button" onClick={reset} className="text-[0.875rem] underline underline-offset-2">
+    <MessagePage
+      art={crash}
+      title={
+        <>
+          That <em>wasn’t supposed to happen</em>
+        </>
+      }
+      text="The page couldn’t load. Your videos are fine."
+    >
+      <Button tone="cobalt" size="lg" onClick={reset}>
         Try again
-      </button>
-    </main>
+      </Button>
+      {/* A full page load, because the part of the app that failed may still be in memory. */}
+      <a href="/d" className={buttonStyle({ size: 'lg' })}>
+        Go to your videos
+      </a>
+    </MessagePage>
   )
 }

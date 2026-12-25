@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '#/shared/db/client'
 import { comments, videoViews } from '#/shared/db/schema'
 import { addUser, addVideo, addWorkspace, emptyDatabase } from '#/shared/db/test-records'
-import { createComment } from './comments.queries.server'
+import { createComment, deleteOwnComment } from './comments.queries.server'
 import { addPinAttempt, removePinAttempt } from './sharing/pin-attempts.queries.server'
 import {
   countVideos,
@@ -64,6 +64,19 @@ describe('videos', () => {
     expect(new Set(seen).size).toBe(5)
   })
 
+  it('finds videos by a part of the title or of the name of the maker', async () => {
+    const { user, workspace } = await addOwnedVideo()
+    const found = await addVideo(user.id, workspace.id, { title: 'Quarterly 100% plan' })
+    const ids = async (search: string) =>
+      (await getVideos(workspace.id, { limit: 10, search })).videos.map(({ id }) => id)
+
+    expect(await ids('quarter')).toEqual([found.id])
+    expect(await ids('100%')).toEqual([found.id])
+    expect(await ids('%')).toEqual([found.id])
+    expect(await ids('nothing like this')).toEqual([])
+    expect(await ids(user.name ?? '')).toHaveLength(2)
+  })
+
   it('counts the views of other people, and the time that they saved', async () => {
     const { user, workspace, video } = await addOwnedVideo()
     const viewer = await addUser()
@@ -119,6 +132,9 @@ describe('videos', () => {
     const { user, workspace } = await addOwnedVideo()
     const shared = await addVideo(user.id, workspace.id, { isPublic: true })
     expect((await getPublicVideos()).map(({ id }) => id)).toEqual([shared.id])
+
+    await updateVideoPin(shared.id, { pinEnabled: true, pin: '123456' })
+    expect(await getPublicVideos()).toEqual([])
   })
 
   it('deletes a video with its comments and views', async () => {
@@ -158,6 +174,19 @@ describe('comments', () => {
       ['First', ['Reply']],
     ])
     expect(await getVideoWithComments('unknown')).toBeNull()
+  })
+
+  it('lets people delete only their own comment, with its replies', async () => {
+    const { user, video } = await addOwnedVideo()
+    const stranger = await addUser()
+    const comment = await createComment({ content: 'First', videoId: video.id, userId: user.id })
+    const id = comment?.id ?? ''
+    await createComment({ content: 'Reply', videoId: video.id, userId: stranger.id, parentId: id })
+
+    expect(await deleteOwnComment(video.id, id, stranger.id)).toBe(false)
+    expect(await db.$count(comments)).toBe(2)
+    expect(await deleteOwnComment(video.id, id, user.id)).toBe(true)
+    expect(await db.$count(comments)).toBe(0)
   })
 })
 

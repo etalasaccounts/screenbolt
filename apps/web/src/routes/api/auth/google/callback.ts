@@ -23,17 +23,17 @@ export const Route = createFileRoute('/api/auth/google/callback')({
           const storedState = getCookie('drive_oauth_state') ?? null
 
           if (!code || !validateOAuthState(state, storedState)) {
-            return redirectTo(new URL('/account?error=drive-oauth', request.url))
+            return redirectTo(new URL('/d/settings?error=drive-oauth', request.url))
           }
 
           const redirectUri = `${origin}/api/auth/google/callback`
 
           await CloudOAuthService.connectGoogleDrive(user.id, code, redirectUri)
 
-          return redirectTo(new URL('/account?connected=drive', request.url))
+          return redirectTo(new URL('/d/settings?connected=drive', request.url))
         } catch (error) {
           console.error('Google Drive callback error:', error)
-          return redirectTo(new URL('/account?error=drive-oauth', request.url))
+          return redirectTo(new URL('/d/settings?error=drive-oauth', request.url))
         }
       },
       ANY: methodNotAllowed,

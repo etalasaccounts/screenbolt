@@ -14,20 +14,13 @@ const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.u
 // packages/editor has no node_modules of its own. Its imports resolve from this app.
 const EDITOR_PACKAGES = [
   '@radix-ui/react-alert-dialog',
-  '@radix-ui/react-select',
-  '@radix-ui/react-slider',
-  '@radix-ui/react-switch',
   '@radix-ui/react-toast',
   'fix-webm-duration',
   'gif.js',
   'localforage',
   'mediabunny',
-  'plyr-react',
   'react',
-  'react-advanced-cropper',
   'react-dom',
-  'react-svg',
-  'wavesurfer.js',
   'webm-duration-fix',
 ]
 

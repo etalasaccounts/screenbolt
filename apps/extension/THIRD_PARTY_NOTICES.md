@@ -107,20 +107,16 @@ _SPDX `MIT`, 144 packages_
 - **@uiw/color-convert** @ 1.4.3, Copyright (c) Kenny Wong <wowohoo@qq.com>
 - **@uiw/react-color-wheel** @ 1.4.3, Copyright (c) Kenny Wong <wowohoo@qq.com>
 - **@uiw/react-drag-event-interactive** @ 1.4.3, Copyright (c) Kenny Wong <wowohoo@qq.com>
-- **advanced-cropper** @ 0.18.0, Copyright (c) Norserium
 - **aria-hidden** @ 1.2.6, Copyright (c) 2017 Anton Korzunov
 - **asynckit** @ 0.4.0, Copyright (c) 2016 Alex Indigo
 - **axios** @ 1.13.5, # Copyright (c) 2014-present Matt Zabriskie & Collaborators
 - **base64-js** @ 1.5.1, Copyright (c) 2014 Jameson Little
 - **buffer** @ 6.0.3, Copyright (c) Feross Aboukhadijeh, and other contributors.
 - **call-bind-apply-helpers** @ 1.0.2, Copyright (c) 2024 Jordan Harband
-- **classnames** @ 2.5.1, Copyright (c) 2018 Jed Watson
 - **clsx** @ 1.2.1, Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
 - **combined-stream** @ 1.0.8, Copyright (c) 2011 Debuggable Limited <felix@debuggable.com>
 - **content-type** @ 1.0.5, Copyright (c) 2015 Douglas Christopher Wilson
-- **core-js** @ 3.46.0, Copyright (c) 2014-2025 Denis Pushkarev, 2025 CoreJS Company
 - **core-util-is** @ 1.0.3
-- **custom-event-polyfill** @ 1.0.7, Copyright (c) 2016 Evan Krambuhl
 - **delayed-stream** @ 1.0.0, Copyright (c) 2011 Debuggable Limited <felix@debuggable.com>
 - **detect-node-es** @ 1.1.0, Copyright (c) 2017 Ilya Kantor
 - **driver.js** @ 1.4.0, Copyright (c) Kamran Ahmed
@@ -150,23 +146,17 @@ _SPDX `MIT`, 144 packages_
 - **isarray** @ 2.0.5, Copyright (c) 2013 Julian Gruber <julian@juliangruber.com>
 - **js-tokens** @ 4.0.0, Copyright (c) 2014, 2015, 2016, 2017, 2018 Simon Lydell
 - **lie** @ 3.3.0, #Copyright (c) 2014-2018 Calvin Metcalf, Jordan Harband
-- **loadjs** @ 4.3.0, Copyright (c) 2015 Andres Morey
 - **loose-envify** @ 1.4.0, Copyright (c) 2015 Andres Suarez <zertosh@gmail.com>
 - **math-intrinsics** @ 1.1.0, Copyright (c) 2024 ECMAScript Shims
 - **mime-db** @ 1.52.0, Copyright (c) 2014 Jonathan Ong <me@jongleberry.com>
 - **mime-types** @ 2.1.35, Copyright (c) 2014 Jonathan Ong <me@jongleberry.com>
 - **object-assign** @ 4.1.1, Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
-- **plyr** @ 3.7.8, Copyright (c) 2017 Sam Potts
-- **plyr-react** @ 5.3.0, Copyright (c) 2020 Chintan Prajapati
 - **process-nextick-args** @ 2.0.1, # Copyright (c) 2015 Calvin Metcalf
 - **prop-types** @ 15.8.1, Copyright (c) 2013-present, Facebook, Inc.
 - **proxy-from-env** @ 1.1.0, Copyright (C) 2016-2018 Rob Wu <rob@robwu.nl>
 - **querystring** @ 0.2.1, Copyright 2012 Irakli Gozalishvili
-- **rangetouch** @ 2.0.1, Copyright (c) 2019 Sam Potts
 - **re-resizable** @ 6.11.2, Copyright (c) 2018 @bokuweb
 - **react** @ 18.3.1, Copyright (c) Facebook, Inc. and its affiliates.
-- **react-advanced-cropper** @ 0.19.6, Copyright (c) Norserium, https://github.com/Norserium
-- **react-aptor** @ 2.0.0, Copyright (c) 2022 Amir.H Ebrahimi
 - **react-dom** @ 18.3.1, Copyright (c) Facebook, Inc. and its affiliates.
 - **react-draggable** @ 4.4.6, Copyright (c) 2014-2016 Matt Zabriskie. All rights reserved.
 - **react-hotkeys-hook** @ 4.6.2, Copyright (c) 2018 Johannes Klauss
@@ -183,7 +173,6 @@ _SPDX `MIT`, 144 packages_
 - **setimmediate** @ 1.0.5, Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, and Domenic Denicola
 - **ssestream** @ 1.1.0, Copyright (c) EventSource GitHub organisation
 - **string_decoder** @ 1.1.1
-- **url-polyfill** @ 1.1.14, Copyright (c) 2017 Valentin Richard
 - **use-callback-ref** @ 1.3.3, Copyright (c) 2017 Anton Korzunov
 - **use-sidecar** @ 1.1.3, Copyright (c) 2017 Anton Korzunov
 - **util-deprecate** @ 1.0.2, Copyright (c) 2014 Nathan Rajlich <nathan@tootallnate.net>
@@ -202,7 +191,6 @@ _SPDX `(MIT AND Zlib)`, 1 package_
 _SPDX `BSD-3-Clause`, 2 packages_
 
 - **ieee754** @ 1.2.1, Copyright 2008 Fair Oaks Labs, Inc.
-- **wavesurfer.js** @ 7.11.0, Copyright (c) 2012-2023, katspaugh and contributors
 
 ### ISC License  
 _SPDX `ISC`, 2 packages_

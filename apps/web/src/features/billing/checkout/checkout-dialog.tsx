@@ -1,0 +1,102 @@
+import * as AlertDialog from '@radix-ui/react-alert-dialog'
+import { Link } from '@tanstack/react-router'
+
+import { Button, buttonStyle } from '#/shared/ui/button'
+import { DialogPanel, DialogText, DialogTitle } from '#/shared/ui/dialog-panel'
+import { Spinner } from '#/shared/ui/spinner'
+import { planOffers } from '../plan-offers'
+import type { Checkout } from './use-checkout'
+
+interface CheckoutDialogProps {
+  checkout: Checkout | null
+  /** The name of the plan that stays when nothing is paid. */
+  currentPlan: string
+  onPay: (plan: Checkout['plan']) => Promise<void>
+  onVerify: (plan: Checkout['plan'], orderId: string) => Promise<void>
+  onClose: () => void
+}
+
+/** Says how the payment goes. It steps aside while the payment window is open. */
+export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose }: CheckoutDialogProps) {
+  if (!checkout || checkout.status === 'paying') return null
+  const { plan, orderId, status } = checkout
+  const { name, art, welcome } = planOffers[plan]
+
+  return (
+    <AlertDialog.Root open onOpenChange={(open) => !open && status !== 'opening' && onClose()}>
+      <DialogPanel>
+        {status === 'opening' && (
+          <div className="flex flex-col items-center py-5 text-center">
+            <Spinner className="border-t-cobalt mb-[18px] size-10 border-4 border-[#d5dde2]" />
+            <DialogTitle>
+              Opening <em>the payment</em>
+            </DialogTitle>
+            <DialogText>It opens on top of this page.</DialogText>
+          </div>
+        )}
+        {status === 'closed' && (
+          <>
+            <DialogTitle>
+              No <em>worries</em>
+            </DialogTitle>
+            <DialogText>You weren’t charged. You’re still on {currentPlan}.</DialogText>
+            <div className="grid gap-2">
+              <Button tone="cobalt" size="lg" onClick={() => void onPay(plan)}>
+                Open it again
+              </Button>
+              <Button size="lg" onClick={onClose}>
+                Stay on {currentPlan}
+              </Button>
+            </div>
+          </>
+        )}
+        {status === 'failed' && (
+          <>
+            <DialogTitle>
+              That payment <em>didn’t work</em>
+            </DialogTitle>
+            <DialogText>Nothing was taken. Try another card, or another way to pay.</DialogText>
+            <div className="grid gap-2">
+              <Button tone="cobalt" size="lg" onClick={() => void onPay(plan)}>
+                Try again
+              </Button>
+              <Button size="lg" onClick={onClose}>
+                Not now
+              </Button>
+            </div>
+          </>
+        )}
+        {status === 'confirming' && (
+          <>
+            <DialogTitle>
+              Almost <em>there</em>
+            </DialogTitle>
+            <DialogText>Your bank is still confirming. {name} turns on by itself, you can carry on.</DialogText>
+            <div className="grid gap-2">
+              {orderId && (
+                <Button size="lg" onClick={() => void onVerify(plan, orderId)}>
+                  Check again
+                </Button>
+              )}
+              <Button tone="plain" size="lg" onClick={onClose}>
+                Close
+              </Button>
+            </div>
+          </>
+        )}
+        {status === 'paid' && (
+          <div className="text-center">
+            <img src={art} alt="" width={400} height={330} className="mx-auto w-[170px]" />
+            <DialogTitle>
+              Welcome <em>to {name}</em>
+            </DialogTitle>
+            <DialogText>{welcome}</DialogText>
+            <Link to="/d" className={buttonStyle({ tone: 'cobalt', size: 'lg', className: 'w-full' })}>
+              Record something
+            </Link>
+          </div>
+        )}
+      </DialogPanel>
+    </AlertDialog.Root>
+  )
+}

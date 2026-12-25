@@ -10,6 +10,8 @@ export interface UserData {
   avatarUrl: string | null
   activeWorkspaceId: string | null
   createdAt: Date
+  /** False for someone who only logs in with Google. */
+  hasPassword: boolean
 }
 
 export class UserService {
@@ -28,6 +30,7 @@ export class UserService {
       avatarUrl: user.avatarUrl,
       activeWorkspaceId: user.activeWorkspaceId,
       createdAt: user.createdAt,
+      hasPassword: Boolean(user.password),
     }
   }
 
@@ -40,11 +43,10 @@ export class UserService {
       throw new ValidationError('User not found')
     }
 
-    const updateData: Record<string, unknown> = {}
-    if (data.name !== undefined) updateData.name = data.name
-    if (data.avatarUrl !== undefined) updateData.avatarUrl = data.avatarUrl
-
-    const updated = await updateUserProfile(userId, updateData as { name?: string; email?: string })
+    const updated = await updateUserProfile(userId, {
+      ...(data.name !== undefined && { name: data.name }),
+      ...(data.avatarUrl !== undefined && { avatarUrl: data.avatarUrl }),
+    })
 
     return {
       id: updated.id,
@@ -54,6 +56,7 @@ export class UserService {
       avatarUrl: updated.avatarUrl,
       activeWorkspaceId: updated.activeWorkspaceId,
       createdAt: updated.createdAt,
+      hasPassword: Boolean(updated.password),
     }
   }
 }

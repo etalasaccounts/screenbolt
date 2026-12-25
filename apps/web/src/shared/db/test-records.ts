@@ -5,7 +5,7 @@ import { firstRow } from './first-row'
 import { users, videos, workspaceMembers, workspaces } from './schema'
 
 export async function emptyDatabase() {
-  await db.execute(sql`truncate table users, verification_tokens, pairing_requests cascade`)
+  await db.execute(sql`truncate table users, verification_tokens, pairing_requests, paid_orders cascade`)
 }
 
 export async function addUser(values: Partial<typeof users.$inferInsert> = {}) {

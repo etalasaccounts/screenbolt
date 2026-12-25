@@ -1,85 +1,97 @@
-import { Icon } from '@iconify/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { ApiClientError, apiPost } from '#/shared/http/api-fetch'
+import { apiPost } from '#/shared/http/api-fetch'
+import dropboxLogo from '#/shared/ui/art/dropbox.svg'
+import driveLogo from '#/shared/ui/art/google-drive.svg'
+import { Button, buttonStyle } from '#/shared/ui/button'
+import { ConfirmDialog } from '#/shared/ui/confirm-dialog'
+import { Notice } from '#/shared/ui/notice'
+import { Row, RowIcon } from '#/shared/ui/section'
+import { useCloudConnections } from './use-cloud-connections'
 
-export function CloudConnections({
-  drive,
-  dropbox,
-}: {
-  drive: { configured: boolean; connected: boolean }
-  dropbox: { configured: boolean; connected: boolean }
-}) {
+const drives = {
+  drive: { name: 'Google Drive', company: 'Google', path: '/api/auth/google', logo: driveLogo },
+  dropbox: { name: 'Dropbox', company: 'Dropbox', path: '/api/auth/dropbox', logo: dropboxLogo },
+}
+type DriveId = keyof typeof drives
+
+/** `error` is what the page address says after Google or Dropbox sent the person back, such as "drive-oauth". */
+export function CloudConnections({ error }: { error: string | undefined }) {
   const queryClient = useQueryClient()
-  const [busy, setBusy] = useState<string | null>(null)
+  const { data: connections, isError } = useCloudConnections()
+  const [leaving, setLeaving] = useState<DriveId | null>(null)
+  const refused = error?.startsWith('drive') ? drives.drive : error?.startsWith('dropbox') ? drives.dropbox : null
 
-  async function disconnect(provider: 'drive' | 'dropbox') {
-    setBusy(provider)
+  async function disconnect(id: DriveId) {
     try {
-      await apiPost(`/api/auth/${provider === 'drive' ? 'google' : 'dropbox'}/disconnect`, {})
-      toast.success('Disconnected')
-      queryClient.invalidateQueries({ queryKey: ['cloud-config'] })
-    } catch (err) {
-      toast.error(err instanceof ApiClientError ? err.message : 'Could not disconnect')
-    } finally {
-      setBusy(null)
+      await apiPost(`${drives[id].path}/disconnect`, {})
+      await queryClient.invalidateQueries({ queryKey: ['cloud-config'] })
+      toast.success(`${drives[id].name} disconnected`)
+    } catch {
+      toast.error(`Couldn’t disconnect ${drives[id].name}`)
     }
   }
 
-  const row = (name: string, icon: string, configured: boolean, connected: boolean, provider: 'drive' | 'dropbox') => (
-    <div className="flex items-center justify-between py-3">
-      <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-black/[.06]">
-          <Icon icon={icon} style={{ fontSize: '1.25rem' }} />
-        </span>
-        <div>
-          <p className="text-[0.9375rem] font-medium">{name}</p>
-          <p className="text-[0.8125rem] text-[#090b0c]/45">
-            {!configured ? 'Not configured — set credentials in .env.local' : connected ? 'Connected' : 'Not connected'}
-          </p>
-        </div>
-      </div>
-
-      {configured && connected ? (
-        <button
-          type="button"
-          disabled={busy === provider}
-          onClick={() => disconnect(provider)}
-          className="flex h-9 items-center rounded-full border border-black/[.12] px-4 text-[0.8125rem] transition-colors hover:bg-black/[.04] disabled:opacity-50"
-        >
-          Disconnect
-        </button>
-      ) : (
-        <a
-          href={`/api/auth/${provider === 'drive' ? 'google' : 'dropbox'}`}
-          className={
-            configured
-              ? 'flex h-9 items-center rounded-full bg-[#090b0c] px-4 text-[0.8125rem] text-white transition-opacity hover:opacity-85'
-              : 'flex h-9 items-center rounded-full border border-black/[.12] px-4 text-[0.8125rem] text-[#090b0c]/40'
-          }
-          aria-disabled={!configured}
-          onClick={(e) => {
-            if (!configured) e.preventDefault()
-          }}
-        >
-          Connect
-        </a>
-      )}
-    </div>
-  )
+  function status(id: DriveId): string {
+    if (isError) return 'We couldn’t check this'
+    const connection = connections?.[id]
+    if (!connection) return 'Checking'
+    if (!connection.configured) return 'Not available right now'
+    return connection.connected ? 'Connected' : 'Not connected'
+  }
 
   return (
-    <section className="rounded-3xl border border-black/[.08] bg-white p-6 sm:p-7">
-      <h2 className="mb-2 text-lg font-medium tracking-tight">Cloud storage</h2>
-      <p className="mb-3 text-[0.875rem] text-[#090b0c]/50">
-        Save your recordings straight to Google Drive or Dropbox.
-      </p>
-      <ul className="divide-y divide-black/[.06]">
-        {row('Google Drive', 'logos:google-drive', drive.configured, drive.connected, 'drive')}
-        {row('Dropbox', 'logos:dropbox', dropbox.configured, dropbox.connected, 'dropbox')}
+    <>
+      <ul className="flex flex-col gap-2">
+        {(['drive', 'dropbox'] as const).map((id) => (
+          <Row
+            key={id}
+            media={
+              <RowIcon>
+                <img src={drives[id].logo} alt="" className="w-6" />
+              </RowIcon>
+            }
+            title={drives[id].name}
+            text={status(id)}
+          >
+            {connections?.[id].connected ? (
+              <Button tone="white" onClick={() => setLeaving(id)}>
+                Disconnect
+              </Button>
+            ) : (
+              // A plain link, because the server sends the browser on to Google or Dropbox.
+              connections?.[id].configured && (
+                <a href={drives[id].path} className={buttonStyle({ tone: 'ink' })}>
+                  Connect
+                </a>
+              )
+            )}
+          </Row>
+        ))}
       </ul>
-    </section>
+      {refused && (
+        <div className="mt-2.5">
+          <Notice>{refused.company} didn’t share access, so nothing changed.</Notice>
+        </div>
+      )}
+      <ConfirmDialog
+        isOpen={leaving !== null}
+        onClose={() => setLeaving(null)}
+        title={
+          <>
+            Disconnect <em>{leaving && drives[leaving].name}?</em>
+          </>
+        }
+        text="Copies you already saved stay there."
+        keepLabel="Keep"
+        confirmLabel="Disconnect"
+        tone="ink"
+        onConfirm={async () => {
+          if (leaving) await disconnect(leaving)
+        }}
+      />
+    </>
   )
 }

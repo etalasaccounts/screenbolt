@@ -38,12 +38,7 @@ export function createWebVideoSource(blob: Blob): WebVideoSource {
       }
     },
     async downloadResolvedRecording(titleBase, onResult) {
-      // No OPFS-recovery concept on web -- the recording blob is always
-      // already in memory here (that's the whole point of this adapter),
-      // so "resolve the recording" is a no-op; this button in RightPanel is
-      // recovering from an extension-only failure mode (an orphaned OPFS
-      // pointer after the background service worker restarts), which can't
-      // happen when the video source was never chunked in the first place.
+      // The web recorder hands over the whole recording, so there is nothing to find on disk first.
       if (!blob || blob.size === 0) {
         onResult?.('no-data')
         return

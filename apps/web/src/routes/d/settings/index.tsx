@@ -1,22 +1,79 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { z } from 'zod'
 
-import { currentUserQuery } from '#/features/accounts/use-current-user'
+import { PasswordForm } from '#/features/accounts/profile/password-form'
+import { PhotoForm } from '#/features/accounts/profile/photo-form'
+import { ProfileForm } from '#/features/accounts/profile/profile-form'
+import { currentUserQuery, useCurrentUser } from '#/features/accounts/profile/use-current-user'
+import { CloudConnections } from '#/features/cloud-storage/cloud-connections'
 import { cloudConnectionsQuery } from '#/features/cloud-storage/use-cloud-connections'
+import { DeviceList } from '#/features/devices/device-list'
 import { deviceTokensQuery } from '#/features/devices/use-device-tokens'
-import { workspacesQuery } from '#/features/workspaces/use-workspaces'
 import { preloadQueries } from '#/shared/http/query-config'
-import { SettingsContainer } from './-components/settings-container'
+import didNotLoad from '#/shared/ui/art/did-not-load.svg'
+import { Button } from '#/shared/ui/button'
+import { Message } from '#/shared/ui/message'
+import { Section } from '#/shared/ui/section'
+import { SettingsHeader } from './-components/settings-header'
 
 export const Route = createFileRoute('/d/settings/')({
+  // Google and Dropbox send the person back here with one of these.
+  validateSearch: z.object({ connected: z.string().optional(), error: z.string().optional() }),
   loader: ({ context: { queryClient } }) => {
     preloadQueries(queryClient, currentUserQuery)
-    preloadQueries(queryClient, workspacesQuery)
     preloadQueries(queryClient, deviceTokensQuery)
     preloadQueries(queryClient, cloudConnectionsQuery)
   },
-  component: SettingsPage,
+  component: AccountPage,
 })
 
-function SettingsPage() {
-  return <SettingsContainer />
+function AccountPage() {
+  const { error } = Route.useSearch()
+  const { data: user, isError, refetch } = useCurrentUser()
+
+  if (isError) {
+    return (
+      <Message
+        art={didNotLoad}
+        title={
+          <>
+            Your account <em>didn’t load</em>
+          </>
+        }
+        text="This is on our side, or your internet."
+      >
+        <Button tone="cobalt" size="lg" onClick={() => void refetch()}>
+          Try again
+        </Button>
+      </Message>
+    )
+  }
+
+  return (
+    <div className="mx-auto max-w-[860px]">
+      <SettingsHeader page="account" />
+      {user ? (
+        <section className="mt-8">
+          <PhotoForm name={user.name ?? user.email ?? 'You'} image={user.avatarUrl ?? user.image} />
+          <ProfileForm initialName={user.name ?? ''} email={user.email ?? ''} />
+        </section>
+      ) : (
+        <div role="status" aria-label="Loading your account" className="mt-8 animate-pulse">
+          <div className="bg-mist size-[84px] rounded-full" />
+          <div className="bg-mist mt-6 h-[52px] rounded-[18px]" />
+        </div>
+      )}
+      {user?.hasPassword && (
+        <Section title="Password" text="You’ll stay logged in on this browser.">
+          <PasswordForm />
+        </Section>
+      )}
+      <Section title="Save a copy" text="Send recordings to a drive you already use.">
+        <CloudConnections error={error} />
+      </Section>
+      <Section title="Browsers" text="Remove any you don’t recognize.">
+        <DeviceList />
+      </Section>
+    </div>
+  )
 }

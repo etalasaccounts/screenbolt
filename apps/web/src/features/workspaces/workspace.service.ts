@@ -1,5 +1,5 @@
 import { ForbiddenError, NotFoundError, ValidationError } from '#/shared/http/errors'
-import { createInvite, findActiveInvite, getInviteByToken } from './workspace-invites.queries.server'
+import { createInvite, findActiveInvite, getInviteByToken, getInvitePreview } from './workspace-invites.queries.server'
 import {
   addWorkspaceMember,
   getWorkspaceMemberRole,
@@ -9,6 +9,7 @@ import {
 } from './workspace-members.queries.server'
 import {
   createWorkspace,
+  deleteWorkspace,
   getWorkspace,
   getWorkspacesForUser,
   renameWorkspace,
@@ -83,6 +84,10 @@ export class WorkspaceService {
     const invite = existing ?? (await createInvite(workspaceId, userId))
 
     return { token: invite.token, expiresAt: invite.expiresAt.toISOString() }
+  }
+
+  static async getInvitePreview(token: string) {
+    return getInvitePreview(token)
   }
 
   static async acceptInvite(token: string, userId: string): Promise<{ workspaceId: string }> {
@@ -182,5 +187,23 @@ export class WorkspaceService {
     await removeWorkspaceMember(workspaceId, targetUserId)
 
     return { removed: true }
+  }
+
+  /** Someone who leaves needs a new invite. The next request moves them to another workspace. */
+  static async leaveWorkspace(userId: string, workspaceId: string): Promise<void> {
+    const role = await getWorkspaceMemberRole(workspaceId, userId)
+    if (!role) throw new NotFoundError('Workspace not found')
+    if (role === 'owner') throw new ForbiddenError('The owner cannot leave the workspace')
+
+    await removeWorkspaceMember(workspaceId, userId)
+  }
+
+  /** Also deletes the videos in it. */
+  static async deleteWorkspace(userId: string, workspaceId: string): Promise<void> {
+    const role = await getWorkspaceMemberRole(workspaceId, userId)
+    if (!role) throw new NotFoundError('Workspace not found')
+    if (role !== 'owner') throw new ForbiddenError('Only the owner can delete the workspace')
+
+    await deleteWorkspace(workspaceId)
   }
 }

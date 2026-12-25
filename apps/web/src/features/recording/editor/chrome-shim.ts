@@ -2,45 +2,16 @@
 // docs/architecture.md's "Shared code: packages/editor" section and
 // docs/specs/07-shared-editor.md).
 //
-// The shared EditorApp/ContentState were ported from apps/extension as-is,
-// where `chrome.*` APIs are always real (editor.html runs inside the
-// extension). Two call sites are true host-specific *adapters* (video
-// source loading, save/export destination) and are handled by
-// video-source-adapter.ts / save-destination-adapter.ts. Everything else
-// that still touches `chrome.*` (i18n strings, small settings/telemetry
-// reads via chrome.storage.local, best-effort chrome.runtime.sendMessage
-// notifications, chrome.downloads for a couple of secondary/recovery
-// download buttons in RightPanel) is *not* part of the editor's real
-// UI/interaction logic -- it's the browser-extension-platform layer
-// underneath it. This module provides a working (not stubbed) polyfill of
-// that platform layer for a plain web page:
+// packages/editor was written for the extension, so it calls `chrome.*`. This gives a plain web page
+// the parts it needs. Loading and saving a video are not here: see video-source-adapter.ts and
+// save-destination-adapter.ts.
 //
-//   - chrome.i18n.getMessage: backed by the same English strings the
-//     extension ships (apps/extension/src/_locales/en/messages.json),
-//     copied into messages.en.json alongside this file -- so labels are
-//     real copy, not "undefined".
-//   - chrome.storage.local: backed by an in-memory + sessionStorage-backed
-//     store (settings/telemetry persistence has no real value across page
-//     loads on web the way it does for a long-lived extension, so
-//     sessionStorage is enough and avoids leaking state across unrelated
-//     recordings in the same browser).
-//   - chrome.runtime.sendMessage / onMessage: there's no background
-//     service worker on web to answer these. sendMessage resolves to a
-//     small set of hand-picked defaults for the message types ContentState
-//     actually branches on (see RESPONSES below); onMessage listeners are
-//     retained so the same effect/cleanup code paths run, they just never
-//     fire (nothing on web sends these messages either).
-//   - chrome.downloads: RightPanel has a couple of secondary/recovery
-//     "save this to disk" affordances (separate from the main Save/Export
-//     flow, which goes through the saveDestination adapter instead) that
-//     call chrome.downloads.download directly. Polyfilled with a plain
-//     <a download> click, which is the direct web equivalent.
-//   - chrome.tabs.getCurrent / chrome.runtime.getURL / getManifest: trivial
-//     web-appropriate stand-ins.
+// - i18n: the texts in messages.en.json.
+// - storage.local: sessionStorage, so settings do not follow the person to another recording.
+// - runtime.sendMessage: fixed answers for the few messages whose answer matters.
+// - downloads: a click on <a download>.
 //
-// Only installed when running in this web app -- guarded per sub-API so it
-// never overwrites a real `chrome.*` (e.g. this repo's Chromium browsers
-// have `window.chrome` as a non-empty object even outside an extension).
+// Each part is added only where it is missing, so it never replaces a real `chrome.*`.
 import messagesEn from './messages.en.json'
 
 type MessageEntry = { message: string; description?: string }
@@ -122,9 +93,7 @@ function makeStorageArea() {
   }
 }
 
-// Message types ContentState/RightPanel branch on the *response* of --
-// everything else is fire-and-forget telemetry/diagnostics that's safe to
-// resolve to undefined.
+/** The editor waits for the answer to these. The rest only report something. */
 function defaultSendMessageResponse(message: unknown): unknown {
   const type = (message as { type?: string } | null)?.type
   switch (type) {
@@ -134,11 +103,7 @@ function defaultSendMessageResponse(message: unknown): unknown {
       return { bannerSupport: false }
     case 'save-to-drive':
     case 'save-to-drive-fallback':
-      // apps/web's own Drive integration (docs/architecture.md) is a
-      // separate, dashboard-level feature, not reachable through this
-      // chrome-messaging path -- see docs/specs/07-shared-editor.md status
-      // notes. Report a generic failure so RightPanel's existing
-      // failure-modal path handles it instead of hanging.
+      // The web app sends to Drive from the library, not from the editor.
       return { status: 'error', error: 'not-available-on-web' }
     default:
       return undefined
@@ -160,14 +125,7 @@ function makeRuntime() {
       return { version: '0.0.0' }
     },
     sendMessage(message: unknown, callback?: (response?: unknown) => void) {
-      // "open-home" is PlayerNav's logo click and its Cancel button (real
-      // extension UI, ported as-is) -- on the real extension this navigates
-      // the whole tab away; here the editor only exists inside
-      // EditingView's iframe, so forward it to the host page instead, which
-      // listens for this same message shape (matching the existing
-      // "screenbolt-editor-ready"/"screenbolt-editor-init" handshake this
-      // module already does for the blob handoff) and discards back to the
-      // library. Without this, those buttons were silently inert on web.
+      // "open-home" is the Cancel button. The editor runs in a frame, so the page around it closes it.
       const type = (message as { type?: string } | null)?.type
       if (type === 'open-home' && typeof window !== 'undefined' && window.parent !== window) {
         window.parent.postMessage({ type: 'screenbolt-editor-discard' }, window.location.origin)
@@ -221,13 +179,7 @@ function makeDownloads() {
       }
     },
     onChanged: {
-      // A plain <a download> click has no observable interrupted/complete
-      // lifecycle the way chrome.downloads does, so these listeners are
-      // registered (matching the extension's code paths) but never fire.
-      // Call sites that use them only do so for *optional* interrupt
-      // recovery on top of an already-fired download() callback, not as
-      // their only completion signal -- see
-      // packages/editor/layout/player/RightPanel.js.
+      // The browser does not say how an <a download> click ended, so these never fire.
       addListener(fn: (delta: unknown) => void) {
         listeners.add(fn)
       },

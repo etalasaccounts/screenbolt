@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "tanstack-start",
+  "buildCommand": "sh scripts/build-on-vercel.sh",
   "crons": [
     {
       "path": "/api/billing/cron",

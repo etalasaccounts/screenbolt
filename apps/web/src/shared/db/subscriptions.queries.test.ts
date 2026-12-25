@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
+  activatePaidOrder,
   cancelSubscriptionAtPeriodEnd,
   expireSubscriptions,
   getUserSubscription,
@@ -20,6 +21,23 @@ describe('subscriptions', () => {
     const second = await upsertSubscription({ userId: user.id, plan: 'business', status: 'active' })
     expect(second.id).toBe(first.id)
     expect(await getUserSubscription(user.id)).toMatchObject({ plan: 'business' })
+  })
+
+  it('gives 30 days for an order once, and adds the next month to the end', async () => {
+    const user = await addUser()
+    const order = { userId: user.id, plan: 'pro' as const, transactionId: 't' }
+    const daysLeft = async () => {
+      const end = (await getUserSubscription(user.id))?.currentPeriodEnd?.getTime() ?? 0
+      return Math.round((end - Date.now()) / (24 * 60 * 60 * 1000))
+    }
+
+    await activatePaidOrder({ ...order, orderId: 'first' })
+    await activatePaidOrder({ ...order, orderId: 'first' })
+    expect(await daysLeft()).toBe(30)
+
+    await activatePaidOrder({ ...order, orderId: 'second' })
+    await activatePaidOrder({ ...order, orderId: 'first' })
+    expect(await daysLeft()).toBe(60)
   })
 
   it('ends only the paid periods that are over', async () => {

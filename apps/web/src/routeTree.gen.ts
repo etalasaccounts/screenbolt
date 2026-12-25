@@ -11,22 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/_auth'
-import { Route as HomeRouteImport } from './routes/_home'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as DRouteImport } from './routes/d'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthSignupRouteImport } from './routes/_auth/signup'
-import { Route as HomeAccountRouteImport } from './routes/_home/account'
-import { Route as HomeConnectRouteImport } from './routes/_home/connect'
-import { Route as HomeHomeRouteImport } from './routes/_home/home'
 import { Route as ApiCloudConfigRouteImport } from './routes/api/cloud-config'
 import { Route as ApiCspReportRouteImport } from './routes/api/csp-report'
 import { Route as ApiDevicesRouteImport } from './routes/api/devices'
 import { Route as ApiUploadThumbnailRouteImport } from './routes/api/upload-thumbnail'
 import { Route as ApiVideoViewsRouteImport } from './routes/api/video-views'
-import { Route as ApiWorkspacesRouteImport } from './routes/api/workspaces'
 import { Route as BlogsIndexRouteImport } from './routes/blogs/index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs/$slug'
 import { Route as DIndexRouteImport } from './routes/d/index'
@@ -34,12 +32,13 @@ import { Route as DWorkspaceRouteImport } from './routes/d/workspace'
 import { Route as EmbedIdRouteImport } from './routes/embed/$id'
 import { Route as InviteTokenRouteImport } from './routes/invite/$token'
 import { Route as RecordEditorFrameRouteImport } from './routes/record/editor-frame'
-import { Route as HomeWatchIdRouteImport } from './routes/_home/watch.$id'
+import { Route as WatchIdRouteImport } from './routes/watch.$id'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiAuthSignupRouteImport } from './routes/api/auth/signup'
 import { Route as ApiBillingCancelRouteImport } from './routes/api/billing/cancel'
 import { Route as ApiBillingCheckoutRouteImport } from './routes/api/billing/checkout'
 import { Route as ApiBillingCronRouteImport } from './routes/api/billing/cron'
+import { Route as ApiBillingKeepRouteImport } from './routes/api/billing/keep'
 import { Route as ApiBillingPlanRouteImport } from './routes/api/billing/plan'
 import { Route as ApiBillingVerifyRouteImport } from './routes/api/billing/verify'
 import { Route as ApiBillingWebhookRouteImport } from './routes/api/billing/webhook'
@@ -49,6 +48,7 @@ import { Route as ApiUploadCompleteRouteImport } from './routes/api/upload/compl
 import { Route as ApiUploadInitRouteImport } from './routes/api/upload/init'
 import { Route as ApiUploadPartRouteImport } from './routes/api/upload/part'
 import { Route as ApiUserIndexRouteImport } from './routes/api/user/index'
+import { Route as ApiUserPasswordRouteImport } from './routes/api/user/password'
 import { Route as ApiUserProfileRouteImport } from './routes/api/user/profile'
 import { Route as ApiVideosIndexRouteImport } from './routes/api/videos/index'
 import { Route as ApiWorkspaceIndexRouteImport } from './routes/api/workspace/index'
@@ -67,10 +67,13 @@ import { Route as ApiExtensionPairApproveRouteImport } from './routes/api/extens
 import { Route as ApiExtensionPairInitRouteImport } from './routes/api/extension/pair/init'
 import { Route as ApiExtensionPairStatusRouteImport } from './routes/api/extension/pair/status'
 import { Route as ApiVideosIdIndexRouteImport } from './routes/api/videos/$id/index'
-import { Route as ApiVideosIdCommentsRouteImport } from './routes/api/videos/$id/comments'
 import { Route as ApiVideosIdExportRouteImport } from './routes/api/videos/$id/export'
+import { Route as ApiWorkspaceWorkspaceIdIndexRouteImport } from './routes/api/workspace/$workspaceId/index'
+import { Route as ApiWorkspaceWorkspaceIdLeaveRouteImport } from './routes/api/workspace/$workspaceId/leave'
 import { Route as ApiWorkspaceMembersIndexRouteImport } from './routes/api/workspace/members/index'
 import { Route as ApiWorkspaceMembersUserIdRouteImport } from './routes/api/workspace/members/$userId'
+import { Route as ApiVideosIdCommentsIndexRouteImport } from './routes/api/videos/$id/comments/index'
+import { Route as ApiVideosIdCommentsCommentIdRouteImport } from './routes/api/videos/$id/comments/$commentId'
 import { Route as ApiVideosIdPinIndexRouteImport } from './routes/api/videos/$id/pin/index'
 import { Route as ApiVideosIdPinVerifyRouteImport } from './routes/api/videos/$id/pin/verify'
 
@@ -83,13 +86,24 @@ const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HomeRoute = HomeRouteImport.update({
-  id: '/_home',
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectRoute = ConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DRoute = DRouteImport.update({
   id: '/d',
   path: '/d',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -117,21 +131,6 @@ const AuthSignupRoute = AuthSignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => AuthRoute,
 } as any)
-const HomeAccountRoute = HomeAccountRouteImport.update({
-  id: '/account',
-  path: '/account',
-  getParentRoute: () => HomeRoute,
-} as any)
-const HomeConnectRoute = HomeConnectRouteImport.update({
-  id: '/connect',
-  path: '/connect',
-  getParentRoute: () => HomeRoute,
-} as any)
-const HomeHomeRoute = HomeHomeRouteImport.update({
-  id: '/home',
-  path: '/home',
-  getParentRoute: () => HomeRoute,
-} as any)
 const ApiCloudConfigRoute = ApiCloudConfigRouteImport.update({
   id: '/api/cloud-config',
   path: '/api/cloud-config',
@@ -155,11 +154,6 @@ const ApiUploadThumbnailRoute = ApiUploadThumbnailRouteImport.update({
 const ApiVideoViewsRoute = ApiVideoViewsRouteImport.update({
   id: '/api/video-views',
   path: '/api/video-views',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiWorkspacesRoute = ApiWorkspacesRouteImport.update({
-  id: '/api/workspaces',
-  path: '/api/workspaces',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogsIndexRoute = BlogsIndexRouteImport.update({
@@ -197,10 +191,10 @@ const RecordEditorFrameRoute = RecordEditorFrameRouteImport.update({
   path: '/record/editor-frame',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HomeWatchIdRoute = HomeWatchIdRouteImport.update({
+const WatchIdRoute = WatchIdRouteImport.update({
   id: '/watch/$id',
   path: '/watch/$id',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -225,6 +219,11 @@ const ApiBillingCheckoutRoute = ApiBillingCheckoutRouteImport.update({
 const ApiBillingCronRoute = ApiBillingCronRouteImport.update({
   id: '/api/billing/cron',
   path: '/api/billing/cron',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBillingKeepRoute = ApiBillingKeepRouteImport.update({
+  id: '/api/billing/keep',
+  path: '/api/billing/keep',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiBillingPlanRoute = ApiBillingPlanRouteImport.update({
@@ -270,6 +269,11 @@ const ApiUploadPartRoute = ApiUploadPartRouteImport.update({
 const ApiUserIndexRoute = ApiUserIndexRouteImport.update({
   id: '/api/user/',
   path: '/api/user/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUserPasswordRoute = ApiUserPasswordRouteImport.update({
+  id: '/api/user/password',
+  path: '/api/user/password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiUserProfileRoute = ApiUserProfileRouteImport.update({
@@ -364,16 +368,23 @@ const ApiVideosIdIndexRoute = ApiVideosIdIndexRouteImport.update({
   path: '/api/videos/$id/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiVideosIdCommentsRoute = ApiVideosIdCommentsRouteImport.update({
-  id: '/api/videos/$id/comments',
-  path: '/api/videos/$id/comments',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiVideosIdExportRoute = ApiVideosIdExportRouteImport.update({
   id: '/api/videos/$id/export',
   path: '/api/videos/$id/export',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWorkspaceWorkspaceIdIndexRoute =
+  ApiWorkspaceWorkspaceIdIndexRouteImport.update({
+    id: '/api/workspace/$workspaceId/',
+    path: '/api/workspace/$workspaceId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiWorkspaceWorkspaceIdLeaveRoute =
+  ApiWorkspaceWorkspaceIdLeaveRouteImport.update({
+    id: '/api/workspace/$workspaceId/leave',
+    path: '/api/workspace/$workspaceId/leave',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiWorkspaceMembersIndexRoute =
   ApiWorkspaceMembersIndexRouteImport.update({
     id: '/api/workspace/members/',
@@ -384,6 +395,18 @@ const ApiWorkspaceMembersUserIdRoute =
   ApiWorkspaceMembersUserIdRouteImport.update({
     id: '/api/workspace/members/$userId',
     path: '/api/workspace/members/$userId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiVideosIdCommentsIndexRoute =
+  ApiVideosIdCommentsIndexRouteImport.update({
+    id: '/api/videos/$id/comments/',
+    path: '/api/videos/$id/comments/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiVideosIdCommentsCommentIdRoute =
+  ApiVideosIdCommentsCommentIdRouteImport.update({
+    id: '/api/videos/$id/comments/$commentId',
+    path: '/api/videos/$id/comments/$commentId',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiVideosIdPinIndexRoute = ApiVideosIdPinIndexRouteImport.update({
@@ -399,34 +422,34 @@ const ApiVideosIdPinVerifyRoute = ApiVideosIdPinVerifyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/connect': typeof ConnectRoute
   '/d': typeof DRouteWithChildren
+  '/home': typeof HomeRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
-  '/account': typeof HomeAccountRoute
-  '/connect': typeof HomeConnectRoute
-  '/home': typeof HomeHomeRoute
   '/api/cloud-config': typeof ApiCloudConfigRoute
   '/api/csp-report': typeof ApiCspReportRoute
   '/api/devices': typeof ApiDevicesRoute
   '/api/upload-thumbnail': typeof ApiUploadThumbnailRoute
   '/api/video-views': typeof ApiVideoViewsRoute
-  '/api/workspaces': typeof ApiWorkspacesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/d/workspace': typeof DWorkspaceRoute
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
   '/record/editor-frame': typeof RecordEditorFrameRoute
+  '/watch/$id': typeof WatchIdRoute
   '/blogs/': typeof BlogsIndexRoute
   '/d/': typeof DIndexRoute
-  '/watch/$id': typeof HomeWatchIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/billing/cancel': typeof ApiBillingCancelRoute
   '/api/billing/checkout': typeof ApiBillingCheckoutRoute
   '/api/billing/cron': typeof ApiBillingCronRoute
+  '/api/billing/keep': typeof ApiBillingKeepRoute
   '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
@@ -434,6 +457,7 @@ export interface FileRoutesByFullPath {
   '/api/upload/complete': typeof ApiUploadCompleteRoute
   '/api/upload/init': typeof ApiUploadInitRoute
   '/api/upload/part': typeof ApiUploadPartRoute
+  '/api/user/password': typeof ApiUserPasswordRoute
   '/api/user/profile': typeof ApiUserProfileRoute
   '/api/workspace/invite': typeof ApiWorkspaceInviteRoute
   '/api/workspace/switch': typeof ApiWorkspaceSwitchRoute
@@ -451,45 +475,48 @@ export interface FileRoutesByFullPath {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
-  '/api/videos/$id/comments': typeof ApiVideosIdCommentsRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
+  '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
   '/api/auth/dropbox/': typeof ApiAuthDropboxIndexRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
   '/api/videos/$id/': typeof ApiVideosIdIndexRoute
+  '/api/workspace/$workspaceId/': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members/': typeof ApiWorkspaceMembersIndexRoute
+  '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/videos/$id/comments/': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin/': typeof ApiVideosIdPinIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/connect': typeof ConnectRoute
+  '/home': typeof HomeRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
-  '/account': typeof HomeAccountRoute
-  '/connect': typeof HomeConnectRoute
-  '/home': typeof HomeHomeRoute
   '/api/cloud-config': typeof ApiCloudConfigRoute
   '/api/csp-report': typeof ApiCspReportRoute
   '/api/devices': typeof ApiDevicesRoute
   '/api/upload-thumbnail': typeof ApiUploadThumbnailRoute
   '/api/video-views': typeof ApiVideoViewsRoute
-  '/api/workspaces': typeof ApiWorkspacesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/d/workspace': typeof DWorkspaceRoute
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
   '/record/editor-frame': typeof RecordEditorFrameRoute
+  '/watch/$id': typeof WatchIdRoute
   '/blogs': typeof BlogsIndexRoute
   '/d': typeof DIndexRoute
-  '/watch/$id': typeof HomeWatchIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/billing/cancel': typeof ApiBillingCancelRoute
   '/api/billing/checkout': typeof ApiBillingCheckoutRoute
   '/api/billing/cron': typeof ApiBillingCronRoute
+  '/api/billing/keep': typeof ApiBillingKeepRoute
   '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
@@ -497,6 +524,7 @@ export interface FileRoutesByTo {
   '/api/upload/complete': typeof ApiUploadCompleteRoute
   '/api/upload/init': typeof ApiUploadInitRoute
   '/api/upload/part': typeof ApiUploadPartRoute
+  '/api/user/password': typeof ApiUserPasswordRoute
   '/api/user/profile': typeof ApiUserProfileRoute
   '/api/workspace/invite': typeof ApiWorkspaceInviteRoute
   '/api/workspace/switch': typeof ApiWorkspaceSwitchRoute
@@ -514,49 +542,51 @@ export interface FileRoutesByTo {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
-  '/api/videos/$id/comments': typeof ApiVideosIdCommentsRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
+  '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
   '/api/auth/dropbox': typeof ApiAuthDropboxIndexRoute
   '/api/auth/google': typeof ApiAuthGoogleIndexRoute
   '/api/videos/$id': typeof ApiVideosIdIndexRoute
+  '/api/workspace/$workspaceId': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members': typeof ApiWorkspaceMembersIndexRoute
+  '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/videos/$id/comments': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin': typeof ApiVideosIdPinIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
-  '/_home': typeof HomeRouteWithChildren
+  '/account': typeof AccountRoute
+  '/connect': typeof ConnectRoute
   '/d': typeof DRouteWithChildren
+  '/home': typeof HomeRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/signup': typeof AuthSignupRoute
-  '/_home/account': typeof HomeAccountRoute
-  '/_home/connect': typeof HomeConnectRoute
-  '/_home/home': typeof HomeHomeRoute
   '/api/cloud-config': typeof ApiCloudConfigRoute
   '/api/csp-report': typeof ApiCspReportRoute
   '/api/devices': typeof ApiDevicesRoute
   '/api/upload-thumbnail': typeof ApiUploadThumbnailRoute
   '/api/video-views': typeof ApiVideoViewsRoute
-  '/api/workspaces': typeof ApiWorkspacesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/d/workspace': typeof DWorkspaceRoute
   '/embed/$id': typeof EmbedIdRoute
   '/invite/$token': typeof InviteTokenRoute
   '/record/editor-frame': typeof RecordEditorFrameRoute
+  '/watch/$id': typeof WatchIdRoute
   '/blogs/': typeof BlogsIndexRoute
   '/d/': typeof DIndexRoute
-  '/_home/watch/$id': typeof HomeWatchIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/billing/cancel': typeof ApiBillingCancelRoute
   '/api/billing/checkout': typeof ApiBillingCheckoutRoute
   '/api/billing/cron': typeof ApiBillingCronRoute
+  '/api/billing/keep': typeof ApiBillingKeepRoute
   '/api/billing/plan': typeof ApiBillingPlanRoute
   '/api/billing/verify': typeof ApiBillingVerifyRoute
   '/api/billing/webhook': typeof ApiBillingWebhookRoute
@@ -564,6 +594,7 @@ export interface FileRoutesById {
   '/api/upload/complete': typeof ApiUploadCompleteRoute
   '/api/upload/init': typeof ApiUploadInitRoute
   '/api/upload/part': typeof ApiUploadPartRoute
+  '/api/user/password': typeof ApiUserPasswordRoute
   '/api/user/profile': typeof ApiUserProfileRoute
   '/api/workspace/invite': typeof ApiWorkspaceInviteRoute
   '/api/workspace/switch': typeof ApiWorkspaceSwitchRoute
@@ -581,48 +612,51 @@ export interface FileRoutesById {
   '/api/extension/pair/approve': typeof ApiExtensionPairApproveRoute
   '/api/extension/pair/init': typeof ApiExtensionPairInitRoute
   '/api/extension/pair/status': typeof ApiExtensionPairStatusRoute
-  '/api/videos/$id/comments': typeof ApiVideosIdCommentsRoute
   '/api/videos/$id/export': typeof ApiVideosIdExportRoute
+  '/api/workspace/$workspaceId/leave': typeof ApiWorkspaceWorkspaceIdLeaveRoute
   '/api/workspace/members/$userId': typeof ApiWorkspaceMembersUserIdRoute
   '/api/auth/dropbox/': typeof ApiAuthDropboxIndexRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
   '/api/videos/$id/': typeof ApiVideosIdIndexRoute
+  '/api/workspace/$workspaceId/': typeof ApiWorkspaceWorkspaceIdIndexRoute
   '/api/workspace/members/': typeof ApiWorkspaceMembersIndexRoute
+  '/api/videos/$id/comments/$commentId': typeof ApiVideosIdCommentsCommentIdRoute
   '/api/videos/$id/pin/verify': typeof ApiVideosIdPinVerifyRoute
+  '/api/videos/$id/comments/': typeof ApiVideosIdCommentsIndexRoute
   '/api/videos/$id/pin/': typeof ApiVideosIdPinIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
+    | '/connect'
     | '/d'
+    | '/home'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
     | '/login'
     | '/signup'
-    | '/account'
-    | '/connect'
-    | '/home'
     | '/api/cloud-config'
     | '/api/csp-report'
     | '/api/devices'
     | '/api/upload-thumbnail'
     | '/api/video-views'
-    | '/api/workspaces'
     | '/blogs/$slug'
     | '/d/workspace'
     | '/embed/$id'
     | '/invite/$token'
     | '/record/editor-frame'
+    | '/watch/$id'
     | '/blogs/'
     | '/d/'
-    | '/watch/$id'
     | '/api/auth/$'
     | '/api/auth/signup'
     | '/api/billing/cancel'
     | '/api/billing/checkout'
     | '/api/billing/cron'
+    | '/api/billing/keep'
     | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
@@ -630,6 +664,7 @@ export interface FileRouteTypes {
     | '/api/upload/complete'
     | '/api/upload/init'
     | '/api/upload/part'
+    | '/api/user/password'
     | '/api/user/profile'
     | '/api/workspace/invite'
     | '/api/workspace/switch'
@@ -647,45 +682,48 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
-    | '/api/videos/$id/comments'
     | '/api/videos/$id/export'
+    | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
     | '/api/auth/dropbox/'
     | '/api/auth/google/'
     | '/api/videos/$id/'
+    | '/api/workspace/$workspaceId/'
     | '/api/workspace/members/'
+    | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/videos/$id/comments/'
     | '/api/videos/$id/pin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
+    | '/connect'
+    | '/home'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
     | '/login'
     | '/signup'
-    | '/account'
-    | '/connect'
-    | '/home'
     | '/api/cloud-config'
     | '/api/csp-report'
     | '/api/devices'
     | '/api/upload-thumbnail'
     | '/api/video-views'
-    | '/api/workspaces'
     | '/blogs/$slug'
     | '/d/workspace'
     | '/embed/$id'
     | '/invite/$token'
     | '/record/editor-frame'
+    | '/watch/$id'
     | '/blogs'
     | '/d'
-    | '/watch/$id'
     | '/api/auth/$'
     | '/api/auth/signup'
     | '/api/billing/cancel'
     | '/api/billing/checkout'
     | '/api/billing/cron'
+    | '/api/billing/keep'
     | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
@@ -693,6 +731,7 @@ export interface FileRouteTypes {
     | '/api/upload/complete'
     | '/api/upload/init'
     | '/api/upload/part'
+    | '/api/user/password'
     | '/api/user/profile'
     | '/api/workspace/invite'
     | '/api/workspace/switch'
@@ -710,48 +749,50 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
-    | '/api/videos/$id/comments'
     | '/api/videos/$id/export'
+    | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
     | '/api/auth/dropbox'
     | '/api/auth/google'
     | '/api/videos/$id'
+    | '/api/workspace/$workspaceId'
     | '/api/workspace/members'
+    | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/videos/$id/comments'
     | '/api/videos/$id/pin'
   id:
     | '__root__'
     | '/'
     | '/_auth'
-    | '/_home'
+    | '/account'
+    | '/connect'
     | '/d'
+    | '/home'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
     | '/_auth/login'
     | '/_auth/signup'
-    | '/_home/account'
-    | '/_home/connect'
-    | '/_home/home'
     | '/api/cloud-config'
     | '/api/csp-report'
     | '/api/devices'
     | '/api/upload-thumbnail'
     | '/api/video-views'
-    | '/api/workspaces'
     | '/blogs/$slug'
     | '/d/workspace'
     | '/embed/$id'
     | '/invite/$token'
     | '/record/editor-frame'
+    | '/watch/$id'
     | '/blogs/'
     | '/d/'
-    | '/_home/watch/$id'
     | '/api/auth/$'
     | '/api/auth/signup'
     | '/api/billing/cancel'
     | '/api/billing/checkout'
     | '/api/billing/cron'
+    | '/api/billing/keep'
     | '/api/billing/plan'
     | '/api/billing/verify'
     | '/api/billing/webhook'
@@ -759,6 +800,7 @@ export interface FileRouteTypes {
     | '/api/upload/complete'
     | '/api/upload/init'
     | '/api/upload/part'
+    | '/api/user/password'
     | '/api/user/profile'
     | '/api/workspace/invite'
     | '/api/workspace/switch'
@@ -776,22 +818,27 @@ export interface FileRouteTypes {
     | '/api/extension/pair/approve'
     | '/api/extension/pair/init'
     | '/api/extension/pair/status'
-    | '/api/videos/$id/comments'
     | '/api/videos/$id/export'
+    | '/api/workspace/$workspaceId/leave'
     | '/api/workspace/members/$userId'
     | '/api/auth/dropbox/'
     | '/api/auth/google/'
     | '/api/videos/$id/'
+    | '/api/workspace/$workspaceId/'
     | '/api/workspace/members/'
+    | '/api/videos/$id/comments/$commentId'
     | '/api/videos/$id/pin/verify'
+    | '/api/videos/$id/comments/'
     | '/api/videos/$id/pin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
-  HomeRoute: typeof HomeRouteWithChildren
+  AccountRoute: typeof AccountRoute
+  ConnectRoute: typeof ConnectRoute
   DRoute: typeof DRouteWithChildren
+  HomeRoute: typeof HomeRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
@@ -800,17 +847,18 @@ export interface RootRouteChildren {
   ApiDevicesRoute: typeof ApiDevicesRoute
   ApiUploadThumbnailRoute: typeof ApiUploadThumbnailRoute
   ApiVideoViewsRoute: typeof ApiVideoViewsRoute
-  ApiWorkspacesRoute: typeof ApiWorkspacesRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   EmbedIdRoute: typeof EmbedIdRoute
   InviteTokenRoute: typeof InviteTokenRoute
   RecordEditorFrameRoute: typeof RecordEditorFrameRoute
+  WatchIdRoute: typeof WatchIdRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAuthSignupRoute: typeof ApiAuthSignupRoute
   ApiBillingCancelRoute: typeof ApiBillingCancelRoute
   ApiBillingCheckoutRoute: typeof ApiBillingCheckoutRoute
   ApiBillingCronRoute: typeof ApiBillingCronRoute
+  ApiBillingKeepRoute: typeof ApiBillingKeepRoute
   ApiBillingPlanRoute: typeof ApiBillingPlanRoute
   ApiBillingVerifyRoute: typeof ApiBillingVerifyRoute
   ApiBillingWebhookRoute: typeof ApiBillingWebhookRoute
@@ -818,6 +866,7 @@ export interface RootRouteChildren {
   ApiUploadCompleteRoute: typeof ApiUploadCompleteRoute
   ApiUploadInitRoute: typeof ApiUploadInitRoute
   ApiUploadPartRoute: typeof ApiUploadPartRoute
+  ApiUserPasswordRoute: typeof ApiUserPasswordRoute
   ApiUserProfileRoute: typeof ApiUserProfileRoute
   ApiWorkspaceInviteRoute: typeof ApiWorkspaceInviteRoute
   ApiWorkspaceSwitchRoute: typeof ApiWorkspaceSwitchRoute
@@ -833,14 +882,17 @@ export interface RootRouteChildren {
   ApiExtensionPairApproveRoute: typeof ApiExtensionPairApproveRoute
   ApiExtensionPairInitRoute: typeof ApiExtensionPairInitRoute
   ApiExtensionPairStatusRoute: typeof ApiExtensionPairStatusRoute
-  ApiVideosIdCommentsRoute: typeof ApiVideosIdCommentsRoute
   ApiVideosIdExportRoute: typeof ApiVideosIdExportRoute
+  ApiWorkspaceWorkspaceIdLeaveRoute: typeof ApiWorkspaceWorkspaceIdLeaveRoute
   ApiWorkspaceMembersUserIdRoute: typeof ApiWorkspaceMembersUserIdRoute
   ApiAuthDropboxIndexRoute: typeof ApiAuthDropboxIndexRoute
   ApiAuthGoogleIndexRoute: typeof ApiAuthGoogleIndexRoute
   ApiVideosIdIndexRoute: typeof ApiVideosIdIndexRoute
+  ApiWorkspaceWorkspaceIdIndexRoute: typeof ApiWorkspaceWorkspaceIdIndexRoute
   ApiWorkspaceMembersIndexRoute: typeof ApiWorkspaceMembersIndexRoute
+  ApiVideosIdCommentsCommentIdRoute: typeof ApiVideosIdCommentsCommentIdRoute
   ApiVideosIdPinVerifyRoute: typeof ApiVideosIdPinVerifyRoute
+  ApiVideosIdCommentsIndexRoute: typeof ApiVideosIdCommentsIndexRoute
   ApiVideosIdPinIndexRoute: typeof ApiVideosIdPinIndexRoute
 }
 
@@ -860,11 +912,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_home': {
-      id: '/_home'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof HomeRouteImport
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connect': {
+      id: '/connect'
+      path: '/connect'
+      fullPath: '/connect'
+      preLoaderRoute: typeof ConnectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/d': {
@@ -872,6 +931,13 @@ declare module '@tanstack/react-router' {
       path: '/d'
       fullPath: '/d'
       preLoaderRoute: typeof DRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -909,27 +975,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignupRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_home/account': {
-      id: '/_home/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof HomeAccountRouteImport
-      parentRoute: typeof HomeRoute
-    }
-    '/_home/connect': {
-      id: '/_home/connect'
-      path: '/connect'
-      fullPath: '/connect'
-      preLoaderRoute: typeof HomeConnectRouteImport
-      parentRoute: typeof HomeRoute
-    }
-    '/_home/home': {
-      id: '/_home/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof HomeHomeRouteImport
-      parentRoute: typeof HomeRoute
-    }
     '/api/cloud-config': {
       id: '/api/cloud-config'
       path: '/api/cloud-config'
@@ -963,13 +1008,6 @@ declare module '@tanstack/react-router' {
       path: '/api/video-views'
       fullPath: '/api/video-views'
       preLoaderRoute: typeof ApiVideoViewsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/workspaces': {
-      id: '/api/workspaces'
-      path: '/api/workspaces'
-      fullPath: '/api/workspaces'
-      preLoaderRoute: typeof ApiWorkspacesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blogs/': {
@@ -1021,12 +1059,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecordEditorFrameRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_home/watch/$id': {
-      id: '/_home/watch/$id'
+    '/watch/$id': {
+      id: '/watch/$id'
       path: '/watch/$id'
       fullPath: '/watch/$id'
-      preLoaderRoute: typeof HomeWatchIdRouteImport
-      parentRoute: typeof HomeRoute
+      preLoaderRoute: typeof WatchIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -1061,6 +1099,13 @@ declare module '@tanstack/react-router' {
       path: '/api/billing/cron'
       fullPath: '/api/billing/cron'
       preLoaderRoute: typeof ApiBillingCronRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/billing/keep': {
+      id: '/api/billing/keep'
+      path: '/api/billing/keep'
+      fullPath: '/api/billing/keep'
+      preLoaderRoute: typeof ApiBillingKeepRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/billing/plan': {
@@ -1124,6 +1169,13 @@ declare module '@tanstack/react-router' {
       path: '/api/user'
       fullPath: '/api/user/'
       preLoaderRoute: typeof ApiUserIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/user/password': {
+      id: '/api/user/password'
+      path: '/api/user/password'
+      fullPath: '/api/user/password'
+      preLoaderRoute: typeof ApiUserPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/user/profile': {
@@ -1252,18 +1304,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVideosIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/videos/$id/comments': {
-      id: '/api/videos/$id/comments'
-      path: '/api/videos/$id/comments'
-      fullPath: '/api/videos/$id/comments'
-      preLoaderRoute: typeof ApiVideosIdCommentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/videos/$id/export': {
       id: '/api/videos/$id/export'
       path: '/api/videos/$id/export'
       fullPath: '/api/videos/$id/export'
       preLoaderRoute: typeof ApiVideosIdExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/workspace/$workspaceId/': {
+      id: '/api/workspace/$workspaceId/'
+      path: '/api/workspace/$workspaceId'
+      fullPath: '/api/workspace/$workspaceId/'
+      preLoaderRoute: typeof ApiWorkspaceWorkspaceIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/workspace/$workspaceId/leave': {
+      id: '/api/workspace/$workspaceId/leave'
+      path: '/api/workspace/$workspaceId/leave'
+      fullPath: '/api/workspace/$workspaceId/leave'
+      preLoaderRoute: typeof ApiWorkspaceWorkspaceIdLeaveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/workspace/members/': {
@@ -1278,6 +1337,20 @@ declare module '@tanstack/react-router' {
       path: '/api/workspace/members/$userId'
       fullPath: '/api/workspace/members/$userId'
       preLoaderRoute: typeof ApiWorkspaceMembersUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/videos/$id/comments/': {
+      id: '/api/videos/$id/comments/'
+      path: '/api/videos/$id/comments'
+      fullPath: '/api/videos/$id/comments/'
+      preLoaderRoute: typeof ApiVideosIdCommentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/videos/$id/comments/$commentId': {
+      id: '/api/videos/$id/comments/$commentId'
+      path: '/api/videos/$id/comments/$commentId'
+      fullPath: '/api/videos/$id/comments/$commentId'
+      preLoaderRoute: typeof ApiVideosIdCommentsCommentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/videos/$id/pin/': {
@@ -1309,22 +1382,6 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
-interface HomeRouteChildren {
-  HomeAccountRoute: typeof HomeAccountRoute
-  HomeConnectRoute: typeof HomeConnectRoute
-  HomeHomeRoute: typeof HomeHomeRoute
-  HomeWatchIdRoute: typeof HomeWatchIdRoute
-}
-
-const HomeRouteChildren: HomeRouteChildren = {
-  HomeAccountRoute: HomeAccountRoute,
-  HomeConnectRoute: HomeConnectRoute,
-  HomeHomeRoute: HomeHomeRoute,
-  HomeWatchIdRoute: HomeWatchIdRoute,
-}
-
-const HomeRouteWithChildren = HomeRoute._addFileChildren(HomeRouteChildren)
-
 interface DRouteChildren {
   DWorkspaceRoute: typeof DWorkspaceRoute
   DIndexRoute: typeof DIndexRoute
@@ -1344,8 +1401,10 @@ const DRouteWithChildren = DRoute._addFileChildren(DRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
-  HomeRoute: HomeRouteWithChildren,
+  AccountRoute: AccountRoute,
+  ConnectRoute: ConnectRoute,
   DRoute: DRouteWithChildren,
+  HomeRoute: HomeRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
@@ -1354,17 +1413,18 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDevicesRoute: ApiDevicesRoute,
   ApiUploadThumbnailRoute: ApiUploadThumbnailRoute,
   ApiVideoViewsRoute: ApiVideoViewsRoute,
-  ApiWorkspacesRoute: ApiWorkspacesRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   EmbedIdRoute: EmbedIdRoute,
   InviteTokenRoute: InviteTokenRoute,
   RecordEditorFrameRoute: RecordEditorFrameRoute,
+  WatchIdRoute: WatchIdRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAuthSignupRoute: ApiAuthSignupRoute,
   ApiBillingCancelRoute: ApiBillingCancelRoute,
   ApiBillingCheckoutRoute: ApiBillingCheckoutRoute,
   ApiBillingCronRoute: ApiBillingCronRoute,
+  ApiBillingKeepRoute: ApiBillingKeepRoute,
   ApiBillingPlanRoute: ApiBillingPlanRoute,
   ApiBillingVerifyRoute: ApiBillingVerifyRoute,
   ApiBillingWebhookRoute: ApiBillingWebhookRoute,
@@ -1372,6 +1432,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiUploadCompleteRoute: ApiUploadCompleteRoute,
   ApiUploadInitRoute: ApiUploadInitRoute,
   ApiUploadPartRoute: ApiUploadPartRoute,
+  ApiUserPasswordRoute: ApiUserPasswordRoute,
   ApiUserProfileRoute: ApiUserProfileRoute,
   ApiWorkspaceInviteRoute: ApiWorkspaceInviteRoute,
   ApiWorkspaceSwitchRoute: ApiWorkspaceSwitchRoute,
@@ -1387,14 +1448,17 @@ const rootRouteChildren: RootRouteChildren = {
   ApiExtensionPairApproveRoute: ApiExtensionPairApproveRoute,
   ApiExtensionPairInitRoute: ApiExtensionPairInitRoute,
   ApiExtensionPairStatusRoute: ApiExtensionPairStatusRoute,
-  ApiVideosIdCommentsRoute: ApiVideosIdCommentsRoute,
   ApiVideosIdExportRoute: ApiVideosIdExportRoute,
+  ApiWorkspaceWorkspaceIdLeaveRoute: ApiWorkspaceWorkspaceIdLeaveRoute,
   ApiWorkspaceMembersUserIdRoute: ApiWorkspaceMembersUserIdRoute,
   ApiAuthDropboxIndexRoute: ApiAuthDropboxIndexRoute,
   ApiAuthGoogleIndexRoute: ApiAuthGoogleIndexRoute,
   ApiVideosIdIndexRoute: ApiVideosIdIndexRoute,
+  ApiWorkspaceWorkspaceIdIndexRoute: ApiWorkspaceWorkspaceIdIndexRoute,
   ApiWorkspaceMembersIndexRoute: ApiWorkspaceMembersIndexRoute,
+  ApiVideosIdCommentsCommentIdRoute: ApiVideosIdCommentsCommentIdRoute,
   ApiVideosIdPinVerifyRoute: ApiVideosIdPinVerifyRoute,
+  ApiVideosIdCommentsIndexRoute: ApiVideosIdCommentsIndexRoute,
   ApiVideosIdPinIndexRoute: ApiVideosIdPinIndexRoute,
 }
 export const routeTree = rootRouteImport

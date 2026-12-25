@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { audioCodecForMp4 } from "./audioCodec";
 import {
   Input,
   BlobSource,
@@ -44,7 +45,7 @@ export class VideoCutter {
     let audioSource = null;
     if (audioTrack) {
       audioSource = new AudioSampleSource({
-        codec: "aac",
+        codec: await audioCodecForMp4(),
         bitrate: QUALITY_HIGH,
       });
       output.addAudioTrack(audioSource);

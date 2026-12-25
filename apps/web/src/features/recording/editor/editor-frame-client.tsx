@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 
-// packages/editor pulls in plyr-react, which touches `document` when the module
-// loads, so it cannot be imported on the server. It renders only after the
+// packages/editor needs the browser's own video tools, so it cannot be imported on the server. It renders only after the
 // parent page has handed over a recording, which never happens on the server.
 const SharedEditor = lazy(() => import('./shared-editor').then((m) => ({ default: m.SharedEditor })))
 
@@ -12,6 +11,7 @@ const SharedEditor = lazy(() => import('./shared-editor').then((m) => ({ default
 // ways since this is a same-origin-only handoff.
 export function EditorFrameClient() {
   const [blob, setBlob] = useState<Blob | null>(null)
+  const [canAddAudio, setCanAddAudio] = useState(true)
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
@@ -19,6 +19,7 @@ export function EditorFrameClient() {
       if (event.data?.type === 'screenbolt-editor-init' && event.data.blob instanceof Blob) {
         setBlob(event.data.blob)
       }
+      if (event.data?.type === 'screenbolt-editor-plan') setCanAddAudio(event.data.canAddAudio === true)
     }
     window.addEventListener('message', onMessage)
     window.parent.postMessage({ type: 'screenbolt-editor-ready' }, window.location.origin)
@@ -31,12 +32,10 @@ export function EditorFrameClient() {
     <Suspense fallback={null}>
       <SharedEditor
         blob={blob}
-        onUploaded={(video) => {
-          // Terminal action -- leave the SPA/iframe entirely rather than try
-          // to thread a client-side router navigation across the iframe
-          // boundary.
-          if (window.top) window.top.location.href = `/watch/${video.id}`
-        }}
+        canAddAudio={canAddAudio}
+        onSave={(take) =>
+          window.parent.postMessage({ type: 'screenbolt-editor-save', ...take }, window.location.origin)
+        }
       />
     </Suspense>
   )
