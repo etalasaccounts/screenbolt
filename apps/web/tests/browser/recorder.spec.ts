@@ -45,8 +45,8 @@ async function catchUpload(page: Page): Promise<{ sent: () => string }> {
   return { sent: () => sent }
 }
 
-/** Whether the video that gets uploaded has the white ring of the camera, left and right at the bottom. */
-function ringInSavedVideo(page: Page): Promise<{ left: boolean; right: boolean }> {
+/** The length of the video that gets uploaded, and where it has the white ring of the camera at the bottom. */
+function readUploadedVideo(page: Page): Promise<{ seconds: number; left: boolean; right: boolean }> {
   return page.evaluate(async () => {
     const blob = await new Promise<Blob>((resolve) => {
       const append = FormData.prototype.append
@@ -58,6 +58,11 @@ function ringInSavedVideo(page: Page): Promise<{ left: boolean; right: boolean }
     const video = document.createElement('video')
     video.muted = true
     video.src = URL.createObjectURL(blob)
+    await new Promise((resolve) => {
+      video.onloadedmetadata = resolve
+    })
+    // Infinity when the file does not say it.
+    const seconds = video.duration
     video.currentTime = 1
     await new Promise((resolve) => {
       video.onseeked = resolve
@@ -68,7 +73,7 @@ function ringInSavedVideo(page: Page): Promise<{ left: boolean; right: boolean }
     const row = context?.getImageData(0, Math.round(height * 0.85), width, 1).data ?? []
     const isWhite = (x: number) => [0, 1, 2].every((channel) => (row[x * 4 + channel] ?? 0) > 200)
     const columns = Array.from({ length: Math.round(height * 0.3) }, (_, x) => x)
-    return { left: columns.some(isWhite), right: columns.some((x) => isWhite(width - 1 - x)) }
+    return { seconds, left: columns.some(isWhite), right: columns.some((x) => isWhite(width - 1 - x)) }
   })
 }
 
@@ -91,9 +96,12 @@ test('someone records a tab with their camera on it, and gets a link', async () 
   await page.getByRole('button', { name: 'Stop' }).click()
 
   const { sent } = await catchUpload(page)
-  const ring = ringInSavedVideo(page)
+  const uploaded = readUploadedVideo(page)
   await page.getByRole('button', { name: 'Save changes' }).click()
-  expect(await ring).toEqual({ left: true, right: false })
+  const { seconds, ...ring } = await uploaded
+  expect(ring).toEqual({ left: true, right: false })
+  expect(seconds).toBeGreaterThan(2.5)
+  expect(seconds).toBeLessThan(10)
 
   await page.waitForURL('**/watch/saved-video')
   expect(sent()).toMatch(/Content-Type: video\/(mp4|webm)/)
