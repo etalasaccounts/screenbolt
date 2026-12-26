@@ -72,6 +72,8 @@ export function useCommentActions(id: string) {
   return {
     async update(changes: CommentChanges) {
       await apiPatch(`/api/feedback-comments/${id}`, changes)
+      // The columns of the board load on their own, so an old copy could show the comment in two of them.
+      if (changes.status) queryClient.removeQueries({ queryKey: ['feedback', 'comments'], type: 'inactive' })
       await refresh()
     },
     async reply(reply: { body: string; videoId?: string | undefined }) {

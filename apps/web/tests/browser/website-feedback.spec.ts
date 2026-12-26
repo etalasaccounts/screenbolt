@@ -146,8 +146,14 @@ test('the team adds a website and works through a comment', async ({ page, brows
   await page.keyboard.press('Enter')
   await expect(page.getByText('Not seen yet. Maya sees it next time they open the website.')).toBeVisible()
 
+  // The columns load on their own. The comment is never in the old one too, however slow that one is.
+  await page.route('**/api/feedback-comments?status=new*', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await route.continue()
+  })
   await page.getByRole('link', { name: 'Harborandpine' }).click()
   await expect(page.getByRole('heading', { name: 'Doing 1' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Continue to where\?/ })).toHaveCount(1, { timeout: 500 })
   await page.getByRole('link', { name: /Continue to where\?/ }).click()
   await page.getByRole('button', { name: 'Delete comment' }).click()
   await page.getByRole('button', { name: 'Delete and block' }).click()
