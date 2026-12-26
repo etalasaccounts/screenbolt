@@ -30,7 +30,7 @@ export function EmptyLibrary({ onRecord }: { onRecord: () => void }) {
           <RecordIcon />
           Record
         </Button>
-        <ul className="mt-14 flex w-full flex-none gap-3 text-left max-md:hidden">
+        <ul className="mt-14 flex w-full flex-none flex-wrap gap-3 text-left max-md:hidden">
           <Way
             icon={<img src={chromeLogo} alt="" className="w-[26px]" />}
             title="Chrome extension"
@@ -65,7 +65,7 @@ export function EmptyLibrary({ onRecord }: { onRecord: () => void }) {
 
 function Way({ icon, title, text, children }: { icon: ReactNode; title: string; text: string; children: ReactNode }) {
   return (
-    <li className="bg-fog flex w-[374px] flex-1 items-center gap-3.5 rounded-3xl p-4">
+    <li className="bg-fog flex w-[374px] flex-[1_1_300px] items-center gap-3.5 rounded-3xl p-4">
       <span aria-hidden="true" className="flex size-12 flex-none items-center justify-center rounded-[14px] bg-white">
         {icon}
       </span>

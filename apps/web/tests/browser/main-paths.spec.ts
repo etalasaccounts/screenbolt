@@ -146,3 +146,10 @@ test('the owner finds and deletes a video', async ({ page }) => {
   await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click()
   await expect(page.getByText('Quarterly numbers', { exact: true })).toBeHidden()
 })
+
+test('the empty library fits on a tablet', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 })
+  await signUp(page, 'Dana')
+  await expect(page.getByText('Got a video already?')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(768)
+})
