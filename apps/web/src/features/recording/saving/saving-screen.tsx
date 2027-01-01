@@ -3,6 +3,7 @@ import { type FormEvent, type ReactNode, useState } from 'react'
 import { formatDuration, formatLength } from '#/shared/format.ts'
 import { Button, buttonStyle } from '#/shared/ui/button.tsx'
 import { WarningIcon } from '#/shared/ui/icons.tsx'
+import { CountingPercent, ProgressBar } from '#/shared/ui/progress-bar.tsx'
 import { Spinner } from '#/shared/ui/spinner.tsx'
 import { useOnline } from '#/shared/ui/use-online.ts'
 import { DownloadIcon, LoginLockIcon, NoInternetIcon, RoomIcon } from '../icons.tsx'
@@ -30,26 +31,14 @@ export function SavingScreen({ take, usage: firstUsage, loadUsage, onSaved, onCu
     badge?: ReactNode
     percent?: number
     title: ReactNode
-    text: string
+    text: ReactNode
     children?: ReactNode
   }) => (
     <main className="text-ink fixed inset-0 z-[80] overflow-y-auto bg-white">
       <div className="mx-auto flex min-h-full w-full max-w-[560px] flex-col items-center justify-center px-5 py-10 text-center">
         <SavingPicture url={previewUrl} badge={content.badge} />
         {content.percent !== undefined && (
-          <div
-            role="progressbar"
-            aria-label="Uploaded"
-            aria-valuenow={content.percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="bg-sky mt-[30px] h-2.5 w-full max-w-[420px] overflow-hidden rounded-full"
-          >
-            <span
-              className="bg-cobalt block h-full rounded-full transition-[width]"
-              style={{ width: `${content.percent}%` }}
-            />
-          </div>
+          <ProgressBar label="Uploaded" percent={content.percent} className="bg-sky mt-[30px] w-full max-w-[420px]" />
         )}
         <h1 className="serif-title mt-[26px] text-[44px] md:text-[56px]">{content.title}</h1>
         <p role="status" className="text-ash mt-3 mb-[30px] max-w-[42ch] text-lg leading-[1.45]">
@@ -105,7 +94,11 @@ export function SavingScreen({ take, usage: firstUsage, loadUsage, onSaved, onCu
           Saving <em>your video</em>
         </>
       ),
-      text: `${percent}%. Keep this tab open${left ? `, ${left} left` : ''}.`,
+      text: (
+        <>
+          <CountingPercent percent={percent} />. Keep this tab open{left && `, ${left} left`}.
+        </>
+      ),
       children: <NameField name={take.title ?? ''} onRename={rename} />,
     })
   }

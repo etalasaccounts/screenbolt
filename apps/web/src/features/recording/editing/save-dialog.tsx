@@ -3,6 +3,7 @@ import * as AlertDialog from '@radix-ui/react-alert-dialog'
 import { formatDuration } from '#/shared/format.ts'
 import { Button } from '#/shared/ui/button.tsx'
 import { DialogPanel, DialogText, DialogTitle } from '#/shared/ui/dialog-panel.tsx'
+import { CountingPercent, ProgressBar } from '#/shared/ui/progress-bar.tsx'
 import type { MakeState } from './use-make-video.ts'
 
 interface SaveDialogProps {
@@ -14,6 +15,7 @@ interface SaveDialogProps {
 
 export function SaveDialog({ state, seconds, onCancel, onRetry }: SaveDialogProps) {
   const what = state.name === 'making' ? state.what : 'video'
+  const percent = state.name === 'making' ? state.percent : 0
 
   return (
     <AlertDialog.Root open={state.name !== 'idle'} onOpenChange={(isOpen) => !isOpen && onCancel()}>
@@ -39,7 +41,13 @@ export function SaveDialog({ state, seconds, onCancel, onRetry }: SaveDialogProp
               Making <em>your {what === 'gif' ? 'GIF' : 'video'}</em>
             </DialogTitle>
             <DialogText>{formatDuration(seconds)} long. Keep this tab open.</DialogText>
-            <Progress percent={state.name === 'making' ? state.percent : 0} />
+            <div className="mb-[22px] flex items-center gap-3">
+              <ProgressBar label="Done" percent={percent} className="bg-sky flex-1" />
+              {/* Wide enough for 100%, so that the bar keeps its length. */}
+              <span className="min-w-[4.5ch] text-right">
+                <CountingPercent percent={percent} />
+              </span>
+            </div>
             <Button className="w-full" onClick={onCancel}>
               Cancel
             </Button>
@@ -47,23 +55,5 @@ export function SaveDialog({ state, seconds, onCancel, onRetry }: SaveDialogProp
         )}
       </DialogPanel>
     </AlertDialog.Root>
-  )
-}
-
-function Progress({ percent }: { percent: number }) {
-  return (
-    <div className="mb-[22px] flex items-center gap-3 tabular-nums">
-      <div
-        role="progressbar"
-        aria-label="Done"
-        aria-valuenow={percent}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        className="bg-sky h-2.5 flex-1 overflow-hidden rounded-full"
-      >
-        <span className="bg-cobalt block h-full rounded-full" style={{ width: `${percent}%` }} />
-      </div>
-      {percent}%
-    </div>
   )
 }
