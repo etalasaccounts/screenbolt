@@ -14,52 +14,44 @@ interface VideoMenuProps {
 }
 
 export function VideoMenu({ title, isOwner, onCopyLink, onRename, onSaveTo, onDelete }: VideoMenuProps) {
-  const { isOpen, setOpen, ref } = useMenu()
+  const { button, panel, close } = useMenu()
 
   function choose(action: () => void) {
-    setOpen(false)
+    close()
     action()
   }
 
   return (
-    <div ref={ref} className="relative -mt-2">
-      <Button
-        tone="plain"
-        size="icon"
-        aria-label={`Actions for ${title}`}
-        aria-expanded={isOpen}
-        onClick={() => setOpen(!isOpen)}
-      >
+    <div className="-mt-2">
+      <Button tone="plain" size="icon" aria-label={`Actions for ${title}`} {...button}>
         <DotsIcon />
       </Button>
-      {isOpen && (
-        <MenuPanel className="top-full right-0 w-[240px]">
-          <MenuItem onClick={() => choose(onCopyLink)}>
-            <LinkIcon width={20} height={20} />
-            Copy link
-          </MenuItem>
-          {isOwner && (
-            <>
-              <MenuItem onClick={() => choose(onRename)}>
-                <PenIcon width={20} height={20} />
-                Rename
-              </MenuItem>
-              <MenuItem onClick={() => choose(() => onSaveTo('drive'))}>
-                <img src={driveLogo} alt="" className="w-5" />
-                Save to Drive
-              </MenuItem>
-              <MenuItem onClick={() => choose(() => onSaveTo('dropbox'))}>
-                <img src={dropboxLogo} alt="" className="w-5" />
-                Save to Dropbox
-              </MenuItem>
-              <MenuItem isDanger onClick={() => choose(onDelete)}>
-                <TrashIcon width={20} height={20} />
-                Delete
-              </MenuItem>
-            </>
-          )}
-        </MenuPanel>
-      )}
+      <MenuPanel {...panel} className="w-[240px]">
+        <MenuItem onClick={() => choose(onCopyLink)}>
+          <LinkIcon width={20} height={20} />
+          Copy link
+        </MenuItem>
+        {isOwner && (
+          <>
+            <MenuItem onClick={() => choose(onRename)}>
+              <PenIcon width={20} height={20} />
+              Rename
+            </MenuItem>
+            <MenuItem onClick={() => choose(() => onSaveTo('drive'))}>
+              <img src={driveLogo} alt="" className="w-5" />
+              Save to Drive
+            </MenuItem>
+            <MenuItem onClick={() => choose(() => onSaveTo('dropbox'))}>
+              <img src={dropboxLogo} alt="" className="w-5" />
+              Save to Dropbox
+            </MenuItem>
+            <MenuItem isDanger onClick={() => choose(onDelete)}>
+              <TrashIcon width={20} height={20} />
+              Delete
+            </MenuItem>
+          </>
+        )}
+      </MenuPanel>
     </div>
   )
 }

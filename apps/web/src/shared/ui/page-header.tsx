@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
  * The title and the tools of a page in the app. They stay at the top while the page scrolls under them, except on a
  * phone, where they would cover too much of it.
  *
- * The z-index is above the page, and below the sidebar and any open menu.
+ * The z-index is above the page. An open menu stands above everything, whatever its z-index.
  */
 export function PageHeader({ children }: { children: ReactNode }) {
   return (

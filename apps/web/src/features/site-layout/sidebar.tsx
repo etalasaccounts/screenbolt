@@ -17,12 +17,11 @@ export interface SidebarProps extends WorkspaceSwitcherProps {
 /**
  * The column on the left of the app. A phone gets `MobileHeader` instead.
  *
- * Only the middle scrolls on a low screen. Both menus stand outside it, because an element that scrolls also cuts
- * off a panel that is wider than itself. The z-index keeps those panels above the page.
+ * Only the middle scrolls on a low screen, so that the workspace and the account stay in view.
  */
 export function Sidebar({ user, usage, newFeedback, onSignOut, ...workspaces }: SidebarProps) {
   return (
-    <aside className="sticky top-0 z-30 hidden h-dvh w-[248px] flex-none flex-col px-3.5 pt-[26px] pb-[18px] md:flex">
+    <aside className="sticky top-0 hidden h-dvh w-[248px] flex-none flex-col px-3.5 pt-[26px] pb-[18px] md:flex">
       <Link to="/d" className="flex px-4 pb-[22px]">
         <Logo alt="Screenbolt" className="h-5 w-auto brightness-0" />
       </Link>
