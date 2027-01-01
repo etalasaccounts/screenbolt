@@ -11,6 +11,7 @@ describe('formatWhen', () => {
     [0, 'Just now'],
     [59, '59 min ago'],
     [3 * DAY, 'Dec 21'],
+    [365 * DAY, 'Dec 24, 2025'],
   ])('%i minutes ago is "%s"', (minutes, text) => expect(formatWhen(ago(minutes), NOW)).toBe(text))
 })
 

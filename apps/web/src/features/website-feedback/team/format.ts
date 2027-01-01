@@ -8,7 +8,7 @@ export function formatWhen(date: string, now = Date.now()): string {
   const minutes = Math.floor((now - new Date(date).getTime()) / MINUTE)
   if (minutes < 1) return 'Just now'
   if (minutes < 60) return `${minutes} min ago`
-  return formatShortDate(date)
+  return formatShortDate(date, now)
 }
 
 /** The number of days after which a silent button is worth a warning. A website can have a quiet weekend. */
