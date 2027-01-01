@@ -13,6 +13,28 @@ interface DeleteWorkspaceProps {
 
 export function DeleteWorkspace({ workspace, onDeleted }: DeleteWorkspaceProps) {
   const [isAsking, setAsking] = useState(false)
+
+  return (
+    <>
+      <Button tone="danger-fog" size="lg" onClick={() => setAsking(true)} className="max-w-full">
+        <span className="truncate leading-normal">Delete {workspace.name}</span>
+      </Button>
+      <DeleteWorkspaceDialog
+        workspace={workspace}
+        isOpen={isAsking}
+        onClose={() => setAsking(false)}
+        onDeleted={onDeleted}
+      />
+    </>
+  )
+}
+
+interface DeleteWorkspaceDialogProps extends DeleteWorkspaceProps {
+  isOpen: boolean
+  onClose: () => void
+}
+
+export function DeleteWorkspaceDialog({ workspace, isOpen, onClose, onDeleted }: DeleteWorkspaceDialogProps) {
   const { id, name, videoCount } = workspace
 
   async function remove() {
@@ -26,27 +48,22 @@ export function DeleteWorkspace({ workspace, onDeleted }: DeleteWorkspaceProps) 
   }
 
   return (
-    <>
-      <Button tone="danger-fog" size="lg" onClick={() => setAsking(true)} className="max-w-full">
-        <span className="truncate leading-normal">Delete {name}</span>
-      </Button>
-      <ConfirmDialog
-        isOpen={isAsking}
-        onClose={() => setAsking(false)}
-        title={
-          <>
-            Delete <em>{name}?</em>
-          </>
-        }
-        text={
-          videoCount > 0
-            ? `${countOf(videoCount, 'video')} and the comments on ${videoCount === 1 ? 'it' : 'them'} go too. You can’t undo this.`
-            : 'You can’t undo this.'
-        }
-        keepLabel="Keep"
-        confirmLabel="Delete"
-        onConfirm={remove}
-      />
-    </>
+    <ConfirmDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      title={
+        <>
+          Delete <em>{name}?</em>
+        </>
+      }
+      text={
+        videoCount > 0
+          ? `${countOf(videoCount, 'video')} and the comments on ${videoCount === 1 ? 'it' : 'them'} go too. You can’t undo this.`
+          : 'You can’t undo this.'
+      }
+      keepLabel="Keep"
+      confirmLabel="Delete"
+      onConfirm={remove}
+    />
   )
 }
