@@ -11,11 +11,13 @@ export interface WorkspaceMember {
   joinedAt: string
 }
 
+/** Whether someone new can join, or what stands in the way. */
+export type Room = 'open' | 'full' | 'needs-premium'
+
 interface WorkspaceMembersResponse {
   members: WorkspaceMember[]
   viewerRole: 'owner' | 'member'
-  /** Whether someone new can join, or what stands in the way. */
-  room: 'open' | 'full' | 'needs-premium'
+  room: Room
 }
 
 async function fetchWorkspaceMembers(): Promise<WorkspaceMembersResponse> {
