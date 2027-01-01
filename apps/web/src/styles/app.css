@@ -110,6 +110,18 @@ body {
   animation: countdownPop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* `CountingPercent` sets it. Only a registered number can have a transition. */
+@property --percent {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.counting-percent::after {
+  counter-reset: percent var(--percent);
+  content: counter(percent) "%";
+}
+
 /* The line to seek in a video. `--progress` is how much was played. */
 .player-range {
   appearance: none;

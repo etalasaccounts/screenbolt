@@ -17,9 +17,9 @@ export function formatLength(seconds: number): string {
 }
 
 /** "Dec 23", with the year when it is another one. */
-export function formatShortDate(date: string): string {
+export function formatShortDate(date: string, now = Date.now()): string {
   const day = new Date(date)
-  const isThisYear = day.getFullYear() === new Date().getFullYear()
+  const isThisYear = day.getFullYear() === new Date(now).getFullYear()
   return day.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(!isThisYear && { year: 'numeric' }) })
 }
 
