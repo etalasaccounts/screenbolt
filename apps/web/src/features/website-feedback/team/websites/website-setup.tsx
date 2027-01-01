@@ -7,6 +7,7 @@ import { Button, buttonStyle } from '#/shared/ui/button.tsx'
 import { ConfirmDialog } from '#/shared/ui/confirm-dialog.tsx'
 import { TrashIcon } from '#/shared/ui/icons.tsx'
 import { Message } from '#/shared/ui/message.tsx'
+import { PageHeader } from '#/shared/ui/page-header.tsx'
 import { Section } from '#/shared/ui/section.tsx'
 import type { Website } from '../../types.ts'
 import { BackLink } from '../back-link.tsx'
@@ -63,7 +64,7 @@ function Setup({ website }: { website: Website }) {
   return (
     <div className="mx-auto max-w-[860px]">
       <BackLink>Feedback</BackLink>
-      <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
+      <PageHeader>
         <div className="min-w-0">
           <h1 className="serif-title text-[44px] [overflow-wrap:anywhere] md:text-[46px]">
             {nameParts.join(' ')} <em>{lastWord}</em>
@@ -81,7 +82,7 @@ function Setup({ website }: { website: Website }) {
             I added the code
           </Link>
         )}
-      </header>
+      </PageHeader>
       <WebsiteNotices website={website} />
 
       <Section title="Add a line of code" text="For clients. Nobody installs anything.">
