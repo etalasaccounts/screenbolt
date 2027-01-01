@@ -50,7 +50,7 @@ function EmbedPage() {
           href={`/watch/${video.id}`}
           target="_blank"
           rel="noopener"
-          className="text-white underline underline-offset-2"
+          className="text-white underline underline-offset-2 transition-opacity [--focus-ring:#fff] hover:opacity-70"
         >
           Watch on Screenbolt
         </a>

@@ -94,11 +94,11 @@ export function StartFree() {
   return (
     <Link
       to="/signup"
-      className="inline-flex items-center gap-1.5 text-base leading-none whitespace-nowrap hover:opacity-85"
+      className="group pressable inline-flex items-center gap-1.5 rounded-full text-base leading-none whitespace-nowrap [--press:.97] hover:opacity-85"
     >
       <span className="bg-ink flex h-[50px] items-center rounded-full px-6 text-white">Start free</span>
       <span className="bg-cobalt flex size-[50px] items-center justify-center rounded-full text-white">
-        <ArrowIcon />
+        <ArrowIcon className="transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
       </span>
     </Link>
   )

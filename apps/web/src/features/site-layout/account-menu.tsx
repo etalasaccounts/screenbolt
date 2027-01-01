@@ -19,7 +19,7 @@ export function AccountMenu({
         type="button"
         aria-label={`${user.name}, open your account menu`}
         {...button}
-        className="hover:bg-mist flex min-h-[52px] w-full cursor-pointer items-center gap-[11px] rounded-full py-1 pr-3 pl-[7px] text-left transition-colors"
+        className="pressable hover:bg-mist flex min-h-[52px] w-full items-center gap-[11px] rounded-full py-1 pr-3 pl-[7px] text-left"
       >
         <Avatar name={user.name} image={user.image} className="size-[38px] text-sm" />
         <span className="min-w-0 flex-1 truncate text-[15px] leading-[1.3]">{user.name}</span>

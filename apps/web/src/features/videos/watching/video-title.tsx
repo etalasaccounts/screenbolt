@@ -66,7 +66,7 @@ export function VideoTitle({
         autoFocus
         disabled={busy}
         aria-label="Name of the video"
-        className="serif-title bg-fog outline-cobalt -mx-3 -my-1 w-[calc(100%+24px)] rounded-[18px] px-3 py-1 text-[36px] outline-2 md:text-[42px]"
+        className="field serif-title bg-fog -mx-3 -my-1 w-[calc(100%+24px)] rounded-[18px] px-2.5 py-0.5 text-[36px] md:text-[42px]"
       />
     )
   }
@@ -77,7 +77,7 @@ export function VideoTitle({
         type="button"
         onClick={() => setRenaming(true)}
         title="Click to rename"
-        className="serif-title hover:bg-fog focus-visible:outline-cobalt -mx-3 -my-1 cursor-text rounded-[18px] px-3 py-1 text-left text-[36px] [overflow-wrap:anywhere] transition-colors focus-visible:outline-2 md:text-[42px]"
+        className="serif-title hover:bg-fog -mx-3 -my-1 cursor-text rounded-[18px] px-3 py-1 text-left text-[36px] [overflow-wrap:anywhere] transition-colors md:text-[42px]"
       >
         {initialTitle}
       </button>

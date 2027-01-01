@@ -5,7 +5,7 @@ import { Glass } from './drawings/glass.tsx'
 import { MenuIcon } from './icons.tsx'
 import { LINK_GROUPS } from './links.ts'
 
-const LINK = 'h-11 items-center px-[13px] whitespace-nowrap hover:opacity-85'
+const LINK = 'pressable h-11 items-center rounded-full px-[13px] whitespace-nowrap hover:opacity-85'
 
 export function LandingHeader() {
   const menu = useRef<HTMLElement>(null)
@@ -35,7 +35,7 @@ export function LandingHeader() {
           type="button"
           aria-label="Open menu"
           popoverTarget="landing-menu"
-          className="bg-ink ml-0.5 flex size-11 cursor-pointer items-center justify-center rounded-full text-white hover:opacity-85"
+          className="pressable bg-ink ml-0.5 flex size-11 items-center justify-center rounded-full text-white [--press:.93] hover:opacity-85"
         >
           <MenuIcon />
         </button>
@@ -51,14 +51,18 @@ export function LandingHeader() {
         onClick={(event) => {
           if (event.target instanceof Element && event.target.closest('a')) menu.current?.hidePopover()
         }}
-        className="text-ink absolute inset-x-4 top-[86px] bottom-auto mx-auto w-auto rounded-[28px] bg-white p-6 text-[15px] shadow-[0_22px_50px_-18px_rgba(6,40,70,.4)] md:w-[684px]"
+        className="pop-up text-ink absolute inset-x-4 top-[86px] bottom-auto mx-auto w-auto rounded-[28px] bg-white p-6 text-[15px] shadow-[0_22px_50px_-18px_rgba(6,40,70,.4)] md:w-[684px]"
       >
         <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
           {LINK_GROUPS.map((group) => (
             <div key={group.title} className="first:row-span-2 md:first:row-span-1">
               <p className="text-ash mb-1.5 text-sm">{group.title}</p>
               {group.links.map(({ label, href }) => (
-                <a key={label} href={href} className="flex min-h-11 items-center text-lg hover:opacity-85">
+                <a
+                  key={label}
+                  href={href}
+                  className="pressable flex min-h-11 items-center rounded-sm text-lg hover:opacity-85"
+                >
                   {label}
                 </a>
               ))}

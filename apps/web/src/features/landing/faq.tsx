@@ -33,7 +33,7 @@ export function Faq() {
           <div className="flex flex-col gap-2.5">
             {QUESTIONS.map(({ question, answer }, index) => (
               <details key={question} open={index === 0} className="group rounded-[20px] bg-white">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[20px] py-4.5 pr-4 pl-4.5 text-lg leading-[1.3] tracking-[-0.01em] md:py-5 md:pr-[22px] md:pl-[26px] md:text-[19px] [&::-webkit-details-marker]:hidden">
+                <summary className="pressable hover:text-cobalt flex list-none items-center justify-between gap-4 rounded-[20px] py-4.5 pr-4 pl-4.5 text-lg leading-[1.3] tracking-[-0.01em] md:py-5 md:pr-[22px] md:pl-[26px] md:text-[19px] [&::-webkit-details-marker]:hidden">
                   {question}
                   <ExpandIcon className="size-6 transition-transform group-open:rotate-45 motion-reduce:transition-none" />
                 </summary>

@@ -45,7 +45,7 @@ export function SiteHeader() {
           </Link>
           <Link
             to="/signup"
-            className="rounded-full bg-[#090b0c] px-5 py-2.5 text-[0.875rem] font-normal text-white transition-opacity hover:opacity-85"
+            className="pressable rounded-full bg-[#090b0c] px-5 py-2.5 text-[0.875rem] font-normal text-white [--press:.97] hover:opacity-85"
           >
             Start recording
           </Link>

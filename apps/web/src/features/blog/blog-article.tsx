@@ -170,7 +170,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                 </p>
                 <Link
                   to="/signup"
-                  className="mt-1 flex items-center gap-2 rounded-full bg-[#090b0c] py-2 pr-2 pl-6 text-[0.9375rem] font-normal text-white transition-opacity hover:opacity-85"
+                  className="pressable mt-1 flex items-center gap-2 rounded-full bg-[#090b0c] py-2 pr-2 pl-6 text-[0.9375rem] font-normal text-white [--press:.97] hover:opacity-85"
                 >
                   Start recording free
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#090b0c]">
@@ -206,7 +206,7 @@ export function BlogArticle({ post, related }: { post: BlogPost; related: BlogPo
                       src={p.coverImage}
                       alt={p.imageAlt}
                       loading="lazy"
-                      className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="p-5">

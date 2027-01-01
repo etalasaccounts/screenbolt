@@ -88,7 +88,7 @@ function ReplyVideo({ video }: { video: NonNullable<FeedbackReply['video']> }) {
       target="_blank"
       rel="noopener"
       aria-label="Watch the recorded reply"
-      className="relative mt-3 block aspect-[16/8] overflow-hidden rounded-2xl bg-white"
+      className="group pressable relative mt-3 block aspect-[16/8] overflow-hidden rounded-2xl bg-white [--press:.99]"
     >
       {video.thumbnailUrl ? (
         <img src={video.thumbnailUrl} alt="" loading="lazy" className="size-full object-cover" />
@@ -102,7 +102,7 @@ function ReplyVideo({ video }: { video: NonNullable<FeedbackReply['video']> }) {
           {formatDuration(video.duration)}
         </span>
       ) : null}
-      <span className="bg-cobalt absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-full text-white">
+      <span className="bg-cobalt absolute bottom-3 left-3 flex size-10 items-center justify-center rounded-full text-white transition-transform motion-safe:group-hover:scale-110">
         <PlayIcon width={16} height={16} />
       </span>
     </a>

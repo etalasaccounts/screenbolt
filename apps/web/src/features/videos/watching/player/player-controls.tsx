@@ -8,7 +8,7 @@ import type { Playback } from './use-playback.ts'
 const SPEEDS = [1, 1.25, 1.5, 2]
 
 const buttonStyle =
-  'flex h-9 min-w-9 flex-none cursor-pointer items-center justify-center rounded-full hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-cobalt'
+  'pressable flex h-9 min-w-9 flex-none items-center justify-center rounded-full [--press:.9] hover:bg-ink/10'
 
 interface PlayerControlsProps {
   playback: Playback
@@ -43,7 +43,7 @@ export function PlayerControls({ playback, videoRef, isHidden, onToggle, onFulls
 
   return (
     <div
-      className={`text-ink absolute inset-x-2 bottom-2 flex items-center gap-1 rounded-full bg-white/90 py-1 pr-2 pl-2 text-sm leading-none tabular-nums transition-opacity md:inset-x-3.5 md:bottom-3.5 md:gap-2 ${isHidden ? 'pointer-events-none opacity-0' : ''}`}
+      className={`text-ink absolute inset-x-2 bottom-2 flex items-center gap-1 rounded-full bg-white/90 py-1 pr-2 pl-2 text-sm leading-none tabular-nums transition-opacity duration-300 md:inset-x-3.5 md:bottom-3.5 md:gap-2 ${isHidden ? 'pointer-events-none opacity-0' : ''}`}
     >
       <button type="button" aria-label={isPlaying ? 'Pause' : 'Play'} onClick={onToggle} className={buttonStyle}>
         {isPlaying ? <PauseIcon width={15} height={15} /> : <PlayIcon width={15} height={15} />}

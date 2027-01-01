@@ -74,7 +74,7 @@ export function MusicPanel({ music, onAdd, onRemove, sampleRate, onClose }: Musi
       <label
         className={buttonStyle({
           tone: name ? 'fog' : 'ink',
-          className: 'has-focus-visible:outline-cobalt w-full has-focus-visible:outline-2',
+          className: 'w-full outline-offset-2 has-focus-visible:outline-2',
         })}
       >
         {name ? 'Change file' : 'Choose a file'}

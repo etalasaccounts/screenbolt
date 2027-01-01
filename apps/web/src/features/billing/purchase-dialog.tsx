@@ -98,7 +98,7 @@ function TimeChoice({ months, onChange }: { months: 1 | 12; onChange: (months: 1
       {TIMES.map((time) => (
         <label
           key={time.months}
-          className="has-[:checked]:text-ink text-ash has-[:focus-visible]:outline-cobalt flex h-11 flex-auto cursor-pointer items-center justify-center rounded-full px-3 text-[15px] has-[:checked]:bg-white has-[:focus-visible]:outline-2"
+          className="pressable has-[:checked]:text-ink text-ash hover:text-ink flex h-11 flex-auto items-center justify-center rounded-full px-3 text-[15px] outline-offset-2 has-[:checked]:bg-white has-[:focus-visible]:outline-2"
         >
           <input
             type="radio"

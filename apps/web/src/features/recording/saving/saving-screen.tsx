@@ -196,10 +196,7 @@ function NameField({ name, onRename }: { name: string; onRename: (name: string) 
   }
 
   return (
-    <form
-      onSubmit={submit}
-      className="bg-fog has-[input:focus-visible]:outline-cobalt flex w-full max-w-[460px] gap-1.5 rounded-full p-1.5 pl-[22px] has-[input:focus-visible]:outline-2"
-    >
+    <form onSubmit={submit} className="field bg-fog flex w-full max-w-[460px] gap-1.5 rounded-full p-1 pl-5">
       <input
         aria-label="Name this video"
         placeholder="Name this video"

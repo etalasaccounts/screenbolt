@@ -10,6 +10,9 @@ svg { display: block; flex: none; }
 .hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid #1743d1; outline-offset: 2px; }
+button { -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, color .15s, opacity .15s, scale .15s; }
+@media (prefers-reduced-motion: no-preference) { button:active:not(:disabled) { scale: var(--press, .97); } }
+
 .title { font: 400 36px/1.04 'Screenbolt Serif', Georgia, serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .text { margin-top: 10px; font-size: 16px; line-height: 1.45; color: #5f6162; }
 
@@ -17,7 +20,7 @@ svg { display: block; flex: none; }
 .button:hover { opacity: .85; }
 .button:disabled { background: #f4f5f5; color: #6b7378; cursor: default; opacity: 1; }
 .button.big { height: 52px; width: 100%; font-size: 16px; }
-.button.round { width: 44px; padding: 0; flex: none; }
+.button.round { --press: .93; width: 44px; padding: 0; flex: none; }
 .button.grow { flex: 1; }
 .cobalt { background: #1743d1; color: #fff; }
 .leaf { background: #a8e07c; }
@@ -33,6 +36,7 @@ svg { display: block; flex: none; }
 .shade { position: fixed; inset: 0; background: rgba(4,24,42,.18); }
 
 .tab { position: fixed; right: 0; top: 50%; display: flex; align-items: center; justify-content: center; width: 60px; height: 68px; margin-top: -34px; padding: 0; border: 0; border-radius: 20px 0 0 20px; background: #1743d1; color: #fff; box-shadow: 0 0 0 3px #fff, 0 18px 36px -8px rgba(4,24,42,.5); cursor: pointer; }
+@media (hover: hover) { .tab:hover { background: #1238b4; } }
 .badge { position: absolute; left: -10px; top: -10px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 99px; background: #a8e07c; color: #090b0c; box-shadow: 0 0 0 3px #fff; font-size: 15px; line-height: 28px; text-align: center; }
 .hint { right: 84px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 100px); padding: 12px 12px 12px 24px; font-size: 17px; line-height: 1.35; }
 .hint .text { margin-top: 2px; font-size: 15px; }
@@ -58,6 +62,7 @@ svg { display: block; flex: none; }
 .tools-head .button { color: #fff; }
 .tools-row { display: flex; align-items: center; gap: 2px; padding: 7px; border-radius: 26px; background: #fff; color: #090b0c; }
 .tool { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 18px; border: 0; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+@media (hover: hover) { .tool:hover { background: #f4f5f5; } }
 .tool[aria-pressed=true] { background: #cfe6f8; }
 .tool[aria-pressed=true] svg { color: #1743d1; }
 .line { width: 1px; height: 26px; margin: 0 6px; background: #d9dfe1; }
@@ -66,7 +71,8 @@ svg { display: block; flex: none; }
 
 .write { width: 360px; padding: 12px; }
 .write.pin-card { width: 340px; padding: 18px; font-size: 18px; line-height: 1.4; }
-textarea, input { display: block; width: 100%; border: 2px solid transparent; border-radius: 18px; background: #f4f5f5; color: #090b0c; font: inherit; font-size: 18px; line-height: 1.4; }
+textarea, input { display: block; width: 100%; border: 2px solid transparent; border-radius: 18px; background: #f4f5f5; color: #090b0c; font: inherit; font-size: 18px; line-height: 1.4; transition: border-color .15s; }
+@media (hover: hover) { textarea:hover, input:hover { border-color: #e6ebec; } }
 textarea { height: 112px; padding: 12px 14px; resize: none; }
 input { height: 54px; padding: 0 16px; font-size: 16px; }
 ::placeholder { color: #6b7378; opacity: 1; }
@@ -86,7 +92,7 @@ textarea:focus-visible, input:focus-visible { outline: none; border-color: #1743
 .panel ul { display: flex; flex-direction: column; gap: 8px; }
 .item { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 6px 10px 14px; border: 0; border-radius: 22px; background: #f4f5f5; color: inherit; font: inherit; font-size: 16px; line-height: 1.35; text-align: left; overflow-wrap: anywhere; }
 .item p { flex: 1; min-width: 0; }
-button.item { padding: 10px; cursor: pointer; }
+button.item { --press: .99; padding: 10px; cursor: pointer; }
 button.item:hover { background: #e6ebec; }
 .number { display: flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 50% 50% 50% 5px; background: #a8e07c; font-size: 15px; }
 .shot { flex: none; width: 92px; height: 62px; border-radius: 14px; object-fit: cover; background: #dde3e7; }

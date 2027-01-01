@@ -70,7 +70,7 @@ export function ReplyForm({ client, video, onSend }: ReplyFormProps) {
           event.preventDefault()
           void send()
         }}
-        className="focus-within:outline-cobalt flex items-end gap-1.5 rounded-[27px] bg-white p-[5px] pl-5 focus-within:outline-2"
+        className="field flex items-end gap-1.5 rounded-[27px] bg-white p-[3px] pl-[18px]"
       >
         <textarea
           aria-label={`Reply to ${client}`}

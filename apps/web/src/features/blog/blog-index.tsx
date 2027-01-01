@@ -36,7 +36,7 @@ export function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
                 <img
                   src={featured.coverImage}
                   alt={featured.imageAlt}
-                  className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
                   fetchPriority="high"
                 />
                 <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -71,7 +71,7 @@ export function BlogIndex({ posts }: { posts: BlogPostSummary[] }) {
                       src={post.coverImage}
                       alt={post.imageAlt}
                       loading="lazy"
-                      className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
                     />
                     <div className="absolute top-4 left-4 z-[1]">
                       <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[0.6875rem] font-normal tracking-[0.1rem] text-white uppercase backdrop-blur-md">

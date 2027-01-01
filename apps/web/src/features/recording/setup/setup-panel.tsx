@@ -6,6 +6,7 @@ import { CloseIcon } from '#/shared/ui/icons.tsx'
 import { Notice } from '#/shared/ui/notice.tsx'
 import { Spinner } from '#/shared/ui/spinner.tsx'
 import { UsageDots } from '#/shared/ui/usage-dots.tsx'
+import { waitForExit } from '#/shared/ui/wait-for-exit.ts'
 import { canRecordScreen } from '../capture/request-screen.ts'
 import { CameraSolidIcon, MicrophoneIcon, ScreenIcon, ScreenOffIcon, WebcamIcon } from '../icons.tsx'
 import type { RecordingUsage } from '../recording-request.ts'
@@ -44,8 +45,8 @@ export function SetupPanel(props: SetupPanelProps) {
     <dialog
       ref={dialogRef}
       aria-labelledby="new-recording"
-      onClose={onClose}
-      className="text-ink m-0 mt-auto max-h-[96dvh] w-full max-w-none overflow-y-auto rounded-t-[32px] bg-white p-4 outline-none backdrop:bg-black/35 md:m-auto md:w-[min(860px,calc(100%-32px))] md:rounded-[32px] md:p-[18px] md:shadow-[0_40px_90px_-30px_rgb(4_30_60/.45)] md:backdrop:bg-[rgb(236_243_248/.72)] md:backdrop:backdrop-blur-[10px]"
+      onClose={(event) => void waitForExit(event.currentTarget).then(onClose)}
+      className="sheet text-ink m-0 mt-auto max-h-[96dvh] w-full max-w-none overflow-y-auto rounded-t-[32px] bg-white p-4 outline-none backdrop:bg-black/35 md:m-auto md:w-[min(860px,calc(100%-32px))] md:rounded-[32px] md:p-[18px] md:shadow-[0_40px_90px_-30px_rgb(4_30_60/.45)] md:backdrop:bg-[rgb(236_243_248/.72)] md:backdrop:backdrop-blur-[10px]"
     >
       <div className="flex gap-7">
         <Preview source={source} camera={camera.stream} />
@@ -127,7 +128,7 @@ function SourceButton({ isOn, isDisabled = false, onClick, children }: SourceBut
       aria-pressed={isOn}
       disabled={isDisabled}
       onClick={onClick}
-      className={`focus-visible:outline-cobalt flex h-11 flex-1 cursor-pointer items-center justify-center gap-[9px] rounded-full text-base focus-visible:outline-2 disabled:cursor-default disabled:opacity-60 ${isOn ? 'bg-white' : 'text-ash'}`}
+      className={`pressable flex h-11 flex-1 items-center justify-center gap-[9px] rounded-full text-base disabled:opacity-60 ${isOn ? 'bg-white' : 'text-ash enabled:hover:text-ink'}`}
     >
       {children}
     </button>

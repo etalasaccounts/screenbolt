@@ -75,7 +75,7 @@ export function ArticleSidebar({ headings }: { headings: ArticleHeading[] }) {
         </p>
         <Link
           to="/signup"
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#090b0c] py-2.5 text-[0.8125rem] font-normal text-white transition-opacity hover:opacity-85"
+          className="pressable mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#090b0c] py-2.5 text-[0.8125rem] font-normal text-white [--press:.98] hover:opacity-85"
         >
           Start recording free
           <Icon icon="solar:arrow-right-up-linear" style={{ fontSize: '0.875rem' }} />

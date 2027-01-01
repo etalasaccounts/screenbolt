@@ -1,14 +1,5 @@
 /* The parts of the landing page that utility classes cannot express clearly. */
 
-.landing {
-  --focus-ring: var(--color-cobalt);
-}
-
-.landing :focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 /* Fades the sky of the hero into the white page. Eased, because two stops leave a visible edge. */
 .hero-mist {
   background: linear-gradient(

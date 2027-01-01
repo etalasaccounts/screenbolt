@@ -24,8 +24,7 @@ interface CommentItemProps {
   onDelete: (id: string) => Promise<void>
 }
 
-const linkStyle =
-  'h-8 cursor-pointer text-sm text-ash underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-cobalt'
+const linkStyle = 'pressable h-8 rounded-sm text-sm text-ash underline-offset-2 hover:text-ink hover:underline'
 
 export function CommentItem({ comment, tone, onReply, onDelete }: CommentItemProps) {
   const [isReplying, setReplying] = useState(false)

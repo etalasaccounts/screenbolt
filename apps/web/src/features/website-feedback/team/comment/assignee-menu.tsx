@@ -31,7 +31,7 @@ export function AssigneeMenu({ assignee, members, viewerId, onChange }: Assignee
         <button
           type="button"
           {...button}
-          className="focus-visible:outline-cobalt flex h-14 w-full cursor-pointer items-center gap-[11px] rounded-full bg-white pr-[18px] pl-2.5 text-left text-base focus-visible:outline-2"
+          className="pressable hover:bg-mist flex h-14 w-full items-center gap-[11px] rounded-full bg-white pr-[18px] pl-2.5 text-left text-base"
         >
           {current ? (
             <Avatar name={current.name} image={current.image} className="size-9 text-sm" />

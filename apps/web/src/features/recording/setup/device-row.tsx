@@ -28,7 +28,7 @@ export function DeviceRow({ name, icon, device, isNeeded = false, children }: De
     <div className="bg-fog rounded-[20px]">
       <div className="flex items-center gap-1.5 py-1 pr-3 pl-1">
         <span
-          className={`has-focus-visible:outline-cobalt relative flex h-[52px] min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 text-base has-focus-visible:outline-2 ${isOn ? '' : 'text-ash'}`}
+          className={`has-[select]:hover:bg-mist relative flex h-[52px] min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 text-base transition-colors has-focus-visible:outline-2 ${isOn ? '' : 'text-ash'}`}
         >
           <span className={`flex-none ${isOn ? 'text-cobalt' : ''}`}>{icon}</span>
           <span className="min-w-0 flex-1 truncate">{label}</span>

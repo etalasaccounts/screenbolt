@@ -49,7 +49,7 @@ export function MobileHeader({
       </header>
 
       {isOpen && (
-        <div className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto bg-white px-3 pt-3 pb-5">
+        <div className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto bg-white px-3 pt-3 pb-5 transition duration-200 starting:opacity-0 motion-safe:starting:-translate-y-2">
           <WorkspaceSwitcher
             {...workspaces}
             onSwitchWorkspace={async (workspace) => {
@@ -68,7 +68,7 @@ export function MobileHeader({
                 to={to}
                 activeOptions={{ exact: !hasSubpages, includeSearch: false }}
                 onClick={() => setOpen(false)}
-                className="flex h-[60px] items-center gap-4 rounded-full px-5 text-xl"
+                className="pressable hover:bg-fog flex h-[60px] items-center gap-4 rounded-full px-5 text-xl"
                 activeProps={{ className: 'bg-fog' }}
               >
                 <Icon width={23} height={23} className="text-cobalt" />
@@ -86,7 +86,10 @@ export function MobileHeader({
           {/* biome-ignore lint/a11y/noStaticElementInteractions: The links inside work with a keyboard. This closes the menu after them. */}
           <div className="mt-auto pt-7" onClick={() => setOpen(false)}>
             <PlanCard usage={usage} className="bg-fog p-5 text-base" />
-            <Link to="/d/settings" className="mt-2 flex h-[60px] items-center gap-3 px-2.5 text-base">
+            <Link
+              to="/d/settings"
+              className="pressable hover:bg-fog mt-2 flex h-[60px] items-center gap-3 rounded-full px-2.5 text-base"
+            >
               <Avatar name={user.name} image={user.image} className="size-[42px] text-base" />
               <span className="min-w-0 flex-1 truncate leading-[1.3]">
                 {user.name}
@@ -97,7 +100,7 @@ export function MobileHeader({
             <button
               type="button"
               onClick={onSignOut}
-              className="flex h-[52px] w-full cursor-pointer items-center gap-3 px-5 text-base"
+              className="pressable hover:bg-fog flex h-[52px] w-full items-center gap-3 rounded-full px-5 text-base"
             >
               <LogoutIcon width={20} height={20} className="mr-2" />
               Log out

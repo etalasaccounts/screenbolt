@@ -16,7 +16,10 @@ export function AudienceForm({ website }: { website: Website }) {
     <fieldset className="flex flex-col gap-2">
       <legend className="sr-only">Who sees the button</legend>
       {choices.map(({ value, title, text }) => (
-        <div key={value} className="bg-fog flex min-h-[72px] flex-wrap items-center gap-3 rounded-3xl py-3 pr-3.5 pl-5">
+        <div
+          key={value}
+          className="bg-fog hover:bg-mist flex min-h-[72px] flex-wrap items-center gap-3 rounded-3xl py-3 pr-3.5 pl-5 transition-colors"
+        >
           <label className="flex min-w-0 flex-[1_1_220px] cursor-pointer items-center gap-3.5 text-[17px] leading-[1.3]">
             <input
               type="radio"

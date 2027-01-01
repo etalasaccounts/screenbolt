@@ -6,7 +6,7 @@ import { LandingHeader } from './landing-header.tsx'
 import { ComingSoon } from './parts.tsx'
 
 const FEATURE =
-  'flex h-[46px] items-center gap-[9px] rounded-full bg-white pl-3.5 text-base whitespace-nowrap ring-1 ring-ink/10 ring-inset hover:opacity-85'
+  'pressable flex h-[46px] [--press:.97] items-center gap-[9px] rounded-full bg-white pl-3.5 text-base whitespace-nowrap ring-1 ring-ink/10 ring-inset hover:opacity-85'
 
 export function Hero() {
   return (
@@ -26,11 +26,11 @@ export function Hero() {
         </p>
         <Link
           to="/signup"
-          className="text-ink mt-7 flex h-13 items-center gap-3 rounded-full bg-white pr-2 pl-[26px] text-[17px] leading-none [--focus-ring:#fff] hover:opacity-85"
+          className="group pressable text-ink mt-7 flex h-13 items-center gap-3 rounded-full bg-white pr-2 pl-[26px] text-[17px] leading-none [--focus-ring:#fff] [--press:.97] hover:opacity-85"
         >
           Start free
           <span className="bg-cobalt flex size-9 items-center justify-center rounded-full text-white">
-            <ArrowIcon className="size-4.5" />
+            <ArrowIcon className="size-4.5 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
           </span>
         </Link>
       </div>

@@ -66,7 +66,7 @@ export function ControlBar(props: ControlBarProps) {
           <div
             role="toolbar"
             aria-label="Recording controls"
-            className="bg-ink flex w-full items-center justify-between rounded-full p-3 text-white"
+            className="bg-ink flex w-full items-center justify-between rounded-full p-3 text-white [--focus-ring:#fff]"
           >
             <span className="flex size-14 items-center justify-center">{microphone}</span>
             <Button tone="cobalt" className="h-[60px] px-11 text-lg" onClick={props.onStop}>
@@ -85,7 +85,7 @@ export function ControlBar(props: ControlBarProps) {
       <div
         role="toolbar"
         aria-label="Recording controls"
-        className="bg-ink flex items-center gap-0.5 rounded-full p-2 pl-6 text-white shadow-[0_24px_50px_-14px_rgb(4_24_42/.6)]"
+        className="bg-ink flex items-center gap-0.5 rounded-full p-2 pl-6 text-white shadow-[0_24px_50px_-14px_rgb(4_24_42/.6)] [--focus-ring:#fff]"
       >
         <span className="mr-4 flex items-center gap-3 text-xl leading-none">{time}</span>
         {microphone}
@@ -124,7 +124,7 @@ function BarButton({ label, isWarning = false, onClick, children }: BarButtonPro
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`flex size-11 flex-none cursor-pointer items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white ${isWarning ? 'bg-[#3a1f1d] text-[#ff8a80]' : ''}`}
+      className={`pressable flex size-11 flex-none items-center justify-center rounded-full [--press:.93] hover:bg-white/15 ${isWarning ? 'bg-[#3a1f1d] text-[#ff8a80]' : ''}`}
     >
       {children}
     </button>
