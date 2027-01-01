@@ -23,6 +23,8 @@ const windows = [
 for (const { name, width, height } of windows) {
   test(`every menu of a video opens in full on ${name}`, async ({ page }) => {
     await page.setViewportSize({ width, height })
+    // The page then scrolls at once, so that the test sees where the menu ends up.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await addVideos(await signUp(page, 'Dana'), 5)
     await page.reload({ waitUntil: 'networkidle' })
 
@@ -30,11 +32,11 @@ for (const { name, width, height } of windows) {
     await expect(buttons).toHaveCount(5)
     for (const button of await buttons.all()) {
       await button.click()
+      await page.keyboard.press('Tab')
+      await expect(page.getByRole('button', { name: 'Copy link', exact: true })).toBeFocused()
       for (const action of ['Copy link', 'Rename', 'Save to Drive', 'Save to Dropbox', 'Delete']) {
         await expect(page.getByRole('button', { name: action, exact: true })).toBeInViewport({ ratio: 1 })
       }
-      await page.keyboard.press('Tab')
-      await expect(page.getByRole('button', { name: 'Copy link', exact: true })).toBeFocused()
       await page.keyboard.press('Escape')
       await expect(button).toBeFocused()
     }

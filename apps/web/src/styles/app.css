@@ -45,15 +45,24 @@
     inset: auto;
     margin: 6px 0 6px 8px;
     position-area: bottom span-left;
+    /* No more than five, because Chromium ignores the rest. */
     position-try-fallbacks:
       flip-block,
       flip-inline,
       flip-block flip-inline,
-      --over-the-button;
+      --menu-between-the-sides,
+      --menu-over-the-button;
   }
 }
 
-@position-try --over-the-button {
+/* For a button in the middle of a phone: under it, and as far to the side as the window asks for. */
+@position-try --menu-between-the-sides {
+  margin: 6px 8px;
+  position-area: bottom span-all;
+  justify-self: anchor-center;
+}
+
+@position-try --menu-over-the-button {
   margin: 8px;
   position-area: span-all;
   place-self: anchor-center;
@@ -72,15 +81,16 @@ html {
 
 /*
  * From this width, the header of a page in the app stays at the top. The room for it goes on what scrolls, so that
- * the keyboard never moves to something under the header. Padding on the page would also count for the header
- * itself, and then the page jumps when someone types in its search field.
+ * the keyboard never moves to something under the header. An open menu stands above the header and needs no room.
+ * Padding on the page would also count for the header itself, and then the page jumps when someone types in its search
+ * field.
  */
 @media (width >= 48rem) {
   html:has(.page-header) {
     scroll-padding-top: 0;
   }
 
-  .page-header ~ * :is(a, button, input) {
+  .page-header ~ * :is(a, button, input):not(.menu-panel *) {
     scroll-margin-top: 12rem;
   }
 }
