@@ -16,7 +16,7 @@ import {
   WebMOutputFormat,
 } from 'mediabunny'
 
-import { type Edit, fitBox, keptParts, lengthOf, type Range } from './edit.ts'
+import { type Edit, fitBox, isInside, keptParts, lengthOf, type Range } from './edit.ts'
 import { type Music, mixResult } from './mix-result.ts'
 import type { OpenRecording } from './open-recording.ts'
 
@@ -51,12 +51,17 @@ export async function saveEdit({ recording, edit, music, isWebM, onProgress, sig
 
   try {
     await output.start()
-    const onSecond = (seconds: number) => onProgress(seconds / lengthOf(parts))
+    // They are made at the same time, and the video is as far as the slower one.
+    const done = { picture: 0, sound: sound ? 0 : 1 }
+    const reportFor = (track: keyof typeof done) => (share: number) => {
+      done[track] = share
+      onProgress(Math.min(done.picture, done.sound))
+    }
     await Promise.all([
       picture.isCopy
-        ? copyPicture({ recording, target: picture.source, signal, onSecond })
-        : writePicture({ recording, parts, target: picture.source, signal, onSecond }),
-      sound && writeSound({ recording, edit, parts, music, target: sound, signal }),
+        ? copyPicture({ recording, target: picture.source, signal, onProgress: reportFor('picture') })
+        : writePicture({ recording, parts, target: picture.source, signal, onProgress: reportFor('picture') }),
+      sound && writeSound({ recording, edit, parts, music, target: sound, signal, onProgress: reportFor('sound') }),
     ])
     await output.finalize()
   } catch (error) {
@@ -132,16 +137,18 @@ interface CopyOptions {
   recording: OpenRecording
   target: EncodedVideoPacketSource
   signal: AbortSignal
-  onSecond: (seconds: number) => void
+  onProgress: (done: number) => void
 }
 
-async function copyPicture({ recording: { video }, target, signal, onSecond }: CopyOptions) {
+async function copyPicture({ recording: { video, seconds }, target, signal, onProgress }: CopyOptions) {
   const decoderConfig = await video.getDecoderConfig()
   for await (const packet of new EncodedPacketSink(video).packets()) {
     signal.throwIfAborted()
     await target.add(packet, decoderConfig ? { decoderConfig } : undefined)
-    onSecond(packet.timestamp + packet.duration)
+    onProgress((packet.timestamp + packet.duration) / seconds)
   }
+  // The last picture does not always say how long it is.
+  onProgress(1)
 }
 
 interface PictureOptions {
@@ -149,11 +156,22 @@ interface PictureOptions {
   parts: readonly Range[]
   target: VideoSampleSource
   signal: AbortSignal
-  onSecond: (seconds: number) => void
+  onProgress: (done: number) => void
 }
 
-async function writePicture({ recording, parts, target, signal, onSecond }: PictureOptions) {
+/** Reads only the times, so it is quick. */
+async function countPictures(video: OpenRecording['video'], parts: readonly Range[]): Promise<number> {
+  let count = 0
+  const packets = new EncodedPacketSink(video).packets(undefined, undefined, { metadataOnly: true })
+  for await (const { timestamp } of packets) if (isInside(parts, timestamp)) count++
+  return count
+}
+
+async function writePicture({ recording, parts, target, signal, onProgress }: PictureOptions) {
   const sink = new VideoSampleSink(recording.video)
+  // Every picture takes about as long to make, also one that stays on screen for many seconds.
+  const pictureCount = await countPictures(recording.video, parts)
+  let written = 0
   let partStart = 0
 
   for (const part of parts) {
@@ -170,7 +188,8 @@ async function writePicture({ recording, parts, target, signal, onSecond }: Pict
       } finally {
         sample.close()
       }
-      onSecond(partStart + until - part.start)
+      written++
+      onProgress(written / Math.max(written, pictureCount))
     }
 
     for await (const sample of sink.samples(part.start, part.end)) {
@@ -195,9 +214,11 @@ interface SoundOptions {
   music: Music | null
   target: AudioSampleSource
   signal: AbortSignal
+  onProgress: (done: number) => void
 }
 
-async function writeSound({ target, signal, ...input }: SoundOptions) {
+async function writeSound({ target, signal, onProgress, ...input }: SoundOptions) {
+  const totalSeconds = lengthOf(input.parts)
   for await (const { channels, sampleRate, seconds } of mixResult(input)) {
     signal.throwIfAborted()
     const frames = channels[0]?.length ?? 0
@@ -215,5 +236,7 @@ async function writeSound({ target, signal, ...input }: SoundOptions) {
     } finally {
       sample.close()
     }
+    onProgress((seconds + frames / sampleRate) / totalSeconds)
   }
+  onProgress(1)
 }
