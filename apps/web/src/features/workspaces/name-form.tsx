@@ -48,7 +48,7 @@ export function NameForm({ initialName, autoFocus, onSaved }: NameFormProps) {
           autoFocus={autoFocus}
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className={`focus-visible:border-cobalt h-[52px] min-w-0 flex-[999_1_240px] rounded-[18px] border-2 px-[18px] text-base outline-none ${error ? 'bg-blush border-[#e5352b]' : 'bg-fog border-transparent'}`}
+          className="field bg-fog h-[52px] min-w-0 flex-[999_1_240px] rounded-[18px] px-[18px] text-base"
         />
         {/* As wide as the field when it stands under it, as in a menu. */}
         <Button

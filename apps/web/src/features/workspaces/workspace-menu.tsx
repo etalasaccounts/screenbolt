@@ -24,7 +24,8 @@ export function WorkspaceMenu({ workspace, onDeleted }: WorkspaceMenuProps) {
         size="icon"
         aria-label={`Actions for ${workspace.name}`}
         {...button}
-        onClick={() => setNaming(false)}
+        // Only on the way in. On the way out, the form would change into the list while it fades.
+        onClick={() => panel.isOpen || setNaming(false)}
       >
         <DotsIcon />
       </Button>
