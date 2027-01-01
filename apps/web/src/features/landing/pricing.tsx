@@ -55,7 +55,7 @@ export function Pricing() {
               </ul>
               <a
                 href={plan.href}
-                className={`mt-auto flex h-13 w-[200px] items-center justify-center rounded-full text-base hover:opacity-85 ${plan.buttonClassName}`}
+                className={`pressable mt-auto flex h-13 w-[200px] items-center justify-center rounded-full text-base [--press:.97] hover:opacity-85 ${plan.buttonClassName}`}
               >
                 {plan.action}
               </a>

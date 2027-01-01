@@ -102,7 +102,7 @@ function Setup({ website }: { website: Website }) {
           Paste it before &lt;/head&gt; on every page. Someone else looks after the website?{' '}
           <button
             type="button"
-            className="text-ink cursor-pointer py-1 underline"
+            className="pressable text-ink rounded-sm py-1 underline hover:opacity-70"
             onClick={() => void copyText(makeInstructions(window.location.origin, website), 'Instructions')}
           >
             Copy instructions for them

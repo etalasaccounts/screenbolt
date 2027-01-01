@@ -73,7 +73,7 @@ export function CardDeck({ label, cards, className = '', buttonClassName = 'bg-f
     if (!leaving) setTop((top + count - 1) % count)
   }
 
-  const button = `flex size-[46px] cursor-pointer items-center justify-center rounded-full hover:opacity-85 ${buttonClassName}`
+  const button = `pressable flex size-[46px] items-center justify-center rounded-full [--press:.93] hover:opacity-85 ${buttonClassName}`
 
   return (
     <>

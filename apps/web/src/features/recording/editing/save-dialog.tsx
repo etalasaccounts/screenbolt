@@ -1,4 +1,5 @@
 import * as AlertDialog from '@radix-ui/react-alert-dialog'
+import { useState } from 'react'
 
 import { formatDuration } from '#/shared/format.ts'
 import { Button } from '#/shared/ui/button.tsx'
@@ -14,13 +15,16 @@ interface SaveDialogProps {
 }
 
 export function SaveDialog({ state, seconds, onCancel, onRetry }: SaveDialogProps) {
-  const what = state.name === 'making' ? state.what : 'video'
-  const percent = state.name === 'making' ? state.percent : 0
+  // The dialog still shows its last words while it fades out.
+  const [shown, setShown] = useState(state)
+  if (state.name !== 'idle' && state !== shown) setShown(state)
+  const what = shown.name === 'making' ? shown.what : 'video'
+  const percent = shown.name === 'making' ? shown.percent : 0
 
   return (
     <AlertDialog.Root open={state.name !== 'idle'} onOpenChange={(isOpen) => !isOpen && onCancel()}>
       <DialogPanel>
-        {state.name === 'failed' ? (
+        {shown.name === 'failed' ? (
           <>
             <DialogTitle>
               That didn’t <em>work</em>

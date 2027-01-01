@@ -34,6 +34,8 @@ A removed website keeps its comments. A blocked visitor can still see the websit
 
 The owner approved the design of every page in December 2026. Its colors and fonts are in `src/styles/app.css`, and its buttons, fields, messages and drawings in `src/shared/ui`.
 
+How things move and answer is in `src/styles/app.css` too. Give `pressable` to anything that someone clicks, `field` to an input or the box around it, and `pop-up` to a popover. Every focus ring comes from one rule, so a component sets no outline of its own. On something dark, set `--focus-ring` to white.
+
 The photos in `src/features/landing/images` and `src/shared/ui/images` are temporary.
 
 ## Below the standards

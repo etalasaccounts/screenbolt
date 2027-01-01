@@ -44,7 +44,7 @@ export function GithubForm({ website }: { website: Website }) {
           setAddress(event.target.value)
           setWrong(false)
         }}
-        className="focus-visible:border-cobalt bg-fog h-[52px] min-w-0 flex-[1_1_240px] rounded-[18px] border-2 border-transparent px-[18px] text-base outline-none"
+        className="field bg-fog h-[52px] min-w-0 flex-[1_1_240px] rounded-[18px] px-[18px] text-base"
       />
       <Button type="submit" tone="ink" size="lg" disabled={isSaving || address.trim() === saved}>
         {isSaving ? 'Saving' : 'Save'}

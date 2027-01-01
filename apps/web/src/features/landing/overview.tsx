@@ -31,7 +31,7 @@ export function Overview() {
         href="https://etalas.com"
         target="_blank"
         rel="noopener"
-        className="text-ash inline-flex min-h-11 items-center gap-3.5 text-lg leading-[1.3] hover:opacity-85"
+        className="text-ash pressable inline-flex min-h-11 items-center gap-3.5 text-lg leading-[1.3] hover:opacity-85"
       >
         Backed by
         <img src={etalas} alt="Etalas" width={183} height={36} className="h-7 w-auto" />
@@ -42,7 +42,7 @@ export function Overview() {
         <ul className="mx-auto mt-7 grid max-w-[960px] grid-cols-2 gap-2.5 md:mt-10 md:grid-cols-3 md:gap-14">
           {FEATURES.map((feature) => (
             <li key={feature.href} className="last:col-span-2 md:last:col-span-1">
-              <a href={feature.href} className="block hover:opacity-85">
+              <a href={feature.href} className="pressable block rounded-3xl [--press:.98] hover:opacity-85">
                 <img
                   src={feature.art}
                   alt=""

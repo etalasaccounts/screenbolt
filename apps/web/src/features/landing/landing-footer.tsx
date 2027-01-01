@@ -12,7 +12,11 @@ export function LandingFooter() {
           <nav key={group.title} aria-label={group.title}>
             <p className="text-ash mb-2.5 text-sm">{group.title}</p>
             {group.links.map(({ label, href }) => (
-              <a key={label} href={href} className="flex min-h-9 items-center text-base hover:opacity-85">
+              <a
+                key={label}
+                href={href}
+                className="pressable flex min-h-9 items-center rounded-sm text-base hover:opacity-85"
+              >
                 {label}
               </a>
             ))}

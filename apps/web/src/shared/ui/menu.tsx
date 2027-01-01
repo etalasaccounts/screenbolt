@@ -1,5 +1,7 @@
 import { type ComponentProps, type ReactNode, type Ref, type ToggleEvent, useId, useRef, useState } from 'react'
 
+import { waitForExit } from './wait-for-exit.ts'
+
 interface MenuPanelProps {
   id: string
   ref: Ref<HTMLDivElement>
@@ -19,6 +21,12 @@ export function useMenu() {
   const ref = useRef<HTMLDivElement>(null)
   const [isOpen, setOpen] = useState(false)
 
+  async function empty(element: HTMLDivElement) {
+    await waitForExit(element)
+    // A quick second click can open it again on its way out.
+    if (!element.matches(':popover-open')) setOpen(false)
+  }
+
   return {
     /** Goes on the button. */
     button: { popoverTarget: id },
@@ -29,7 +37,9 @@ export function useMenu() {
       isOpen,
       onBeforeToggle: ({ newState }: ToggleEvent<HTMLDivElement>) => newState === 'open' && setOpen(true),
       // Not before it closes. The browser only gives the focus back when it finds it inside the panel.
-      onToggle: ({ newState }: ToggleEvent<HTMLDivElement>) => newState === 'closed' && setOpen(false),
+      onToggle: ({ newState, currentTarget }: ToggleEvent<HTMLDivElement>) => {
+        if (newState === 'closed') void empty(currentTarget)
+      },
     },
     close: () => ref.current?.hidePopover(),
   }
@@ -50,7 +60,7 @@ export function MenuPanel({ isOpen, className = '', children, ...popover }: Menu
 
 /** The look of one line in a menu, for a link. Use `MenuItem` for a button. */
 export const menuItemStyle =
-  'flex h-12 w-full cursor-pointer items-center gap-3 rounded-2xl px-3.5 text-left text-base transition-colors hover:bg-fog focus-visible:outline-2 focus-visible:outline-cobalt disabled:cursor-default disabled:opacity-50'
+  'pressable flex h-12 w-full items-center gap-3 rounded-2xl px-3.5 text-left text-base -outline-offset-2 hover:bg-fog disabled:opacity-50'
 
 export function MenuItem({ isDanger = false, ...props }: ComponentProps<'button'> & { isDanger?: boolean }) {
   return <button type="button" className={`${menuItemStyle} ${isDanger ? 'text-danger' : ''}`} {...props} />

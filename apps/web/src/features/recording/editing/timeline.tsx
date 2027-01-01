@@ -142,7 +142,7 @@ function Handle({ side, value, total, onMove }: HandleProps) {
         grabbedAt.current = null
       }}
       onKeyDown={nudge}
-      className={`bg-cobalt focus-visible:outline-ink absolute -inset-y-1 flex w-[18px] cursor-ew-resize touch-none items-center justify-center after:absolute after:-inset-x-2 after:inset-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${side === 'start' ? 'rounded-l-2xl' : '-translate-x-full rounded-r-2xl'}`}
+      className={`bg-cobalt hover:bg-cobalt-deep absolute -inset-y-1 flex w-[18px] cursor-ew-resize touch-none items-center justify-center transition-colors [--focus-ring:var(--color-ink)] after:absolute after:-inset-x-2 after:inset-y-0 ${side === 'start' ? 'rounded-l-2xl' : '-translate-x-full rounded-r-2xl'}`}
       style={{ left: `${(value / total) * 100}%` }}
     >
       <span className="h-6 w-1 rounded bg-white" />

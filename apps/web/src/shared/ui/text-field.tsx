@@ -19,7 +19,7 @@ export function TextField({ label, error, ...props }: TextFieldProps) {
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`read-only:text-ash focus-visible:border-cobalt h-[52px] w-full rounded-[18px] border-2 px-4 text-base outline-none placeholder:text-[#6b7378] ${error ? 'bg-blush border-[#e5352b]' : 'bg-fog border-transparent'}`}
+        className="field bg-fog read-only:text-ash h-[52px] w-full rounded-[18px] px-4 text-base placeholder:text-[#6b7378]"
         {...props}
       />
       {error && (

@@ -19,7 +19,7 @@ export function StatusControl({ value, onChange }: { value: CommentStatus; onCha
             type="button"
             aria-pressed={isActive}
             onClick={() => !isActive && onChange(choice.value)}
-            className={`focus-visible:outline-cobalt flex h-11 flex-1 cursor-pointer items-center justify-center gap-[9px] rounded-full px-2 text-base transition-colors focus-visible:outline-2 ${isActive ? 'bg-sky' : 'text-ash hover:bg-fog'}`}
+            className={`pressable flex h-11 flex-1 items-center justify-center gap-[9px] rounded-full px-2 text-base ${isActive ? 'bg-sky' : 'text-ash hover:bg-fog'}`}
           >
             <choice.icon width={19} height={19} className={isActive ? 'text-cobalt' : ''} />
             {choice.label}

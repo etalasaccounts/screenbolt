@@ -1,12 +1,18 @@
 import * as AlertDialog from '@radix-ui/react-alert-dialog'
 import type { ReactNode } from 'react'
 
+interface DialogPanelProps {
+  /** It takes the place of another dialog, so the page is dark already and must not flash. */
+  isNext?: boolean
+  children: ReactNode
+}
+
 /** The white panel in the middle of a dark page. Goes in an `AlertDialog.Root` from Radix. */
-export function DialogPanel({ children }: { children: ReactNode }) {
+export function DialogPanel({ isNext = false, children }: DialogPanelProps) {
   return (
     <AlertDialog.Portal>
-      <AlertDialog.Overlay className="bg-ink/45 fixed inset-0 z-[100]" />
-      <AlertDialog.Content className="text-ink fixed top-1/2 left-1/2 z-[101] w-[min(calc(100vw-32px),380px)] -translate-x-1/2 -translate-y-1/2 rounded-[28px] bg-white px-6 pt-[26px] pb-5 outline-none">
+      <AlertDialog.Overlay className={`bg-ink/45 fixed inset-0 z-[100] ${isNext ? '' : 'radix-pop-up'}`} />
+      <AlertDialog.Content className="radix-pop-up text-ink fixed top-1/2 left-1/2 z-[101] w-[min(calc(100vw-32px),380px)] -translate-x-1/2 -translate-y-1/2 rounded-[28px] bg-white px-6 pt-[26px] pb-5 outline-none motion-safe:[--pop-up-scale:0.96]">
         {children}
       </AlertDialog.Content>
     </AlertDialog.Portal>

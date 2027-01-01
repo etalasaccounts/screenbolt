@@ -29,7 +29,7 @@ export function Footer() {
             <p className="mb-5 text-xs font-normal tracking-[0.15rem] text-[#090b0c]/35 uppercase">Explore</p>
             <div className="space-y-3 text-sm font-normal text-[#090b0c]/70">
               {EXPLORE.map((link) => (
-                <a key={link.label} href={link.href} className="block hover:text-[#090b0c]">
+                <a key={link.label} href={link.href} className="block transition-colors hover:text-[#090b0c]">
                   {link.label}
                 </a>
               ))}
@@ -39,7 +39,7 @@ export function Footer() {
             <p className="mb-5 text-xs font-normal tracking-[0.15rem] text-[#090b0c]/35 uppercase">Company</p>
             <div className="space-y-3 text-sm font-normal text-[#090b0c]/70">
               {COMPANY.map((link) => (
-                <a key={link.label} href={link.href} className="block hover:text-[#090b0c]">
+                <a key={link.label} href={link.href} className="block transition-colors hover:text-[#090b0c]">
                   {link.label}
                 </a>
               ))}
@@ -50,10 +50,10 @@ export function Footer() {
         <div className="flex flex-col gap-4 py-6 text-xs font-normal tracking-wider text-[#090b0c]/35 uppercase sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Screenbolt</p>
           <div className="flex gap-6">
-            <a href="/privacy" className="hover:text-[#090b0c]">
+            <a href="/privacy" className="transition-colors hover:text-[#090b0c]">
               Privacy
             </a>
-            <a href="/terms" className="hover:text-[#090b0c]">
+            <a href="/terms" className="transition-colors hover:text-[#090b0c]">
               Terms
             </a>
           </div>

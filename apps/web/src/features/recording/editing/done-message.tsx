@@ -17,12 +17,12 @@ export function DoneMessage({ text, onUndo }: { text: string | null; onUndo: () 
   return (
     <div role="status" className="absolute inset-x-0 bottom-5 z-10 flex justify-center">
       {text && (
-        <div className="bg-ink flex items-center gap-3 rounded-full py-1.5 pr-1.5 pl-5 text-white">
+        <div className="bg-ink flex items-center gap-3 rounded-full py-1.5 pr-1.5 pl-5 text-white transition duration-200 [--focus-ring:#fff] starting:opacity-0 motion-safe:starting:translate-y-2">
           <span>{text}</span>
           <button
             type="button"
             onClick={onUndo}
-            className="h-9 cursor-pointer rounded-full bg-white/15 px-4 hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-white"
+            className="pressable h-9 rounded-full bg-white/15 px-4 [--press:.97] hover:bg-white/25"
           >
             Undo
           </button>

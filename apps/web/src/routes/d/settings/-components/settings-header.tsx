@@ -20,7 +20,7 @@ export function SettingsHeader({ page }: { page: 'account' | 'plan' }) {
             key={to}
             to={to}
             activeOptions={{ exact: true, includeSearch: false }}
-            className="flex h-[42px] items-center rounded-full px-[22px] text-base"
+            className="pressable flex h-[42px] items-center rounded-full px-[22px] text-base"
             activeProps={{ className: 'bg-white' }}
             inactiveProps={{ className: 'text-ash hover:text-ink' }}
           >

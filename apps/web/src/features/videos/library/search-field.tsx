@@ -18,7 +18,7 @@ export function SearchField({ value, onSearch }: { value: string; onSearch: (sea
   }, [text, value, onSearch])
 
   return (
-    <div className="bg-fog focus-within:outline-cobalt flex h-11 items-center gap-2.5 rounded-full pr-4 pl-4 focus-within:outline-2 max-md:w-full">
+    <div className="field bg-fog flex h-11 items-center gap-2.5 rounded-full px-3.5 max-md:w-full">
       <SearchIcon className="text-ash flex-none" />
       <input
         type="search"

@@ -14,7 +14,10 @@ export interface PlanUsage {
 
 export function PlanCard({ usage, className }: { usage: PlanUsage; className: string }) {
   return (
-    <Link to="/d/settings/billing" className={`block rounded-[22px] text-[15px] leading-[1.3] ${className}`}>
+    <Link
+      to="/d/settings/billing"
+      className={`pressable block rounded-[22px] text-[15px] leading-[1.3] [--press:.98] hover:shadow-[0_14px_30px_-18px_rgba(4,24,42,.4)] ${className}`}
+    >
       {usage.maxVideos === null ? (
         <>
           On Premium

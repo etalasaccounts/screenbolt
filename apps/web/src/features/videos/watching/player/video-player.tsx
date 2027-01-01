@@ -107,7 +107,7 @@ export function VideoPlayer({ src, poster, title, duration, createdAt, renderEnd
       onKeyDown={onKeyDown}
       onPointerMove={() => setMoves((count) => count + 1)}
       onPointerDown={() => setMoves((count) => count + 1)}
-      className={`bg-ink focus-visible:ring-cobalt relative aspect-video overflow-hidden rounded-[20px] outline-none focus-visible:ring-2 md:rounded-[28px] [&:fullscreen]:rounded-none ${isPlaying && isIdle ? 'cursor-none' : ''}`}
+      className={`bg-ink relative aspect-video overflow-hidden rounded-[20px] md:rounded-[28px] [&:fullscreen]:rounded-none ${isPlaying && isIdle ? 'cursor-none' : ''}`}
     >
       {/* biome-ignore lint/a11y/useMediaCaption: Recordings have no captions yet. */}
       <video
@@ -136,7 +136,7 @@ export function VideoPlayer({ src, poster, title, duration, createdAt, renderEnd
           aria-label="Play"
           tabIndex={-1}
           onClick={play}
-          className="bg-cobalt absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-white shadow-[0_0_0_6px_rgb(255_255_255/.7)] md:size-[84px]"
+          className="pressable bg-cobalt hover:bg-cobalt-deep absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white shadow-[0_0_0_6px_rgb(255_255_255/.7)] [--press:.94] motion-safe:hover:scale-105 md:size-[84px]"
         >
           <PlayIcon width={30} height={30} />
         </button>

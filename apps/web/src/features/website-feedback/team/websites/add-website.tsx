@@ -47,9 +47,7 @@ export function AddWebsite() {
       text="Clients click the page and type. It lands here, with a screenshot."
     >
       <form onSubmit={add} noValidate className="w-[520px] max-w-full">
-        <div
-          className={`focus-within:border-cobalt flex gap-1.5 rounded-full border-2 p-1 pl-[22px] ${error ? 'bg-blush border-[#e5352b]' : 'bg-fog border-transparent'}`}
-        >
+        <div className="field bg-fog flex gap-1.5 rounded-full p-1 pl-[22px]">
           <input
             type="url"
             aria-label="Website address"

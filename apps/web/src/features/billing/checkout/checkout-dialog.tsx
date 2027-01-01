@@ -24,7 +24,7 @@ export function CheckoutDialog({ checkout, currentPlan, onPay, onVerify, onClose
 
   return (
     <AlertDialog.Root open onOpenChange={(open) => !open && status !== 'opening' && onClose()}>
-      <DialogPanel>
+      <DialogPanel isNext>
         {status === 'opening' && (
           <div className="flex flex-col items-center py-5 text-center">
             <Spinner className="border-t-cobalt mb-[18px] size-10 border-4 border-[#d5dde2]" />

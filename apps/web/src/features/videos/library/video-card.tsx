@@ -26,7 +26,12 @@ export function VideoCard({ video, isOwner, isMakingRoom = false }: VideoCardPro
 
   return (
     <article className="group min-w-0">
-      <Link to="/watch/$id" params={{ id: video.id }} aria-label={`Watch ${video.title}`} className="block rounded-3xl">
+      <Link
+        to="/watch/$id"
+        params={{ id: video.id }}
+        aria-label={`Watch ${video.title}`}
+        className="pressable block rounded-3xl [--press:.99]"
+      >
         <VideoThumbnail url={video.thumbnailUrl} duration={video.duration} />
       </Link>
 
@@ -36,7 +41,11 @@ export function VideoCard({ video, isOwner, isMakingRoom = false }: VideoCardPro
         <div className="flex items-start gap-1.5 pt-3.5 pl-1">
           <div className="min-w-0 flex-1">
             <h3 className="text-[17px] leading-[1.3] tracking-[-.01em] [overflow-wrap:anywhere]">
-              <Link to="/watch/$id" params={{ id: video.id }}>
+              <Link
+                to="/watch/$id"
+                params={{ id: video.id }}
+                className="hover:text-cobalt rounded-sm transition-colors"
+              >
                 {video.title}
               </Link>
             </h3>

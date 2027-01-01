@@ -13,10 +13,10 @@ export function Switch({ label, isOn, onChange }: SwitchProps) {
       aria-checked={isOn}
       aria-label={label}
       onClick={() => onChange(!isOn)}
-      className={`focus-visible:outline-cobalt relative h-7 w-12 flex-none cursor-pointer rounded-full transition-colors after:absolute after:-inset-2 focus-visible:outline-2 focus-visible:outline-offset-2 ${isOn ? 'bg-cobalt' : 'bg-[#8b9298]'}`}
+      className={`pressable relative h-7 w-12 flex-none rounded-full [--press:.94] after:absolute after:-inset-2 ${isOn ? 'bg-cobalt hover:bg-cobalt-deep' : 'bg-[#8b9298] hover:bg-[#767d83]'}`}
     >
       <span
-        className={`absolute top-1 left-1 size-5 rounded-full bg-white transition-transform ${isOn ? 'translate-x-5' : ''}`}
+        className={`absolute top-1 left-1 size-5 rounded-full bg-white transition-transform duration-200 motion-reduce:transition-none ${isOn ? 'translate-x-5' : ''}`}
       />
     </button>
   )

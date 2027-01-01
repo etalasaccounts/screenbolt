@@ -53,7 +53,7 @@ function WebsiteRow({ website }: { website: Website }) {
       <Link
         to="/d/feedback/websites/$id"
         params={{ id }}
-        className="bg-fog hover:bg-mist flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-[28px] p-4 text-[15px] transition-colors"
+        className="pressable bg-fog hover:bg-mist flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-[28px] p-4 text-[15px]"
       >
         <RowIcon>
           <GlobeIcon width={22} height={22} className="text-cobalt" />

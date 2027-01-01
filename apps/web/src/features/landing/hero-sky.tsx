@@ -77,7 +77,7 @@ export function HeroSky() {
         data-motion={motion}
         aria-label={motion === 'playing' ? 'Pause animations' : 'Play animations'}
         onClick={() => setChoice(motion === 'playing' ? 'paused' : 'playing')}
-        className="bg-ink/35 hover:bg-ink/55 absolute top-[92px] right-4 z-20 flex size-11 cursor-pointer items-center justify-center rounded-full text-white [--focus-ring:#fff] md:right-10 lg:top-7"
+        className="pressable bg-ink/35 hover:bg-ink/55 absolute top-[92px] right-4 z-20 flex size-11 items-center justify-center rounded-full text-white [--focus-ring:#fff] [--press:.93] md:right-10 lg:top-7"
       >
         {motion === 'playing' ? <PauseIcon /> : <PlayIcon className="size-4" />}
       </button>

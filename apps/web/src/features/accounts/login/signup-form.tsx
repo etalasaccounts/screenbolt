@@ -77,7 +77,11 @@ export function SignupForm({ googleEnabled, callbackUrl }: { googleEnabled: bool
       </form>
       <p className="text-ash mt-5 text-center text-[15px]">
         Already have an account?{' '}
-        <Link to="/login" search={{ callbackUrl }} className="text-ink underline underline-offset-2">
+        <Link
+          to="/login"
+          search={{ callbackUrl }}
+          className="text-ink rounded-sm underline underline-offset-2 transition-opacity hover:opacity-70"
+        >
           Log in
         </Link>
       </p>

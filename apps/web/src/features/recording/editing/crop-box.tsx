@@ -82,7 +82,7 @@ export function CropBox({ picture, box, onChange }: CropBoxProps) {
         <button
           type="button"
           aria-label="Move the whole area"
-          className="focus-visible:outline-cobalt absolute inset-0 cursor-move focus-visible:outline-2"
+          className="absolute inset-0 cursor-move"
           {...events('move')}
         />
         {corners.map(({ handle, label, className }) => (
@@ -90,10 +90,10 @@ export function CropBox({ picture, box, onChange }: CropBoxProps) {
             key={handle}
             type="button"
             aria-label={label}
-            className={`focus-visible:outline-cobalt absolute flex size-7 items-center justify-center rounded-full focus-visible:outline-2 ${className}`}
+            className={`group absolute flex size-7 items-center justify-center rounded-full ${className}`}
             {...events(handle)}
           >
-            <span className="border-cobalt size-4 rounded-full border-[3px] bg-white" />
+            <span className="border-cobalt size-4 rounded-full border-[3px] bg-white transition-transform motion-safe:group-hover:scale-125" />
           </button>
         ))}
       </div>

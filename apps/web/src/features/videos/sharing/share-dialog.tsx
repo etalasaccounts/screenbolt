@@ -7,6 +7,7 @@ import { Button } from '#/shared/ui/button.tsx'
 import { CloseIcon, SearchIcon } from '#/shared/ui/icons.tsx'
 import { Notice } from '#/shared/ui/notice.tsx'
 import { Switch } from '#/shared/ui/switch.tsx'
+import { waitForExit } from '#/shared/ui/wait-for-exit.ts'
 import { CodeIcon } from '../icons.tsx'
 import { CopyButton } from './copy-button.tsx'
 import { PinRow } from './pin-row.tsx'
@@ -68,11 +69,11 @@ export function ShareDialog({ video, isOwner, onClose }: ShareDialogProps) {
     <dialog
       ref={dialogRef}
       aria-labelledby="share-title"
-      onClose={onClose}
+      onClose={(event) => void waitForExit(event.currentTarget).then(onClose)}
       onClick={(event) => {
         if (event.target === event.currentTarget) dialogRef.current?.close()
       }}
-      className="text-ink m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-[32px] bg-white outline-none backdrop:bg-black/35 md:m-auto md:w-[520px] md:rounded-[32px] md:shadow-[0_40px_80px_-30px_rgb(4_24_42/.45)] md:backdrop:bg-[rgb(236_243_248/.72)] md:backdrop:backdrop-blur-md"
+      className="sheet text-ink m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-[32px] bg-white outline-none backdrop:bg-black/35 md:m-auto md:w-[520px] md:rounded-[32px] md:shadow-[0_40px_80px_-30px_rgb(4_24_42/.45)] md:backdrop:bg-[rgb(236_243_248/.72)] md:backdrop:backdrop-blur-md"
     >
       <div className="flex flex-col gap-2.5 px-4 pt-3 pb-6 md:p-7">
         <span aria-hidden="true" className="bg-mist mx-auto mb-1 h-[5px] w-11 rounded-full md:hidden" />
@@ -85,7 +86,7 @@ export function ShareDialog({ video, isOwner, onClose }: ShareDialogProps) {
           </Button>
         </div>
 
-        <div className="bg-fog has-[input:focus-visible]:outline-cobalt flex items-center gap-2 rounded-full p-1.5 pl-5 has-[input:focus-visible]:outline-2">
+        <div className="field bg-fog flex items-center gap-2 rounded-full p-1 pl-[18px]">
           <input
             ref={linkRef}
             readOnly

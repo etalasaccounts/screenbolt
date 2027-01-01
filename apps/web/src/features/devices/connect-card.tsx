@@ -131,7 +131,7 @@ export function ConnectCard({ code, initialState, workspaceName, userName, onSwi
             <button
               type="button"
               onClick={onSwitchAccount}
-              className="text-ink cursor-pointer underline underline-offset-2"
+              className="pressable text-ink rounded-sm underline underline-offset-2 hover:opacity-70"
             >
               Switch account
             </button>

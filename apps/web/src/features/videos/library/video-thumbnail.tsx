@@ -21,7 +21,7 @@ export function VideoThumbnail({
           alt=""
           loading="lazy"
           decoding="async"
-          className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
         />
       ) : (
         <span className="text-cobalt flex size-full items-center justify-center">

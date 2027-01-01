@@ -48,8 +48,8 @@ export function WorkspaceSwitcher({
         type="button"
         aria-label={`Switch workspace, current: ${activeWorkspace.name}`}
         {...button}
-        onClick={() => setNaming(false)}
-        className="bg-mist flex h-16 w-full cursor-pointer items-center gap-3 rounded-3xl pr-4 pl-3 text-left text-lg md:h-[54px] md:gap-[11px] md:rounded-[20px] md:pr-3.5 md:pl-2.5 md:text-base"
+        onClick={() => panel.isOpen || setNaming(false)}
+        className="pressable bg-mist flex h-16 w-full items-center gap-3 rounded-3xl pr-4 pl-3 text-left text-lg hover:bg-[#dae1e3] md:h-[54px] md:gap-[11px] md:rounded-[20px] md:pr-3.5 md:pl-2.5 md:text-base"
       >
         <Avatar
           name={activeWorkspace.name}

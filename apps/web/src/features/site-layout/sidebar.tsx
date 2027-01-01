@@ -36,7 +36,7 @@ export function Sidebar({ user, usage, newFeedback, onSignOut, ...workspaces }: 
               key={to}
               to={to}
               activeOptions={{ exact: !hasSubpages, includeSearch: false }}
-              className="flex h-[46px] items-center gap-3 rounded-full px-4 text-base transition-colors"
+              className="pressable flex h-[46px] items-center gap-3 rounded-full px-4 text-base"
               activeProps={{ className: 'bg-white text-ink' }}
               inactiveProps={{ className: 'text-ash hover:bg-mist hover:text-ink' }}
             >

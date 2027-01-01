@@ -64,7 +64,7 @@ export function PinGate({ videoId }: { videoId: string }) {
         <Digits
           value={value}
           className={(index) =>
-            `h-[60px] rounded-[18px] border-2 text-[26px] md:h-[72px] md:text-[30px] ${
+            `h-[60px] rounded-[18px] border-2 text-[26px] transition-colors md:h-[72px] md:text-[30px] ${
               isWrong
                 ? 'border-danger-strong bg-blush'
                 : `border-transparent bg-fog ${index === Math.min(value.length, LENGTH - 1) ? 'group-focus-within:border-cobalt group-focus-within:bg-white' : ''}`

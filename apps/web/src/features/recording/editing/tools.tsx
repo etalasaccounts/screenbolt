@@ -23,7 +23,7 @@ export function ToolList({ current, onOpen }: { current: Tool; onOpen: (tool: To
           type="button"
           aria-pressed={current === name}
           onClick={() => onOpen(name)}
-          className={`focus-visible:outline-cobalt flex h-[52px] w-full cursor-pointer items-center gap-3 rounded-full px-[18px] text-base focus-visible:outline-2 ${current === name ? 'bg-white' : 'text-ash hover:text-ink'}`}
+          className={`pressable flex h-[52px] w-full items-center gap-3 rounded-full px-[18px] text-base ${current === name ? 'bg-white' : 'text-ash hover:text-ink'}`}
         >
           <ToolIcon width={21} height={21} className={`flex-none ${current === name ? 'text-cobalt' : ''}`} />
           {label}
@@ -79,7 +79,7 @@ export function Downloads({ isTooLongForGif, onVideo, onGif, onRaw }: DownloadsP
           type="button"
           disabled={!onClick}
           {...(onClick && { onClick })}
-          className="text-ash enabled:hover:text-ink focus-visible:outline-cobalt flex min-h-10 w-full cursor-pointer items-center gap-3 rounded-full px-[18px] text-left text-[15px] leading-tight focus-visible:outline-2 disabled:cursor-default"
+          className="pressable text-ash enabled:hover:text-ink flex min-h-10 w-full items-center gap-3 rounded-full px-[18px] text-left text-[15px] leading-tight"
         >
           <DownloadIcon className="flex-none" />
           {label}

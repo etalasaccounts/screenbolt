@@ -13,7 +13,7 @@ export function CommentCard({ comment }: { comment: FeedbackComment }) {
       <Link
         to="/d/feedback/$id"
         params={{ id }}
-        className="focus-visible:outline-cobalt block rounded-3xl bg-white p-2 pb-3.5 transition-shadow hover:shadow-[0_14px_30px_-18px_rgba(4,24,42,.4)] focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="pressable block rounded-3xl bg-white p-2 pb-3.5 [--press:.99] hover:shadow-[0_14px_30px_-18px_rgba(4,24,42,.4)]"
       >
         <PinnedScreenshot
           url={screenshotUrl}

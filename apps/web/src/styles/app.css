@@ -12,6 +12,8 @@
   --color-ash: #5f6162;
   --color-fog: #f4f5f5;
   --color-cobalt: #1743d1;
+  /* A cobalt button under the mouse. */
+  --color-cobalt-deep: #1238b4;
   --color-leaf: #a8e07c;
   --color-ember: #d63f0c;
   /* A gray one step darker than fog, for something on top of fog. */
@@ -21,6 +23,69 @@
   --color-danger: #a3231b;
   --color-danger-strong: #b3261e;
   --color-blush: #fdecea;
+}
+
+@theme {
+  /* Every transition starts fast and ends softly. Use another curve only for something that never stops. */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * A button keeps its hover look while its menu is open. A phone has no hover, so there everything shows that look for
+ * as long as the finger is on it.
+ */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:is(:hover, :has(+ .menu-panel:popover-open)) {
+      @slot;
+    }
+  }
+  @media (hover: none) {
+    &:active {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-cobalt);
+  }
+
+  /* On every element, also without the focus. Otherwise a transition of the colors fades the ring in. */
+  * {
+    outline-color: var(--focus-ring);
+  }
+
+  /* The keyboard focus. Set `--focus-ring` to white on something dark. */
+  :focus-visible {
+    outline-width: 2px;
+    outline-style: solid;
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Anything that a click does something with. Its look changes softly, and with `--press` it also gets a little smaller
+ * while it is pressed: 0.93 for an icon, 0.98 for something wide. Leave `--press` out for a line in a list.
+ */
+@utility pressable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
+
+  &:disabled {
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: var(--press, 1);
+    }
+  }
 }
 
 /* The large serif headings. Put the words to stress in <em>. */
@@ -41,6 +106,8 @@
   max-height: min(20rem, 100dvh - 16px);
   overflow-y: auto;
 
+  @apply pop-up;
+
   @supports (position-area: bottom) {
     inset: auto;
     margin: 6px 0 6px 8px;
@@ -52,6 +119,133 @@
       flip-block flip-inline,
       --menu-between-the-sides,
       --menu-over-the-button;
+  }
+}
+
+/*
+ * For a popover and a `dialog`. It fades in and grows a little, and fades out after it closes. Call `waitForExit`
+ * before its content goes.
+ */
+@utility pop-up {
+  --pop-up-from: scale(0.96);
+  opacity: 0;
+  transform: var(--pop-up-from);
+  /* On its way out, a second click must not choose anything. */
+  pointer-events: none;
+  transition-property: opacity, transform;
+  transition-duration: 120ms;
+  transition-timing-function: var(--default-transition-timing-function);
+
+  /* A browser without `overlay` takes it off the top of the page at once, and some then show it in another place. */
+  @supports (overlay: auto) {
+    transition-property: opacity, transform, display, overlay;
+    transition-behavior: allow-discrete;
+  }
+
+  &:is(:popover-open, [open]) {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition-duration: 200ms;
+
+    @starting-style {
+      opacity: 0;
+      transform: var(--pop-up-from);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --pop-up-from: none;
+  }
+}
+
+/* A `dialog` that comes up from the bottom of a phone, and opens in the middle of a wider screen. */
+@utility sheet {
+  /* The browser only does this while it is open, and it has to stay in place on its way out. */
+  position: fixed;
+  inset: 0;
+
+  @apply pop-up;
+
+  &::backdrop {
+    opacity: 0;
+    transition: opacity 120ms ease-out;
+
+    @supports (overlay: auto) {
+      transition-property: opacity, display, overlay;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+    transition-duration: 200ms;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+    --pop-up-from: translateY(100%);
+    transition-duration: 200ms;
+
+    &[open] {
+      transition-duration: 350ms;
+    }
+  }
+}
+
+/* For the panel of a Radix dialog, and the shade behind it. Radix waits for the animation before it takes them away. */
+@utility radix-pop-up {
+  &[data-state="open"] {
+    animation: radix-pop-up-in 200ms var(--default-transition-timing-function);
+  }
+
+  &[data-state="closed"] {
+    animation: radix-pop-up-out 120ms ease-out forwards;
+  }
+}
+
+@keyframes radix-pop-up-in {
+  from {
+    opacity: 0;
+    scale: var(--pop-up-scale, 1);
+  }
+}
+
+@keyframes radix-pop-up-out {
+  to {
+    opacity: 0;
+    scale: var(--pop-up-scale, 1);
+  }
+}
+
+/*
+ * The edge of a field, or of the box around one. It says where the mouse is, where the typing goes, and with
+ * `aria-invalid` on the input that something is wrong.
+ */
+@utility field {
+  border: 2px solid transparent;
+  outline: none;
+  transition-property: background-color, border-color;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
+
+  @media (hover: hover) {
+    /* `:where` weighs nothing, so the two rules below win from this one. */
+    &:hover:not(:where(input:read-only)) {
+      border-color: var(--color-mist);
+    }
+  }
+
+  &:is([aria-invalid="true"], :has([aria-invalid="true"])) {
+    border-color: #e5352b;
+    background-color: var(--color-blush);
+  }
+
+  &:is(input:focus-visible, :has(:is(input, textarea):focus-visible)) {
+    border-color: var(--color-cobalt);
   }
 }
 
@@ -149,14 +343,21 @@ body {
 
 /* The line to seek in a video. `--progress` is how much was played. */
 .player-range {
+  --thumb-scale: 1;
   appearance: none;
   background: transparent;
   border-radius: 99px;
-  outline-offset: 2px;
 }
 
-.player-range:focus-visible {
-  outline: 2px solid var(--color-cobalt);
+/* Easier to see what the mouse will grab. */
+@media (hover: hover) {
+  .player-range:hover {
+    --thumb-scale: 1.2;
+  }
+}
+
+.player-range:active {
+  --thumb-scale: 1.35;
 }
 
 .player-range::-webkit-slider-runnable-track {
@@ -178,6 +379,8 @@ body {
   margin-top: -5px;
   border-radius: 50%;
   background: var(--color-cobalt);
+  scale: var(--thumb-scale);
+  transition: scale var(--default-transition-duration) var(--default-transition-timing-function);
 }
 
 .player-range::-moz-range-thumb {
@@ -186,4 +389,6 @@ body {
   border: 0;
   border-radius: 50%;
   background: var(--color-cobalt);
+  scale: var(--thumb-scale);
+  transition: scale var(--default-transition-duration) var(--default-transition-timing-function);
 }

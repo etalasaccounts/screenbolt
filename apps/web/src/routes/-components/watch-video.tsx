@@ -67,7 +67,7 @@ export function WatchVideo({ page, shell }: { page: WatchPageData; shell: Shell 
       {shell && (
         <Link
           to="/d"
-          className="text-ash hover:text-ink focus-visible:outline-cobalt mb-3 -ml-1 hidden h-9 items-center gap-2 rounded-full px-2 text-[15px] focus-visible:outline-2 md:inline-flex"
+          className="text-ash hover:text-ink mb-3 -ml-1 hidden h-9 items-center gap-2 rounded-full px-2 text-[15px] transition-colors md:inline-flex"
         >
           <BackIcon width={14} height={14} />
           Videos

@@ -69,7 +69,10 @@ export function LegalPage({
         </div>
 
         <div className="mt-14 border-t border-black/[.08] pt-8">
-          <a href={related.href} className="text-[0.9375rem] font-medium underline underline-offset-2">
+          <a
+            href={related.href}
+            className="text-[0.9375rem] font-medium underline underline-offset-2 transition-opacity hover:opacity-70"
+          >
             {related.label} →
           </a>
         </div>

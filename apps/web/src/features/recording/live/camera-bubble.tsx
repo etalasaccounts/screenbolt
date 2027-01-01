@@ -62,7 +62,7 @@ export function CameraBubble({ stream, onMove }: CameraBubbleProps) {
           top: `${position.y * 100}%`,
           translate: `${-position.x * 100}% ${-position.y * 100}%`,
         }}
-        className="bg-sky focus-visible:outline-cobalt pointer-events-auto absolute size-[184px] cursor-grab touch-none overflow-hidden rounded-full shadow-[0_0_0_6px_#fff,0_30px_60px_-16px_rgb(4_24_42/.5)] focus-visible:outline-3 focus-visible:outline-offset-8 active:cursor-grabbing"
+        className="bg-sky pointer-events-auto absolute size-[184px] cursor-grab touch-none overflow-hidden rounded-full shadow-[0_0_0_6px_#fff,0_30px_60px_-16px_rgb(4_24_42/.5)] outline-offset-8 active:cursor-grabbing"
       >
         <LiveVideo stream={stream} />
       </button>

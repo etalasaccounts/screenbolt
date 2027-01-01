@@ -27,7 +27,7 @@ const QUOTES = [
 export function Testimonials() {
   const [shown, setShown] = useState(0)
   const move = (step: number) => setShown((shown + step + QUOTES.length) % QUOTES.length)
-  const button = 'flex size-[46px] cursor-pointer items-center justify-center rounded-full hover:opacity-85'
+  const button = 'pressable flex size-[46px] items-center justify-center rounded-full [--press:.93] hover:opacity-85'
 
   return (
     <section className={`${CONTAINER} pt-22 md:pt-24`}>

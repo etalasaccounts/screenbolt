@@ -76,7 +76,11 @@ export function LoginForm({ googleEnabled, callbackUrl, reason }: LoginFormProps
       </form>
       <p className="text-ash mt-5 text-center text-[15px]">
         New here?{' '}
-        <Link to="/signup" search={{ callbackUrl }} className="text-ink underline underline-offset-2">
+        <Link
+          to="/signup"
+          search={{ callbackUrl }}
+          className="text-ink rounded-sm underline underline-offset-2 transition-opacity hover:opacity-70"
+        >
           Create an account
         </Link>
       </p>

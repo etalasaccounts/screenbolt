@@ -39,6 +39,30 @@ for (const { name, width, height } of windows) {
       }
       await page.keyboard.press('Escape')
       await expect(button).toBeFocused()
+      // It fades out first, and the next menu has the same actions.
+      await expect(page.getByRole('button', { name: 'Copy link', exact: true })).toHaveCount(0)
     }
   })
 }
+
+test('a menu that opens again while it fades out keeps its actions', async ({ page }) => {
+  await addVideos(await signUp(page, 'Dana'), 1)
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Actions for Video 1' }).click()
+  const copyLink = page.getByRole('button', { name: 'Copy link', exact: true })
+  await expect(copyLink).toBeVisible()
+
+  await page.locator('[popover]:popover-open').evaluate(async (panel: HTMLElement) => {
+    const nextFrame = () => new Promise(requestAnimationFrame)
+    panel.hidePopover()
+    await nextFrame()
+    panel.showPopover()
+    await Promise.allSettled(panel.getAnimations().map(({ finished }) => finished))
+    await nextFrame()
+    await nextFrame()
+  })
+  await expect(copyLink).toBeVisible()
+
+  await page.keyboard.press('Escape')
+  await expect(copyLink).toHaveCount(0)
+})

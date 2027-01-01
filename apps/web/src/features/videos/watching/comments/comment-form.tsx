@@ -85,9 +85,7 @@ export function CommentForm({
   return (
     <form onSubmit={submit}>
       {/* A pill to begin with, and a box with its buttons below once there are words in it. */}
-      <div
-        className={`has-focus-visible:outline-cobalt flex p-[5px] pl-5 has-focus-visible:outline-2 ${color} ${isWriting ? 'rounded-[20px]' : 'rounded-full'}`}
-      >
+      <div className={`field flex p-[3px] pl-[18px] ${color} ${isWriting ? 'rounded-[20px]' : 'rounded-full'}`}>
         <textarea
           ref={inputRef}
           aria-label={label}
