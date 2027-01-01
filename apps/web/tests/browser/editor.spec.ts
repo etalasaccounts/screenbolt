@@ -76,6 +76,31 @@ test('someone cuts and crops a recording, and the result is what gets saved', as
   await page.context().browser()?.close()
 })
 
+test('the progress only goes up, and gets to the end before the dialog goes away', async ({ page }) => {
+  await openEditor(page, 'colours.webm')
+  await page.getByRole('slider', { name: 'Start' }).press('ArrowRight')
+  await page.getByRole('button', { name: 'Trim video' }).click()
+  await page.route('**/api/upload**', () => {})
+  const shown = page.evaluate(
+    () =>
+      new Promise<number[]>((resolve) => {
+        const values: number[] = []
+        new MutationObserver((_, observer) => {
+          const bar = document.querySelector('[role="alertdialog"] [role="progressbar"]')
+          if (bar) values.push(Number(bar.getAttribute('aria-valuenow')))
+          else if (values.length > 0) {
+            observer.disconnect()
+            resolve(values)
+          }
+        }).observe(document.body, { subtree: true, childList: true, attributeFilter: ['aria-valuenow'] })
+      }),
+  )
+  await page.getByRole('button', { name: 'Save changes' }).click()
+  const values = await shown
+  expect(values).toEqual(values.toSorted((a, b) => a - b))
+  expect(values.at(-1)).toBe(100)
+})
+
 test('leaving asks first, because the recording is nowhere else', async () => {
   const page = await recordAndOpenEditor()
   await page.getByRole('button', { name: 'Cancel' }).click()

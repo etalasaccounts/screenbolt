@@ -1,5 +1,6 @@
 import { Button } from '#/shared/ui/button.tsx'
 import { WarningIcon } from '#/shared/ui/icons.tsx'
+import { CountingPercent, ProgressBar } from '#/shared/ui/progress-bar.tsx'
 import { type Upload, useUploads } from '../upload/upload-provider.tsx'
 import { VideoThumbnail } from './video-thumbnail.tsx'
 
@@ -19,19 +20,11 @@ export function UploadCard({ upload }: { upload: Upload }) {
             </span>
           </span>
         ) : (
-          <span
-            role="progressbar"
-            aria-label={`Uploading ${upload.file.name}`}
-            aria-valuenow={upload.percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="absolute inset-x-5 bottom-5 h-2.5 overflow-hidden rounded-full bg-white"
-          >
-            <span
-              className="bg-cobalt block h-full origin-left rounded-full transition-transform"
-              style={{ transform: `scaleX(${upload.percent / 100})` }}
-            />
-          </span>
+          <ProgressBar
+            label={`Uploading ${upload.file.name}`}
+            percent={upload.percent}
+            className="absolute inset-x-5 bottom-5 bg-white"
+          />
         )}
       </VideoThumbnail>
 
@@ -41,7 +34,11 @@ export function UploadCard({ upload }: { upload: Upload }) {
           role={hasFailed ? 'alert' : 'status'}
           className={`mt-[3px] text-sm leading-[1.4] ${hasFailed ? 'text-danger' : 'text-ash'}`}
         >
-          {upload.state === 'uploading' && `Uploading, ${upload.percent}%`}
+          {upload.state === 'uploading' && (
+            <>
+              Uploading, <CountingPercent percent={upload.percent} />
+            </>
+          )}
           {upload.state === 'finishing' && 'Getting it ready'}
           {hasFailed && `Stopped at ${upload.percent}%. ${upload.error}`}
         </p>
