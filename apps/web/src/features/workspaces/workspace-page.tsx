@@ -7,6 +7,7 @@ import house from '#/shared/ui/art/workspace.svg'
 import { Button, buttonStyle } from '#/shared/ui/button.tsx'
 import { LinkIcon } from '#/shared/ui/icons.tsx'
 import { Message } from '#/shared/ui/message.tsx'
+import { PageHeader } from '#/shared/ui/page-header.tsx'
 import { Section } from '#/shared/ui/section.tsx'
 import { countOf } from './count-of.ts'
 import { DeleteWorkspace } from './delete-workspace.tsx'
@@ -75,7 +76,7 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
   const lastWord = nameParts.pop()
 
   return (
-    <div className="mx-auto max-w-[860px]">
+    <div className={`mx-auto max-w-[860px] ${isAlone ? '' : 'pt-2.5'}`}>
       {isAlone && room !== 'open' && (
         <Message
           art={justYou}
@@ -119,7 +120,7 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
       )}
       {!isAlone && (
         <>
-          <header className="flex flex-wrap items-center gap-x-[18px] gap-y-4 pt-2.5">
+          <PageHeader>
             <img src={house} alt="" className="w-16" />
             <div className="min-w-0 flex-[1_1_200px]">
               <h1 className="serif-title text-[40px] [overflow-wrap:anywhere]">
@@ -136,7 +137,7 @@ export function WorkspacePage({ workspace, viewerId }: WorkspacePageProps) {
               </Button>
             )}
             {room !== 'open' && isOwner && <MakeRoom room={room} />}
-          </header>
+          </PageHeader>
           <Section title="People" text={isOwner ? ROOM_TEXTS[room] : `${ownerName} looks after this workspace.`}>
             <PeopleList
               workspace={workspace}

@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { formatShortDate } from '#/shared/format.ts'
 import { buttonStyle } from '#/shared/ui/button.tsx'
 import { ChevronRightIcon, PlusIcon } from '#/shared/ui/icons.tsx'
+import { PageHeader } from '#/shared/ui/page-header.tsx'
 import { RowIcon } from '#/shared/ui/section.tsx'
 import type { Website } from '../../types.ts'
 import { BackLink } from '../back-link.tsx'
@@ -20,7 +21,7 @@ export function WebsiteList({ workspaceName }: { workspaceName: string }) {
   return (
     <div className="mx-auto max-w-[860px]">
       <BackLink>Feedback</BackLink>
-      <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
+      <PageHeader>
         <h1 className="serif-title text-[44px] [overflow-wrap:anywhere] md:text-[46px]">
           {workspaceName} <em>websites</em>
         </h1>
@@ -28,7 +29,7 @@ export function WebsiteList({ workspaceName }: { workspaceName: string }) {
           <PlusIcon />
           Add a website
         </Link>
-      </header>
+      </PageHeader>
       {data ? (
         <ul className="mt-[30px] flex flex-col gap-2.5">
           {data.websites.map((website) => (

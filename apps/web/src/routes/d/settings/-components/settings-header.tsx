@@ -1,5 +1,7 @@
 import { Link } from '@tanstack/react-router'
 
+import { PageHeader } from '#/shared/ui/page-header.tsx'
+
 const tabs = [
   { label: 'Account', to: '/d/settings' },
   { label: 'Plan', to: '/d/settings/billing' },
@@ -8,7 +10,7 @@ const tabs = [
 /** The account and the plan are two pages with the same header. */
 export function SettingsHeader({ page }: { page: 'account' | 'plan' }) {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
+    <PageHeader>
       <h1 className="serif-title text-[44px] md:text-[46px]">
         Your <em>{page}</em>
       </h1>
@@ -26,6 +28,6 @@ export function SettingsHeader({ page }: { page: 'account' | 'plan' }) {
           </Link>
         ))}
       </nav>
-    </header>
+    </PageHeader>
   )
 }

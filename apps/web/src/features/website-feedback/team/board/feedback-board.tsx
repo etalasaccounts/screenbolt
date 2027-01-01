@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { buttonStyle } from '#/shared/ui/button.tsx'
 import { PlusIcon, UserIcon } from '#/shared/ui/icons.tsx'
+import { PageHeader } from '#/shared/ui/page-header.tsx'
 import { BackLink } from '../back-link.tsx'
 import { FeedbackDidNotLoad } from '../did-not-load.tsx'
 import { GlobeIcon, SettingsIcon } from '../icons.tsx'
@@ -58,7 +59,7 @@ export function FeedbackBoard({ filter, onFilter }: FeedbackBoardProps) {
 
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
+      <PageHeader>
         <h1 className="serif-title text-[44px] md:text-[46px]">
           Website <em>feedback</em>
         </h1>
@@ -93,7 +94,7 @@ export function FeedbackBoard({ filter, onFilter }: FeedbackBoardProps) {
             Add a website
           </Link>
         </div>
-      </header>
+      </PageHeader>
       <div className="mt-[30px] flex flex-wrap items-start gap-3">
         {columns.map((column) => (
           <BoardColumn key={column.title} {...column} />

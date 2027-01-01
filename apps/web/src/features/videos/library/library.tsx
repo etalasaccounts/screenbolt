@@ -6,6 +6,7 @@ import nothingFound from '#/shared/ui/art/nothing-found.svg'
 import { Button, buttonStyle } from '#/shared/ui/button.tsx'
 import { RecordIcon, UploadIcon } from '#/shared/ui/icons.tsx'
 import { Message } from '#/shared/ui/message.tsx'
+import { PageHeader } from '#/shared/ui/page-header.tsx'
 import { UploadButton } from '../upload/upload-button.tsx'
 import { useUploads } from '../upload/upload-provider.tsx'
 import { EmptyLibrary } from './empty-library.tsx'
@@ -40,7 +41,7 @@ export function Library({ viewerId, search, onSearch, onRecord, full }: LibraryP
 
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
+      <PageHeader>
         <div>
           <h1 className="serif-title text-[44px] md:text-[46px]">
             Your <em>videos</em>
@@ -58,7 +59,7 @@ export function Library({ viewerId, search, onSearch, onRecord, full }: LibraryP
             Record
           </Button>
         </div>
-      </header>
+      </PageHeader>
 
       {full && <FullNotice {...full} />}
       {isPending && <LibrarySkeleton />}
