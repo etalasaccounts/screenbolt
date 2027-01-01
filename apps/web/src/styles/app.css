@@ -70,6 +70,21 @@ html {
   }
 }
 
+/*
+ * From this width, the header of a page in the app stays at the top. The room for it goes on what scrolls, so that
+ * the keyboard never moves to something under the header. Padding on the page would also count for the header
+ * itself, and then the page jumps when someone types in its search field.
+ */
+@media (width >= 48rem) {
+  html:has(.page-header) {
+    scroll-padding-top: 0;
+  }
+
+  .page-header ~ * :is(a, button, input) {
+    scroll-margin-top: 12rem;
+  }
+}
+
 body {
   font-family: "Inter Tight Variable", system-ui, sans-serif;
 }
