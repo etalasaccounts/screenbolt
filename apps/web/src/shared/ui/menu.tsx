@@ -1,45 +1,49 @@
-import { type ComponentProps, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react'
+import { type ComponentProps, type ReactNode, type Ref, type ToggleEvent, useId, useRef, useState } from 'react'
 
-interface MenuState {
+interface MenuPanelProps {
+  id: string
+  ref: Ref<HTMLDivElement>
   isOpen: boolean
-  setOpen: (isOpen: boolean) => void
-  /** Goes on the element that holds both the button and the panel. */
-  ref: RefObject<HTMLDivElement | null>
+  onBeforeToggle: (event: ToggleEvent<HTMLDivElement>) => void
+  onToggle: (event: ToggleEvent<HTMLDivElement>) => void
+  className?: string
+  children: ReactNode
 }
 
-/** A panel under a button. It closes on Escape and on a click outside. */
-export function useMenu(): MenuState {
-  const [isOpen, setOpen] = useState(false)
+/**
+ * A button that opens a panel. The browser puts the panel above the whole page, so nothing around the button can cut
+ * it off. It also closes the panel on Escape and on a click outside, and then gives the focus back to the button.
+ */
+export function useMenu() {
+  const id = useId()
   const ref = useRef<HTMLDivElement>(null)
+  const [isOpen, setOpen] = useState(false)
 
-  useEffect(() => {
-    if (!isOpen) return
-    function closeOutside(event: PointerEvent) {
-      if (event.target instanceof Node && !ref.current?.contains(event.target)) setOpen(false)
-    }
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key !== 'Escape') return
-      setOpen(false)
-      ref.current?.querySelector<HTMLElement>('[aria-expanded]')?.focus()
-    }
-    document.addEventListener('pointerdown', closeOutside)
-    document.addEventListener('keydown', closeOnEscape)
-    return () => {
-      document.removeEventListener('pointerdown', closeOutside)
-      document.removeEventListener('keydown', closeOnEscape)
-    }
-  }, [isOpen])
-
-  return { isOpen, setOpen, ref }
+  return {
+    /** Goes on the button. */
+    button: { popoverTarget: id },
+    /** Goes on the `MenuPanel`. */
+    panel: {
+      id,
+      ref,
+      isOpen,
+      onBeforeToggle: ({ newState }: ToggleEvent<HTMLDivElement>) => newState === 'open' && setOpen(true),
+      // Not before it closes. The browser only gives the focus back when it finds it inside the panel.
+      onToggle: ({ newState }: ToggleEvent<HTMLDivElement>) => newState === 'closed' && setOpen(false),
+    },
+    close: () => ref.current?.hidePopover(),
+  }
 }
 
-/** `className` sets where the panel opens. */
-export function MenuPanel({ className, children }: { className: string; children: ReactNode }) {
+/** `menu-panel` in app.css finds the place for it. `className` sets its width. */
+export function MenuPanel({ isOpen, className = '', children, ...popover }: MenuPanelProps) {
   return (
     <div
-      className={`ring-ink/5 absolute z-50 rounded-[28px] bg-white p-2.5 shadow-[0_30px_60px_-20px_rgba(4,30,60,.35)] ring-1 ${className}`}
+      popover="auto"
+      className={`menu-panel ring-ink/5 text-ink rounded-[28px] bg-white p-2.5 shadow-[0_30px_60px_-20px_rgba(4,30,60,.35)] ring-1 ${className}`}
+      {...popover}
     >
-      {children}
+      {isOpen && children}
     </div>
   )
 }

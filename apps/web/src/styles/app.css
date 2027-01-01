@@ -31,6 +31,34 @@
   letter-spacing: -0.025em;
 }
 
+/*
+ * The panel of a menu. It hangs under its button, in line with the right side of it. Near an edge of the window it
+ * turns to the other side, and when no side has room it covers the button. A browser from before 2026 cannot do this,
+ * and shows it in the middle of the window.
+ */
+@utility menu-panel {
+  margin: auto;
+  max-height: min(20rem, 100dvh - 16px);
+  overflow-y: auto;
+
+  @supports (position-area: bottom) {
+    inset: auto;
+    margin: 6px 0 6px 8px;
+    position-area: bottom span-left;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline,
+      --over-the-button;
+  }
+}
+
+@position-try --over-the-button {
+  margin: 8px;
+  position-area: span-all;
+  place-self: anchor-center;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
